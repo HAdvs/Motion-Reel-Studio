@@ -21,7 +21,7 @@ function elCard(g,x,y,w,h,col,ink,type,img){if(col){g.fillStyle=col;g.fillRect(x
     ws.forEach((s,i)=>{const r=i<n?0:1,k=r?i-n:i,m=r?ws.length-n:n;tx(g,s,x+w*(.12+.76*(m>1?k/(m-1):.5)),y+h*(.5+r*.09+k*.025),sm,ink,'center',500,CRM)})}}
 
 /* ---- mockups: designs printed onto generated product photos (1080×1440 space) ---- */
-const SLOT={};
+const SLOT={};const imgHid=k=>!!(S.imgOff&&S.imgOff[k]),imgSetOff=(k,v)=>{const o=Object.assign({},S.imgOff);if(v)o[k]=1;else delete o[k];S.imgOff=o};
 function warpQuad(g,src,q,N){N=N||12;const sw=src.width,sh=src.height,P=(u,v)=>[(1-v)*((1-u)*q[0][0]+u*q[1][0])+v*((1-u)*q[3][0]+u*q[2][0]),(1-v)*((1-u)*q[0][1]+u*q[1][1])+v*((1-u)*q[3][1]+u*q[2][1])];
   const tri=(s0,s1,s2,d0,d1,d2)=>{const cx=(d0[0]+d1[0]+d2[0])/3,cy=(d0[1]+d1[1]+d2[1])/3,ex=p=>[p[0]+(p[0]-cx)*.02,p[1]+(p[1]-cy)*.02];g.save();g.beginPath();const a=ex(d0),b=ex(d1),c=ex(d2);g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(c[0],c[1]);g.closePath();g.clip();
     const den=(s1[0]-s0[0])*(s2[1]-s0[1])-(s2[0]-s0[0])*(s1[1]-s0[1]);if(Math.abs(den)<1e-9){g.restore();return}

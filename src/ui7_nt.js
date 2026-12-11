@@ -94,3 +94,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(!ntDirty()){rstDo();return}
   let d=$('rstDlg');if(!d){d=document.createElement('div');d.id='rstDlg';d.className='ntdlg';document.body.appendChild(d)}
   d.innerHTML=`<div class="ntbox" role="alertdialog" aria-modal="true"><h3>${T_('rstT')}</h3><p class="note" style="margin:0">${T_('rstBody')}</p><div class="tedf"><button type="button" class="pbtn acc" id="rstGo">${T_('rstGo')}</button><button type="button" class="pbtn" id="rstNo">${T_('rstNo')}</button></div></div>`;d.hidden=false},true);
+
+/* ---- template images: replace / delete / restore ---- */
+Object.assign(L.en,{tRep:'Replace image',tDel:'Delete from template',tRes:'Restore',tOff:'Deleted',lkImgsHint:'Numbered in order of appearance. ↻ replace · ✕ delete from the template · ↺ restore.'});
+Object.assign(L.ar,{tRep:'استبدال الصورة',tDel:'حذف من القالب',tRes:'استعادة',tOff:'محذوفة',lkImgsHint:'مرقّمة حسب ترتيب ظهورها. ↻ استبدال · ✕ حذف من القالب · ↺ استعادة.'});

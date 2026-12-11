@@ -11,14 +11,14 @@ const LKN=['o_front','o_front2','o_touch','o_hang','o_frame','o_skin','o_lie','o
  'e_cup','e_teal','e_shoe','e_bag','e_plate','e_phone','e_wave','e_tiles','b_bubbles','b_inflate','b_prism','b_rocks','b_pink','b_hand','b_chrome','b_cells','b_mallow','b_lava','b_gadget','b_watch','b_moss','b_splash'];
 const LKI={};let lkLd=null;
 function lkLoad(){if(lkLd)return lkLd;lkLd=Promise.all(LKN.map(n=>new Promise(res=>{const im=new Image();im.decoding='async';im.onload=()=>{LKI[n]=im;res()};im.onerror=()=>res();im.src='fx/lk_'+n+'.jpg'}))).then(()=>{if(typeof draw==='function'){draw();if(typeof galDraw==='function')galDraw();if(typeof lkImgsUI==='function')lkImgsUI()}});return lkLd}
-const lki=n=>{if(IMGREC.on)IMGREC.k.push('lk:'+n);const o=SLOT['lk:'+n];if(o)return o;if(!lkLd)lkLoad();return LKI[n]||null};
+const lki=n=>{if(IMGREC.on)IMGREC.k.push('lk:'+n);if(imgHid('lk:'+n))return null;const o=SLOT['lk:'+n];if(o)return o;if(!lkLd)lkLoad();return LKI[n]||null};
 const LKF='"Inter",'+UI;
 const lkC=(k)=>rfS(k);
 /* ---------- shared drawing ---------- */
 function lkInv(g,x,y,w,h){g.save();g.globalCompositeOperation='saturation';g.fillStyle='#808080';g.fillRect(x,y,w,h);g.globalCompositeOperation='difference';g.fillStyle='#ffffff';g.fillRect(x,y,w,h);g.restore()}
 function lkGray(g,x,y,w,h){g.save();g.globalCompositeOperation='saturation';g.fillStyle='#808080';g.fillRect(x,y,w,h);g.restore()}
 function lkFx(g,fx,x,y,w,h){if(fx==='i')lkInv(g,x,y,w,h);else if(fx==='m')lkGray(g,x,y,w,h);else if(fx==='d'){g.fillStyle='rgba(0,0,0,.45)';g.fillRect(x,y,w,h)}}
-function lkSrc(T,key){{const o=SLOT['lk:'+key];if(o)return o}if(rfOwn()){const i=T.slots.indexOf(key);if(i>=0)return mi(i)}return lki(key)}
+function lkSrc(T,key){if(imgHid('lk:'+key))return null;{const o=SLOT['lk:'+key];if(o)return o}if(rfOwn()){const i=T.slots.indexOf(key);if(i>=0)return mi(i)}return lki(key)}
 const LKFOC={o_front:[.5,.43],o_front2:[.5,.43],o_amber:[.5,.37],o_touch:[.47,.47],o_side:[.5,.47],h_chain:[.5,.4],h_braid:[.5,.42],s_sweat:[.5,.42],e_cup:[.5,.56],e_teal:[.5,.6],e_plate:[.56,.46],b_hand:[.55,.64],b_watch:[.38,.56],a_chain:[.47,.42],a_mask:[.5,.46]};
 function lkPhoto(g,T,key,p,s,x,y,w,h){const full=x==null;x=x||0;y=y||0;w=w||720;h=h||1280;const dir=(s%2?1:-1);let z=1.04+p*.05,ox=dir*.012*(p-.5),oy=-.008*p;const F=LKFOC[key];
   if(full&&F&&!SLOT['lk:'+key]&&!(rfOwn()&&T.slots.includes(key))){const ty=(T.ly||640)/1280,d=ty-F[1],dx=.5-F[0];const ok=zz=>Math.abs(ty-.5-(F[1]-.5)*zz)<=(zz-1)/2&&Math.abs((F[0]-.5)*zz)<=(zz-1)/2;let n=0;while(!ok(z)&&n++<200)z+=.01;oy=ty-.5-(F[1]-.5)*z;ox=-(F[0]-.5)*z}

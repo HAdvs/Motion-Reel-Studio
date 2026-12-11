@@ -12,7 +12,7 @@
 const RFN=['card','tote','bldg','board','stone','poster','helmet','blur','black','st1','st2','st3','pool','ink','swirl','wave','p1','p2','p3','p4','p5','p6'];
 const RFI={};let rfLd=null;
 function rfLoad(){if(rfLd)return rfLd;rfLd=Promise.all(RFN.map(n=>new Promise(res=>{const im=new Image();im.decoding='async';im.onload=()=>{RFI[n]=im;res()};im.onerror=()=>res();im.src='fx/rf_'+n+'.jpg'}))).then(()=>{if(typeof draw==='function'){draw();if(typeof galDraw==='function')galDraw()}});return rfLd}
-const rfi=n=>{if(IMGREC.on)IMGREC.k.push('rf:'+n);const o=SLOT['rf:'+n];if(o)return o;if(!rfLd)rfLoad();return RFI[n]||null};
+const rfi=n=>{if(IMGREC.on)IMGREC.k.push('rf:'+n);if(imgHid('rf:'+n))return null;const o=SLOT['rf:'+n];if(o)return o;if(!rfLd)rfLoad();return RFI[n]||null};
 const rfC=v=>Math.max(0,Math.min(1,v)),rfEo=t=>1-Math.pow(1-rfC(t),3),rfEio=t=>{t=rfC(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},rfBack=t=>{t=rfC(t);const c=1.6;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
 const rfA=(h,a)=>{h=String(h);return`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`};
 const rfU=(W,H)=>Math.min(W,H*.5625);
