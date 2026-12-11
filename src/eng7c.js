@@ -13,7 +13,7 @@ function mono(g,x,y,w,h){g.save();g.globalCompositeOperation='saturation';g.fill
 function tx(g,s,x,y,px,col,al,wt,fam,ls){g.save();g.font=`${wt||500} ${px}px ${fam||'"Inter",'+UI}`;g.fillStyle=col;g.textAlign=al||'left';g.textBaseline='middle';g.direction='ltr';
   if(ls){try{g.letterSpacing=ls+'px'}catch(e){}}g.fillText(s,x,y);g.restore()}
 function wmFit(g,cx0,cy,w,col,wt){
-  if(logoImg){const h=w*logoImg.height/logoImg.width;g.drawImage(logoImg,cx0-w/2,cy-h/2,w,h);return}
+  if(logoImg){const CWd=g.canvas.width,CHd=g.canvas.height,asp=logoImg.height/logoImg.width;let w2=Math.min(w,CWd*.46);if(w2*asp>CHd*.13)w2=CHd*.13/asp;const h=w2*asp;g.drawImage(logoImg,cx0-w2/2,cy-h/2,w2,h);return}
   const s=WMt().toUpperCase();g.save();g.font=`${wt||700} 100px "Inter",${UI}`;try{g.letterSpacing='-2px'}catch(e){}
   const mw=g.measureText(s).width,px=100*w/Math.max(1,mw);g.font=`${wt||700} ${px}px "Inter",${UI}`;try{g.letterSpacing=(-px*.02)+'px'}catch(e){}
   g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.direction='ltr';g.fillText(s,cx0,cy);g.restore()}

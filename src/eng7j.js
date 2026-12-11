@@ -49,6 +49,7 @@ function bvBeat(){let b=null;if(S.sndMode!=='none'){if(S.lib&&BVB[S.lib])b=BVB[S
 const bvKey=id=>{const b=bvBeat();return[id,b.P.toFixed(4),b.ph.toFixed(3),S.bvPace,S.bvLoops,S.bvOutro,S.bvIntro,(S.bvFrames||[]).join(','),S.bvMedia?media.length:0,S.pvBeats,S.pvOut].join('|')};
 /* ---- logo masks at 1024 ---- */
 const BVL={};let YML=null;{const im=new Image();im.onload=()=>{YML=im;if(typeof blurKeyBump==='function')blurKeyBump();if(typeof draw==='function'){draw();if(typeof galDraw==='function')galDraw()}};im.src='fx/ym_logo.png'}
+let YMBK=null;{const im=new Image();im.onload=()=>{YMBK=im;if(typeof blurKeyBump==='function')blurKeyBump();if(typeof draw==='function')draw()};im.src='fx/ym_logo_b.png'}
 function bvMask(){const key=logoImg?(logoImg.__id||logoName||'l'):(YML?'ym':'d');if(BVL.k===key)return BVL;const N=1024,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');let o=null;
   if(logoImg){const k=Math.min(N*.94/logoImg.width,N*.94/logoImg.height),w=logoImg.width*k,h=logoImg.height*k;o=document.createElement('canvas');o.width=o.height=N;o.getContext('2d').drawImage(logoImg,(N-w)/2,(N-h)/2,w,h);g.drawImage(o,0,0)}
   else if(YML){const k=Math.min(N*.94/YML.width,N*.94/YML.height),w=YML.width*k,h=YML.height*k;o=document.createElement('canvas');o.width=o.height=N;o.getContext('2d').drawImage(YML,(N-w)/2,(N-h)/2,w,h);g.drawImage(o,0,0)}

@@ -15,8 +15,10 @@ Object.assign(FMT,{lgShAng:v=>v+'°',lgShBlur:v=>v+'%',lgShDist:v=>v+'%',lgShOp:
 /* ---- logo transform: every logo drawn on the frame passes through drawImage ---- */
 let LGF=null,LGHIT=null,LGREAL=null,LGFXB=false;
 /* the blue logo is the one default logo of every template until you upload your own */
-function defLogo(){if(typeof YML==='undefined'||!YML)return;if(S.lgMode==='text'){if(logoImg===YML){logoImg=null;logoName='';try{blurKeyBump();lsLogoUI()}catch(_){}}return}
-  if(logoImg)return;YML.__id='ym';YML.__defLogo=1;logoImg=YML;logoName='Motion Studio';logoFile=null;try{blurKeyBump();lsLogoUI()}catch(_){}}
+const dlLight=()=>{const c=(S.bgs&&S.bgs[S.tpl])||(typeof BGD!=='undefined'&&BGD[S.tpl])||'#000000';const m=/^#?([0-9a-f]{6})$/i.exec(String(c));if(!m)return false;const n=parseInt(m[1],16),r=n>>16&255,g=n>>8&255,b=n&255;return (.299*r+.587*g+.114*b)>150};
+const isDefImg=x=>!!x&&!!x.__defLogo;
+function defLogo(){if(typeof YML==='undefined'||!YML)return;if(S.lgMode==='text'){if(isDefImg(logoImg)){logoImg=null;logoName='';try{blurKeyBump();lsLogoUI()}catch(_){}}return}
+  if(logoImg&&!isDefImg(logoImg))return;const want=(dlLight()&&YMBK)?YMBK:YML;want.__id=want===YML?'ym':'ymb';want.__defLogo=1;YML.__defLogo=1;if(logoImg===want)return;logoImg=want;logoName='Motion Studio';logoFile=null;try{blurKeyBump();lsLogoUI()}catch(_){}}
 /* global directional motion blur with a still centre, for every template */
 function frameMB(g,W,H){const s=Math.min(1,760/Math.max(W,H)),w=Math.max(8,Math.round(W*s)),h=Math.max(8,Math.round(H*s)),[c0,q0]=tmp(90,w,h),[c1,q1]=tmp(91,w,h);
   q0.setTransform(1,0,0,1,0,0);q0.globalAlpha=1;q0.globalCompositeOperation='source-over';q0.clearRect(0,0,w,h);q0.drawImage(g.canvas,0,0,w,h);
@@ -41,7 +43,7 @@ function lgFx(g,fn){if(!lgFxOn()||LGFXB)return fn(g);
     g.drawImage(c,0,0);g.restore();return r}finally{LGFXB=false}}
 const lgFxW=fn=>function(g){if(LGF&&g&&g.canvas&&g.canvas===LGF&&!LGFXB&&lgFxOn()){const a=arguments,self=this;return lgFx(g,q=>{const b=Array.prototype.slice.call(a);b[0]=q;return fn.apply(self,b)})}return fn.apply(this,arguments)};
 const LGCNT={n:0};
-const isDefLogo=()=>!!logoImg&&logoImg===YML;
+const isDefLogo=()=>isDefImg(logoImg);
 const lgDef=()=>(+S.lgSize||100)===100&&(S.lgPos||'auto')==='auto'&&!+S.lgX&&!+S.lgY&&(S.lgAH||'auto')==='auto'&&(S.lgAV||'auto')==='auto'&&!+S.lgRot&&(S.lgOp==null||+S.lgOp===100)&&S.lgShow!==false;
 function lgXf(g,cx,cy,vis,visH){const m=g.getTransform(),sc=Math.hypot(m.a,m.b)||1,W=g.canvas.width,H=g.canvas.height,flat=Math.abs(m.a-1)<.001&&Math.abs(m.d-1)<.001&&Math.abs(m.b)<.001&&Math.abs(m.c)<.001&&Math.abs(m.e)<.5&&Math.abs(m.f)<.5;
   if(flat)return lgXfWH(W,H,cx,cy,vis,visH,true);
