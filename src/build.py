@@ -1,0 +1,15 @@
+import os
+HERE=os.path.dirname(os.path.abspath(__file__));os.chdir(HERE)
+head=open('head7.html').read();lib=open('../vendor/mp4-muxer.js').read()
+gif=open('../vendor/gifenc.js').read()
+js=open('eng7.js').read()+open('eng7c.js').read()+open('eng7g.js').read()+open('eng7h.js').read()+open('eng7i.js').read()+open('eng7j.js').read()+open('eng7k.js').read()+open('eng7s.js').read()+open('eng7l.js').read()+open('eng7m.js').read()+open('eng7d.js').read()+open('eng7e.js').read()+open('eng7v.js').read()+open('eng7f.js').read()+open('eng7b.js').read()+open('imgmap.js').read()+open('ui7_head.js').read()+open('ui7_body.js').read()+open('ui7_pro.js').read()+open('ui7_bv.js').read()+open('ui7_font.js').read()+open('ui7_rf.js').read()+open('ui7_lib.js').read()+open('ui7_ted.js').read()+open('ui7_edit.js').read()+open('ui7_els.js').read()+open('ui7_ms.js').read()+"""
+S.custom.forEach(c=>{try{regCustom(c)}catch(e){}});if(!TPL[S.tpl])S.tpl='stack';if(!L[S.lang])S.lang='en';
+applyTheme();loadSamples();sizeCanvas();buildLayout();buildTL();applyLang();$('play').classList.toggle('paused',!playing);draw();loadFonts();
+loadFX().then(()=>{blurKeyBump();draw();galDraw();filmSoon()});if(S.sndMode==='auto')autoSound();else if(S.sndMode==='lib'&&S.lib)libLoad(S.lib,true);
+requestAnimationFrame(t=>{last=t;tick(t)});proUI();proBoot();
+"""
+page=head+"<script>/* mp4-muxer 5.2.2, MIT */\n"+lib+"\n</script>\n<script>/* gifenc 1.0.3, MIT (c) Matt DesLauriers */\nvar GIFENC=(function(){var exports={};\n"+gif+"\nreturn exports})();\n</script>\n<script>\n{\n"+js+"\n}\n</script>\n</body>\n</html>\n"
+open('../dist/index.html','w').write(page)
+print(len(page))
+
+
