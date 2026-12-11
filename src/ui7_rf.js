@@ -79,8 +79,8 @@ BKMAP.bkA.push('lkC1');
 
 /* ---- per-image replace panel for Logo-Lock templates ---- */
 {
-Object.assign(L.en,{lkImgsTitle:'Template images — tap one to replace',lkImgsHint:'Numbered in order of appearance. Blue frame = your image.',lkImgsReset:'Restore all',lkImgsAria:'Replace image'});
-Object.assign(L.ar,{lkImgsTitle:'صور القالب — اضغط على أي صورة لاستبدالها',lkImgsHint:'مرقّمة حسب ترتيب ظهورها. الإطار الأزرق = صورتك.',lkImgsReset:'استعادة الكل',lkImgsAria:'استبدال الصورة'})}
+Object.assign(L.en,{lkImgsTitle:'Template images — tap one to replace',lkImgsHint:'Numbered in order of appearance. Highlighted frame = your image.',lkImgsReset:'Restore all',lkImgsAria:'Replace image'});
+Object.assign(L.ar,{lkImgsTitle:'صور القالب — اضغط على أي صورة لاستبدالها',lkImgsHint:'مرقّمة حسب ترتيب ظهورها. الإطار المميَّز = صورتك.',lkImgsReset:'استعادة الكل',lkImgsAria:'استبدال الصورة'})}
 FS.push(['brand','wordmark','lkMat','sel','lkLens lkHoney lkDune lkSound lkChrome lkFlow lkOrb','flat,engrave,chrome,glass']);
 Object.assign(L.en,{f_lkMat:'Logo material',o_lkMat_flat:'Flat',o_lkMat_engrave:'Engraved',o_lkMat_chrome:'Chrome',o_lkMat_glass:'Glass'});
 Object.assign(L.ar,{f_lkMat:'خامة الشعار',o_lkMat_flat:'عادي',o_lkMat_engrave:'منقوش',o_lkMat_chrome:'كروم',o_lkMat_glass:'زجاج'});
