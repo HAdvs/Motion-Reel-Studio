@@ -7,7 +7,7 @@
 <title>Motion Reel Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600&family=Comfortaa:wght@400;500&family=Syne:wght@500;800&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Great+Vibes&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Italianno&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;1,400&family=Reem+Kufi:wght@400;600&family=Anton&family=Mrs+Saint+Delafield&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600&family=Comfortaa:wght@400;500&family=Syne:wght@500;800&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Great+Vibes&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Italianno&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;1,400&family=Reem+Kufi:wght@400;600&family=Anton&family=Mrs+Saint+Delafield&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@500;700&family=Rock+Salt&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a calm, precise motion editor — soft grey ground, white floating panels, tiny confident type.
    IDEA: a parametric editing desk: media bin left, the artboard centre, a control column right, a thin timeline under everything.
@@ -6566,7 +6566,7 @@ $('scrub').addEventListener('input',async e=>{setPlay(false);frame=+e.target.val
 addEventListener('resize',()=>sync());
 matchMedia('(prefers-color-scheme: dark)').addEventListener&&matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!S.theme)applyTheme()});
 function loadFonts(){const p=[F1[S.f1],F2[S.f2]].map(f=>document.fonts.load(`${f[2]} ${f[1]} 40px "${f[0]}"`,(S.t1||'A')+(S.t2||'A')).catch(()=>{}));
-  ['500 20px "Inter"','700 20px "Inter"','italic 400 20px "Cormorant Garamond"','500 20px "Cormorant Garamond"','400 20px "IBM Plex Sans Arabic"','400 20px "Pinyon Script"','400 20px "Great Vibes"','400 20px "Instrument Serif"','400 20px "Bodoni Moda"','400 20px "Comfortaa"','500 20px "Comfortaa"','500 20px "Syne"','800 20px "Syne"','600 20px "Oswald"','500 20px "Oswald"','400 20px "IBM Plex Sans"','500 20px "IBM Plex Sans"','700 20px "IBM Plex Sans"','800 20px "Inter"','300 20px "Inter"','400 20px "Inter"','400 20px "Anton"','400 20px "Mrs Saint Delafield"','400 20px "IBM Plex Mono"','500 20px "IBM Plex Mono"','600 20px "IBM Plex Mono"'].forEach(s=>p.push(document.fonts.load(s).catch(()=>{})));
+  ['500 20px "Caveat"','700 20px "Caveat"','400 20px "Rock Salt"','800 20px "Inter"','500 20px "Inter"','700 20px "Inter"','italic 400 20px "Cormorant Garamond"','500 20px "Cormorant Garamond"','400 20px "IBM Plex Sans Arabic"','400 20px "Pinyon Script"','400 20px "Great Vibes"','400 20px "Instrument Serif"','400 20px "Bodoni Moda"','400 20px "Comfortaa"','500 20px "Comfortaa"','500 20px "Syne"','800 20px "Syne"','600 20px "Oswald"','500 20px "Oswald"','400 20px "IBM Plex Sans"','500 20px "IBM Plex Sans"','700 20px "IBM Plex Sans"','800 20px "Inter"','300 20px "Inter"','400 20px "Inter"','400 20px "Anton"','400 20px "Mrs Saint Delafield"','400 20px "IBM Plex Mono"','500 20px "IBM Plex Mono"','600 20px "IBM Plex Mono"'].forEach(s=>p.push(document.fonts.load(s).catch(()=>{})));
   return Promise.all(p).then(()=>{fontsV++;draw();galDraw()})}
 /* ======================================================================
    Pro layer — projects saved in the browser, undo/redo, timeline speed
@@ -7128,7 +7128,7 @@ const lgMark=(c,M)=>{if(c&&!c.__lg){c.__lg=1;if(M&&M.bb){c.__lgw=M.bb[2]-M.bb[0]
   return _rd0.apply(this,arguments)};
  const _rd=render;render=function(g,W,H,fi,tl,id){defLogo();lgSync();const TT=TPL[id||S.tpl];LGF=g.canvas;if(g.canvas===cv)LGHIT=null;try{return _rd.apply(this,arguments)}finally{LGF=null}};
  /* templates that draw no logo of their own get one shared overlay, driven by the same controls */
- const LGNAT=new Set(['mxBillboard','mxStore','mxPoster','mxBag','mxCup','mxCards','kcMint','kcEdit','stack','tiles','cut','envelope','slik','gallery','film','cover','blinds','iris','contact','window','diptych','cinema','mosaic','brandbook','flash','rfMono','rfBuild','rfShield','lkLens','lkHoney','lkDune','lkSound','lkChrome','lkFlow','lkOrb','bvMatch','bvPulse']);
+ const LGNAT=new Set(['llLock','kcMint','kcEdit','stack','tiles','cut','envelope','slik','gallery','film','cover','blinds','iris','contact','window','diptych','cinema','mosaic','brandbook','flash','rfMono','rfBuild','rfShield','lkLens','lkHoney','lkDune','lkSound','lkChrome','lkFlow','lkOrb','bvMatch','bvPulse']);
  const lgNative=k=>{const T=TPL[k];return LGNAT.has(k)||!T||T.logo||T.ls||T.bv||/^(lm|lg|ls|bv)/.test(k)};
  {const _rd1=render;render=function(g,W,H,fi,tl,id){const n0=LGCNT.n;LGCNT.n=0;let r;try{r=_rd1.apply(this,arguments)}finally{var drawn=LGCNT.n;LGCNT.n+=n0}
   if(!lgNative(id||S.tpl)&&LGF===null&&S.lgOver!==false&&S.lgShow!==false&&logoImg&&g.canvas&&!LGOV){const asp=logoImg.height/Math.max(1,logoImg.width||1),vw=Math.min(W*.2,H*.14/Math.max(.2,asp)),vh=vw*asp;
@@ -7727,76 +7727,100 @@ Object.assign(L.en,{f_vlTag:'Here: tagline on a photo',f_vlFoot:'Here: two small
   f_caTitle:'Here: title',f_caYear:'Here: year',f_caHandle:'Here: handle',f_caMonths:'Here: six slot labels ( / between)',f_caShort:'Here: short labels on the cards ( / between)',f_caBg:'Page',f_caInk:'Ink'});
 Object.assign(L.ar,{f_vlTag:'هنا العبارة على الصورة',f_vlFoot:'هنا سطران صغيران ( / بينهما)',f_vlPaper:'الورق',f_vlInk:'لون الشعار',f_vlPoster:'خلفية ملصق الشعار',f_pnBg:'الورق',f_pnNext:'البناء الثاني بالصور التسع التالية',
   f_caTitle:'هنا العنوان',f_caYear:'هنا السنة',f_caHandle:'هنا الحساب',f_caMonths:'هنا عناوين الخانات الست ( / بينها)',f_caShort:'هنا العناوين القصيرة على البطاقات ( / بينها)',f_caBg:'الصفحة',f_caInk:'لون الحبر'});
-const MXD={"billboard":{"grid":[[0.36724,0.4053],[0.39868,0.40176],[0.43044,0.3982],[0.46252,0.39459],[0.49492,0.39095],[0.52766,0.38728],[0.56074,0.38356],[0.59416,0.37981],[0.62793,0.37601],[0.36471,0.41745],[0.39674,0.41392],[0.4291,0.41034],[0.46179,0.40673],[0.49482,0.40309],[0.5282,0.3994],[0.56193,0.39567],[0.59602,0.39191],[0.63047,0.38811],[0.36208,0.43008],[0.39472,0.42654],[0.4277,0.42297],[0.46104,0.41935],[0.49472,0.4157],[0.52877,0.41201],[0.56318,0.40828],[0.59796,0.4045],[0.63312,0.40069],[0.35935,0.44321],[0.39262,0.43967],[0.42626,0.4361],[0.46025,0.43248],[0.49461,0.42882],[0.52935,0.42513],[0.56447,0.42139],[0.59997,0.41761],[0.63587,0.41379],[0.35651,0.45688],[0.39044,0.45334],[0.42475,0.44976],[0.45943,0.44615],[0.4945,0.44249],[0.52996,0.43879],[0.56582,0.43506],[0.60208,0.43128],[0.63875,0.42745],[0.35354,0.4711],[0.38817,0.46757],[0.42318,0.464],[0.45858,0.46039],[0.49439,0.45673],[0.5306,0.45304],[0.56722,0.4493],[0.60427,0.44553],[0.64174,0.4417],[0.35046,0.48593],[0.3858,0.48241],[0.42154,0.47884],[0.45769,0.47524],[0.49426,0.47159],[0.53126,0.46791],[0.56869,0.46417],[0.60655,0.4604],[0.64487,0.45658],[0.34724,0.50139],[0.38333,0.49788],[0.41983,0.49433],[0.45677,0.49074],[0.49414,0.48711],[0.53195,0.48343],[0.57022,0.47971],[0.60894,0.47594],[0.64814,0.47213],[0.34388,0.51754],[0.38074,0.51404],[0.41805,0.51051],[0.4558,0.50694],[0.49401,0.50332],[0.53268,0.49966],[0.57182,0.49595],[0.61144,0.4922],[0.65156,0.4884],[0.34037,0.53441],[0.37804,0.53094],[0.41618,0.52743],[0.45479,0.52387],[0.49387,0.52028],[0.53344,0.51663],[0.5735,0.51295],[0.61406,0.50921],[0.65514,0.50543],[0.33669,0.55205],[0.37522,0.54861],[0.41423,0.54513],[0.45373,0.54161],[0.49372,0.53804],[0.53423,0.53442],[0.57525,0.53076],[0.6168,0.52705],[0.6589,0.52329],[0.33285,0.57053],[0.37226,0.56713],[0.41218,0.56368],[0.45262,0.56019],[0.49357,0.55665],[0.53506,0.55307],[0.57709,0.54944],[0.61968,0.54577],[0.66284,0.54204],[0.32882,0.5899],[0.36916,0.58654],[0.41004,0.58314],[0.45145,0.57969],[0.49341,0.57619],[0.53594,0.57265],[0.57903,0.56906],[0.62271,0.56543],[0.66698,0.56174]],"gw":8,"gh":12,"asp":0.6666666666666666,"lamps":[[0.39152,0.37226],[0.4798,0.36192],[0.57061,0.35128]]},"store":{"grid":[[0.10078,0.32895],[0.21086,0.32034],[0.32731,0.31124],[0.45071,0.3016],[0.5817,0.29136],[0.72101,0.28048],[0.86945,0.26888],[0.09791,0.37001],[0.20872,0.36251],[0.32599,0.35458],[0.45032,0.34616],[0.58236,0.33722],[0.72285,0.32771],[0.87263,0.31757],[0.095,0.41168],[0.20655,0.40531],[0.32466,0.39857],[0.44993,0.39142],[0.58304,0.38383],[0.72473,0.37574],[0.87587,0.36712]],"gw":6,"gh":2,"asp":5.0},"poster":{"grid":[[0.19835,0.26158],[0.34742,0.25887],[0.49924,0.2561],[0.65389,0.25328],[0.81145,0.25041],[0.19762,0.34098],[0.34705,0.33899],[0.49924,0.33696],[0.65427,0.33489],[0.81223,0.33278],[0.19689,0.42077],[0.34667,0.41951],[0.49924,0.41822],[0.65466,0.4169],[0.81302,0.41556],[0.19615,0.50095],[0.34629,0.50042],[0.49923,0.49988],[0.65504,0.49933],[0.81381,0.49877],[0.19541,0.58152],[0.34592,0.58173],[0.49923,0.58195],[0.65543,0.58217],[0.81461,0.58239],[0.19466,0.66248],[0.34554,0.66344],[0.49923,0.66442],[0.65583,0.66542],[0.8154,0.66644],[0.19391,0.74384],[0.34515,0.74556],[0.49923,0.74731],[0.65622,0.7491],[0.81621,0.75092]],"gw":4,"gh":6,"asp":0.7142857142857143},"bag":{"grid":[[0.21387,0.33467],[0.34444,0.33488],[0.47708,0.33509],[0.61185,0.33531],[0.7488,0.33554],[0.21495,0.40945],[0.34503,0.41025],[0.47717,0.41106],[0.61142,0.41188],[0.74783,0.41272],[0.21602,0.48367],[0.34562,0.48504],[0.47725,0.48644],[0.61099,0.48786],[0.74687,0.48931],[0.21709,0.55733],[0.3462,0.55928],[0.47734,0.56125],[0.61056,0.56326],[0.74591,0.5653],[0.21814,0.63044],[0.34677,0.63295],[0.47743,0.6355],[0.61014,0.63808],[0.74497,0.64071],[0.21919,0.70301],[0.34735,0.70607],[0.47751,0.70918],[0.60972,0.71234],[0.74403,0.71555]],"gw":4,"gh":5,"asp":0.8095238095238096},"cup":{"grid":[[0.25769,0.39556],[0.28293,0.39881],[0.31451,0.40169],[0.35164,0.40409],[0.39331,0.40594],[0.43828,0.40717],[0.48519,0.40773],[0.53256,0.4076],[0.57891,0.40678],[0.6228,0.40532],[0.66289,0.40325],[0.69805,0.40066],[0.72733,0.39763],[0.27006,0.46547],[0.29412,0.46921],[0.32415,0.47251],[0.3594,0.47526],[0.39892,0.47738],[0.44154,0.47878],[0.48597,0.47942],[0.53084,0.47927],[0.57475,0.47834],[0.61635,0.47666],[0.65439,0.4743],[0.68779,0.47133],[0.71565,0.46785],[0.28222,0.53418],[0.3051,0.53832],[0.3336,0.54197],[0.36701,0.54502],[0.40441,0.54736],[0.44472,0.54891],[0.48674,0.54961],[0.52916,0.54945],[0.57068,0.54842],[0.61003,0.54657],[0.64605,0.54395],[0.67772,0.54066],[0.70418,0.53681],[0.29418,0.6017],[0.31589,0.60617],[0.34288,0.61011],[0.37447,0.6134],[0.4098,0.61592],[0.44785,0.61759],[0.48749,0.61835],[0.52751,0.61818],[0.56669,0.61707],[0.60384,0.61507],[0.63788,0.61225],[0.66784,0.6087],[0.69291,0.60455],[0.30593,0.66808],[0.32648,0.67281],[0.35198,0.67698],[0.38178,0.68045],[0.41507,0.68312],[0.45091,0.68488],[0.48822,0.68568],[0.52589,0.6855],[0.56278,0.68433],[0.59778,0.68222],[0.62986,0.67924],[0.65814,0.67549],[0.68185,0.67109]],"gw":12,"gh":4,"asp":0.9420441739025294},"cards":{"grid":[[0.22638,0.34281],[0.33766,0.33499],[0.44844,0.3272],[0.55872,0.31945],[0.66851,0.31173],[0.23619,0.39161],[0.349,0.38357],[0.46129,0.37556],[0.57308,0.36759],[0.68436,0.35966],[0.24627,0.4418],[0.36066,0.43353],[0.47451,0.42529],[0.58784,0.4171],[0.70066,0.40894],[0.25665,0.49343],[0.37265,0.48492],[0.48811,0.47645],[0.60303,0.46802],[0.71742,0.45962]],"gw":4,"gh":3,"asp":1.5454545454545456}};
 /* ======================================================================
-   Brand Mockups — original 3D scenes (rendered in Blender for this tool) where your logo or photo is
-   printed onto a real surface: it follows the surface's perspective and curvature (mesh warp) and
-   picks up the scene's light, shadows and paper texture (multiply). Lit scenes (the city billboard)
-   switch from OFF to ON with a flicker, glow and light spill. Every mockup is a short video with a
-   slow camera push, and its last frame is the still photo.
+   llLock — Logo Lock (from Haitham's reference reel, Dec 2026).
+   Your logo stays locked in one spot while the world behind it cuts on the beat: your photos in
+   black & white, a paper grid, a browser tab with the app icon, a type poster with handwriting,
+   a phone home screen, ruler ticks, a scribbled collage, framed photos with crop marks, a colour
+   palette, a phone wireframe, crosshairs and an app tile. Stutter cuts jitter a scene frame by frame.
+   The logo turns black or white by itself to read on every background.
    ====================================================================== */
-Object.assign(DEF,{mxSrc:'logo',mxFill:'#ffffff',mxPad:58,mxLit:true,mxMove:true,mxTint:false,mxInk:'#111111'});
-for(const k of ['mxSrc','mxFill','mxPad','mxLit','mxMove','mxTint','mxInk'])if(S[k]===undefined)S[k]=DEF[k];
-const MXC={},MXI={};
-function mxImg(id){if(MXI[id])return MXI[id].ok?MXI[id]:null;const im=new Image();MXI[id]=im;im.onload=()=>{im.ok=1;if(typeof draw==='function'){draw();if(typeof galDraw==='function')galDraw()}};im.src='fx/mx_'+id+'.jpg';return null}
-/* the artwork that gets printed: fill colour + logo (contained) or a photo (cover) */
-function mxArt(sc,fr){const asp=sc.asp,aw=1200,ah=Math.max(120,Math.min(2400,Math.round(aw/asp)));
-  const src=S.mxSrc==='photo'?'p'+fr.m:'l';const lg=src==='l'?mxLogo():null;
-  const key=[aw,ah,src,S.mxFill,S.mxPad,S.mxTint,S.mxInk,lg?(lg.__k||(lg.__k=Math.random().toString(36).slice(2))):'',S.mxSrc==='photo'&&typeof tAt==='function'?'':''].join('|');
-  let c=MXC['art|'+sc.id];if(!c){c=document.createElement('canvas');MXC['art|'+sc.id]=c}
-  if(c.k===key&&S.mxSrc!=='photo')return c;c.width=aw;c.height=ah;const g=c.getContext('2d');g.fillStyle=rfS('mxFill');g.fillRect(0,0,aw,ah);
-  if(S.mxSrc==='photo'){coverZ(g,fr.m,0,0,aw,ah,1,0,0)}
-  else if(lg){const p=Math.max(.1,Math.min(1,(+S.mxPad||58)/100)),bw=aw*p,bh=ah*p,iw=lg.naturalWidth||lg.width,ih=lg.naturalHeight||lg.height,k=Math.min(bw/iw,bh/ih);
-    let src2=lg;if(S.mxTint){const t=document.createElement('canvas');t.width=iw;t.height=ih;const tg=t.getContext('2d');tg.drawImage(lg,0,0);tg.globalCompositeOperation='source-in';tg.fillStyle=rfS('mxInk');tg.fillRect(0,0,iw,ih);src2=t}
-    g.drawImage(src2,(aw-iw*k)/2,(ah-ih*k)/2,iw*k,ih*k)}
-  c.k=key;return c}
-/* logo source: uploaded logo, the default mark (black on light fills, white on dark), or the text wordmark */
-function mxLogo(){const light=(()=>{const h=rfS('mxFill'),r=parseInt(h.slice(1,3),16),g2=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);return .299*r+.587*g2+.114*b>140})();
-  if(logoImg&&isDefLogo())return light?(YMBK||logoImg):(YML||logoImg);if(logoImg)return logoImg;const a=logoArt(light?'#111111':'#ffffff');return a?a.c:null}
-/* affine-textured triangle */
-function mxTri(g,img,s0,s1,s2,d0,d1,d2){const den=(s1[0]-s0[0])*(s2[1]-s0[1])-(s2[0]-s0[0])*(s1[1]-s0[1]);if(Math.abs(den)<1e-9)return;
-  const cx=(d0[0]+d1[0]+d2[0])/3,cy=(d0[1]+d1[1]+d2[1])/3,ex=p=>{const dx=p[0]-cx,dy=p[1]-cy,l=Math.hypot(dx,dy)||1;return[p[0]+dx/l*1.2,p[1]+dy/l*1.2]};const D0=ex(d0),D1=ex(d1),D2=ex(d2);
-  g.save();g.beginPath();g.moveTo(D0[0],D0[1]);g.lineTo(D1[0],D1[1]);g.lineTo(D2[0],D2[1]);g.closePath();g.clip();
-  const a=((d1[0]-d0[0])*(s2[1]-s0[1])-(d2[0]-d0[0])*(s1[1]-s0[1]))/den,b=((d1[1]-d0[1])*(s2[1]-s0[1])-(d2[1]-d0[1])*(s1[1]-s0[1]))/den,
-    c=((d2[0]-d0[0])*(s1[0]-s0[0])-(d1[0]-d0[0])*(s2[0]-s0[0]))/den,d=((d2[1]-d0[1])*(s1[0]-s0[0])-(d1[1]-d0[1])*(s2[0]-s0[0]))/den;
-  g.transform(a,b,c,d,d0[0]-a*s0[0]-c*s0[1],d0[1]-b*s0[0]-d*s0[1]);g.drawImage(img,0,0);g.restore()}
-function mxWarp(g,art,pts,gw,gh){const aw=art.width,ah=art.height,P=(i,j)=>pts[j*(gw+1)+i],A=(i,j)=>[i/gw*aw,j/gh*ah];
-  for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){mxTri(g,art,A(i,j),A(i+1,j),A(i+1,j+1),P(i,j),P(i+1,j),P(i+1,j+1));mxTri(g,art,A(i,j),A(i+1,j+1),A(i,j+1),P(i,j),P(i+1,j+1),P(i,j+1))}}
-function mxLayer(W,H){let c=MXC.layer;if(!c){c=MXC.layer=document.createElement('canvas')}if(c.width!==W||c.height!==H){c.width=W;c.height=H}const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);return c}
-const MX_N=150,MX_ON=55,MX_FL=[45,47,49,52];
-function mxMake(sc){TPL[sc.id]={fps:30,pv:.995,exact:1,clean:1,sz:'916',
-  build(){const b=Bld();for(let f=0;f<MX_N;f++){const sx=sc.lit&&S.mxLit!==false?(f===MX_ON?'thump':MX_FL.includes(f)?'tick':null):(f===0?'whoosh':null);b.push({ph:'mx',t:f,m:mi(0),sx},S.mxSrc==='photo'?[mi(0)]:[])}return b.T},
-  draw(g,W,H,fr){const im=mxImg(sc.file),U=rfU(W,H);g.fillStyle=sc.bg;g.fillRect(0,0,W,H);if(!im){return}
-    const iw=im.naturalWidth,ih=im.naturalHeight,t=fr.t/(MX_N-1),k=S.mxMove===false?0:kcE(t)*.9,z0=sc.z0||1,z=z0+((sc.z1||1.13)-z0)*k,kf=Math.max(k,sc.z0?1:0);
-    const s=Math.max(W/iw,H/ih)*z;let cxs=0,cys=0;sc.grid.forEach(p=>{cxs+=p[0];cys+=p[1]});cxs/=sc.grid.length;cys/=sc.grid.length;
-    let fx=.5+(cxs-.5)*kf*.8,fy=.5+(cys-.5)*kf*.8;const mnx=W/(2*iw*s),mny=H/(2*ih*s);fx=Math.max(mnx,Math.min(1-mnx,fx));fy=Math.max(mny,Math.min(1-mny,fy));
-    const X=u=>(u*iw-fx*iw)*s+W/2,Y=v=>(v*ih-fy*ih)*s+H/2;
-    g.drawImage(im,X(0),Y(0),iw*s,ih*s);
-    const pts=sc.grid.map(p=>[X(p[0]),Y(p[1])]),art=mxArt(sc,fr);
-    const lit=sc.lit&&S.mxLit!==false,on=lit&&(fr.t>=MX_ON||(fr.t>=MX_FL[0]&&[45,46,49,50,51].includes(fr.t)));
-    const L=mxLayer(W,H),lg=L.getContext('2d');mxWarp(lg,art,pts,sc.gw,sc.gh);
-    if(!on){g.save();g.globalCompositeOperation='multiply';g.drawImage(L,0,0);g.restore();if(sc.lit){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.35;g.drawImage(L,0,0);g.restore()}}
-    else{/* emissive panel + bloom + spill + lamps */
-      g.save();g.globalAlpha=.97;g.drawImage(L,0,0);g.restore();
-      let sm=MXC.small;if(!sm){sm=MXC.small=document.createElement('canvas')}sm.width=Math.max(16,W>>4);sm.height=Math.max(16,H>>4);const sg=sm.getContext('2d');sg.drawImage(L,0,0,sm.width,sm.height);
-      g.save();g.globalCompositeOperation='screen';g.globalAlpha=.3;g.imageSmoothingQuality='high';g.drawImage(sm,0,0,W,H);g.globalAlpha=.22;g.drawImage(sm,-W*.04,-H*.04,W*1.08,H*1.08);g.restore();
-      const bx=pts.reduce((a,p)=>a+p[0],0)/pts.length,by=Math.max(...pts.map(p=>p[1])),bw=Math.max(...pts.map(p=>p[0]))-Math.min(...pts.map(p=>p[0]));
-      g.save();g.globalCompositeOperation='screen';const gr=g.createRadialGradient(bx,by,0,bx,by,bw*1.1);gr.addColorStop(0,'rgba(255,240,220,.28)');gr.addColorStop(1,'rgba(255,240,220,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
-      (sc.lamps||[]).forEach(l=>{const x=X(l[0]),y=Y(l[1]),r=U*.05,lg2=g.createRadialGradient(x,y,0,x,y,r);lg2.addColorStop(0,'rgba(255,255,245,1)');lg2.addColorStop(.15,'rgba(255,245,220,.8)');lg2.addColorStop(1,'rgba(255,230,190,0)');g.fillStyle=lg2;g.fillRect(x-r,y-r,r*2,r*2)});g.restore()}
+Object.assign(DEF,{llName:'MOTION REEL',llHead:'MOTION MAKES ✱ / ITS OWN WAY.',llScript:'We Make / Brands / Move.',llBlue:'Motion, Our / Way.',
+  llNotes:'OF COURSE / IT MOVES / THIS IS OUR / WAY AND / IT\'S BEAUTIFUL.',llTime:'11:52',llPaper:'#f2f0ea',llDark:'#141316',llBlue2:'#1a46e0',llMono:true});
+for(const k of ['llName','llHead','llScript','llBlue','llNotes','llTime','llPaper','llDark','llBlue2','llMono'])if(S[k]===undefined)S[k]=DEF[k];
+const LL_SEQ=[[0,'P',{p:0}],[5,'grid'],[9,'brD'],[16,'P',{p:1,j:1}],[20,'typo'],[23,'P',{p:2}],[30,'P',{p:3,j:1}],[36,'P',{p:4}],[39,'phone'],[45,'ruler'],[51,'P',{p:0}],[57,'collage'],
+  [63,'frames',{p:2,q:3,j:1}],[65,'palette'],[69,'wire'],[75,'P',{p:3}],[78,'grid'],[81,'P',{p:2}],[88,'P',{p:1}],[94,'typo'],[100,'brD'],[106,'P',{p:0}],[110,'P',{p:4}],[116,'three',{p:4,q:3,j:1}],
+  [120,'grid'],[125,'P',{p:3,j:1}],[134,'phone'],[140,'P',{p:1}],[145,'collage',{j:1}],[148,'frames',{p:2,q:3}],[155,'P',{p:2}],[161,'palette'],[164,'cross'],[170,'brL'],[176,'P',{p:4}],[182,'P',{p:0}],
+  [185,'typo'],[188,'crossD'],[191,'P',{p:3}],[194,'phone'],[201,'P',{p:1}],[207,'P',{p:4}],[210,'ruler'],[216,'P',{p:2}],[219,'collage'],[225,'P',{p:0}],[231,'tile'],[238,'three',{p:4,q:3,j:1}],[241,'P',{p:4}],[246,'P',{p:3,j:1}],[250]];
+const LL_N=250,LLC={};
+function llAt(f){for(let i=LL_SEQ.length-2;i>=0;i--)if(f>=LL_SEQ[i][0])return{i,s:LL_SEQ[i][1],o:LL_SEQ[i][2]||{},j:f-LL_SEQ[i][0],n:LL_SEQ[i+1][0]-LL_SEQ[i][0]};return{i:0,s:'grid',o:{},j:0,n:1}}
+/* is the photo light where the logo sits? → black logo; dark → white logo */
+function llLight(m){const k='lum'+m+'|'+(media[m]&&media[m].thumb||'')+'|'+(isSample?1:0);if(LLC[k]!=null)return LLC[k];const c=document.createElement('canvas');c.width=18;c.height=32;const g=c.getContext('2d');
+  try{coverZ(g,m,0,0,18,32,1.04,0,0);const d=g.getImageData(5,12,8,6).data;let s=0;for(let i=0;i<d.length;i+=4)s+=.299*d[i]+.587*d[i+1]+.114*d[i+2];const v=s/(d.length/4)>135;if(d.some(x=>x>0))LLC[k]=v;return v}catch(e){return true}}
+function llPhoto(g,m,x,y,w,h,z,ox,oy){coverZ(g,m,x,y,w,h,z,ox,oy);if(S.llMono!==false){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.globalCompositeOperation='saturation';g.fillStyle='#808080';g.fillRect(x,y,w,h);g.restore()}}
+function llRR(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function llCorners(g,x,y,w,h,U,col){g.fillStyle=col;const a=U*.006;[[x,y],[x+w,y],[x,y+h],[x+w,y+h]].forEach(([px,py])=>g.fillRect(px-a/2,py-a/2,a,a))}
+TPL.llLock={fps:25,pv:.06,exact:1,clean:1,sz:'916',
+  build(){const b=Bld();for(let f=0;f<LL_N;f++){const a=llAt(f),ids=[];if(a.o.p!=null)ids.push(mi(a.o.p));if(a.o.q!=null)ids.push(mi(a.o.q));
+      b.push({ph:'ll',t:f,sx:a.j===0?(a.o.j?'tick':'tap'):(a.o.j?'tick':null)},ids)}return b.T},
+  draw(g,W,H,fr){const a=llAt(fr.t),s=a.s,o=a.o,U=rfU(W,H),P=rfS('llPaper'),D=rfS('llDark'),BL=rfS('llBlue2'),cx=W/2,cy=H*.49,MONO='"IBM Plex Mono",monospace',SANS='"Inter",'+UI;
+    const jt=o.j?rng(fr.t*31+7):null,jz=jt?1+jt()*.05:1,jx=jt?(jt()-.5)*.03:0,jy=jt?(jt()-.5)*.03:0;
+    const LW=W*.28,LH=H*.068;let ink='#111111',tile=false,tileBg='#f4f3ef';
+    const paper=()=>{g.fillStyle=P;g.fillRect(0,0,W,H)},dark=()=>{g.fillStyle=D;g.fillRect(0,0,W,H)};
+    const micro=(t,x,y,col,al,px)=>rfTxt(g,String(t),x,y,px||U*.011,col,al||'left',500,SANS);
+    const name=rfS('llName');
+    if(s==='P'){const m=mi(o.p);llPhoto(g,m,0,0,W,H,1.04*jz,jx,jy);ink=llLight(m)?'#111111':'#ffffff'}
+    else if(s==='grid'){paper();g.strokeStyle='rgba(0,0,0,.08)';g.lineWidth=U*.0015;g.beginPath();g.moveTo(cx,0);g.lineTo(cx,H);g.moveTo(0,cy);g.lineTo(W,cy);[.22,.78].forEach(x=>{g.moveTo(W*x,0);g.lineTo(W*x,H)});g.stroke()}
+    else if(s==='brD'||s==='brL'){const dk=s==='brD',bg=dk?D:P,ln=dk?'rgba(255,255,255,.55)':'rgba(0,0,0,.55)',tx=dk?'#f2f2f2':'#151515';g.fillStyle=bg;g.fillRect(0,0,W,H);
+      const x0=W*.06,y0=H*.33,y1=H*.83,tx0=W*.24,r=U*.06;g.strokeStyle=ln;g.lineWidth=U*.003;g.beginPath();g.moveTo(W*1.1,y0);g.lineTo(tx0+r,y0);g.arcTo(tx0,y0,tx0,y0+r,r);g.lineTo(tx0,H*.4-r);g.arcTo(tx0,H*.4,tx0-r,H*.4,r);g.lineTo(x0+r,H*.4);g.arcTo(x0,H*.4,x0,H*.4+r,r);g.lineTo(x0,y1-r);g.arcTo(x0,y1,x0+r,y1,r);g.lineTo(W*1.1,y1);g.stroke();
+      g.beginPath();g.moveTo(x0,H*.6);g.lineTo(W*1.1,H*.6);g.stroke();
+      g.fillStyle=dk?'rgba(255,255,255,.45)':'rgba(0,0,0,.45)';for(let i=0;i<3;i++){g.beginPath();g.arc(W*.1+i*U*.03,cy,U*.008,0,7);g.fill()}
+      rfTxt(g,name,W*.725,cy,Math.min(U*.024,rfFit(g,name,W*.27,U*.024,500,SANS)),tx,'left',500,SANS);
+      const iy=H*.7,ic=(x,fn)=>{g.save();g.translate(x,iy);g.strokeStyle=tx;g.lineWidth=U*.004;g.lineCap='round';g.lineJoin='round';g.beginPath();fn();g.stroke();g.restore()},q=U*.022;
+      ic(W*.17,()=>{g.moveTo(q,0);g.lineTo(-q,0);g.moveTo(-q*.4,-q*.6);g.lineTo(-q,0);g.lineTo(-q*.4,q*.6)});ic(W*.31,()=>{g.moveTo(-q,0);g.lineTo(q,0);g.moveTo(q*.4,-q*.6);g.lineTo(q,0);g.lineTo(q*.4,q*.6)});
+      ic(W*.45,()=>{g.arc(0,0,q*.8,-.3,Math.PI*1.6);g.moveTo(q*.8,-q*.6);g.lineTo(q*.82,-q*.05)});ic(W*.59,()=>{g.moveTo(-q*.8,-q*.1);g.lineTo(0,-q*.8);g.lineTo(q*.8,-q*.1);g.moveTo(-q*.55,-q*.25);g.lineTo(-q*.55,q*.7);g.lineTo(q*.55,q*.7);g.lineTo(q*.55,-q*.25)});
+      g.strokeStyle=tx;g.lineWidth=U*.003;llRR(g,W*.68,iy-U*.035,W*.5,U*.07,U*.035);g.stroke();g.fillStyle=tx;g.fillRect(W*.725,iy-U*.006,U*.018,U*.016);g.strokeStyle=tx;g.lineWidth=U*.003;g.beginPath();g.arc(W*.725+U*.009,iy-U*.008,U*.007,Math.PI,0);g.stroke();
+      tile=true;tileBg=dk?'#f4f3ef':'#ffffff'}
+    else if(s==='typo'){paper();const L=rfList('llHead','/');L.forEach((t,i)=>rfTxt(g,t.toUpperCase(),cx,H*.035+U*.03+i*U*.036,U*.034,'#111','center',800,SANS));
+      rfTxt(g,rfList('llScript','/').join(' '),cx-U*.02,H*.035+U*.03+L.length*U*.036+U*.005,U*.016,BL,'center',400,'"Mrs Saint Delafield",cursive');
+      rfList('llScript','/').forEach((t,i)=>rfTxt(g,t,W*.03,H*.76+i*U*.085,U*.12,'#111','left',400,'"Mrs Saint Delafield",cursive'));
+      rfList('llBlue','/').forEach((t,i)=>rfTxt(g,t,W*.4,H*.885+i*U*.028,U*.028,BL,'left',500,'"Caveat",cursive'))}
+    else if(s==='phone'){const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#2a2a2e');gr.addColorStop(1,'#060607');g.fillStyle=gr;g.fillRect(0,0,W,H);
+      g.fillStyle='#0a0a0b';llRR(g,W*.04,H*.06,W*1.3,H*1.2,W*.16);g.fill();g.strokeStyle='#3c3c42';g.lineWidth=U*.012;g.stroke();g.strokeStyle='#121214';g.lineWidth=U*.004;llRR(g,W*.065,H*.075,W*1.28,H*1.2,W*.14);g.stroke();
+      g.fillStyle='#000';llRR(g,W*.84,H*.11,W*.3,U*.07,U*.035);g.fill();
+      rfTxt(g,rfS('llTime'),W*.25,H*.135,U*.04,'#fff','center',700,SANS);
+      rfTxt(g,name,cx,cy+W*.2,U*.022,'#fff','center',500,SANS);
+      g.fillStyle='#e9e9ee';llRR(g,W*.92,cy-W*.165,W*.33,W*.33,W*.08);g.fill();rfTxt(g,'F',W*.97,cy-W*.07,U*.05,'#2a5bd7','left',600,SANS);rfTxt(g,'2',W*.95,cy+W*.02,U*.08,'#111','left',500,SANS);
+      const cyc=H*.75;g.fillStyle='#e9e9ee';llRR(g,cx-W*.165,cyc-W*.165,W*.33,W*.33,W*.08);g.fill();g.fillStyle='#1c1c1e';llRR(g,cx-W*.1,cyc-W*.065,W*.2,W*.14,W*.025);g.fill();g.fillStyle='#e9e9ee';g.beginPath();g.arc(cx,cyc+W*.005,W*.05,0,7);g.fill();g.fillStyle='#1c1c1e';g.beginPath();g.arc(cx,cyc+W*.005,W*.035,0,7);g.fill();
+      rfTxt(g,'Camera',cx,cyc+W*.21,U*.022,'#fff','center',500,SANS);tile=true;tileBg='#f4f3ef'}
+    else if(s==='ruler'){paper();g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=U*.0015;[H*.335,H*.61].forEach((y,k)=>{g.beginPath();g.moveTo(0,y);g.lineTo(W,y);for(let i=0;i<=24;i++){const x=W*i/24,big=i%6===0;g.moveTo(x,y-(big?U*.012:U*.005));g.lineTo(x,y+(big?U*.012:U*.005))}g.stroke();g.fillStyle='#222';g.fillRect(cx-U*.002,y-U*.02,U*.004,U*.04)})}
+    else if(s==='collage'){paper();rfList('llScript','/').forEach((t,i)=>rfTxt(g,t,W*.1+i*U*.02,H*.05+i*U*.028,U*.032,'#222','left',400,'"Mrs Saint Delafield",cursive'));
+      g.strokeStyle='rgba(0,0,0,.6)';g.lineWidth=U*.0025;g.beginPath();g.ellipse(W*.28,H*.085,W*.2,H*.045,-.1,0,6.1);g.stroke();
+      g.strokeStyle='#111';g.lineWidth=U*.003;g.beginPath();g.moveTo(0,H*.72);g.lineTo(W*.12,H*.64);g.lineTo(W*.07,H*.86);g.lineTo(W*.16,H*.8);g.lineTo(W*.1,H);g.stroke();
+      const r=rng(77);g.save();g.strokeStyle='#111';g.lineCap='round';g.lineJoin='round';[[.2,.62],[.14,.69],[.5,.9],[.6,.95]].forEach(([x0,y0])=>{g.lineWidth=U*.006;g.beginPath();let x=W*x0,y=H*y0;g.moveTo(x,y);for(let k=0;k<14;k++){x+=W*.012;y+=(k%2?-1:1)*H*(.008+r()*.006);g.lineTo(x,y)}g.stroke()});g.restore();
+      rfList('llNotes','/').forEach((t,i)=>rfTxt(g,t,W*.52+(i%2)*U*.02,H*.64+i*U*.032,U*.026,'#111','left',400,'"Rock Salt",cursive'));
+      rfList('llBlue','/').forEach((t,i)=>rfTxt(g,t,W*.27,H*.74+i*U*.024,U*.024,BL,'left',500,'"Caveat",cursive'))}
+    else if(s==='frames'||s==='three'){paper();const f2=s==='frames',r1=f2?[W*.31,H*.035,W*.34,H*.33]:[W*.05,H*.045,W*.36,H*.27],r2=f2?[W*.57,H*.64,W*.32,H*.32]:[W*.62,H*.67,W*.33,H*.3];
+      llPhoto(g,mi(o.p),r1[0]+jx*W,r1[1],r1[2],r1[3],1.05*jz,0,0);llPhoto(g,mi(o.q),r2[0],r2[1]+jy*H,r2[2],r2[3],1.05,0,0);
+      if(f2){llCorners(g,...r1,U,'#111');llCorners(g,r2[0],r2[1]+jy*H,r2[2],r2[3],U,'#111');micro('01 / 2',r1[0]+r1[2]+U*.02,r1[1]+U*.01,'#555');micro('02 / 2',r2[0]-U*.01,r2[1]-U*.015+jy*H,'#555','right')}}
+    else if(s==='palette'){paper();const sw=[[W*.08,'#111111'],[W*.37,'#ffffff'],[W*.66,BL]];sw.forEach(([x,c],i)=>{g.fillStyle=c;g.fillRect(x,H*.31,W*.26,H*.032);if(i===1){g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=U*.0015;g.strokeRect(x,H*.31,W*.26,H*.032);g.fillStyle='#111';g.fillRect(x,H*.296,W*.26,U*.002)}micro(c.toUpperCase(),x,H*.355,'#666','left',U*.009)});
+      for(let i=0;i<40;i++){const v=Math.round(225-i*5.4);g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(W*.08+i*W*.84/40,H*.73,W*.84/40+.5,H*.03)}micro('0%',W*.08,H*.775,'#888','left',U*.009);micro('100%',W*.92,H*.775,'#888','right',U*.009)}
+    else if(s==='wire'){paper();g.strokeStyle='#222';g.lineWidth=U*.0035;llRR(g,W*.1,H*.07,W*.8,H*.86,W*.13);g.stroke();g.fillStyle='#111';llRR(g,cx-W*.12,H*.09,W*.24,U*.045,U*.0225);g.fill();
+      micro('9:41',W*.19,H*.1,'#111','left',U*.014);g.fillStyle='#111';g.fillRect(W*.74,H*.096,U*.02,U*.009);g.fillRect(W*.77,H*.096,U*.016,U*.009);
+      rfTxt(g,name,cx,H*.63,U*.016,'#111','center',500,SANS);g.fillStyle='rgba(0,0,0,.1)';g.fillRect(cx-W*.08,H*.66,W*.16,U*.004);g.fillStyle=BL;g.fillRect(cx-W*.08,H*.66,W*.16*Math.min(1,(a.j+1)/a.n),U*.004);
+      g.fillStyle='#222';llRR(g,cx-W*.14,H*.905,W*.28,U*.006,U*.003);g.fill()}
+    else if(s==='cross'||s==='crossD'){const dk=s==='crossD';dk?dark():paper();const ln=dk?'rgba(255,255,255,.18)':'rgba(40,60,160,.45)';g.strokeStyle=ln;g.lineWidth=U*.0018;g.beginPath();
+      if(dk){g.moveTo(cx,0);g.lineTo(cx,H);g.moveTo(0,cy);g.lineTo(W,cy);g.moveTo(cx-W*.4,cy+W*.4);g.lineTo(cx+W*.4,cy-W*.4);g.moveTo(W*.35,0);g.lineTo(W*.35,H);g.moveTo(W*.65,0);g.lineTo(W*.65,H)}
+      else{g.moveTo(cx,H*.34);g.lineTo(cx,H*.62);g.moveTo(W*.3,cy+H*.015);g.lineTo(W*.7,cy+H*.015)}g.stroke();
+      if(!dk){g.fillStyle=BL;[[cx,H*.34],[cx,H*.62],[W*.3,cy+H*.015],[W*.7,cy+H*.015]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,U*.005,0,7);g.fill()});
+        ['GRID','01','2026'].forEach((t,i)=>micro(t,W*(.07+i*.3),H*.055,'#777'));micro(name,W*.93,H*.055,'#777','right');micro('CONSTRUCTION',W*.07,H*.94,'#777');micro('© '+name,W*.93,H*.94,'#777','right')}
+      if(dk)ink='#ffffff'}
+    else if(s==='tile'){paper();tile=true;tileBg='#ffffff'}
+    if(tile){const ts=W*.38;g.save();g.shadowColor='rgba(0,0,0,.12)';g.shadowBlur=U*.03;g.shadowOffsetY=U*.008;g.fillStyle=tileBg;llRR(g,cx-ts/2,cy-ts/2,ts,ts,ts*.22);g.fill();g.restore();ink='#111111'}
+    else if(s==='brD'||s==='crossD')ink='#ffffff';
+    kcMark(g,cx,cy,tile?W*.24:LW,ink,1,'',tile?H*.05:LH);
     kcGrain(g,W,H,fr.t,.08)}};
-  BGD[sc.id]=sc.bg;SUG[sc.id]={lib:sc.lit?'kcedit':'vellum',sfx:sc.lit?'thump':'whoosh'};NEED[sc.id]=1}
-const MX_SC=[
-  {id:'mxBillboard',file:'billboard',bg:'#1b2236',lit:1,z0:1.45,z1:1.7,en:['City Billboard','A vertical billboard on a city building at blue hour: your logo is printed on it, then the lights flicker on with glow and light spill.'],ar:['لوحة المدينة','لوحة إعلانية عمودية على مبنى في المدينة وقت الغروب: شعارك عليها، ثم تومض الإضاءة وتشتعل مع توهّج وانعكاس ضوء.']},
-  {id:'mxStore',file:'store',bg:'#3b3d3c',en:['Storefront Sign','A shop fascia sign on a charcoal facade with tree shadows in the sun.'],ar:['لافتة المتجر','لافتة متجر على واجهة فحمية مع ظلال الشجر تحت الشمس.']},
-  {id:'mxPoster',file:'poster',bg:'#cfc8bd',en:['Wall Poster','A poster hung with clips on a plaster wall, dappled leaf shadows.'],ar:['بوستر الجدار','بوستر معلّق بمشابك على جدار جبسي مع ظلال أوراق الشجر.']},
-  {id:'mxBag',file:'bag',bg:'#cbbba7',en:['Paper Bag','A paper shopping bag with rope handles on a stone plinth.'],ar:['كيس التسوّق','كيس تسوّق ورقي بمقابض حبل على قاعدة حجرية.']},
-  {id:'mxCup',file:'cup',bg:'#b49a7f',en:['Coffee Cup','A takeaway paper cup on a wooden table — the print wraps around the curve.'],ar:['كوب القهوة','كوب قهوة ورقي على طاولة خشبية — الطباعة تلتف مع انحناء الكوب.']},
-  {id:'mxCards',file:'cards',bg:'#5b5b5d',en:['Business Cards','Business cards on stone in hard sunlight with leaf shadows.'],ar:['بطاقات العمل','بطاقات عمل على حجر تحت شمس قوية مع ظلال الأوراق.']}];
-MX_SC.forEach(sc=>{const d=MXD[sc.file];if(!d)return;Object.assign(sc,d);mxMake(sc);ORDER.push(sc.id);TN[sc.id]={en:sc.en,ar:sc.ar}});
-FS.push(['brand','editorial','mxSrc','sel',MX_SC.map(s=>s.id).join(' '),'logo,photo'],['brand','colour','mxFill','color',MX_SC.map(s=>s.id).join(' ')],['brand','colour','mxPad','range',MX_SC.map(s=>s.id).join(' '),10,100,1],
-  ['brand','colour','mxTint','check',MX_SC.map(s=>s.id).join(' ')],['brand','colour','mxInk','color',MX_SC.map(s=>s.id).join(' ')],['brand','colour','mxLit','check','mxBillboard'],['brand','colour','mxMove','check',MX_SC.map(s=>s.id).join(' ')]);
-Object.assign(L.en,{f_mxSrc:'Print on the mockup',o_mxSrc_logo:'My logo',o_mxSrc_photo:'First photo',f_mxFill:'Surface colour',f_mxPad:'Logo size %',f_mxTint:'One-colour logo',f_mxInk:'Logo colour',f_mxLit:'Turn the billboard lights on',f_mxMove:'Slow camera push'});
-Object.assign(L.ar,{f_mxSrc:'ما يُطبع على الموكب',o_mxSrc_logo:'شعاري',o_mxSrc_photo:'أول صورة',f_mxFill:'لون السطح',f_mxPad:'حجم الشعار ٪',f_mxTint:'شعار بلون واحد',f_mxInk:'لون الشعار',f_mxLit:'تشغيل إضاءة اللوحة',f_mxMove:'حركة كاميرا بطيئة'});
+BGD.llLock='#f2f0ea';SUG.llLock={lib:'lllock',sfx:'tick'};NEED.llLock=5;
+{const i=ORDER.indexOf('rfMono');if(i>=0)ORDER.splice(i+1,0,'llLock');else ORDER.push('llLock')}
+TN.llLock={en:['Logo Lock','Your logo stays locked while the world behind it cuts on the beat — your photos in black & white, a browser tab, a type poster, a phone home screen, rulers, a collage, framed photos, a palette, a wireframe and an app tile.'],
+  ar:['قفل الشعار','شعارك ثابت في مكانه والعالم خلفه يتقطّع على الإيقاع — صورك بالأبيض والأسود، تبويب متصفح، بوستر تايبوغرافي، شاشة جوال، مسطرة، كولاج، صور بإطار، ألوان الهوية، مخطط جوال وأيقونة تطبيق.']};
+TN.lllock={en:['Logo Lock',''],ar:['قفل الشعار','']};LIB.push({k:'lllock',n:'Logo Lock'});
+FS.push(['brand','editorial','llName','text','llLock'],['brand','editorial','llHead','text','llLock'],['brand','editorial','llScript','text','llLock'],['brand','editorial','llBlue','text','llLock'],['brand','editorial','llNotes','text','llLock'],['brand','editorial','llTime','text','llLock'],
+  ['brand','colour','llPaper','color','llLock'],['brand','colour','llDark','color','llLock'],['brand','colour','llBlue2','color','llLock'],['brand','colour','llMono','check','llLock']);
+Object.assign(L.en,{f_llName:'Here: brand name',f_llHead:'Here: poster headline ( / between lines)',f_llScript:'Here: handwritten line ( / between lines)',f_llBlue:'Here: blue note ( / between lines)',f_llNotes:'Here: collage scribbles ( / between lines)',f_llTime:'Here: phone clock',
+  f_llPaper:'Paper',f_llDark:'Dark',f_llBlue2:'Accent',f_llMono:'Photos in black & white'});
+Object.assign(L.ar,{f_llName:'هنا اسم العلامة',f_llHead:'هنا عنوان البوستر ( / بين السطور)',f_llScript:'هنا السطر بخط اليد ( / بين السطور)',f_llBlue:'هنا الملاحظة الزرقاء ( / بين السطور)',f_llNotes:'هنا خربشات الكولاج ( / بين السطور)',f_llTime:'هنا ساعة الجوال',
+  f_llPaper:'الورق',f_llDark:'الداكن',f_llBlue2:'لون التمييز',f_llMono:'الصور بالأبيض والأسود'});
 /* ================= Mockup Studio — panel, fields, strings ================= */
 const MSN={billboard_v:['Vertical city billboard','لوحة إعلانية عمودية في المدينة'],billboard_road:['Roadside billboard','لوحة على الطريق'],billboard_la:['Rooftop billboard','لوحة فوق السطح'],billboard_double:['Double billboard','لوحتان متجاورتان'],shop_sign:['Hanging shop sign','لافتة متجر معلّقة'],metal_sign:['Metal sign plate','لوحة معدنية'],bus_shelter:['Bus shelter lightbox','إعلان مضيء في موقف الحافلات'],banner:['Building banner','بنر على مبنى'],lamp_sticker:['Sticker on street lamp','ملصق على عمود إنارة'],torn_poster:['Torn street poster','ملصق شارع ممزّق'],
  brick_poster:['Poster on brick wall','ملصق على جدار طوب'],chair_poster:['Poster on burgundy chair','ملصق على كرسي عنابي'],cream_wall:['Paper on cream wall','ورقة على جدار كريمي'],grey_wall:['Paper on grey wall','ورقة على جدار رمادي'],crosswalk:['Paper on crosswalk','ورقة على ممر المشاة'],paperclip:['Paper and paperclip','ورقة ومشبك'],printer:['Printer page','صفحة من الطابعة'],lightbox_scatter:['Scattered paper light box','أوراق متناثرة على صندوق ضوئي'],lightbox_layer:['Layered paper light box','أوراق متراكبة على صندوق ضوئي'],flyers:['Stack of flyers','رزمة منشورات'],card_window:['Card by the window','بطاقة عند النافذة'],
