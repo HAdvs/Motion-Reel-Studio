@@ -20,14 +20,14 @@ for(const k of ['vlTag','vlFoot','vlPaper','vlInk','vlPoster','pnBg','pnNext','c
 function kdClip(poly,M,n,keep){const out=[],side=p=>((p[0]-M[0])*n[0]+(p[1]-M[1])*n[1])*keep;for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],sa=side(a),sb=side(b);if(sa>=0)out.push(a);if((sa>=0)!==(sb>=0)){const t=sa/(sa-sb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}return out}
 function kdPath(g,P){g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath()}
 /* peel a rect sheet: corner c0 travels toward dir by t (0..1). drawSheet(clipPath) draws the sheet face. */
-function kdPeel(g,R,c0,to,t,drawSheet,U){const rect=[[R[0],R[1]],[R[0]+R[2],R[1]],[R[0]+R[2],R[1]+R[3]],[R[0],R[1]+R[3]]];
+function kdPeel(g,R,c0,to,t,drawSheet,U,cols){const rect=[[R[0],R[1]],[R[0]+R[2],R[1]],[R[0]+R[2],R[1]+R[3]],[R[0],R[1]+R[3]]];
   if(t<=0.001){g.save();kdPath(g,rect);g.clip();drawSheet();g.restore();return}
   const P=[c0[0]+(to[0]-c0[0])*t,c0[1]+(to[1]-c0[1])*t],M=[(c0[0]+P[0])/2,(c0[1]+P[1])/2];let n=[P[0]-c0[0],P[1]-c0[1]];const l=Math.hypot(n[0],n[1])||1;n=[n[0]/l,n[1]/l];
   const kept=kdClip(rect,M,n,1),gone=kdClip(rect,M,n,-1);
   if(kept.length>2){g.save();kdPath(g,kept);g.clip();drawSheet();g.restore()}
   if(gone.length>2){const F=gone.map(p=>{const d=(p[0]-M[0])*n[0]+(p[1]-M[1])*n[1];return[p[0]-2*d*n[0],p[1]-2*d*n[1]]});
     g.save();g.shadowColor='rgba(40,30,20,.28)';g.shadowBlur=U*.05;g.shadowOffsetX=-n[0]*U*.01;g.shadowOffsetY=-n[1]*U*.01;const gr=g.createLinearGradient(M[0],M[1],M[0]+n[0]*l*.5,M[1]+n[1]*l*.5);
-    gr.addColorStop(0,'rgba(232,228,220,.97)');gr.addColorStop(.25,'rgba(250,248,244,.97)');gr.addColorStop(1,'rgba(214,208,198,.96)');g.fillStyle=gr;kdPath(g,F);g.fill();g.restore()}}
+    cols=cols||['rgba(232,228,220,.97)','rgba(250,248,244,.97)','rgba(214,208,198,.96)'];gr.addColorStop(0,cols[0]);gr.addColorStop(.25,cols[1]);gr.addColorStop(1,cols[2]);g.fillStyle=gr;kdPath(g,F);g.fill();g.restore()}}
 
 /* ====================== tiles — Vellum Print ====================== */
 const VL_FLIP0=85,VL_EV=24,VL_STEP=6;
@@ -45,9 +45,9 @@ TPL.tiles={fps:30,pv:.42,exact:1,clean:1,sz:'916',
       const bd=u*.012;coverZ(gg,mi(0),x+bd,y+bd,pw-bd*2,ph-bd*2,1.02,0,0)};
     const base=()=>{paper(g,W,H);print(g,W,H,true)};
     /* frosted copy of the base scene for the vellum */
-    const frost=()=>{const k='vlf'+W+'x'+H+'|'+(fr.t>>1);let c=KCC.vlFrost;if(!c||c.w0!==W||c.h0!==H){c=document.createElement('canvas');c.width=Math.max(18,Math.round(W/22));c.height=Math.max(32,Math.round(H/22));c.w0=W;c.h0=H;KCC.vlFrost=c}
-      if(c.k!==k){const cg=c.getContext('2d');cg.setTransform(c.width/W,0,0,c.height/H,0,0);paper(cg,W,H);print(cg,W,H,false);cg.setTransform(1,0,0,1,0,0);c.k=k}
-      g.save();g.imageSmoothingQuality='high';g.drawImage(c,0,0,W,H);g.fillStyle='rgba(236,233,226,.6)';g.fillRect(0,0,W,H);g.restore()};
+    const frost=()=>{const k='vlf'+W+'x'+H+'|'+(fr.t>>1);let c=KCC.vlFrost;if(!c||c.w0!==W||c.h0!==H){c=document.createElement('canvas');c.width=Math.max(40,Math.round(W/6));c.height=Math.max(70,Math.round(H/6));c.w0=W;c.h0=H;KCC.vlFrost=c}
+      if(c.k!==k){let t=KCC.vlTmp;if(!t)t=KCC.vlTmp=document.createElement('canvas');t.width=c.width;t.height=c.height;const tg=t.getContext('2d');tg.setTransform(c.width/W,0,0,c.height/H,0,0);paper(tg,W,H);print(tg,W,H,false);tg.setTransform(1,0,0,1,0,0);const cg=c.getContext('2d');cg.filter='blur('+Math.max(2,c.width/28)+'px)';cg.drawImage(t,0,0);cg.filter='none';c.k=k}
+      g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(c,0,0,W,H);g.fillStyle='rgba(236,233,226,.6)';g.fillRect(0,0,W,H);g.restore()};
     const sheet=()=>frost();
     const tape=a=>{g.save();g.globalAlpha*=a;g.fillStyle='rgba(255,255,255,.35)';g.fillRect(0,SY-H*.007,W,H*.014);g.fillStyle='rgba(255,255,255,.55)';g.fillRect(0,SY-H*.007,W,U*.0025);g.restore()};
     const label=p=>{if(p>=1)return;const cx=W*.5,cy=SY+H*.004,lw=W*.3,lh=H*.05;g.save();g.translate(cx,cy);g.rotate(-.12);
