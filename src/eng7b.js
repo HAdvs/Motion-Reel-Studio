@@ -54,7 +54,7 @@ async function addAudio(f){
   catch(e){msg(T_('a_fail'))}
 }
 
-const LIB=[{k:'stack',n:'Krispy'},{k:'tiles',n:'Melt'},{k:'cut',n:'Showreel'},{k:'pile',n:'Kamakura'},{k:'envelope',n:'Holiday Sale'},{k:'scrap',n:'Scrapbook'},{k:'split',n:'Between'},{k:'pins',n:'Barro'},{k:'collage',n:'SeedWeed'},{k:'slik',n:'SLIK'},{k:'mood',n:'Essa'},{k:'gallery',n:'Gallery Piano'},{k:'film',n:'Lo-fi Reel'},{k:'polaroid',n:'Sunny Indie'},{k:'cover',n:'French Cover'},{k:'blinds',n:'Night House'},{k:'iris',n:'Pulse'},{k:'contact',n:'Studio Guitar'},{k:'window',n:'Bold Groove'},{k:'diptych',n:'Runway Strings'},{k:'cinema',n:'Title Sequence'},{k:'mosaic',n:'Mosaic',ref:1},{k:'brandbook',n:'Brand Book',ref:1},{k:'brandfolio',n:'Brandfolio',ref:1}];
+const LIB=[{k:'stack',n:'Krispy'},{k:'tiles',n:'Melt'},{k:'cut',n:'Showreel'},{k:'pile',n:'Kamakura'},{k:'envelope',n:'Holiday Sale'},{k:'scrap',n:'Scrapbook'},{k:'split',n:'Between'},{k:'pins',n:'Barro'},{k:'collage',n:'SeedWeed'},{k:'slik',n:'SLIK'},{k:'mood',n:'Essa'},{k:'gallery',n:'Gallery Piano'},{k:'polaroid',n:'Sunny Indie'},{k:'cover',n:'French Cover'},{k:'blinds',n:'Night House'},{k:'iris',n:'Pulse'},{k:'contact',n:'Studio Guitar'},{k:'window',n:'Bold Groove'},{k:'diptych',n:'Runway Strings'},{k:'cinema',n:'Title Sequence'},{k:'mosaic',n:'Mosaic',ref:1},{k:'brandbook',n:'Brand Book',ref:1},{k:'brandfolio',n:'Brandfolio',ref:1}];
 const libBuf={};
 async function libLoad(k,quiet){
   if(!k){S.lib='';stopAudio();aud=null;audName='';syncSound();save();return}
