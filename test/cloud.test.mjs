@@ -1,7 +1,7 @@
 /* End-to-end test of the web cloud sync against the Firebase emulators, with the
    repository's real security rules. Three browser contexts stand in for three devices. */
 import { chromium } from 'playwright';
-const URL = 'http://127.0.0.1:8000/index.html';
+const URL = 'http://127.0.0.1:8000/test.html';
 const results = [];
 const ok = (name, pass, info = '') => { results.push({ name, pass, info }); console.log((pass ? 'PASS ' : 'FAIL ') + name + (info ? ' — ' + info : '')); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -12,8 +12,8 @@ async function device(name) {
   const ctx = await browser.newContext(); const pg = await ctx.newPage();
   pg.on('pageerror', (e) => console.log(`[${name}] pageerror`, String(e).slice(0, 300)));
   pg.on('console', (m) => { if (m.type() === 'error' || /sync|cloud|storage/i.test(m.text())) console.log(`[${name}]`, m.type(), m.text().slice(0, 300)); });
-  await pg.goto(URL); await pg.waitForFunction(() => typeof CL !== 'undefined', null, { timeout: 30000 }).catch(() => {});
-  const ev = (code) => pg.evaluate(code);
+  await pg.goto(URL); await pg.waitForFunction(() => typeof window.__ev === 'function', null, { timeout: 30000 }).catch(() => {});
+  const ev = (code) => pg.evaluate((c) => window.__ev(c), code);
   await until(() => ev('CL.on'), 30000);
   return { ctx, pg, ev, name };
 }

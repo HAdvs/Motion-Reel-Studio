@@ -20,3 +20,5 @@ print(len(page))
 
 
 open('../dist/version.json','w').write(open('version.json').read())
+# test build only (emulator runs): the same page with an evaluation hook for the end-to-end tests
+if os.environ.get('FIREBASE_EMULATOR'):open('../dist/test.html','w').write(page.replace("requestAnimationFrame(t=>{last=t;tick(t)});","requestAnimationFrame(t=>{last=t;tick(t)});window.__ev=c=>eval(c);"))

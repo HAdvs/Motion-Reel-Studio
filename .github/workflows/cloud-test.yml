@@ -25,7 +25,9 @@ jobs:
         run: (cd dist && python3 -m http.server 8000 >/dev/null 2>&1 &) && sleep 2
       - name: Run the tests with the repository's security rules
         working-directory: firebase
-        run: firebase emulators:exec --project motion-reel-studio-60777 --only auth,firestore,storage "node ../test/cloud.test.mjs" 2>&1 | tee ../test/result.txt
+        run: |
+          firebase emulators:exec --project motion-reel-studio-60777 --only auth,firestore,storage "node ../test/cloud.test.mjs" 2>&1 | tee ../test/result.txt
+          grep -q "passed" ../test/result.txt && ! grep -q "^FAIL " ../test/result.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: cloud-test-result, path: test/result.txt }
