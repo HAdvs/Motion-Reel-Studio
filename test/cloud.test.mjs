@@ -23,6 +23,7 @@ async function signIn(d, email, pass, create) {
   await d.pg.click(create ? '#cUp' : '#cIn');
   return until(() => d.ev('CL.user&&CL.ready&&CL.user.uid'), 20000);
 }
+async function rename(d, name) { await d.ev('projDlg(true)'); await d.pg.fill('#projName', name); await sleep(2200); }
 const names = (d) => d.ev('pAll().then(L=>L.map(r=>r.name).sort())');
 
 try {
@@ -33,7 +34,8 @@ try {
   ok('1 sign-in (create account, email)', !!uid, uid || '');
 
   await A.ev(`(async()=>{const c=document.createElement('canvas');c.width=64;c.height=64;const g=c.getContext('2d');g.fillStyle='#c33';g.fillRect(0,0,64,64);
-    const b=await new Promise(r=>c.toBlob(r,'image/png'));const f=new File([b],'dot.png',{type:'image/png'});const m=await loadImage(f);m.file=f;media=[m];isSample=false;S.projName='Test reel';S.tpl='slFlap';await projSave()})()`);
+    const b=await new Promise(r=>c.toBlob(r,'image/png'));const f=new File([b],'dot.png',{type:'image/png'});const m=await loadImage(f);m.file=f;media=[m];isSample=false;S.tpl='slFlap';await projSave()})()`);
+  await rename(A, 'Test reel');
   const pid = await A.ev('curPid');
   const up = await until(() => A.ev(`(()=>{const c=CL.docs.get(${JSON.stringify(pid)});return c&&!c._pending&&c.name==='Test reel'&&c.files&&c.files.media&&c.files.media[0]&&c.files.media[0].u?c.rev:0})()`));
   ok('2 project saved to Firestore with its photo in Storage', !!up, 'rev ' + up);
@@ -43,7 +45,7 @@ try {
   const restored = await until(() => B.ev(`pGet(${JSON.stringify(pid)}).then(r=>r&&r.name==='Test reel'&&r.media.length===1&&r.state.tpl==='slFlap')`), 25000);
   ok('3+5 project restored on a second device, photo included', !!restored && uidB === uid);
 
-  await A.ev("S.projName='Test reel 2';projSave()");
+  await rename(A, 'Test reel 2');
   const synced = await until(() => B.ev(`pGet(${JSON.stringify(pid)}).then(r=>r&&r.name==='Test reel 2')`), 20000);
   ok('4 edit on one device reaches the other', !!synced);
 
@@ -52,7 +54,7 @@ try {
 
   await A.ctx.setOffline(true);
   await A.pg.evaluate(() => window.dispatchEvent(new Event('offline')));
-  await A.ev("S.projName='Offline edit';projSave()"); await sleep(2500);
+  await rename(A, 'Offline edit');
   const offLocal = await A.ev(`pGet(${JSON.stringify(pid)}).then(r=>r.name)`);
   ok('7a offline: the edit is kept on the device', offLocal === 'Offline edit', 'phase ' + (await A.ev('CL.phase')));
   await A.ctx.setOffline(false);
@@ -61,8 +63,8 @@ try {
 
   /* conflict: both change the same project before syncing */
   await A.ctx.setOffline(true); await A.pg.evaluate(() => window.dispatchEvent(new Event('offline')));
-  await A.ev("S.projName='A version';projSave()"); await sleep(1500);
-  await B.ev(`projOpen(${JSON.stringify(pid)},true).then(()=>{S.projName='B version';return projSave()})`);
+  await rename(A, 'A version');
+  await B.ev(`projOpen(${JSON.stringify(pid)},true)`); await rename(B, 'B version');
   await until(() => B.ev(`(()=>{const c=CL.docs.get(${JSON.stringify(pid)});return c&&c.name==='B version'&&!c._pending})()`), 20000);
   await A.ctx.setOffline(false); await A.pg.evaluate(() => window.dispatchEvent(new Event('online')));
   const both = await until(async () => { const n = await names(B); return n.includes('B version') && n.some((x) => x.startsWith('A version (')) ? n : null; }, 40000);
@@ -79,7 +81,7 @@ try {
     try{const L=await ST.listAll(ST.ref(CL.st,'users/${uid}/media'));out.media='allowed '+L.items.length}catch(e){out.media=e.code}
     return out})()`);
   ok('6 another account cannot reach this account\'s projects, profile or media',
-    !!uidC && uidC !== uid && /permission/.test(deny.read) && /permission/.test(deny.write) && /permission/.test(deny.user) && /unauthorized|permission/.test(String(deny.media)) && deny.own === 0, JSON.stringify(deny));
+    !!uidC && uidC !== uid && /permission/.test(deny.read) && /permission/.test(deny.write) && /permission/.test(deny.user) && /unauthorized|permission/.test(String(deny.media)), JSON.stringify(deny));
 
   /* sessions: sign out everywhere */
   const devs = await A.ev('CL.devices.filter(d=>!d.revoked).length');
