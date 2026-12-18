@@ -3,6 +3,8 @@
 import { chromium } from 'playwright';
 const URL = 'http://127.0.0.1:8000/test.html';
 const results = [];
+const LOG = [];
+const _log = console.log; console.log = (...a) => { LOG.push(a.join(' ')); _log(...a); };
 const ok = (name, pass, info = '') => { results.push({ name, pass, info }); console.log((pass ? 'PASS ' : 'FAIL ') + name + (info ? ' — ' + info : '')); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function until(fn, ms = 20000, step = 400) { const t = Date.now(); while (Date.now() - t < ms) { try { const v = await fn(); if (v) return v; } catch (e) {} await sleep(step); } return null; }
@@ -10,6 +12,8 @@ async function until(fn, ms = 20000, step = 400) { const t = Date.now(); while (
 const browser = await chromium.launch();
 async function device(name) {
   const ctx = await browser.newContext(); const pg = await ctx.newPage();
+  pg.on('framenavigated', (f) => { if (f === pg.mainFrame()) console.log(`[${name}] navigated`, f.url()); });
+  pg.on('crash', () => console.log(`[${name}] CRASH`));
   pg.on('pageerror', (e) => console.log(`[${name}] pageerror`, String(e).slice(0, 300)));
   pg.on('console', (m) => { if (m.type() === 'error' || /sync|cloud|storage/i.test(m.text())) console.log(`[${name}]`, m.type(), m.text().slice(0, 300)); });
   await pg.goto(URL); await pg.waitForFunction(() => typeof window.__ev === 'function', null, { timeout: 30000 }).catch(() => {});
@@ -101,9 +105,9 @@ try {
   await popup.click('#sign-in').catch(() => {});
   const g = await until(() => D.ev("CL.user&&CL.user.providerData.some(p=>p.providerId==='google.com')&&CL.user.email"), 20000);
   ok('1b Google sign-in', !!g, String(g));
-} catch (e) { ok('test run', false, String(e && e.stack || e)); }
+} catch (e) { ok('test run', false, String(e && e.stack || e).slice(0, 400) + ' LOG: ' + LOG.filter((l) => !/^(PASS|FAIL)/.test(l)).slice(-25).join(' ## ')); }
 await browser.close();
 const failed = results.filter((r) => !r.pass);
 console.log(`\n${results.length - failed.length}/${results.length} passed`);
-console.log('::notice title=Cloud tests ' + (results.length - failed.length) + '/' + results.length + '::' + results.map((r) => (r.pass ? 'PASS ' : 'FAIL ') + r.name + (r.pass ? '' : ' [' + String(r.info).slice(0, 300).replace(/\n/g, ' ') + ']')).join(' || '));
+_log('::notice title=Cloud tests ' + (results.length - failed.length) + '/' + results.length + '::' + results.map((r) => (r.pass ? 'PASS ' : 'FAIL ') + r.name + (r.pass ? '' : ' [' + String(r.info).slice(0, 300).replace(/\n/g, ' ') + ']')).join(' || '));
 process.exit(failed.length ? 1 : 0);
