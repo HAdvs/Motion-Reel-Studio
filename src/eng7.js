@@ -4,7 +4,7 @@ let TLraw=0;const aOff=()=>S.aStart+(S.trimIn||0)/100*TLraw/S.fps;
 const SIZES=[{k:'916',n:'9:16',w:1080,h:1920},{k:'45',n:'4:5',w:1080,h:1350},{k:'11',n:'1:1',w:1080,h:1080}];
 const F1=[['Instrument Serif','400','normal','Instrument Serif'],['Cormorant Garamond','500','normal','Cormorant'],['Bodoni Moda','400','normal','Bodoni'],['Playfair Display','400','normal','Playfair'],['Pinyon Script','400','normal','Pinyon Script'],['Amiri','400','normal','Amiri (عربي)'],['Reem Kufi','600','normal','Reem Kufi (عربي)'],['Aref Ruqaa','400','normal','Aref Ruqaa (عربي)']];
 const F2=[['Pinyon Script','400','normal','Pinyon Script'],['Instrument Serif','400','italic','Instrument Italic'],['Bodoni Moda','400','italic','Bodoni Italic'],['Playfair Display','400','italic','Playfair Italic'],['Great Vibes','400','normal','Great Vibes'],['Italianno','400','normal','Italianno'],['Aref Ruqaa','400','normal','Aref Ruqaa (عربي)'],['Amiri','400','italic','Amiri Italic (عربي)']];
-const DEF={lgShAng:55,imgOff:{},elo:{},elt:{},elEdit:true,lgColOn:false,lgCol:'#ffffff',lgSh:false,lgShCol:'#000000',lgShBlur:40,lgShDist:30,lgShOp:50,mbOn:false,fxClean:true,lgShow:true,lgOver:true,lgRot:0,lgOp:100,lgAH:'auto',lgAV:'auto',lgMode:'logo',lkMat:'flat',tpl:'stack',t1:'Motion Reel ',t2:'Studio',f1:0,f2:0,lines:7,lw:84,lpos:'mid',lf:24,diff:true,hold:4,depth:3,scale:100,fps:24,boom:true,border:false,bg:'#000000',size:'916',seed:7,
+const DEF={lgShAng:55,imgOff:{},elo:{},elt:{},elEdit:true,lgColOn:false,lgCol:'#ffffff',lgSh:false,lgShCol:'#000000',lgShBlur:40,lgShDist:30,lgShOp:50,mbOn:false,fxClean:true,lgShow:false,lgOver:true,lgRot:0,lgOp:100,lgAH:'auto',lgAV:'auto',lgMode:'logo',lkMat:'flat',tpl:'stack',t1:'Motion Reel ',t2:'Studio',f1:0,f2:0,lines:7,lw:84,lpos:'mid',lf:24,diff:true,hold:4,depth:3,scale:100,fps:24,boom:true,border:false,bg:'#000000',size:'916',seed:7,
   cov:'#e48ab6',ink:'#3a1d16',stk:'#3a1d16',badge:'Premium',ct1:'Freshly made · Little moments · Riyadh',ct2:'Handcrafted daily · Made in KSA',th:10,tt:10,vel:true,
   cl:5,cr:2,gl:55,acc:'#ff2d55',zm:true,cend:true,cf:28,ph:5,
   ecard:'#efe9e2',eink:'#c8243c',eh:100,ec:1,e1:'40% off/all items · Starting now/through/December 1st',e2:'Code:/HOLIDAY40 · Available at/Motion Reel Studio',
@@ -30,6 +30,8 @@ try{Object.assign(S,JSON.parse(localStorage.getItem('atelier-reel-4')||'{}'))}ca
 if(!S.bgs||typeof S.bgs!=='object')S.bgs={};
 if(S.v!==3&&S.v!==4){S.sfx=false;S.sfxVol=45;S.sndMode='auto';S.muted=false}
 if(S.v!==4){S.lang='ar';S.theme='day';S.v=4}
+/* Dec 2026: the logo is now off by default and is shown only when the user turns it on */
+if(!S.lgOffV){S.lgShow=false;S.lgOffV=1}
 if(S.t1==='Your'&&S.t2==='Mark'){S.t1='Motion Reel ';S.t2='Studio'}
 let RT='stack';
 const BGD={stack:'#000000',cut:'#000000',pile:'#e8e4dc',envelope:'#000000',pieces:'#000000',split:'#000000',pins:'#6f716c',collage:'#bdbdbf',slik:'#ecebe4',mood:'#f7f7f5'};

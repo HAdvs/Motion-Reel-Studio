@@ -142,7 +142,7 @@ function lgSync(){
     S.lgX=Math.max(-50,Math.min(50,Math.round(drag.X+(x-drag.x)/cv.width*100)));S.lgY=Math.max(-50,Math.min(50,Math.round(drag.Y+(y-drag.y)/cv.height*100)));draw();const a=$('lgX'),b=$('lgY');if(a){a.value=S.lgX;$('v_lgX').textContent=FMT.lgX(S.lgX)}if(b){b.value=S.lgY;$('v_lgY').textContent=FMT.lgY(S.lgY)}});
   const up=()=>{if(!drag)return;drag=null;cv.style.cursor='';save();clearTimeout(galT);galT=setTimeout(galDraw,250)};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 }
-document.addEventListener('click',e=>{if(e.target.closest('#lgReset')){S.lgSize=100;S.lgPos='auto';S.lgX=0;S.lgY=0;S.lgRot=0;S.lgOp=100;S.lgAH='auto';S.lgAV='auto';S.lgShow=true;save();sync();draw();galDraw()}});
+document.addEventListener('click',e=>{if(e.target.closest('#lgReset')){S.lgSize=100;S.lgPos='auto';S.lgX=0;S.lgY=0;S.lgRot=0;S.lgOp=100;S.lgAH='auto';S.lgAV='auto';S.lgShow=false;save();sync();draw();galDraw()}});
 
 /* ---- media editor ---- */
 const ED0={z:1,x:0,y:0,b:100,c:100,s:100,f:false,r:0,h:0,g:0,se:0,bl:0,vg:0,fv:false};
