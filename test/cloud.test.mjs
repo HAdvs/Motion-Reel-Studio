@@ -75,7 +75,7 @@ try {
   /* conflict: both change the same project before syncing */
   await A.ctx.setOffline(true); await A.pg.evaluate(() => window.dispatchEvent(new Event('offline')));
   await rename(A, 'A version');
-  await B.ev(`projOpen(${JSON.stringify(pid)},true)`); await rename(B, 'B version');
+  await B.ev(`setTimeout(()=>projOpen(${JSON.stringify(pid)},true),0);1`); await until(() => B.ev(`curPid===${JSON.stringify(pid)}&&!projBusy`), 15000); await rename(B, 'B version');
   await until(() => B.ev(`(()=>{const c=CL.docs.get(${JSON.stringify(pid)});return c&&c.name==='B version'&&!c._pending})()`), 20000);
   await A.ctx.setOffline(false); await A.pg.evaluate(() => window.dispatchEvent(new Event('online')));
   const both = await until(async () => { const n = await names(B); return n.includes('B version') && n.some((x) => x.startsWith('A version (')) ? n : null; }, 40000);
