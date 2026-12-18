@@ -109,5 +109,5 @@ try {
 await browser.close();
 const failed = results.filter((r) => !r.pass);
 console.log(`\n${results.length - failed.length}/${results.length} passed`);
-_log('::notice title=Cloud tests ' + (results.length - failed.length) + '/' + results.length + '::' + results.map((r) => (r.pass ? 'PASS ' : 'FAIL ') + r.name + (r.pass ? '' : ' [' + String(r.info).slice(0, 300).replace(/\n/g, ' ') + ']')).join(' || '));
+_log('::notice title=Cloud tests ' + (results.length - failed.length) + '/' + results.length + '::' + results.map((r) => (r.pass ? 'PASS ' : 'FAIL ') + r.name + (r.pass ? '' : ' [' + String(r.info).slice(0, 4000).replace(/\n/g, ' ') + ']')).join(' || '));
 process.exit(failed.length ? 1 : 0);
