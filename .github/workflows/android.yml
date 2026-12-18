@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       FB_API_KEY: ${{ secrets.FB_API_KEY }}
       FB_APP_ID: ${{ secrets.FB_APP_ID }}
@@ -51,6 +53,19 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: motion-reel-studio-android, path: out/, retention-days: 30 }
 
+      - name: Publish the latest build as a release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: Motion Reel Studio for Android (latest build)
+          prerelease: true
+          make_latest: false
+          body: "Build ${{ github.run_number }} from ${{ github.sha }}. Install MotionReelStudio-release.apk on a phone; the .aab is for Google Play once the upload key is set."
+          files: |
+            out/MotionReelStudio-release.apk
+            out/MotionReelStudio-release.aab
+
   device-test:
     needs: build
     runs-on: ubuntu-latest
@@ -73,10 +88,10 @@ jobs:
           script: |
             adb install -r out/MotionReelStudio-release.apk
             adb logcat -c
-            adb shell am start -W -n sa.yourmark.motionreelstudio/sa.yourmark.motionreel.MainActivity
+            adb shell am start -W -n com.hadvs.motionreelstudio/sa.yourmark.motionreel.MainActivity
             sleep 12
             adb shell screencap -p /sdcard/launch.png && adb pull /sdcard/launch.png out/launch.png
-            adb shell pidof sa.yourmark.motionreelstudio || (adb logcat -d | tail -200; exit 1)
+            adb shell pidof com.hadvs.motionreelstudio || (adb logcat -d | tail -200; exit 1)
             adb logcat -d | grep -E "FATAL EXCEPTION|AndroidRuntime" && (adb logcat -d | grep -A40 "FATAL EXCEPTION"; exit 1) || true
 
       - uses: actions/upload-artifact@v4

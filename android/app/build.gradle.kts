@@ -8,9 +8,9 @@ plugins {
 
 /* Firebase and signing values come from local.properties (never committed) or from CI secrets. */
 val localProps = Properties().apply {
-    val f = rootProject.file("local.properties"); if (f.exists()) f.inputStream().use { load(it) }
+    for (n in listOf("firebase.properties", "local.properties")) { val f = rootProject.file(n); if (f.exists()) f.inputStream().use { load(it) } }
 }
-fun cfg(key: String): String = (System.getenv(key) ?: localProps.getProperty(key) ?: "").trim()
+fun cfg(key: String): String = (System.getenv(key)?.takeIf { it.isNotBlank() } ?: localProps.getProperty(key) ?: "").trim()
 fun q(v: String) = "\"" + v.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
 val runNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
@@ -20,7 +20,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "sa.yourmark.motionreelstudio"
+        applicationId = "com.hadvs.motionreelstudio"
         minSdk = 26
         targetSdk = 35
         versionCode = runNumber
@@ -35,6 +35,10 @@ android {
     }
 
     signingConfigs {
+        /* a fixed debug key kept in the repo, so test builds update in place and keep one SHA-1 for Google sign-in */
+        getByName("debug") {
+            storeFile = file("debug.keystore"); storePassword = "android"; keyAlias = "androiddebugkey"; keyPassword = "android"
+        }
         create("release") {
             val ks = cfg("MRS_KEYSTORE_PATH")
             if (ks.isNotEmpty() && file(ks).exists()) {
@@ -56,7 +60,7 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName("release")
         }
-        debug { applicationIdSuffix = ".debug"; versionNameSuffix = "-debug" }
+        debug { versionNameSuffix = "-debug" }
     }
 
     compileOptions {
