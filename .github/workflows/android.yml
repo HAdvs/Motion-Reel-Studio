@@ -69,6 +69,8 @@ jobs:
   device-test:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/download-artifact@v4
         with: { name: motion-reel-studio-android, path: out }
@@ -97,3 +99,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: emulator-screenshot, path: out/launch.png, if-no-files-found: ignore }
+
+      - name: Attach the launch screenshot to the release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          files: out/launch.png
