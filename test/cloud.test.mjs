@@ -19,7 +19,12 @@ async function device(name) {
   pg.on('pageerror', (e) => console.log(`[${name}] pageerror`, String(e).slice(0, 300)));
   pg.on('console', (m) => { if (m.type() === 'error' || /sync|cloud|storage/i.test(m.text())) console.log(`[${name}]`, m.type(), m.text().slice(0, 300)); });
   await pg.goto(URL); await pg.waitForFunction(() => typeof window.__ev === 'function', null, { timeout: 30000 }).catch(() => {});
-  const ev = (code) => pg.evaluate((c) => window.__ev(c), code);
+  const ev = async (code) => { try { return await pg.evaluate((c) => window.__ev(c), code); } catch (e) {
+      if (!/context was destroyed/.test(String(e))) throw e;
+      console.log(`[${name}] context destroyed during: ${code.slice(0, 80)} — url ${pg.url()}`);
+      await sleep(2500); await pg.waitForFunction(() => typeof window.__ev === 'function', null, { timeout: 20000 });
+      console.log(`[${name}] page alive again, CL.user=${await pg.evaluate(() => !!window.__ev('CL.user'))}`);
+      return pg.evaluate((c) => window.__ev(c), code); } };
   await until(() => ev('CL.on'), 30000);
   return { ctx, pg, ev, name };
 }
