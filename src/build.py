@@ -8,7 +8,13 @@ applyTheme();loadSamples();sizeCanvas();buildLayout();buildTL();applyLang();$('p
 loadFX().then(()=>{blurKeyBump();draw();galDraw();filmSoon()});if(S.sndMode==='auto')autoSound();else if(S.sndMode==='lib'&&S.lib)libLoad(S.lib,true);
 requestAnimationFrame(t=>{last=t;tick(t)});proUI();proBoot();
 """
-page=head+"<script>/* mp4-muxer 5.2.2, MIT */\n"+lib+"\n</script>\n<script>/* gifenc 1.0.3, MIT (c) Matt DesLauriers */\nvar GIFENC=(function(){var exports={};\n"+gif+"\nreturn exports})();\n</script>\n<script>\n{\n"+js+"\n}\n</script>\n</body>\n</html>\n"
+import os,json
+# Firebase web config: FIREBASE_WEB_CONFIG (JSON, e.g. a CI secret) wins over src/firebase.web.json.
+# These are public client identifiers; data access is decided by firebase/firestore.rules.
+_fb=json.loads(os.environ.get('FIREBASE_WEB_CONFIG') or open('firebase.web.json').read())
+if os.environ.get('FIREBASE_EMULATOR'):_fb['emulator']={'host':'127.0.0.1','auth':'http://127.0.0.1:9099','firestore':8080,'storage':9199}
+fbcfg="<script>window.MRS_FB="+json.dumps(_fb)+";</script>\n"
+page=head+fbcfg+"<script>/* mp4-muxer 5.2.2, MIT */\n"+lib+"\n</script>\n<script>/* gifenc 1.0.3, MIT (c) Matt DesLauriers */\nvar GIFENC=(function(){var exports={};\n"+gif+"\nreturn exports})();\n</script>\n<script>\n{\n"+js+"\n}\n</script>\n</body>\n</html>\n"
 open('../dist/index.html','w').write(page)
 print(len(page))
 

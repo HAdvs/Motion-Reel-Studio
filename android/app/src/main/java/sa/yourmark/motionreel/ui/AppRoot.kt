@@ -79,7 +79,7 @@ fun AppRoot(st: AppState) {
     val route = stack.last()
     fun go(r: String) { if (r in TABS) { stack.clear(); stack.add(r) } else stack.add(r) }
     fun open(p: CloudProject?) {
-        st.openJson = if (p == null) "" else JSONObject().apply { put("id", p.id); put("name", p.name); put("state", p.state); put("rev", p.rev); put("tpl", p.tpl) }.toString()
+        st.openJson = if (p == null) "" else JSONObject().apply { put("id", p.id); put("name", p.name); put("state", p.state); put("rev", p.rev); put("tpl", p.tpl); put("files", p.files) }.toString()
         go("editor")
     }
     BackHandler(stack.size > 1) { stack.removeAt(stack.lastIndex) }

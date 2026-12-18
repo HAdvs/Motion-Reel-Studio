@@ -191,12 +191,12 @@ class CloudRepository(private val scope: CoroutineScope, private val deviceId: S
 
     private fun projectMap(p: CloudProject): Map<String, Any> = mapOf(
         "name" to p.name, "tpl" to p.tpl, "tplName" to p.tplName, "updated" to p.updated, "created" to p.created,
-        "thumb" to p.thumb, "state" to p.state, "bytes" to p.bytes, "media" to p.media, "rev" to p.rev, "device" to p.device, "deleted" to p.deleted)
+        "thumb" to p.thumb, "state" to p.state, "bytes" to p.bytes, "rev" to p.rev, "device" to p.device, "deleted" to p.deleted)
 
     private fun toProject(s: DocumentSnapshot): CloudProject? = runCatching {
         CloudProject(s.id, s.getString("name") ?: "", s.getString("tpl") ?: "", s.getString("tplName") ?: "",
             s.getLong("updated") ?: 0L, s.getLong("created") ?: 0L, s.getString("thumb") ?: "", s.getString("state") ?: "",
-            s.getLong("bytes") ?: 0L, (s.get("media") as? List<*>)?.filterIsInstance<String>() ?: emptyList(),
+            s.getLong("bytes") ?: 0L, (s.get("files") as? Map<*, *>)?.let { runCatching { JSONObject(it).toString() }.getOrNull() } ?: "",
             s.getLong("rev") ?: 0L, s.getString("device") ?: "", s.getBoolean("deleted") == true, s.metadata.hasPendingWrites())
     }.getOrNull()
 

@@ -1,0 +1,31 @@
+name: Cloud sync tests
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "firebase/**", "test/**", ".github/workflows/cloud-test.yml"]
+  workflow_dispatch:
+
+jobs:
+  emulator-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: Tools
+        run: |
+          npm i -g firebase-tools@13
+          cd test && npm i && npx playwright install --with-deps chromium
+      - name: Build the site against the emulators
+        run: FIREBASE_EMULATOR=1 python3 src/build.py
+      - name: Serve the site
+        run: (cd dist && python3 -m http.server 8000 >/dev/null 2>&1 &) && sleep 2
+      - name: Run the tests with the repository's security rules
+        working-directory: firebase
+        run: firebase emulators:exec --project motion-reel-studio-60777 --only auth,firestore,storage "node ../test/cloud.test.mjs" 2>&1 | tee ../test/result.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: cloud-test-result, path: test/result.txt }

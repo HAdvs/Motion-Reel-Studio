@@ -11,7 +11,8 @@ data class CloudProject(
     val thumb: String = "",
     val state: String = "",
     val bytes: Long = 0L,
-    val media: List<String> = emptyList(),
+    /** photos, videos, logo and audio stored by the web tool (JSON with download URLs) */
+    val files: String = "",
     val rev: Long = 0L,
     val device: String = "",
     val deleted: Boolean = false,
