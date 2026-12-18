@@ -14,6 +14,8 @@ async function device(name) {
   const ctx = await browser.newContext(); const pg = await ctx.newPage();
   pg.on('framenavigated', (f) => { if (f === pg.mainFrame()) console.log(`[${name}] navigated`, f.url()); });
   pg.on('crash', () => console.log(`[${name}] CRASH`));
+  pg.on('close', () => console.log(`[${name}] page closed`));
+  pg.on('popup', (p) => console.log(`[${name}] popup`, p.url()));
   pg.on('pageerror', (e) => console.log(`[${name}] pageerror`, String(e).slice(0, 300)));
   pg.on('console', (m) => { if (m.type() === 'error' || /sync|cloud|storage/i.test(m.text())) console.log(`[${name}]`, m.type(), m.text().slice(0, 300)); });
   await pg.goto(URL); await pg.waitForFunction(() => typeof window.__ev === 'function', null, { timeout: 30000 }).catch(() => {});
@@ -105,7 +107,7 @@ try {
   await popup.click('#sign-in').catch(() => {});
   const g = await until(() => D.ev("CL.user&&CL.user.providerData.some(p=>p.providerId==='google.com')&&CL.user.email"), 20000);
   ok('1b Google sign-in', !!g, String(g));
-} catch (e) { ok('test run', false, String(e && e.stack || e).slice(0, 400) + ' LOG: ' + LOG.filter((l) => !/^(PASS|FAIL)/.test(l)).slice(-25).join(' ## ')); }
+} catch (e) { ok('test run', false, String(e && e.stack || e).slice(0, 400) + ' LOG: ' + LOG.filter((l) => !/^(PASS|FAIL)|DISCONNECTED|status of 404/.test(l)).slice(-25).join(' ## ')); }
 await browser.close();
 const failed = results.filter((r) => !r.pass);
 console.log(`\n${results.length - failed.length}/${results.length} passed`);
