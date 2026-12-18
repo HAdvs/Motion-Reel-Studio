@@ -1,0 +1,111 @@
+import java.util.Properties
+
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
+}
+
+/* Firebase and signing values come from local.properties (never committed) or from CI secrets. */
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties"); if (f.exists()) f.inputStream().use { load(it) }
+}
+fun cfg(key: String): String = (System.getenv(key) ?: localProps.getProperty(key) ?: "").trim()
+fun q(v: String) = "\"" + v.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+
+val runNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+
+android {
+    namespace = "sa.yourmark.motionreel"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "sa.yourmark.motionreelstudio"
+        minSdk = 26
+        targetSdk = 35
+        versionCode = runNumber
+        versionName = "1.0.$runNumber"
+        buildConfigField("String", "FB_API_KEY", q(cfg("FB_API_KEY")))
+        buildConfigField("String", "FB_APP_ID", q(cfg("FB_APP_ID")))
+        buildConfigField("String", "FB_PROJECT_ID", q(cfg("FB_PROJECT_ID")))
+        buildConfigField("String", "FB_SENDER_ID", q(cfg("FB_SENDER_ID")))
+        buildConfigField("String", "FB_BUCKET", q(cfg("FB_BUCKET")))
+        buildConfigField("String", "FB_WEB_CLIENT_ID", q(cfg("FB_WEB_CLIENT_ID")))
+        buildConfigField("String", "WEB_TOOL_URL", q("https://hadvs.github.io/Motion-Reel-Studio/"))
+    }
+
+    signingConfigs {
+        create("release") {
+            val ks = cfg("MRS_KEYSTORE_PATH")
+            if (ks.isNotEmpty() && file(ks).exists()) {
+                storeFile = file(ks)
+                storePassword = cfg("MRS_KEYSTORE_PASSWORD")
+                keyAlias = cfg("MRS_KEY_ALIAS")
+                keyPassword = cfg("MRS_KEY_PASSWORD")
+            } else {
+                /* no upload key yet: sign with the debug key so the build still installs; not for Google Play */
+                initWith(getByName("debug"))
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName("release")
+        }
+        debug { applicationIdSuffix = ".debug"; versionNameSuffix = "-debug" }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = "17" }
+    buildFeatures { compose = true; buildConfig = true }
+    packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
+
+    sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/engineAssets"))
+}
+
+/* The editor runs the same engine as the web tool: dist/ is bundled into the app's assets/engine/. */
+val copyEngine by tasks.registering(Copy::class) {
+    from(rootProject.file("../dist")) { exclude(".nojekyll") }
+    into(layout.buildDirectory.dir("generated/engineAssets/engine"))
+}
+tasks.named("preBuild") { dependsOn(copyEngine) }
+
+dependencies {
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.process)
+    implementation(libs.androidx.navigation.compose)
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.ui)
+    implementation(libs.compose.ui.graphics)
+    implementation(libs.compose.ui.tooling.preview)
+    implementation(libs.compose.foundation)
+    implementation(libs.compose.material3)
+    implementation(libs.compose.material.icons)
+    implementation(libs.compose.animation)
+    implementation(libs.androidx.biometric)
+    implementation(libs.androidx.security.crypto)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.firebase.storage)
+    implementation(libs.firebase.messaging)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play)
+    implementation(libs.googleid)
+    implementation(libs.coroutines.play)
+    implementation(libs.androidx.work)
+    implementation(libs.androidx.webkit)
+    implementation(libs.androidx.splash)
+    testImplementation(libs.junit)
+}

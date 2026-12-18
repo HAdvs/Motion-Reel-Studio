@@ -1,0 +1,41 @@
+package sa.yourmark.motionreel
+
+import android.Manifest
+import android.os.Build
+import android.os.Bundle
+import android.view.WindowManager
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import sa.yourmark.motionreel.ui.AppRoot
+import sa.yourmark.motionreel.ui.AppState
+import sa.yourmark.motionreel.ui.theme.MotionTheme
+
+class MainActivity : AppCompatActivity() {
+    private val st: AppState by viewModels()
+    private val notifPerm = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        if (Build.VERSION.SDK_INT >= 33) notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS)
+        setContent {
+            val theme by st.theme.collectAsState()
+            MotionTheme(theme) { AppRoot(st) }
+        }
+    }
+
+    /* with the app lock on, projects and the PIN pad stay out of screenshots and the recent-apps preview */
+    override fun onResume() {
+        super.onResume()
+        if (App.instance.secure.lockEnabled) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+    }
+
+    override fun onUserInteraction() { super.onUserInteraction(); App.instance.lock.touch() }
+}

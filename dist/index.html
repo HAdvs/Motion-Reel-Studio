@@ -8252,6 +8252,37 @@ for(const id in V6TN)TN[id]={en:V6TN[id][0],ar:V6TN[id][1]};
 FS.push(['brand','editorial','fdText','text','mkFolder'],['brand','colour','fdKraft','color','mkFolder'],['brand','colour','ssPink','color','mkString'],['brand','colour','glBg','color','mkGlassine'],['brand','colour','glEnv','color','mkGlassine']);
 Object.assign(L.en,{f_fdText:'Here: folder title',f_fdKraft:'Folder',f_ssPink:'Envelope',f_glBg:'Background',f_glEnv:'Envelope'});
 Object.assign(L.ar,{f_fdText:'هنا عنوان الملف',f_fdKraft:'لون الملف',f_ssPink:'لون الظرف',f_glBg:'الخلفية',f_glEnv:'لون الظرف'});
+/* ======================================================================
+   Cloud bridge. Inside the Motion Reel Studio Android app the page has
+   window.MRSNative. Project saves go to the account's cloud through the
+   app, the project picked in the app opens here, and exports are handed
+   to the phone (saved to Downloads and offered to share). In a normal
+   browser nothing below runs and the tool works exactly as before.
+   ====================================================================== */
+const MRSN=(typeof window!=='undefined'&&window.MRSNative)?window.MRSNative:null;
+let MRS_REV=-1,MRS_CREATED=0,MRS_T=0;
+function mrsRecord(){let bytes=0;try{for(const m of media)if(m.file&&m.file.size)bytes+=m.file.size}catch(e){}
+  return JSON.stringify({id:curPid,name:S.projName||T_('untitledP'),tpl:S.tpl,tplName:TN[S.tpl]?TN[S.tpl].en[0]:S.tpl,thumb:projThumb(),state:snapS(),baseRev:MRS_REV,created:MRS_CREATED||Date.now(),bytes})}
+function mrsPush(){if(!MRSN||!curPid)return;clearTimeout(MRS_T);MRS_T=setTimeout(()=>{try{MRSN.saveProject(mrsRecord());if(MRS_REV>=0)MRS_REV++}catch(e){console.warn('cloud save',e)}},400)}
+if(MRSN){
+  document.documentElement.classList.add('in-app');
+  const _ps=projSave;projSave=async function(){await _ps();mrsPush()};
+  const _pb=proBoot;proBoot=async function(){
+    let o=null;try{const j=MRSN.openProject();o=j?JSON.parse(j):null}catch(e){}
+    if(o&&o.id){
+      MRS_REV=+o.rev||0;MRS_CREATED=Date.now();let st={};try{st=JSON.parse(o.state||'{}')}catch(e){}
+      try{const old=await pGet(o.id);await pPut(Object.assign({media:[],logo:null,slots:{},audio:null,sample:true,thumb:''},old||{},{id:o.id,name:o.name||'',updated:Date.now(),state:st}))}catch(e){}
+      await projOpen(o.id,true);return}
+    /* a new reel from the app: start a fresh project instead of reopening the last one */
+    MRS_REV=0;MRS_CREATED=Date.now();curPid=newPid();try{localStorage.setItem('atelier-cur',curPid)}catch(e){}
+    S.projName='';HIST.st=[snapS()];HIST.i=0;histUI();setTimeout(()=>{projSave()},800)};
+  const _dl=deliver;deliver=async function(blob,name){
+    try{const mime=blob.type||(name.endsWith('.gif')?'image/gif':name.endsWith('.png')?'image/png':name.endsWith('.zip')?'application/zip':'video/mp4');
+      if(!MRSN.fileBegin(name))throw 0;const buf=new Uint8Array(await blob.arrayBuffer()),CH=393216;
+      for(let i=0;i<buf.length;i+=CH){const sub=buf.subarray(i,i+CH);let s='';for(let j=0;j<sub.length;j+=8192)s+=String.fromCharCode.apply(null,sub.subarray(j,j+8192));if(!MRSN.fileChunk(btoa(s)))throw 0}
+      MRSN.fileEnd(mime);msg(T_('m_saved')+' '+name)}
+    catch(e){console.warn('export to phone',e);return _dl(blob,name)}};
+}
 /* ================= Mockup Studio — panel, fields, strings ================= */
 const MSN={billboard_v:['Vertical city billboard','لوحة إعلانية عمودية في المدينة'],billboard_road:['Roadside billboard','لوحة على الطريق'],billboard_la:['Rooftop billboard','لوحة فوق السطح'],billboard_double:['Double billboard','لوحتان متجاورتان'],shop_sign:['Hanging shop sign','لافتة متجر معلّقة'],metal_sign:['Metal sign plate','لوحة معدنية'],bus_shelter:['Bus shelter lightbox','إعلان مضيء في موقف الحافلات'],banner:['Building banner','بنر على مبنى'],lamp_sticker:['Sticker on street lamp','ملصق على عمود إنارة'],torn_poster:['Torn street poster','ملصق شارع ممزّق'],
  brick_poster:['Poster on brick wall','ملصق على جدار طوب'],chair_poster:['Poster on burgundy chair','ملصق على كرسي عنابي'],cream_wall:['Paper on cream wall','ورقة على جدار كريمي'],grey_wall:['Paper on grey wall','ورقة على جدار رمادي'],crosswalk:['Paper on crosswalk','ورقة على ممر المشاة'],paperclip:['Paper and paperclip','ورقة ومشبك'],printer:['Printer page','صفحة من الطابعة'],lightbox_scatter:['Scattered paper light box','أوراق متناثرة على صندوق ضوئي'],lightbox_layer:['Layered paper light box','أوراق متراكبة على صندوق ضوئي'],flyers:['Stack of flyers','رزمة منشورات'],card_window:['Card by the window','بطاقة عند النافذة'],

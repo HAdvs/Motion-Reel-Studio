@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-18",
+  "minApp": 1,
+  "notes": [
+    {"v": "1.0.0", "date": "2026-12-18", "important": true,
+     "en": "Cloud-ready engine for the Android app. 17 stepped templates (splits, envelopes, jigsaw, pinned grid, poster stack, paper wall), the Show logo option off by default.",
+     "ar": "محرك جاهز للسحابة وتطبيق Android. 17 قالباً جديداً (التقسيمات، الظروف، الأحجية، شبكة الدبابيس، رزمة البوسترات، جدار الورق)، وخيار إظهار الشعار متوقف افتراضياً."}
+  ]
+}

@@ -1,0 +1,35 @@
+package sa.yourmark.motionreel.push
+
+import android.app.PendingIntent
+import android.content.Intent
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import com.google.firebase.messaging.FirebaseMessagingService
+import com.google.firebase.messaging.RemoteMessage
+import sa.yourmark.motionreel.App
+import sa.yourmark.motionreel.MainActivity
+import sa.yourmark.motionreel.R
+
+/** Push from the server: new-device sign-ins, sync notices and tool updates. */
+class PushService : FirebaseMessagingService() {
+    override fun onNewToken(token: String) { App.instance.cloud.updateToken(token) }
+
+    override fun onMessageReceived(msg: RemoteMessage) {
+        val kind = msg.data["kind"] ?: "sync"
+        val title = msg.notification?.title ?: msg.data["title"] ?: getString(R.string.app_name)
+        val body = msg.notification?.body ?: msg.data["body"] ?: return
+        notify(this, kind, title, body)
+    }
+
+    companion object {
+        fun notify(svc: android.content.Context, kind: String, title: String, body: String) {
+            val ch = when (kind) { "security" -> App.CH_SECURITY; "update" -> App.CH_UPDATES; else -> App.CH_SYNC }
+            val pi = PendingIntent.getActivity(svc, kind.hashCode(), Intent(svc, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+            val n = NotificationCompat.Builder(svc, ch).setSmallIcon(R.drawable.ic_mark).setContentTitle(title).setContentText(body)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(body)).setAutoCancel(true).setContentIntent(pi)
+                .setPriority(if (kind == "security") NotificationCompat.PRIORITY_HIGH else NotificationCompat.PRIORITY_DEFAULT).build()
+            runCatching { NotificationManagerCompat.from(svc).notify(System.currentTimeMillis().toInt(), n) }
+        }
+    }
+}

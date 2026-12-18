@@ -1,0 +1,30 @@
+rules_version = '2';
+// Each account can read and write only its own tree: users/{uid}/... . Everything else is closed.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function me(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    match /users/{uid} {
+      allow read: if me(uid);
+      allow create, update: if me(uid) && request.resource.data.keys().hasOnly(['signOutAllAt', 'storageBytes', 'name']);
+
+      match /projects/{pid} {
+        allow read, delete: if me(uid);
+        allow create, update: if me(uid)
+          && request.resource.data.name is string && request.resource.data.name.size() <= 200
+          && request.resource.data.state is string && request.resource.data.state.size() < 900000
+          && request.resource.data.updated is int;
+      }
+      match /devices/{did} {
+        allow read, delete: if me(uid);
+        allow create, update: if me(uid) && request.resource.data.keys().hasOnly(['platform','model','appVersion','createdAt','lastSeen','fcmToken','revoked']);
+      }
+      match /activity/{aid} {
+        allow read: if me(uid);
+        allow create: if me(uid) && request.resource.data.keys().hasOnly(['type','detail','device','at']) && request.resource.data.type is string;
+        allow update, delete: if false;   // the log is append-only
+      }
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
