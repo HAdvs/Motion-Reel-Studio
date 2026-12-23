@@ -65,11 +65,10 @@ function field(f){
   return '';
 }
 /* sections that start folded: the ones used now and then */
-let closed=new Set(['brand_subs','brand_lgfx','brand_lgplace','finish_tex','finish_mb','lib','sfx','lsAna','fonts','motion_logo']),rt='scene',mt='tpl',cat='all',tq='';
-const RTABS=['scene','media','text','color','motion','out'];
+let closed=new Set(['brand_subs','brand_lgfx','brand_lgplace','finish_tex','finish_mb','lib','sfx','lsAna','fonts','motion_logo']),lt='tpl',rt='comp',mt='tpl',cat='all',tq='',lsf='all';
 function section(key,title,inner,tp){const o=!closed.has(key);
   return `<section class="sec"${tp?` data-tpl="${tp}"`:''}><button type="button" class="sh" data-sec="${key}" aria-expanded="${o}"><span>${title}</span><span class="chev"></span></button><div class="sb"${o?'':' hidden'}>${inner}</div></section>`}
-/* which of the six editor tabs a group of controls belongs to */
+/* the order of the editor: scene, texts, logo and image slots, colours — then motion, then export */
 const GTAB={els:'scene',slots:'media',lgplace:'media',lgfx:'media',colour:'color',kit:'color'};
 const tabOf=(p,g)=>p==='output'?'out':p==='timing'||p==='motion'||p==='sound'?'motion':p==='finish'?(g==='mb'?'motion':'scene'):GTAB[g]||'text';
 function chapters(){
@@ -101,31 +100,34 @@ function chapters(){
     section('gifs','GIF',row('gifW',T_('f_gifW'),`<select class="pill" id="gifW"><option value="360">360 px</option><option value="480">480 px</option><option value="720">720 px</option></select>`)+
       row('gifFps',T_('f_gifFps'),`<select class="pill" id="gifFps"><option value="10">10 fps</option><option value="12">12 fps</option><option value="15">15 fps</option></select>`))+
     section('batch',T_('g_batch'),by.output.format.filter(f=>f[2]==='batch').map(field).join(''));
-  $('rbody').innerHTML=Object.entries({scene,text,color,motion,out}).map(([k,h])=>`<div id="r_${k}"${rt===k?'':' hidden'}>${h}</div>`).join('');
-  $('rmdyn').innerHTML=grp('brand','media');
+  $('rbody').innerHTML=`<div id="rcomp">${scene+text+grp('brand','media')+color}</div><div id="ranim">${motion}</div><div id="rout">${out}</div>`;
+  logoPanel();
   library();
   const ch=contactHTML();$('contactL').innerHTML=ch;$('contactM').innerHTML=ch;
   tabs();bindPanels();scTypeVis();
 }
 /* ---------- templates library: one card design for every template ---------- */
 const cardTag=id=>{const w=t=>`<bdi>${t}</bdi>`;const T=TPL[id],z=SIZES.find(x=>x.k===(T.sec?'149':T.sz||'916'))||SIZES[0],n=tplNeed(id);return w(z.n)+w(T.logo||T.ls?T_('tLogoOnly'):IMGMAP[id]?T_('tScene'):n===1?T_('tPhoto1'):n>1?T_('tPhotos').replace('{n}',n):T_('t_media'))};
-const card=id=>`<button type="button" class="tc" data-pick="${id}" aria-pressed="${id===S.tpl}"><span class="tcv"><canvas data-tp="${id}" width="228" height="304"></canvas><em>${cardTag(id)}</em></span><b>${TN[id][S.lang][0]}</b><small>${TN[id][S.lang][1]||''}</small></button>`;
+const card=id=>`<button type="button" class="tc" data-pick="${id}" aria-pressed="${id===S.tpl}" title="${(TN[id][S.lang][1]||'').replace(/"/g,'&quot;')}"><canvas data-tp="${id}" width="180" height="320"></canvas><b>${TN[id][S.lang][0]}</b><span><i>${cardTag(id)}</i></span></button>`;
+/* logo motions keep their own tab */
+function logoPanel(){const lists={all:[...LGEO,...LCRE,...LORDER],geo:LGEO,cre:[...LCRE,...LORDER],sec:LSEC};if(!lists[lsf])lsf='all';
+  $('lsFilt').innerHTML=['all','geo','cre','sec'].map(k=>`<button type="button" data-lsf="${k}" aria-pressed="${lsf===k}">${T_(k==='sec'?'f_sheets':'f_'+k)}</button>`).join('');
+  $('lsCount').textContent=lists[lsf].length;$('lglist').innerHTML=lists[lsf].map(card).join('')}
 function library(){
-  const ar=S.lang==='ar',cu=CUST(),chips=[['all',T_('cAll')],...(cu.length?[['mine',T_('cMine')]]:[]),...CATS.map(c=>[c[0],c[ar?2:1]])];if(cat==='mine'&&!cu.length)cat='all';
+  const ar=S.lang==='ar',cu=CUST(),TC=CATS.filter(c=>c[0]!=='logo'),chips=[['all',T_('cAll')],...(cu.length?[['mine',T_('cMine')]]:[]),...TC.map(c=>[c[0],c[ar?2:1]])];if(cat==='mine'&&!cu.length)cat='all';
   $('tcats').innerHTML=chips.map(([k,l])=>`<button type="button" data-cat="${k}" aria-pressed="${cat===k}">${l}</button>`).join('');
   const q=tq.trim().toLowerCase(),hit=id=>!q||[...TN[id].en,...TN[id].ar].join(' ').toLowerCase().includes(q);
   const grpH=(k,l,ids)=>{ids=ids.filter(hit);return ids.length&&(q||cat==='all'||cat===k)?`<div class="tgh">${l}<i>${ids.length}</i></div><div class="tg2">${ids.map(card).join('')}</div>`:''};
-  $('tlist').innerHTML=grpH('mine',T_('cMine'),cu)+CATS.map(c=>grpH(c[0],c[ar?2:1],inCat(c[0]))).join('')||`<p class="tnone">${T_('tNone')}</p>`;
+  $('tlist').innerHTML=grpH('mine',T_('cMine'),cu)+TC.map(c=>grpH(c[0],c[ar?2:1],inCat(c[0]))).join('')||`<p class="tnone">${T_('tNone')}</p>`;
 }
 function contactHTML(){return `<a class="pbtn cbtn" href="https://bio.site/H_Advs" target="_blank" rel="noopener noreferrer">${T_('contact')}</a><div class="soc">${SOC.map(x=>`<a href="${x.u}" target="_blank" rel="noopener noreferrer" aria-label="${x.n}" title="${x.n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x.d}"/></svg></a>`).join('')}</div><p class="copy">${T_('copy').replace('{y}',`<span class="yr">${new Date().getFullYear()}</span>`)}</p>`}
 function tabs(){
-  document.querySelectorAll('[data-rt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.rt===rt));
-  document.querySelectorAll('[data-mt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mt===mt));
-  RTABS.forEach(k=>{const p=$('r_'+k);if(p)p.hidden=rt!==k});$('rmedia').hidden=rt!=='media';$('rbody').hidden=rt==='media';$('rfoot').hidden=rt!=='out';
-  $('pl').classList.toggle('on',mt==='tpl');$('pr').classList.toggle('on',mt!=='tpl');galVis();
+  for(const[a,v]of[['lt',lt],['rt',rt],['mt',mt]])document.querySelectorAll(`[data-${a}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[a]===v));
+  $('lmedia').hidden=lt!=='media';$('ltpl').hidden=lt!=='tpl';$('llogo').hidden=lt!=='logo';
+  $('rcomp').hidden=rt!=='comp';$('ranim').hidden=rt!=='anim';$('rout').hidden=rt!=='out';
+  const L_=['tpl','media','logo'].includes(mt);$('pl').classList.toggle('on',L_);$('pr').classList.toggle('on',!L_);galVis();
 }
-function goTab(k){rt=k;if(mt!=='tpl'||innerWidth<=860)mt=k;tabs();const b=$(k==='media'?'rmedia':'rbody');if(b)b.scrollTop=0}
-function setMob(m){mt=m;if(m!=='tpl')rt=m;tabs()}
+function setMob(m){mt=m;if(['tpl','media','logo'].includes(m))lt=m;else rt=m;tabs()}
 function summaries(){const c=$('mcount'),cap=medCap(),nd=tplNeed(S.tpl);try{const tt=document.querySelector('#tplImgsBox [data-t=lkImgsTitle]');if(tt){const n=typeof imgItems==='function'?imgItems().length:0;tt.textContent=T_('lkImgsTitle')+(n?' ('+n+')':'')}}catch(_){}if(c)c.textContent=(nd===0?(tplOwn(S.tpl)>0?T_('ownOnly').replace('{n}',tplOwn(S.tpl)):T_('noPhotos')):media.length+' '+T_('files')+(nd>0?' · '+T_('needN').replace('{n}',nd):'')+(cap<media.length?' · '+T_('usesN').replace('{n}',cap):''))+(media.some(m=>m.mb)?' · Blur':'');const th=$('thumbs');if(th)th.querySelectorAll('.mi').forEach((e,ix)=>{if(ix>0)e.classList.toggle('unused',ix-1>=cap)})}
 function applyTheme(){const t=S.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'night':'day');document.documentElement.dataset.theme=t;document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeSet===t))}
 function applyLang(){
@@ -196,12 +198,12 @@ function galStep(){galQ=0;if(busy){galQ=setTimeout(galStep,900);return}const t0=
   for(const c of document.querySelectorAll('canvas[data-tp]')){if(c.__ok||c.offsetParent===null)continue;const r=c.getBoundingClientRect();if(r.bottom<-120||r.top>H+240)continue;
     if(performance.now()-t0>14){more=1;break}c.__ok=1;try{galOne(c)}catch(e){console.warn(e)}}
   if(more)galQ=setTimeout(galStep,16)}
-$('ltpl').addEventListener('scroll',galVis,{passive:true});addEventListener('scroll',galVis,{passive:true});addEventListener('resize',galVis);
+for(const k of['ltpl','llogo'])$(k).addEventListener('scroll',galVis,{passive:true});addEventListener('scroll',galVis,{passive:true});addEventListener('resize',galVis);
 /* hovering a card plays its motion */
 {let hv=null,ht=0;const stop=()=>{if(!hv)return;clearInterval(ht);const c=hv;hv=null;try{galOne(c)}catch(e){}};
- $('tlist').addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const t=e.target.closest('.tc'),c=t&&t.querySelector('canvas');if(c===hv)return;stop();if(!c)return;hv=c;let k=0;const T=TPL[c.dataset.tp];
+ for(const k of['tlist','lglist'])$(k).addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const t=e.target.closest('.tc'),c=t&&t.querySelector('canvas');if(c===hv)return;stop();if(!c)return;hv=c;let k=0;const T=TPL[c.dataset.tp];
    ht=setInterval(()=>{if(busy||!c.isConnected){stop();return}try{galOne(c,Math.round(k++*T.fps/12))}catch(e){stop()}},84)});
- $('tlist').addEventListener('pointerleave',stop)}
+ for(const k of['tlist','lglist'])$(k).addEventListener('pointerleave',stop)}
 const filmSoon=()=>{};
 function onDraw(){const n=Math.max(1,TL.length-1),p=frame/n*100;$('kb').style.left=p+'%';$('fill').style.width=p+'%';$('tc').textContent=(frame/S.fps).toFixed(2)+'s / '+(TL.length/S.fps).toFixed(2)+'s'}
 function setPlay(p){playing=p;$('play').classList.toggle('paused',!p);if(p){ensureAC();playVids();startAudio()}else{pauseVids();stopAudio()}}
@@ -305,7 +307,7 @@ function scTypeVis(){const c=custDef(S.tpl);if(!c)return;const s=sc(c.scenes[sel
 function custChanged(rebuild){const c=custDef(S.tpl);if(!c)return;regCustom(c);S.fps=TPL[S.tpl].fps;if(frame>=0)frame=Math.min(frame,9999);buildTL();save();draw();updMeta();clearTimeout(galT);galT=setTimeout(galDraw,300);
   if(rebuild){const y=$('rbody').scrollTop;chapters();sync();thumbs();syncSound();galDraw();$('rbody').scrollTop=y}else scTypeVis();
   if(playing)restartAudio()}
-function newCustom(c){c=c||PRESET();if(!c.name)c.name=T_('untitled')+' '+(S.custom.length+1);S.custom.push(c);regCustom(c);selScene=0;S.tpl='';pick('c_'+c.id);rt='scene';if(innerWidth<=860)mt='scene';cat='all';tq='';{const q=$('tq');if(q)q.value=''}chapters();sync();galDraw();tabs();
+function newCustom(c){c=c||PRESET();if(!c.name)c.name=T_('untitled')+' '+(S.custom.length+1);S.custom.push(c);regCustom(c);selScene=0;S.tpl='';pick('c_'+c.id);rt='comp';if(innerWidth<=860)mt='comp';cat='all';tq='';{const q=$('tq');if(q)q.value=''}chapters();sync();galDraw();tabs();
   const bs=document.querySelector('[data-sec=builder]');if(bs)bs.scrollIntoView({block:'start'})}
 function pick(id){if(id===S.tpl||!TPL[id])return;const wasC=!!custDef(S.tpl),wasLs=!!(TPL[S.tpl]&&TPL[S.tpl].ls);S.tpl=id;S.fps=TPL[S.tpl].fps;frame=0;if(isSample)loadSamples();if(custDef(id)){selScene=0;delArm=0}lsSize(id);{const T=TPL[id];if(T.sz&&S.size!==T.sz){const pz=TPL[S.szFrom]&&TPL[S.szFrom].sz;if(!(pz&&pz===S.size&&S.szBack))S.szBack=S.size;/* keep the ratio you chose, not the one the last template set */S.size=T.sz;sizeCanvas()}else if(!T.sz&&S.szBack&&TPL[S.szFrom]&&S.size===TPL[S.szFrom].sz){S.size=S.szBack;S.szBack=null;sizeCanvas()}S.szFrom=id}if(wasC||custDef(id)||(TPL[id]&&TPL[id].ls)||wasLs){chapters()}refresh();galDraw();autoSound(true);restartAudio()}
 function autoSound(reset){if(isLg(S.tpl)){stopAudio();syncSound();sync();return}if(S.sndMode==='auto'){const sg=SUG[S.tpl]||SUG.stack;if(reset)S.aStart=0;if(S.lib!==sg.lib||!aud)libLoad(sg.lib,true);else syncSound()}else if(S.sndMode==='none'){stopAudio();aud=null;audName='';S.lib='';syncSound();restartAudio()}save();sync()}
@@ -365,9 +367,12 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#cExp')){const c=custDef(S.tpl);if(!c)return;deliver(new Blob([JSON.stringify({atelier:1,template:c},null,1)],{type:'application/json'}),(c.name||'template').replace(/[^\w\u0600-\u06FF-]+/g,'-')+'.atelier.json');return}
   if(e.target.closest('#cDel')){const c=custDef(S.tpl),btn=$('cDel');if(!c)return;if(!delArm){delArm=1;btn.textContent=T_('bDel2');setTimeout(()=>{delArm=0;const b2=$('cDel');if(b2)b2.textContent=T_('bDel')},3000);return}
     delArm=0;const id='c_'+c.id;S.custom=S.custom.filter(x=>x!==c);delete TPL[id];pick('stack');chapters();sync();galDraw();save();return}
-  const r=e.target.closest('[data-rt]');if(r){goTab(r.dataset.rt);return}
+  const l=e.target.closest('[data-lt]');if(l){lt=l.dataset.lt;mt=lt;tabs();return}
+  const r=e.target.closest('[data-rt]');if(r){rt=r.dataset.rt;mt=rt;tabs();$('rbody').scrollTop=0;return}
   const m=e.target.closest('[data-mt]');if(m){setMob(m.dataset.mt);return}
-  if(e.target.closest('#topExp')){goTab('out');if(innerWidth<=860)$('pr').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.closest('#chg,#toTpl')){setMob('tpl');if(innerWidth<=860)$('pl').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.closest('[data-do=exp]')){$('exp').click();return}
+  const lf=e.target.closest('[data-lsf]');if(lf){lsf=lf.dataset.lsf;logoPanel();galVis();return}
   const ct=e.target.closest('[data-cat]');if(ct){cat=ct.dataset.cat;tq='';$('tq').value='';library();$('ltpl').scrollTop=0;galVis();return}
   const lb=e.target.closest('[data-lib]');if(lb){ensureAC();if(S.lib===lb.dataset.lib){S.sndMode='none';libLoad('')}else{S.sndMode='lib';libLoad(lb.dataset.lib)}sync();return}
   const sn=e.target.closest('[data-snd]');if(sn){ensureAC();S.sndMode=sn.dataset.snd;autoSound(true);if(S.sndMode==='auto'&&!playing)setPlay(true);return}

@@ -84,11 +84,9 @@ const LOGOT=[...LGEO,...LCRE,...LORDER,...LSEC];
 const catOf=id=>CATALOG[id]?CATALOG[id][0]:LOGOT.includes(id)?'logo':'mine';
 const inCat=k=>k==='logo'?LOGOT:Object.keys(CATALOG).filter(id=>CATALOG[id][0]===k&&TPL[id]);
 const tplAlias=id=>TPL[id]?id:(MERGED[id]||'stack');
-Object.assign(L.en,{tSearch:'Search templates',cAll:'All',cMine:'Mine',tNone:'No template matches your search.',tPhotos:'{n} photos',tPhoto1:'1 photo',tScene:'Own scenes',tLogoOnly:'Logo',
-  tb_scene:'Scene',tb_media:'Media',tb_text:'Text',tb_color:'Colour',tb_motion:'Motion',tb_out:'Export',
-  medT:'Photos & media',medUp:'Upload',medHelp:'Tap a photo to crop, zoom and adjust it. ↻ replaces it and keeps the frame, the ratio and the motion.',lgT:'Logo',g_wordmark:'Brand name',g_format:'Video',g_mb:'Motion blur',f_batch:'Sizes',
+Object.assign(L.en,{tSearch:'Search templates',cAll:'All',cMine:'Mine',tNone:'No template matches your search.',tPhotos:'{n} photos',tPhoto1:'1 photo',tScene:'Own scenes',tLogoOnly:'Logo',t_comp:'Layout',f_sheets:'Sheets',
+  medHelp:'Tap a photo to crop, zoom and adjust it. ↻ replaces it and keeps the frame, the ratio and the motion.',g_wordmark:'Brand name',g_format:'Video',g_mb:'Motion blur',f_batch:'Sizes',
   g_batch:'Several sizes at once',tedX:'Move left / right',tedY:'Move up / down',f_ratioT:'Frame ratio'});
-Object.assign(L.ar,{tSearch:'ابحث في القوالب',cAll:'الكل',cMine:'قوالبي',tNone:'لا يوجد قالب يطابق بحثك.',tPhotos:'{n} صور',tPhoto1:'صورة واحدة',tScene:'مشاهد جاهزة',tLogoOnly:'شعار',
-  tb_scene:'المشهد',tb_media:'الوسائط',tb_text:'النصوص',tb_color:'الألوان',tb_motion:'الحركة',tb_out:'التصدير',
-  medT:'الصور والوسائط',medUp:'رفع',medHelp:'اضغط على أي صورة لقصّها وتكبيرها وضبطها. زر ↻ يستبدلها مع بقاء الإطار والنسبة والحركة كما هي.',lgT:'الشعار',g_wordmark:'اسم العلامة',g_format:'إعدادات الفيديو',g_mb:'تمويه الحركة',f_batch:'المقاسات',
+Object.assign(L.ar,{tSearch:'ابحث في القوالب',cAll:'الكل',cMine:'قوالبي',tNone:'لا يوجد قالب يطابق بحثك.',tPhotos:'{n} صور',tPhoto1:'صورة واحدة',tScene:'مشاهد جاهزة',tLogoOnly:'شعار',f_sheets:'لوحات',
+  medHelp:'اضغط على أي صورة لقصّها وتكبيرها وضبطها. زر ↻ يستبدلها مع بقاء الإطار والنسبة والحركة كما هي.',g_wordmark:'اسم العلامة',g_format:'إعدادات الفيديو',g_mb:'تمويه الحركة',f_batch:'المقاسات',
   g_batch:'عدة مقاسات دفعة واحدة',tedX:'تحريك يمين / يسار',tedY:'تحريك أعلى / أسفل',f_ratioT:'مقاس الإطار'});

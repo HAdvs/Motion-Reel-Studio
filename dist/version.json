@@ -1,14 +1,21 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "date": "2026-12-23",
   "minApp": 1,
   "notes": [
     {
+      "v": "1.1.1",
+      "date": "2026-12-24",
+      "important": false,
+      "en": "The familiar interface is back, with small improvements: search and groups in Templates, clearer text fields and frame ratios, and folded sections for rarely used settings. All templates, photos and features stay.",
+      "ar": "عودة الواجهة المعتادة مع تحسينات خفيفة: بحث ومجموعات داخل القوالب، وحقول نصوص ومقاسات أوضح، وطيّ الإعدادات قليلة الاستخدام. كل القوالب والصور والوظائف باقية."
+    },
+    {
       "v": "1.1.0",
       "date": "2026-12-23",
       "important": true,
-      "en": "Reorganised studio: a searchable template library in eight groups with live card previews, and an editor split into Scene, Media, Text, Colour, Motion and Export. Mockup Studio and Logo video for brands are removed. Photos can be cropped, zoomed and moved in every template, and the crop is saved with the project. Three near-identical templates were merged; old projects open in the matching one.",
-      "ar": "إعادة تنظيم الأداة: مكتبة قوالب قابلة للبحث في ثماني مجموعات بمعاينة حيّة لكل بطاقة، ومحرر مقسّم إلى المشهد والوسائط والنصوص والألوان والحركة والتصدير. حُذف استوديو الموكاب وفيديو الشعار للعلامات. يمكن قص الصور وتكبيرها وتحريكها في كل قالب، ويُحفظ القص مع المشروع. دُمجت ثلاثة قوالب متطابقة تقريباً، والمشاريع القديمة تفتح على القالب المقابل."
+      "en": "Reorganised studio: a searchable template library in eight groups with live card previews. Mockup Studio and Logo video for brands are removed. Photos can be cropped, zoomed and moved in every template, and the crop is saved with the project. Three near-identical templates were merged; old projects open in the matching one.",
+      "ar": "إعادة تنظيم الأداة: مكتبة قوالب قابلة للبحث في ثماني مجموعات بمعاينة حيّة لكل بطاقة. حُذف استوديو الموكاب وفيديو الشعار للعلامات. يمكن قص الصور وتكبيرها وتحريكها في كل قالب، ويُحفظ القص مع المشروع. دُمجت ثلاثة قوالب متطابقة تقريباً، والمشاريع القديمة تفتح على القالب المقابل."
     },
     {
       "v": "1.0.1",
