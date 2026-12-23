@@ -48,8 +48,6 @@ const TN={stack:{en:['Stack','Cards land every four frames beneath a seven-line 
   envelope:{en:['Envelope','A photo card and an offer card rise from a vellum envelope.'],ar:['ظرف البطاقة','بطاقة صورة وبطاقة عرض تخرجان من ظرف شفاف.']},
   scrap:{en:['Scrapbook','Vellum, collage, sheets, a spiral book and a print on a ledge.'],ar:['دفتر قصاصات','ورق شفاف، كولاج، أوراق، دفتر سلكي، وصورة على رف.']},
   pieces:{en:['Editorial','Six-frame cuts under a fixed caption line.'],ar:['قص تحريري','قطع كل ستة إطارات مع سطر عنوان ثابت.']},
-  split:{en:['Split','Two halves cut in turn every six frames.'],ar:['شاشة منقسمة','نصفان يتبدّلان بالتناوب كل ستة إطارات.']},
-  pins:{en:['Pin grid','Nine pinned cards fill and empty on concrete, then the brand cards.'],ar:['شبكة دبابيس','تسع بطاقات مثبّتة على خرسانة تمتلئ وتفرغ، ثم بطاقات الهوية.']},
   collage:{en:['Collage','Prints drop one by one into a layered collage.'],ar:['كولاج مطبوعات','مطبوعات تسقط وحدة وحدة وتبني كولاج متراكب.']},
   slik:{en:['Monochrome','Black-and-white photos cut against Swiss editorial pages.'],ar:['تحريري أحادي','صور أبيض وأسود تتقاطع مع صفحات تحريرية سويسرية.']},
   mood:{en:['Moodboard','A moodboard builds, then a black-cut montage speeds to the brand.'],ar:['لوحة إلهام','لوحة إلهام تتكوّن، ثم مونتاج بقطع سوداء يتسارع حتى الهوية.']},

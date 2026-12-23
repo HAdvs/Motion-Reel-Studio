@@ -28,11 +28,11 @@ function rfImg(g,src,x,y,w,h,z,ox,oy){
 /* centre point p of the photo on the frame centre */
 function rfAnch(g,src,W,H,p,z0,push){const zx=.5/Math.max(.05,Math.min(p[0],1-p[0])),zy=.5/Math.max(.05,Math.min(p[1],1-p[1]));const z=Math.max(z0||1,zx,zy)*(push||1);rfImg(g,src,0,0,W,H,z,-(p[0]-.5)*z,-(p[1]-.5)*z)}
 /* logo (uploaded or default mark), centred, w = logo box width */
-function rfLogo(g,cx,cy,w,col,a){const M=bvMask(),[x0,y0,x1,y1]=M.bb,bw=x1-x0,bh=y1-y0,s=w/(bw*1024);let src;
-  if(col==='orig'&&M.o)src=M.o;else src=bvTinted(M,'c',col==='orig'?'#111111':col);
+function rfLogo(g,cx,cy,w,col,a){const M=logoMask(),[x0,y0,x1,y1]=M.bb,bw=x1-x0,bh=y1-y0,s=w/(bw*1024);let src;
+  if(col==='orig'&&M.o)src=M.o;else src=logoTinted(M,'c',col==='orig'?'#111111':col);
   g.save();if(a!=null)g.globalAlpha*=a;g.drawImage(src,cx-(x0+bw/2)*1024*s,cy-(y0+bh/2)*1024*s,1024*s,1024*s);g.restore();return bh/bw*w}
 const rfLW=b=>b*Math.min(1.8,Math.max(1,.9/Math.sqrt(Math.max(.05,rfLogoAsp()))));
-const rfLogoAsp=()=>{const M=bvMask(),[x0,y0,x1,y1]=M.bb;return (y1-y0)/Math.max(.01,x1-x0)};
+const rfLogoAsp=()=>{const M=logoMask(),[x0,y0,x1,y1]=M.bb;return (y1-y0)/Math.max(.01,x1-x0)};
 function rfTxt(g,s,x,y,px,col,al,wt,fam,ls,base){g.save();g.font=`${wt||500} ${px}px ${fam||'"Inter",'+UI}`;g.fillStyle=col;g.textAlign=al||'left';g.textBaseline=base||'middle';g.direction=isAr(String(s))?'rtl':'ltr';if(ls){try{g.letterSpacing=ls+'px'}catch(e){}}g.fillText(String(s),x,y);g.restore()}
 function rfFit(g,s,maxW,px,wt,fam,ls){g.save();g.font=`${wt||500} ${px}px ${fam}`;if(ls){try{g.letterSpacing=ls+'px'}catch(e){}}const w=g.measureText(String(s)).width;g.restore();return w>maxW?px*maxW/w:px}
 const rfMono=(g,x,y,w,h)=>mono(g,x,y,w,h);
@@ -41,7 +41,7 @@ const rfOwn=()=>!isSample&&media.length>0;
 
 /* ---------- logo contours (marching squares + RDP), in logo-width units ---------- */
 const RFC={k:null,L:[],len:0};
-function rfContours(){const M=bvMask();if(RFC.k===M.k)return RFC;
+function rfContours(){const M=logoMask();if(RFC.k===M.k)return RFC;
   const [x0,y0,x1,y1]=M.bb,bw=x1-x0,bh=y1-y0,N=150,sx=N/Math.max(bw,bh),gw=Math.max(4,Math.ceil(bw*sx))+2,gh=Math.max(4,Math.ceil(bh*sx))+2;
   const c=document.createElement('canvas');c.width=gw;c.height=gh;const g=c.getContext('2d');g.drawImage(M.c,x0*1024,y0*1024,bw*1024,bh*1024,1,1,gw-2,gh-2);
   const d=g.getImageData(0,0,gw,gh).data,B=(x,y)=>x<0||y<0||x>=gw||y>=gh?0:(d[(y*gw+x)*4+3]>110?1:0);

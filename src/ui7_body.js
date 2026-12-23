@@ -32,13 +32,13 @@ const SOC=[{n:"WhatsApp",u:"https://wa.me/966539595432",d:"M17.472 14.382c-.297-
 Object.assign(L.en,{a_add:'Add sound',a_none:'No sound yet.',a_help:'MP3, M4A, WAV or AAC — music, voice or effects. It plays with the preview and is mixed into the MP4.',a_ready:'Sound ready — press play to hear it.',a_fail:'This sound file could not be read. Try MP3 or M4A.',a_mix:'Mixing the sound…',
   outNoteLg:'H.264 video without sound — logo motions are always silent.',outNote:'H.264 with AAC sound when sound is on. Chrome or a recent Safari work best.',libRef:'Reference',sug:'Suggested',sugApply:'Apply',
   f_sfxKind:'Style',f_sfxVol:'Volume',
-  k_auto:'Auto — suggested',k_tap:'Paper tap',k_paper:'Paper rustle',k_whoosh:'Whoosh',k_glitch:'Glitch',k_tick:'Tick',k_shutter:'Shutter',k_thump:'Soft thump',k_slap:'Paper slap',g_tl:'Timeline',g_kit:'Brand kit',f_bkP:'Primary',f_bkD:'Dark',f_bkL:'Light',f_bkA:'Accent',kitApply:'Apply to all templates',kitLogo:'Colours from logo',kitNote:'One set of colours for every template: cards, mockups, brand book, portfolio and logo ink.',m_kit:'Brand kit applied to all templates.',m_kitNo:'Upload a coloured logo first.',g_subs:'Text on video',f_subOn:'Show text',f_subTx:'Text',f_subPos:'Position',o_subPos_top:'Top',o_subPos_center:'Centre',o_subPos_bottom:'Bottom',f_subSty:'Style',o_subSty_box:'Dark box',o_subSty_light:'Light box',o_subSty_plain:'Shadow',o_subSty_outline:'Outline',f_subSz:'Size',f_subFrom:'Starts at',f_subTo:'Ends at',subNote:'Arabic and English both work; it is burned into the exported video and GIF.',g_timing:'Timeline',f_speed:'Speed',f_trimIn:'Start',f_trimOut:'End',tlNote:'Speed stretches the motion; music keeps its own tempo. Start and End trim the reel.',f_qual:'Quality',o_qual_std:'Standard · smaller file',o_qual_high:'High',o_qual_max:'Maximum · largest file',f_batch:'Several sizes',batchBtn:'Export selected sizes (ZIP)',m_batchNone:'Pick at least one size.',m_batchN:'Exporting {i} of {n}',undo:'Undo',redo:'Redo',m_undo:'Undone.',m_redo:'Redone.',projects:'Projects',projTitle:'Projects',projNameL:'Project name',projNew:'New project',projImp:'Open project file',projExp:'Save project file',projNote:'Projects are saved automatically in this browser — photos, logo, template images, sound and every setting. A project file (.zip) moves a project to another device.',untitledP:'Untitled project',p_copy:'copy',p_saved:'Saved',p_saving:'Saving…',m_opened:'Opened',m_projBad:'That file is not an Atelier project.',p_sure:'Delete?',p_del:'Delete',p_open:'Open',p_dup:'Duplicate',p_cur:'Open now',p_none:'No projects yet.',m_noIdb:'This browser blocks saving here.',g_slots:'Template images',f_elImgA:'Light cards image',f_elImgB:'Colour cards image',f_elPh:'Headline photo',f_elC1:'Card 1 (logo card)',f_elC2:'Card 2 (club card)',f_elC3:'Card 3 (stamp card)',f_elInk:'Brand ink',f_elCard1:'Card light',f_elCard2:'Card colour',f_elDark:'Card wall',f_elSlate:'Cards backdrop',f_elHeadInk:'Headline colour',f_elTag:'Tagline',f_elThanks:'Card script',f_elTop:'Card words (·)',f_elMsg:'Card message',f_elHead:'Headline',f_elClub:'Club card title',f_elClubTx:'Club card text',f_elStamp:'Stamp card text',f_bfStudio:'Studio',f_bfLoc:'Location',f_bfW1:'Title part 1',f_bfW2:'Title part 2',f_bfSub:'Service',f_bfLight:'Intro background',f_bfInk:'Intro text',f_bfP1:'Project 1 (name — field)',f_bfP2:'Project 2 (name — field)',f_bfP3:'Project 3 (name — field)',f_bfP4:'Project 4 (name — field)',f_bfP5:'Project 5 (name — field)',f_bfP6:'Project 6 (name — field)',f_bfP7:'Project 7 (name — field)',f_bfP8:'Project 8 (name — field)',f_bfP9:'Project 9 (name — field)',f_bfP10:'Project 10 (name — field)',f_bfP11:'Project 11 (name — field)',f_mzTop:'Top label',f_mzTag:'Tagline',f_mzEnd:'Closing line',f_mzName:'Name under the mark',f_bbC1:'Primary',f_bbC2:'Dark',f_bbC3:'Light',f_bbC4:'Accent',f_bbType:'Typeface',f_bbUrl:'Website',f_bbBy:'Credit',f_nwT:'Headline',f_nwL:'Labels (·)',f_slT:'Title',f_slL:'Labels',f_mdL:'Labels',g_editorial:'Editorial text',
+  k_auto:'Auto — suggested',k_tap:'Paper tap',k_paper:'Paper rustle',k_whoosh:'Whoosh',k_glitch:'Glitch',k_tick:'Tick',k_shutter:'Shutter',k_thump:'Soft thump',k_slap:'Paper slap',g_tl:'Timeline',g_kit:'Brand kit',f_bkP:'Primary',f_bkD:'Dark',f_bkL:'Light',f_bkA:'Accent',kitApply:'Apply to all templates',kitLogo:'Colours from logo',kitNote:'One set of colours for every template: cards, brand book, portfolio and logo ink.',m_kit:'Brand kit applied to all templates.',m_kitNo:'Upload a coloured logo first.',g_subs:'Text on video',f_subOn:'Show text',f_subTx:'Text',f_subPos:'Position',o_subPos_top:'Top',o_subPos_center:'Centre',o_subPos_bottom:'Bottom',f_subSty:'Style',o_subSty_box:'Dark box',o_subSty_light:'Light box',o_subSty_plain:'Shadow',o_subSty_outline:'Outline',f_subSz:'Size',f_subFrom:'Starts at',f_subTo:'Ends at',subNote:'Arabic and English both work; it is burned into the exported video and GIF.',g_timing:'Timeline',f_speed:'Speed',f_trimIn:'Start',f_trimOut:'End',tlNote:'Speed stretches the motion; music keeps its own tempo. Start and End trim the reel.',f_qual:'Quality',o_qual_std:'Standard · smaller file',o_qual_high:'High',o_qual_max:'Maximum · largest file',f_batch:'Several sizes',batchBtn:'Export selected sizes (ZIP)',m_batchNone:'Pick at least one size.',m_batchN:'Exporting {i} of {n}',undo:'Undo',redo:'Redo',m_undo:'Undone.',m_redo:'Redone.',projects:'Projects',projTitle:'Projects',projNameL:'Project name',projNew:'New project',projImp:'Open project file',projExp:'Save project file',projNote:'Projects are saved automatically in this browser — photos, logo, template images, sound and every setting. A project file (.zip) moves a project to another device.',untitledP:'Untitled project',p_copy:'copy',p_saved:'Saved',p_saving:'Saving…',m_opened:'Opened',m_projBad:'That file is not an Atelier project.',p_sure:'Delete?',p_del:'Delete',p_open:'Open',p_dup:'Duplicate',p_cur:'Open now',p_none:'No projects yet.',m_noIdb:'This browser blocks saving here.',g_slots:'Template images',f_elImgA:'Light cards image',f_elImgB:'Colour cards image',f_elPh:'Headline photo',f_elC1:'Card 1 (logo card)',f_elC2:'Card 2 (club card)',f_elC3:'Card 3 (stamp card)',f_elInk:'Brand ink',f_elCard1:'Card light',f_elCard2:'Card colour',f_elDark:'Card wall',f_elSlate:'Cards backdrop',f_elHeadInk:'Headline colour',f_elTag:'Tagline',f_elThanks:'Card script',f_elTop:'Card words (·)',f_elMsg:'Card message',f_elHead:'Headline',f_elClub:'Club card title',f_elClubTx:'Club card text',f_elStamp:'Stamp card text',f_bfStudio:'Studio',f_bfLoc:'Location',f_bfW1:'Title part 1',f_bfW2:'Title part 2',f_bfSub:'Service',f_bfLight:'Intro background',f_bfInk:'Intro text',f_bfP1:'Project 1 (name — field)',f_bfP2:'Project 2 (name — field)',f_bfP3:'Project 3 (name — field)',f_bfP4:'Project 4 (name — field)',f_bfP5:'Project 5 (name — field)',f_bfP6:'Project 6 (name — field)',f_bfP7:'Project 7 (name — field)',f_bfP8:'Project 8 (name — field)',f_bfP9:'Project 9 (name — field)',f_bfP10:'Project 10 (name — field)',f_bfP11:'Project 11 (name — field)',f_mzTop:'Top label',f_mzTag:'Tagline',f_mzEnd:'Closing line',f_mzName:'Name under the mark',f_bbC1:'Primary',f_bbC2:'Dark',f_bbC3:'Light',f_bbC4:'Accent',f_bbType:'Typeface',f_bbUrl:'Website',f_bbBy:'Credit',f_nwT:'Headline',f_nwL:'Labels (·)',f_slT:'Title',f_slL:'Labels',f_mdL:'Labels',g_editorial:'Editorial text',
   f_res:'Video size',f_gifW:'GIF width',f_gifFps:'GIF rate',exportG:'Export GIF',m_gif:'Building GIF…',m_gifFail:'GIF export failed in this browser.',
   lgSilent:'Logo motions are silent by design — no music or sound effects, in the preview or in exports.',contact:'Contact us',copy:'Code © {y} Haitham Studio. All rights reserved.'});
 Object.assign(L.ar,{a_add:'إضافة صوت',a_none:'ما فيه صوت مضاف.',a_help:'MP3 أو M4A أو WAV أو AAC — موسيقى أو تعليق صوتي أو مؤثرات. يشتغل مع المعاينة وينضاف داخل ملف MP4.',a_ready:'الصوت جاهز — اضغط تشغيل عشان تسمعه.',a_fail:'تعذّر قراءة ملف الصوت. جرّب MP3 أو M4A.',a_mix:'جاري دمج الصوت…',
   outNoteLg:'فيديو H.264 بدون صوت — حركات الشعار صامتة دائماً.',outNote:'H.264 مع صوت AAC إذا كان الصوت مفعّل. أفضل نتيجة على Chrome أو Safari الحديث.',libRef:'مرجع',sug:'المقترح',sugApply:'تطبيق',
   f_sfxKind:'النوع',f_sfxVol:'مستوى الصوت',
-  k_auto:'تلقائي — المقترح',k_tap:'نقرة ورق',k_paper:'خشخشة ورق',k_whoosh:'ووش',k_glitch:'Glitch',k_tick:'تكّة',k_shutter:'غالق كاميرا',k_thump:'ضربة ناعمة',k_slap:'صفعة ورق',g_tl:'الخط الزمني',g_kit:'هوية العلامة',f_bkP:'الأساسي',f_bkD:'الداكن',f_bkL:'الفاتح',f_bkA:'المميز',kitApply:'تطبيق على كل القوالب',kitLogo:'ألوان من الشعار',kitNote:'مجموعة ألوان واحدة لكل القوالب: البطاقات والموك أب ودليل الهوية وملف الأعمال ولون الشعار.',m_kit:'طُبّقت هوية العلامة على كل القوالب.',m_kitNo:'ارفع شعاراً ملوّناً أولاً.',g_subs:'نص على الفيديو',f_subOn:'إظهار النص',f_subTx:'النص',f_subPos:'المكان',o_subPos_top:'أعلى',o_subPos_center:'وسط',o_subPos_bottom:'أسفل',f_subSty:'الأسلوب',o_subSty_box:'صندوق داكن',o_subSty_light:'صندوق فاتح',o_subSty_plain:'ظل',o_subSty_outline:'حدود',f_subSz:'الحجم',f_subFrom:'يبدأ عند',f_subTo:'ينتهي عند',subNote:'يدعم العربي والإنجليزي، ويُطبع داخل الفيديو وملف GIF.',g_timing:'الخط الزمني',f_speed:'السرعة',f_trimIn:'البداية',f_trimOut:'النهاية',tlNote:'السرعة تغيّر إيقاع الحركة والموسيقى تبقى على سرعتها. البداية والنهاية لقص الريل.',f_qual:'الجودة',o_qual_std:'عادية · ملف أصغر',o_qual_high:'عالية',o_qual_max:'قصوى · ملف أكبر',f_batch:'عدة مقاسات',batchBtn:'تصدير المقاسات المختارة (ZIP)',m_batchNone:'اختر مقاساً واحداً على الأقل.',m_batchN:'تصدير {i} من {n}',undo:'تراجع',redo:'إعادة',m_undo:'تم التراجع.',m_redo:'تمت الإعادة.',projects:'المشاريع',projTitle:'المشاريع',projNameL:'اسم المشروع',projNew:'مشروع جديد',projImp:'فتح ملف مشروع',projExp:'حفظ ملف المشروع',projNote:'المشاريع تُحفظ تلقائياً في هذا المتصفح: الصور والشعار وصور القوالب والصوت وكل الإعدادات. ملف المشروع (zip) لنقل المشروع لجهاز آخر.',untitledP:'مشروع بدون اسم',p_copy:'نسخة',p_saved:'محفوظ',p_saving:'جاري الحفظ…',m_opened:'فُتح',m_projBad:'هذا الملف ليس مشروع Atelier.',p_sure:'متأكد؟',p_del:'حذف',p_open:'فتح',p_dup:'تكرار',p_cur:'مفتوح الآن',p_none:'لا توجد مشاريع بعد.',m_noIdb:'هذا المتصفح يمنع الحفظ هنا.',g_slots:'صور القالب',f_elImgA:'صورة البطاقات الفاتحة',f_elImgB:'صورة البطاقات الملوّنة',f_elPh:'صورة العنوان',f_elC1:'بطاقة 1 (الشعار)',f_elC2:'بطاقة 2 (الولاء)',f_elC3:'بطاقة 3 (الأختام)',f_elInk:'لون العلامة',f_elCard1:'البطاقة الفاتحة',f_elCard2:'لون البطاقة',f_elDark:'خلفية البطاقات',f_elSlate:'خلفية بطاقات الولاء',f_elHeadInk:'لون العنوان',f_elTag:'الشعار اللفظي',f_elThanks:'نص البطاقة اليدوي',f_elTop:'كلمات البطاقة (·)',f_elMsg:'رسالة البطاقة',f_elHead:'العنوان',f_elClub:'عنوان بطاقة الولاء',f_elClubTx:'نص بطاقة الولاء',f_elStamp:'نص بطاقة الأختام',f_bfStudio:'الاستوديو',f_bfLoc:'الموقع',f_bfW1:'العنوان ج1',f_bfW2:'العنوان ج2',f_bfSub:'الخدمة',f_bfLight:'خلفية المقدمة',f_bfInk:'نص المقدمة',f_bfP1:'مشروع 1 (الاسم — المجال)',f_bfP2:'مشروع 2 (الاسم — المجال)',f_bfP3:'مشروع 3 (الاسم — المجال)',f_bfP4:'مشروع 4 (الاسم — المجال)',f_bfP5:'مشروع 5 (الاسم — المجال)',f_bfP6:'مشروع 6 (الاسم — المجال)',f_bfP7:'مشروع 7 (الاسم — المجال)',f_bfP8:'مشروع 8 (الاسم — المجال)',f_bfP9:'مشروع 9 (الاسم — المجال)',f_bfP10:'مشروع 10 (الاسم — المجال)',f_bfP11:'مشروع 11 (الاسم — المجال)',f_mzTop:'العنوان العلوي',f_mzTag:'الشعار اللفظي',f_mzEnd:'السطر الأخير',f_mzName:'الاسم تحت الرمز',f_bbC1:'الأساسي',f_bbC2:'الداكن',f_bbC3:'الفاتح',f_bbC4:'المميز',f_bbType:'الخط',f_bbUrl:'الموقع',f_bbBy:'التوقيع',f_nwT:'العنوان الرئيسي',f_nwL:'العبارات (·)',f_slT:'العنوان',f_slL:'الملصقات',f_mdL:'العبارات',g_editorial:'نصوص تحريرية',
+  k_auto:'تلقائي — المقترح',k_tap:'نقرة ورق',k_paper:'خشخشة ورق',k_whoosh:'ووش',k_glitch:'Glitch',k_tick:'تكّة',k_shutter:'غالق كاميرا',k_thump:'ضربة ناعمة',k_slap:'صفعة ورق',g_tl:'الخط الزمني',g_kit:'هوية العلامة',f_bkP:'الأساسي',f_bkD:'الداكن',f_bkL:'الفاتح',f_bkA:'المميز',kitApply:'تطبيق على كل القوالب',kitLogo:'ألوان من الشعار',kitNote:'مجموعة ألوان واحدة لكل القوالب: البطاقات ودليل الهوية وملف الأعمال ولون الشعار.',m_kit:'طُبّقت هوية العلامة على كل القوالب.',m_kitNo:'ارفع شعاراً ملوّناً أولاً.',g_subs:'نص على الفيديو',f_subOn:'إظهار النص',f_subTx:'النص',f_subPos:'المكان',o_subPos_top:'أعلى',o_subPos_center:'وسط',o_subPos_bottom:'أسفل',f_subSty:'الأسلوب',o_subSty_box:'صندوق داكن',o_subSty_light:'صندوق فاتح',o_subSty_plain:'ظل',o_subSty_outline:'حدود',f_subSz:'الحجم',f_subFrom:'يبدأ عند',f_subTo:'ينتهي عند',subNote:'يدعم العربي والإنجليزي، ويُطبع داخل الفيديو وملف GIF.',g_timing:'الخط الزمني',f_speed:'السرعة',f_trimIn:'البداية',f_trimOut:'النهاية',tlNote:'السرعة تغيّر إيقاع الحركة والموسيقى تبقى على سرعتها. البداية والنهاية لقص الريل.',f_qual:'الجودة',o_qual_std:'عادية · ملف أصغر',o_qual_high:'عالية',o_qual_max:'قصوى · ملف أكبر',f_batch:'عدة مقاسات',batchBtn:'تصدير المقاسات المختارة (ZIP)',m_batchNone:'اختر مقاساً واحداً على الأقل.',m_batchN:'تصدير {i} من {n}',undo:'تراجع',redo:'إعادة',m_undo:'تم التراجع.',m_redo:'تمت الإعادة.',projects:'المشاريع',projTitle:'المشاريع',projNameL:'اسم المشروع',projNew:'مشروع جديد',projImp:'فتح ملف مشروع',projExp:'حفظ ملف المشروع',projNote:'المشاريع تُحفظ تلقائياً في هذا المتصفح: الصور والشعار وصور القوالب والصوت وكل الإعدادات. ملف المشروع (zip) لنقل المشروع لجهاز آخر.',untitledP:'مشروع بدون اسم',p_copy:'نسخة',p_saved:'محفوظ',p_saving:'جاري الحفظ…',m_opened:'فُتح',m_projBad:'هذا الملف ليس مشروع Atelier.',p_sure:'متأكد؟',p_del:'حذف',p_open:'فتح',p_dup:'تكرار',p_cur:'مفتوح الآن',p_none:'لا توجد مشاريع بعد.',m_noIdb:'هذا المتصفح يمنع الحفظ هنا.',g_slots:'صور القالب',f_elImgA:'صورة البطاقات الفاتحة',f_elImgB:'صورة البطاقات الملوّنة',f_elPh:'صورة العنوان',f_elC1:'بطاقة 1 (الشعار)',f_elC2:'بطاقة 2 (الولاء)',f_elC3:'بطاقة 3 (الأختام)',f_elInk:'لون العلامة',f_elCard1:'البطاقة الفاتحة',f_elCard2:'لون البطاقة',f_elDark:'خلفية البطاقات',f_elSlate:'خلفية بطاقات الولاء',f_elHeadInk:'لون العنوان',f_elTag:'الشعار اللفظي',f_elThanks:'نص البطاقة اليدوي',f_elTop:'كلمات البطاقة (·)',f_elMsg:'رسالة البطاقة',f_elHead:'العنوان',f_elClub:'عنوان بطاقة الولاء',f_elClubTx:'نص بطاقة الولاء',f_elStamp:'نص بطاقة الأختام',f_bfStudio:'الاستوديو',f_bfLoc:'الموقع',f_bfW1:'العنوان ج1',f_bfW2:'العنوان ج2',f_bfSub:'الخدمة',f_bfLight:'خلفية المقدمة',f_bfInk:'نص المقدمة',f_bfP1:'مشروع 1 (الاسم — المجال)',f_bfP2:'مشروع 2 (الاسم — المجال)',f_bfP3:'مشروع 3 (الاسم — المجال)',f_bfP4:'مشروع 4 (الاسم — المجال)',f_bfP5:'مشروع 5 (الاسم — المجال)',f_bfP6:'مشروع 6 (الاسم — المجال)',f_bfP7:'مشروع 7 (الاسم — المجال)',f_bfP8:'مشروع 8 (الاسم — المجال)',f_bfP9:'مشروع 9 (الاسم — المجال)',f_bfP10:'مشروع 10 (الاسم — المجال)',f_bfP11:'مشروع 11 (الاسم — المجال)',f_mzTop:'العنوان العلوي',f_mzTag:'الشعار اللفظي',f_mzEnd:'السطر الأخير',f_mzName:'الاسم تحت الرمز',f_bbC1:'الأساسي',f_bbC2:'الداكن',f_bbC3:'الفاتح',f_bbC4:'المميز',f_bbType:'الخط',f_bbUrl:'الموقع',f_bbBy:'التوقيع',f_nwT:'العنوان الرئيسي',f_nwL:'العبارات (·)',f_slT:'العنوان',f_slL:'الملصقات',f_mdL:'العبارات',g_editorial:'نصوص تحريرية',
   f_res:'دقة الفيديو',f_gifW:'عرض GIF',f_gifFps:'إطارات GIF',exportG:'تصدير GIF',m_gif:'جاري تجهيز GIF…',m_gifFail:'تعذّر تصدير GIF في هذا المتصفح.',
   lgSilent:'حركات الشعار صامتة دائماً — بدون موسيقى أو مؤثرات، في المعاينة والتصدير.',contact:'تواصل بنا',copy:'حقوق البرمجة © {y} Haitham Studio. جميع الحقوق محفوظة'});
 const SW=['#000000','#ffffff','#f3efe7','#e8e4dc','#d8c3a5','#1c2b4a','#2f4a3a','#5b1f2a','#e9c9c4','#c8e0ff'];
@@ -47,7 +47,8 @@ const glyph=k=>{const g=GL[k]||[10,10];return `<span class="rglyph" style="width
 function row(id,lab,ctl,tp){return `<div class="row"${tp?` data-tpl="${tp}"`:''}><label${id?` for="${id}"`:''}>${lab}</label><div class="ctl">${ctl}</div></div>`}
 function field(f){
   const [,,id,ty,tp,mn,mx,st]=f,lab=T_('f_'+id);
-  if(ty==='text')return row(id,lab,`<input class="pill" type="text" id="${id}" autocomplete="off" placeholder="${String(lab).replace(/"/g,'&quot;')}" title="${String(lab).replace(/"/g,'&quot;')}">`,tp);
+  if(ty==='text'){const q=String(lab).replace(/^(Here: |هنا:? )/,''),k=q.search(/\s*[(（]/),nm=k>0?q.slice(0,k):q,hint=k>0?q.slice(k).trim().replace(/^\(\s*|\s*\)$/g,''):'',esc=x=>x.replace(/"/g,'&quot;');
+    return `<div class="row rowt"${tp?` data-tpl="${tp}"`:''}><label for="${id}">${nm[0].toUpperCase()+nm.slice(1)}${hint?`<i>${hint}</i>`:''}</label><input class="pill" type="text" id="${id}" autocomplete="off" title="${esc(q)}"></div>`}
   if(ty==='color')return row(id,lab,`<span class="sw"><input type="color" id="${id}"><code id="c_${id}"></code></span>`,tp);
   if(ty==='check')return row('',lab,`<div class="seg" style="width:100%"><button type="button" data-ck="${id}" data-v="1">${T_('on')}</button><button type="button" data-ck="${id}" data-v="0">${T_('off')}</button></div>`,tp);
   if(ty==='range')return row(id,lab,`<input type="range" id="${id}" min="${mn}" max="${mx}" step="${st}"><span class="val" id="v_${id}"></span>`,tp);
@@ -63,51 +64,68 @@ function field(f){
   if(ty==='logo')return row('',lab,`<span class="pbtn">${T_('upload')}<input type="file" id="logoFile" accept="image/*" aria-label="${T_('f_logo')}"></span>`,tp)+`<p class="note" style="display:flex;justify-content:space-between;gap:8px"><span id="logoName"></span><button type="button" class="lnk" id="logoClear" style="padding:0">${T_('remove')}</button></p>`;
   return '';
 }
-let closed=new Set(),lt='tpl',rt='comp',mt='tpl';
+/* sections that start folded: the ones used now and then */
+let closed=new Set(['brand_subs','brand_lgfx','brand_lgplace','finish_tex','finish_mb','lib','sfx','lsAna','fonts','motion_logo']),rt='scene',mt='tpl',cat='all',tq='';
+const RTABS=['scene','media','text','color','motion','out'];
 function section(key,title,inner,tp){const o=!closed.has(key);
   return `<section class="sec"${tp?` data-tpl="${tp}"`:''}><button type="button" class="sh" data-sec="${key}" aria-expanded="${o}"><span>${title}</span><span class="chev"></span></button><div class="sb"${o?'':' hidden'}>${inner}</div></section>`}
+/* which of the six editor tabs a group of controls belongs to */
+const GTAB={els:'scene',slots:'media',lgplace:'media',lgfx:'media',colour:'color',kit:'color'};
+const tabOf=(p,g)=>p==='output'?'out':p==='timing'||p==='motion'||p==='sound'?'motion':p==='finish'?(g==='mb'?'motion':'scene'):GTAB[g]||'text';
 function chapters(){
-  const by={};FS.forEach(f=>{(by[f[0]]=by[f[0]]||{});(by[f[0]][f[1]]=by[f[0]][f[1]]||[]).push(f)});
-  const GO=['els','wordmark','lgplace','lgfx','editorial','slots','colour','kit','subs'],gord=e=>{const i=GO.indexOf(e[0]);return i<0?50:i};
-  const grp=(p,extra={})=>Object.entries(by[p]||{}).sort((a,b)=>p==='brand'?gord(a)-gord(b):0).map(([g,fs])=>{const tp=[...new Set(fs.flatMap(f=>(f[4]||[...ALL,...BVORD].join(' ')).split(' ')))].join(' ');
-    return section(p+'_'+g,T_('g_'+g),fs.map(field).join('')+(extra[g]||''),tp)}).join('');
-  const cd=custDef(S.tpl);
-  const comp=(cd?builderHTML(cd):'')+studioHTML()+section('tpl',T_('g_template'),
-      row('tplSel',T_('f_tplSel'),`<select class="pill" id="tplSel"><optgroup label="${T_('t_tpl')}">${ALL.map(id=>`<option value="${id}">${TN[id][S.lang][0]}</option>`).join('')}</optgroup>${CUST().length?`<optgroup label="${T_('myTpl')}">${CUST().map(id=>`<option value="${id}">${TN[id][S.lang][0]}</option>`).join('')}</optgroup>`:''}<optgroup label="${T_('t_ms')}">${MSORD.map(id=>`<option value="${id}">${TN[id][S.lang][0]}</option>`).join('')}</optgroup><optgroup label="${T_('t_bv')}">${BVORD.map(id=>`<option value="${id}">${TN[id][S.lang][0]}</option>`).join('')}</optgroup><optgroup label="${T_('t_logo')}">${[...LGEO,...LCRE,...LORDER,...LSEC].map(id=>`<option value="${id}">${TN[id][S.lang][0]}</option>`).join('')}</optgroup></select>`)+
-      `<p class="note" id="tplDesc"></p>`)+
-    grp('brand',{els:`<p class="note">${T_('elHint')}</p><button type="button" class="lnk" id="elResetAll" style="justify-self:start;padding:2px 0">${T_('elResetAll')}</button>`,lgplace:`<button type="button" class="lnk" id="lgReset" style="justify-self:start;padding:2px 0">${T_('lgReset')}</button><p class="note">${T_('lgNote')}</p>`,card:`<p class="note">${T_('hint_e')}</p>`,kit:`<div class="two"><button type="button" class="pbtn acc" id="kitApply">${T_('kitApply')}</button><button type="button" class="pbtn" id="kitLogo">${T_('kitLogo')}</button></div><p class="note">${T_('kitNote')}</p>`,subs:`<p class="note">${T_('subNote')}</p>`})+
-    section('bg',T_('g_bg'),row('bgc',T_('f_bgc'),`<span class="sw"><input type="color" id="bgc"><code id="c_bgc"></code></span>`)+
+  const by={};FS.forEach(f=>{const p=(by[f[0]]=by[f[0]]||{});(p[f[1]]=p[f[1]]||[]).push(f)});
+  const GO=['wordmark','editorial','caption','card','book','els','slots','lgplace','lgfx','colour','kit','subs'],gord=e=>{const i=GO.indexOf(e[0]);return i<0?50:i};
+  const XT={els:`<p class="note">${T_('elHint')}</p><button type="button" class="lnk" id="elResetAll" style="justify-self:start">${T_('elResetAll')}</button>`,
+    lgplace:`<button type="button" class="lnk" id="lgReset" style="justify-self:start">${T_('lgReset')}</button><p class="note">${T_('lgNote')}</p>`,card:`<p class="note">${T_('hint_e')}</p>`,
+    kit:`<div class="two"><button type="button" class="pbtn acc" id="kitApply">${T_('kitApply')}</button><button type="button" class="pbtn" id="kitLogo">${T_('kitLogo')}</button></div><p class="note">${T_('kitNote')}</p>`,subs:`<p class="note">${T_('subNote')}</p>`,
+    tl:`<p class="note">${T_('tlNote')}</p>`,mb:`<p class="note">${T_('mbHelp')}</p>`+row('',T_('f_mbAct'),`<button type="button" class="pbtn" id="mbAll">${T_('blurAll')}</button>`)+`<button type="button" class="lnk" id="mbNone">${T_('blurNone')}</button>`};
+  const grp=(p,tab)=>Object.entries(by[p]||{}).sort((a,b)=>p==='brand'?gord(a)-gord(b):0).filter(([g])=>tabOf(p,g)===tab).map(([g,fs])=>{const tp=fs.some(f=>!f[4])?'':[...new Set(fs.flatMap(f=>f[4].split(' ')))].join(' ');
+    return section(p+'_'+g,T_('g_'+g),fs.map(field).join('')+(XT[g]||''),tp)}).join('');
+  const cd=custDef(S.tpl),oGrp=(lab,ids)=>ids.length?`<optgroup label="${lab}">${ids.map(id=>`<option value="${id}">${TN[id][S.lang][0]}</option>`).join('')}</optgroup>`:'';
+  const scene=section('tpl',T_('g_template'),row('tplSel',T_('f_tplSel'),`<select class="pill" id="tplSel">${oGrp(T_('cMine'),CUST())}${CATS.map(c=>oGrp(c[S.lang==='ar'?2:1],inCat(c[0]))).join('')}</select>`)+`<p class="note" id="tplDesc"></p>`)+
+    section('ratio',T_('f_ratioT'),`<div class="ratios">${SIZES.map(z=>`<button type="button" data-k="${z.k}" aria-label="${z.n}">${glyph(z.k)}<span dir="ltr">${z.n}</span></button>`).join('')}</div>`)+
+    (cd?builderHTML(cd):'')+studioHTML()+grp('brand','scene')+grp('finish','scene');
+  const text=grp('brand','text')+(typeof fontsHTML==='function'?fontsHTML():'');
+  const color=section('bg',T_('g_bg'),row('bgc',T_('f_bgc'),`<span class="sw"><input type="color" id="bgc"><code id="c_bgc"></code></span>`)+
       row('',T_('f_sw'),`<div class="sws">${SW.map(c=>`<button type="button" data-bgc="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div>`)+
-      `<button type="button" class="lnk" id="bgReset" style="justify-self:start;padding:2px 0">${T_('bgReset')}</button><p class="note">${T_('bgNote')}</p>`)+(typeof fontsHTML==='function'?fontsHTML():'');
-  const anim=grp('timing',{tl:`<p class="note">${T_('tlNote')}</p>`})+grp('motion')+
-    grp('finish',{mb:`<p class="note">${T_('mbHelp')}</p>`+row('',T_('f_mbAct'),`<button type="button" class="pbtn" id="mbAll">${T_('blurAll')}</button>`)+`<button type="button" class="lnk" id="mbNone">${T_('blurNone')}</button>`})+
-    `<p class="note" data-lgonly>${T_('lgSilent')}</p><div data-nolg>`+section('sound',T_('g_sound'),`<div class="seg big" style="width:100%"><button type="button" data-snd="auto">${T_('s_auto')}</button><button type="button" data-snd="none">${T_('s_none')}</button></div>`+`<div class="snd"><b id="aName"></b><span id="aDur"></span></div>`+
+      `<button type="button" class="lnk" id="bgReset" style="justify-self:start">${T_('bgReset')}</button><p class="note">${T_('bgNote')}</p>`)+grp('brand','color');
+  const motion=grp('timing','motion')+grp('motion','motion')+grp('finish','motion')+
+    `<p class="note" data-lgonly style="padding:14px 0">${T_('lgSilent')}</p><div data-nolg>`+section('sound',T_('g_sound'),`<div class="seg big" style="width:100%"><button type="button" data-snd="auto">${T_('s_auto')}</button><button type="button" data-snd="none">${T_('s_none')}</button></div>`+`<div class="snd"><b id="aName"></b><span id="aDur"></span></div>`+
       row('',T_('f_track'),`<span class="pbtn acc">${T_('a_add')}<input type="file" id="audFile" accept="audio/*,.mp3,.m4a,.wav,.aac" aria-label="${T_('a_add')}"></span>`)+
       `<button type="button" class="lnk" id="audClear" style="justify-self:start">${T_('remove')}</button>`+
       (by.sound.track.map(field).join(''))+`<p class="note">${T_('a_help')}</p>`)+
-    section('lib',T_('g_lib'),`<div class="sug"><span id="sugTxt"></span><button type="button" id="sugApply">${T_('sugApply')}</button></div><div class="libs">${LIB.map(x=>`<button type="button" data-lib="${x.k}"><b>${x.n}</b><i id="ld_${x.k}">${TN[x.k][S.lang][0]}</i></button>`).join('')}</div><p class="note">${T_('libNote')}</p>`)+
+    section('lib',T_('g_lib'),`<div class="sug"><span id="sugTxt"></span><button type="button" id="sugApply">${T_('sugApply')}</button></div><div class="libs">${LIB.map(x=>`<button type="button" data-lib="${x.k}"><b>${x.n}</b><i id="ld_${x.k}">${CATALOG[x.k]?TN[x.k][S.lang][0]:''}</i></button>`).join('')}</div><p class="note">${T_('libNote')}</p>`)+
     section('sfx',T_('g_sfx'),field(['','','sfx','check'])+row('sfxKind',T_('f_sfxKind'),`<select class="pill" id="sfxKind"><option value="auto">${T_('k_auto')}</option>${SFXK.map(k=>`<option value="${k}">${T_('k_'+k)}</option>`).join('')}</select>`)+field(['','','sfxVol','range','',0,100,1])+`<p class="note">${T_('sfxNote')}</p>`)+'</div>';
-  const out=    section('fmt',T_('g_format'),row('',T_('f_ratio'),`<div class="ratios">${SIZES.map(z=>`<button type="button" data-k="${z.k}" aria-label="${z.n}" title="${z.n}">${glyph(z.k)}</button>`).join('')}</div>`)+by.output.format.map(field).join('')+
-      row('res',T_('f_res'),`<select class="pill" id="res"><option value="720">720p</option><option value="1080">1080p · Full HD</option><option value="1440">1440p · 2K</option><option value="2160">2160p · 4K</option></select>`)+
-      row('gifW',T_('f_gifW'),`<select class="pill" id="gifW"><option value="360">360 px</option><option value="480">480 px</option><option value="720">720 px</option></select>`)+
-      row('gifFps',T_('f_gifFps'),`<select class="pill" id="gifFps"><option value="10">10 fps</option><option value="12">12 fps</option><option value="15">15 fps</option></select>`));
-  $('rbody').innerHTML=`<div id="rcomp"${rt==='comp'?'':' hidden'}>${comp}</div><div id="ranim"${rt==='anim'?'':' hidden'}>${anim}</div><div id="rout"${rt==='out'?'':' hidden'}>${out}</div>`;
-  const card=id=>`<button type="button" class="tc" data-pick="${id}"><canvas data-tp="${id}" width="180" height="320"></canvas><b>${TN[id][S.lang][0]}</b><span><i id="d_${id}"></i></span></button>`;
-  logoPanel(card);
-  $('tlist').innerHTML=`<div class="tgh">${T_('myTpl')}</div><button type="button" class="tc tnew" id="newTpl"><span class="plus">+</span><b>${T_('newTpl')}</b><span>${T_('newTplSub')}</span></button>`+CUST().map(card).join('')+`<div class="tgh">${T_('builtTpl')}</div>`+ALL.map(id=>`<button type="button" class="tc" data-pick="${id}"><canvas data-tp="${id}" width="180" height="320"></canvas><b>${TN[id][S.lang][0]}</b><span><i id="d_${id}"></i></span></button>`).join('');
+  const out=section('fmt',T_('g_format'),
+      row('res',T_('f_res'),`<select class="pill" id="res"><option value="720">720p</option><option value="1080">1080p · Full HD</option><option value="1440">1440p · 2K</option><option value="2160">2160p · 4K</option></select>`)+by.output.format.filter(f=>f[2]!=='batch').map(field).join(''))+
+    section('gifs','GIF',row('gifW',T_('f_gifW'),`<select class="pill" id="gifW"><option value="360">360 px</option><option value="480">480 px</option><option value="720">720 px</option></select>`)+
+      row('gifFps',T_('f_gifFps'),`<select class="pill" id="gifFps"><option value="10">10 fps</option><option value="12">12 fps</option><option value="15">15 fps</option></select>`))+
+    section('batch',T_('g_batch'),by.output.format.filter(f=>f[2]==='batch').map(field).join(''));
+  $('rbody').innerHTML=Object.entries({scene,text,color,motion,out}).map(([k,h])=>`<div id="r_${k}"${rt===k?'':' hidden'}>${h}</div>`).join('');
+  $('rmdyn').innerHTML=grp('brand','media');
+  library();
   const ch=contactHTML();$('contactL').innerHTML=ch;$('contactM').innerHTML=ch;
   tabs();bindPanels();scTypeVis();
 }
+/* ---------- templates library: one card design for every template ---------- */
+const cardTag=id=>{const w=t=>`<bdi>${t}</bdi>`;const T=TPL[id],z=SIZES.find(x=>x.k===(T.sec?'149':T.sz||'916'))||SIZES[0],n=tplNeed(id);return w(z.n)+w(T.logo||T.ls?T_('tLogoOnly'):IMGMAP[id]?T_('tScene'):n===1?T_('tPhoto1'):n>1?T_('tPhotos').replace('{n}',n):T_('t_media'))};
+const card=id=>`<button type="button" class="tc" data-pick="${id}" aria-pressed="${id===S.tpl}"><span class="tcv"><canvas data-tp="${id}" width="228" height="304"></canvas><em>${cardTag(id)}</em></span><b>${TN[id][S.lang][0]}</b><small>${TN[id][S.lang][1]||''}</small></button>`;
+function library(){
+  const ar=S.lang==='ar',cu=CUST(),chips=[['all',T_('cAll')],...(cu.length?[['mine',T_('cMine')]]:[]),...CATS.map(c=>[c[0],c[ar?2:1]])];if(cat==='mine'&&!cu.length)cat='all';
+  $('tcats').innerHTML=chips.map(([k,l])=>`<button type="button" data-cat="${k}" aria-pressed="${cat===k}">${l}</button>`).join('');
+  const q=tq.trim().toLowerCase(),hit=id=>!q||[...TN[id].en,...TN[id].ar].join(' ').toLowerCase().includes(q);
+  const grpH=(k,l,ids)=>{ids=ids.filter(hit);return ids.length&&(q||cat==='all'||cat===k)?`<div class="tgh">${l}<i>${ids.length}</i></div><div class="tg2">${ids.map(card).join('')}</div>`:''};
+  $('tlist').innerHTML=grpH('mine',T_('cMine'),cu)+CATS.map(c=>grpH(c[0],c[ar?2:1],inCat(c[0]))).join('')||`<p class="tnone">${T_('tNone')}</p>`;
+}
 function contactHTML(){return `<a class="pbtn cbtn" href="https://bio.site/H_Advs" target="_blank" rel="noopener noreferrer">${T_('contact')}</a><div class="soc">${SOC.map(x=>`<a href="${x.u}" target="_blank" rel="noopener noreferrer" aria-label="${x.n}" title="${x.n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x.d}"/></svg></a>`).join('')}</div><p class="copy">${T_('copy').replace('{y}',`<span class="yr">${new Date().getFullYear()}</span>`)}</p>`}
 function tabs(){
-  document.querySelectorAll('[data-lt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lt===lt));
-  document.querySelectorAll('[data-rt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rt===rt));
+  document.querySelectorAll('[data-rt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.rt===rt));
   document.querySelectorAll('[data-mt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mt===mt));
-  $('lmedia').hidden=lt!=='media';$('ltpl').hidden=lt!=='tpl';$('llogo').hidden=lt!=='logo';{const bvp=$('lbv');if(bvp){const was=bvp.hidden;bvp.hidden=lt!=='bv';if(lt==='bv'&&(was||!bvp.firstChild))bvPanel()}}
-  const rc=$('rcomp'),ra=$('ranim'),ro=$('rout');if(rc){rc.hidden=rt!=='comp';ra.hidden=rt!=='anim';if(ro)ro.hidden=rt!=='out'}
-  $('pl').classList.toggle('on',mt==='media'||mt==='tpl'||mt==='logo'||mt==='bv');$('pr').classList.toggle('on',mt==='comp'||mt==='anim'||mt==='out');
+  RTABS.forEach(k=>{const p=$('r_'+k);if(p)p.hidden=rt!==k});$('rmedia').hidden=rt!=='media';$('rbody').hidden=rt==='media';$('rfoot').hidden=rt!=='out';
+  $('pl').classList.toggle('on',mt==='tpl');$('pr').classList.toggle('on',mt!=='tpl');galVis();
 }
-function setMob(m){mt=m;if(m==='media'||m==='tpl'||m==='logo'||m==='bv')lt=m;else rt=m;tabs()}
+function goTab(k){rt=k;if(mt!=='tpl'||innerWidth<=860)mt=k;tabs();const b=$(k==='media'?'rmedia':'rbody');if(b)b.scrollTop=0}
+function setMob(m){mt=m;if(m!=='tpl')rt=m;tabs()}
 function summaries(){const c=$('mcount'),cap=medCap(),nd=tplNeed(S.tpl);try{const tt=document.querySelector('#tplImgsBox [data-t=lkImgsTitle]');if(tt){const n=typeof imgItems==='function'?imgItems().length:0;tt.textContent=T_('lkImgsTitle')+(n?' ('+n+')':'')}}catch(_){}if(c)c.textContent=(nd===0?(tplOwn(S.tpl)>0?T_('ownOnly').replace('{n}',tplOwn(S.tpl)):T_('noPhotos')):media.length+' '+T_('files')+(nd>0?' · '+T_('needN').replace('{n}',nd):'')+(cap<media.length?' · '+T_('usesN').replace('{n}',cap):''))+(media.some(m=>m.mb)?' · Blur':'');const th=$('thumbs');if(th)th.querySelectorAll('.mi').forEach((e,ix)=>{if(ix>0)e.classList.toggle('unused',ix-1>=cap)})}
 function applyTheme(){const t=S.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'night':'day');document.documentElement.dataset.theme=t;document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeSet===t))}
 function applyLang(){
@@ -115,15 +133,15 @@ function applyLang(){
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=T_(el.dataset.t));
   if(typeof lsLogoUI==='function')lsLogoUI();if(typeof proUI==='function')proUI();
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
-  chapters();sync();thumbs();syncSound();galDraw();updMeta();if(lt==='bv'&&typeof bvPanel==='function')bvPanel();
+  document.querySelectorAll('[data-ph]').forEach(el=>{el.placeholder=T_(el.dataset.ph);el.setAttribute('aria-label',T_(el.dataset.ph))});
+  chapters();sync();thumbs();syncSound();galDraw();updMeta();
 }
 function bbHintUI(){const td=$('tplDesc');if(!td)return;let h=$('bbHint');const on=S.tpl==='brandbook'&&(!logoImg||isDefLogo());
   if(!h){if(!on)return;h=document.createElement('button');h.id='bbHint';h.type='button';h.className='pbtn acc';h.style.cssText='width:100%;margin:6px 0 10px;min-height:32px';td.after(h);h.onclick=()=>{const i=$('lsLogoFile')||$('logoFile');if(i)i.click()}}
   h.hidden=!on;h.textContent=T_('bbUpload')}
 function updMeta(){const n=TN[S.tpl][S.lang],d=(TL.length/S.fps).toFixed(1)+'s';
   $('tplName').textContent=n[0];$('tplMeta').textContent=d+' · '+S.fps+' fps';
-  const td=$('tplDesc');if(td)td.textContent=n[1];const dd=$('d_'+S.tpl);
-  [...ALL,...BVORD,...LORDER,...LGEO,...LCRE,...LSEC,...CUST()].forEach(id=>{const e=$('d_'+id);if(e)e.textContent=id===S.tpl?d:TPL[id].fps+' fps'});
+  const td=$('tplDesc');if(td)td.textContent=n[1];
   const z=SIZES.find(z=>z.k===S.size)||SIZES[0];$('rg').style.width=GL[z.k][0]+'px';$('rg').style.height=GL[z.k][1]+'px';$('rtxt').textContent=z.n.replace(':',' : ');
   $('empty').classList.toggle('on',!media.length&&tplNeed(S.tpl)!==0);summaries();bbHintUI()}
 function sync(){
@@ -134,7 +152,7 @@ function sync(){
   const bc=$('bgc');if(bc)bc.value=bgOf(S.tpl);const cur=bgOf(S.tpl).toLowerCase();document.querySelectorAll('[data-bgc]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bgc===cur));const br=$('bgReset');if(br)br.hidden=!hasBg(S.tpl);
   document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.size));
   document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===S.tpl));
-  document.querySelectorAll('#pr [data-tpl]').forEach(el=>el.hidden=!el.dataset.tpl.split(' ').includes(S.tpl));
+  document.querySelectorAll('#pr [data-tpl]').forEach(el=>el.hidden=!!el.dataset.tpl&&!el.dataset.tpl.split(' ').includes(S.tpl));
   document.querySelectorAll('#pr [data-nolg]').forEach(el=>el.hidden=isLg(S.tpl));slotUI();{const lg=isLg(S.tpl),mu=$('mute');if(mu)mu.hidden=lg;const on=document.querySelector('[data-t=outNote]');if(on)on.textContent=T_(lg?'outNoteLg':'outNote')}document.querySelectorAll('#pr [data-lgonly]').forEach(el=>el.hidden=!isLg(S.tpl));
   const sg=SUG[S.tpl]||SUG.stack,li=LIB.find(x=>x.k===sg.lib),st2=$('sugTxt');if(st2)st2.innerHTML=`${T_('sug')}: <b>${li?li.n:T_('noMusic')}</b> + <b>${T_('k_'+sg.sfx)}</b>`;
   document.querySelectorAll('[data-lib]').forEach(x=>{x.setAttribute('aria-pressed',x.dataset.lib===S.lib);const old=x.querySelector('.sg');if(old)old.remove();if(x.dataset.lib===sg.lib)x.insertAdjacentHTML('beforeend',`<span class="sg">${T_('sug')}</span>`)});
@@ -151,7 +169,7 @@ let logoName='';
 function thumbs(){
   const el=$('thumbs');if(!el)return;const pad=i=>String(i+1).padStart(2,'0');
   el.innerHTML=`<div class="mi"><label class="add"><span><b>+</b>${T_('addShort')}</span><input type="file" class="picker" accept="image/*,video/*,audio/*" multiple aria-label="${T_('addMedia')}"></label><span>${T_('addMedia')}</span></div>`+
-    media.map((m,i)=>`<div class="mi"><div class="ph"><img alt="" data-i="${i}">${m.kind==='vid'?'<em>FILM</em>':''}<button type="button" class="bl" data-a="b" data-i="${i}" aria-pressed="${!!m.mb}">Blur</button><div class="ops"><button type="button" data-a="l" data-i="${i}" aria-label="Earlier">${S.lang==='ar'?'›':'‹'}</button><button type="button" data-a="p" data-i="${i}" aria-label="Replace">↻</button><button type="button" data-a="x" data-i="${i}" aria-label="Remove">✕</button><button type="button" data-a="r" data-i="${i}" aria-label="Later">${S.lang==='ar'?'‹':'›'}</button></div></div><span>${S.lang==='ar'?T_('mediaN')+' '+pad(i):'Media '+pad(i)}</span></div>`).join('');
+    media.map((m,i)=>`<div class="mi"><div class="ph"><img alt="" data-i="${i}">${m.kind==='vid'?'<em>FILM</em>':''}<button type="button" class="bl" data-a="b" data-i="${i}" aria-pressed="${!!m.mb}">${S.lang==='ar'?'تمويه':'Blur'}</button><div class="ops"><button type="button" data-a="l" data-i="${i}" aria-label="Earlier">${S.lang==='ar'?'›':'‹'}</button><button type="button" data-a="p" data-i="${i}" aria-label="Replace">↻</button><button type="button" data-a="x" data-i="${i}" aria-label="Remove">✕</button><button type="button" data-a="r" data-i="${i}" aria-label="Later">${S.lang==='ar'?'‹':'›'}</button></div></div><span>${S.lang==='ar'?T_('mediaN')+' '+pad(i):'Media '+pad(i)}</span></div>`).join('');
   el.querySelectorAll('img').forEach(im=>{const m=media[+im.dataset.i];if(m&&m.thumb)im.src=m.thumb});
   el.querySelectorAll('.mi').forEach((mi,ix)=>{if(ix===0)return;const i=ix-1;mi.draggable=true;mi.dataset.mi=i;
     mi.addEventListener('dragstart',e=>{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/x-mi',String(i));mi.classList.add('drag')});mi.addEventListener('dragend',()=>mi.classList.remove('drag'));
@@ -161,24 +179,41 @@ function thumbs(){
 }
 function refresh(){buildLayout();buildTL();thumbs();save();draw();updMeta();sync();if(S.sfx)restartAudio()}
 function msg(t){$('msg').textContent=t;const u=$('umsg');if(u)u.textContent=t}
-function galDraw(){
-  const saved=S.fps,keep=S.tpl;
-  document.querySelectorAll('canvas[data-tp]').forEach(c=>{const id=c.dataset.tp,T=TPL[id];if(!T)return;S.fps=T.fps;S.tpl=id;let tl=[];try{tl=capBuild(T)}catch(e){}S.tpl=keep;S.fps=saved;
-    let fi=Math.floor(tl.length*T.pv);while(fi<tl.length-1&&tl[fi]&&(tl[fi].ph==='black'||tl[fi].logo))fi++;
-    S.fps=T.fps;render(c.getContext('2d'),c.width,c.height,fi,tl,id,true);S.fps=saved});
-  S.fps=saved;S.tpl=keep;
-}
+/* card previews: only the cards on screen are drawn, a few at a time, each with the sample order of its own template */
+const galTL=id=>{const T=TPL[id],f0=S.fps,t0=S.tpl;S.fps=T.fps;S.tpl=id;let tl=[];try{tl=capBuild(T)}catch(e){}S.tpl=t0;S.fps=f0;return tl};
+const sampleSet=id=>{const ord=ordOf(id),n=tplNeed(id);return(n>0?ord.slice(0,n):ord).map(i=>PHO[i]||demo[i]).filter(Boolean)};
+let galC=null,galOn=false;
+function galOne(c,at){const id=c.dataset.tp,T=TPL[id];if(!T)return 0;const f0=S.fps,t0=S.tpl,m0=media,l0=logoImg;if(isSample&&demo)media=sampleSet(id);
+  try{const tl=galTL(id);let fi=at==null?Math.min(tl.length-1,Math.floor(tl.length*(CARDPV[id]||T.pv))):at%Math.max(1,tl.length);if(at==null)while(fi<tl.length-1&&tl[fi]&&(tl[fi].ph==='black'||tl[fi].logo))fi++;
+    const z=SIZES.find(x=>x.k===(T.sec?'149':T.sz||'916'))||SIZES[0],W=c.width,H=c.height,sec=z.w>z.h,w=sec?W:Math.max(W,Math.round(H*z.w/z.h)),h=Math.round(w*z.h/z.w);
+    if(!galC)galC=document.createElement('canvas');if(galC.width!==w||galC.height!==h){galC.width=w;galC.height=h}
+    S.fps=T.fps;S.tpl=id;galOn=true;render(galC.getContext('2d'),w,h,fi,tl,id,true);const g=c.getContext('2d');g.fillStyle='#15171c';g.fillRect(0,0,W,H);g.drawImage(galC,(W-w)/2,(H-h)/2);return tl.length}
+  finally{galOn=false;S.fps=f0;S.tpl=t0;media=m0;logoImg=l0}}
+let galQ=0;
+function galDraw(){document.querySelectorAll('canvas[data-tp]').forEach(c=>{c.__ok=0});galVis()}
+function galVis(){if(!galQ)galQ=setTimeout(galStep,30)}
+function galStep(){galQ=0;if(busy){galQ=setTimeout(galStep,900);return}const t0=performance.now(),H=innerHeight;let more=0;
+  for(const c of document.querySelectorAll('canvas[data-tp]')){if(c.__ok||c.offsetParent===null)continue;const r=c.getBoundingClientRect();if(r.bottom<-120||r.top>H+240)continue;
+    if(performance.now()-t0>14){more=1;break}c.__ok=1;try{galOne(c)}catch(e){console.warn(e)}}
+  if(more)galQ=setTimeout(galStep,16)}
+$('ltpl').addEventListener('scroll',galVis,{passive:true});addEventListener('scroll',galVis,{passive:true});addEventListener('resize',galVis);
+/* hovering a card plays its motion */
+{let hv=null,ht=0;const stop=()=>{if(!hv)return;clearInterval(ht);const c=hv;hv=null;try{galOne(c)}catch(e){}};
+ $('tlist').addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const t=e.target.closest('.tc'),c=t&&t.querySelector('canvas');if(c===hv)return;stop();if(!c)return;hv=c;let k=0;const T=TPL[c.dataset.tp];
+   ht=setInterval(()=>{if(busy||!c.isConnected){stop();return}try{galOne(c,Math.round(k++*T.fps/12))}catch(e){stop()}},84)});
+ $('tlist').addEventListener('pointerleave',stop)}
 const filmSoon=()=>{};
 function onDraw(){const n=Math.max(1,TL.length-1),p=frame/n*100;$('kb').style.left=p+'%';$('fill').style.width=p+'%';$('tc').textContent=(frame/S.fps).toFixed(2)+'s / '+(TL.length/S.fps).toFixed(2)+'s'}
 function setPlay(p){playing=p;$('play').classList.toggle('paused',!p);if(p){ensureAC();playVids();startAudio()}else{pauseVids();stopAudio()}}
 const DEMO=[...Array(12)].map((_,i)=>'ph/p'+String(i+1).padStart(2,'0')+'.jpg');
-const DORD={mosaic:[2,6,9,0,3,8,7,10,1,5,11,4],window:[3,7,0,8,11,9,10,5,2,1,6,4],split:[1,4,3,2,8,5,0,6,7,9,10,11],pins:[2,8,0,1,9,7,3,6,10,5,4,11],collage:[8,1,3,5,4,9,6,10,2,0,7,11],slik:[0,4,2,5,6,1,3,9,7,8,10,11],mood:[0,1,8,2,9,3,4,6,5,7,10,11],stack:[0,1,2,5,7,11,8,3,4,9,10,6],tiles:[3,4,9,10,6,1,2,7,0,8,5,11],cut:[0,11,8,5,7,2,1,4,3,9,10,6],pile:[3,4,9,6,10,1,2,7,0,8,5,11],envelope:[8,0,3,9,4,6,1,2,5,7,10,11],scrap:[6,10,1,7,2,5,0,3,4,8,9,11],pieces:[6,1,10,2,7,0,5,11,9,3,4,8]};
+const DORD={flash:[0,1,2,5,7,11,8,3,4,9,10,6],slFlap:[2,3,8,9,0,1,5,7,10,11,4,6],slDoor:[5,8,1,0,3,7,2,9,10,11,4,6],slSlats:[8,2,9,1,7,3,0,5,10,11,4,6],blinds:[3,6,8,5,0,9,1,7,2,10,11,4],slTorn:[7,8,0,3,1,9,2,5,10,11,4,6],slPaper:[9,1,2,3,0,5,7,8,10,11,4,6],slStamp:[2,9,5,8,0,1,3,7,10,11,4,6],slWeave:[1,0,3,2,5,7,8,9,10,11,4,6],iris:[8,2,5,7,3,0,9,10,1,11,4,6],diptych:[3,8,6,10,0,9,2,5,1,7,11,4],mkJigsaw:[8,0,1,2,3,5,7,9,10,11,4,6],mkWall:[5,0,1,2,3,7,8,9,10,11,4,6],slRing:[3,5,2,8,0,9,1,7,10,6,11,4],slSpiral:[1,2,0,3,5,7,8,9,10,11,4,6],mkString:[2,8,5,0,3,9,1,7,10,11,4,6],mkFolder:[8,3,0,1,2,5,7,9,10,6,11,4],polaroid:[3,2,9,5,8,0,1,7,10,11,4,6],gallery:[1,9,2,8,0,3,5,7,10,11,4,6],cover:[6,8,5,0,3,9,1,7,2,10,11,4],cinema:[9,3,8,5,2,7,0,1,10,11,4,6],mosaic:[2,6,9,0,3,8,7,10,1,5,11,4],window:[3,7,0,8,11,9,10,5,2,1,6,4],collage:[8,1,3,5,4,9,6,10,2,0,7,11],slik:[0,4,2,5,6,1,3,9,7,8,10,11],mood:[0,1,8,2,9,3,4,6,5,7,10,11],stack:[0,1,2,5,7,11,8,3,4,9,10,6],tiles:[3,4,9,10,6,1,2,7,0,8,5,11],cut:[0,11,8,5,7,2,1,4,3,9,10,6],pile:[3,4,9,6,10,1,2,7,0,8,5,11],envelope:[8,0,3,9,4,6,1,2,5,7,10,11],scrap:[6,10,1,7,2,5,0,3,4,8,9,11],pieces:[6,1,10,2,7,0,5,11,9,3,4,8]};
+const ordOf=id=>DORD[id]||DORD.stack;
 let demo=null,demoP=null;
 function loadDemo(){if(demoP)return demoP;
   demoP=Promise.all(DEMO.map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>loadImage(b)).catch(()=>null))).then(a=>{demo=a;return a});return demoP}
 function loadSamples(){
   if(!demo){media=[];isSample=true;loadDemo().then(()=>{if(isSample){loadSamples();refresh();galDraw()}});return}
-  {const ord=DORD[S.tpl]||DORD.stack,N=tplNeed(S.tpl);media=(N>=0?ord.slice(0,N):ord).map(i=>PHO[i]||demo[i]).filter(Boolean)}isSample=true;
+  {const ord=ordOf(S.tpl),N=tplNeed(S.tpl);const E=S.phEd||{};[...ord].forEach(i=>{const m=PHO[i]||demo[i];if(m)m.ed=E[i]?Object.assign({},E[i]):undefined});media=(N>=0?ord.slice(0,N):ord).map(i=>PHO[i]||demo[i]).filter(Boolean)}isSample=true;
 }
 function cvPick(){const T=TPL[S.tpl];cv.classList.toggle('pick',!!(T&&T.ls&&(S.tpl==='lsDet'||(S.ls.cam==='pick'&&!T.sec))))}
 cv.addEventListener('click',e=>{const T=TPL[S.tpl];if(!(T&&T.ls))return;const isDet=S.tpl==='lsDet';if(!isDet&&!(S.ls.cam==='pick'&&!T.sec))return;const a=lsArt();if(!a)return;const r=cv.getBoundingClientRect(),W=cv.width,H=cv.height,x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
@@ -188,7 +223,7 @@ async function setLogo(f){if(!f)return;if(!/image\//.test(f.type||'')&&!isSvg(f)
   const el=keyLogo(c.el);el.__id=Date.now().toString(36);logoImg=el;logoName=f.name;logoFile=f;S.ls.cam='auto';lsLogoUI();if(TPL[S.tpl]&&TPL[S.tpl].ls)lsChanged(false,true);blurKeyBump();sync();draw();galDraw();
   msg(el.__vec?T_('m_logoVec'):(el.__keyed?T_('m_logoKey'):T_('m_logoOk')))}
 function lsLogoUI(){const b=$('lsLogo');if(!b)return;const th=b.querySelector('.lgth');th.innerHTML='';if(logoImg){const c=document.createElement('canvas'),k=Math.min(1,96/logoImg.width,40/logoImg.height);c.width=Math.max(1,Math.round(logoImg.width*k));c.height=Math.max(1,Math.round(logoImg.height*k));c.getContext('2d').drawImage(logoImg,0,0,c.width,c.height);th.appendChild(c)}
-  b.querySelector('b').textContent=logoImg?logoName:T_('lsUpT');b.querySelector('small').textContent=logoImg?(logoImg.__vec?T_('lsVec'):T_('lsRas')):T_('lsUpS');$('lsLogoX').hidden=!logoImg||isDefLogo();if(typeof bvLogoUI==='function')bvLogoUI();bbHintUI()}
+  b.querySelector('b').textContent=logoImg?logoName:T_('lsUpT');b.querySelector('small').textContent=logoImg?(logoImg.__vec?T_('lsVec'):T_('lsRas')):T_('lsUpS');$('lsLogoX').hidden=!logoImg||isDefLogo();bbHintUI()}
 function bindPanels(){cvPick();
   const of=$('oldFile');if(of&&!of.dataset.b){of.dataset.b=1;of.addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const c=await loadImage(f);if(c){oldLogo=c.el;draw();galDraw()}setTimeout(()=>{try{e.target.value=''}catch(_){}},0)})}
   const ci=$('cImp');if(ci&&!ci.dataset.b){ci.dataset.b=1;ci.addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text()),c=j.template||j;if(!c||!Array.isArray(c.scenes)||!c.scenes.length)throw 0;
@@ -206,18 +241,7 @@ function bindPanels(){cvPick();
     af.addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)addAudio(f);setTimeout(()=>{try{e.target.value=''}catch(_){}},0)});
     $('audClear').onclick=()=>{S.sndMode='none';autoSound()};}
 }
-let selScene=0,delArm=0,lsf='all';
-const lsSecOf=id=>LSEC.includes(id)?id:'motion';
-function logoPanel(card){card=card||(id=>`<button type="button" class="tc" data-pick="${id}"><canvas data-tp="${id}" width="180" height="320"></canvas><b>${TN[id][S.lang][0]}</b><span><i id="d_${id}"></i></span></button>`);
-  const sec=lsSecOf(S.tpl),secs=[['motion','sec_motion'],['lsBA','sec_ba'],['lsDet','sec_det'],['lsBeh','sec_beh']];
-  $('lsSec').innerHTML=secs.map(([k,l],i)=>`<button type="button" data-lsec="${k}" aria-pressed="${sec===k}"><i>0${i+1}</i>${T_(l)}</button>`).join('');
-  const lists={all:[...LGEO,...LCRE,...LORDER],geo:LGEO,cre:[...LCRE,...LORDER]};
-  $('lsFilt').innerHTML=['all','geo','cre'].map(k=>`<button type="button" data-lf="${k}" aria-pressed="${lsf===k}">${T_('f_'+k)}</button>`).join('');
-  $('lsCount').textContent=lists[lsf].length;
-  $('lglist').innerHTML=lists[lsf].map(id=>card(id).replace('</b>',`</b><span><i class="cat">${T_(LGEO.includes(id)?'cat_geo':'cat_cre')}</i></span>`)).join('');
-  $('lsLib').hidden=sec!=='motion';$('lsInfo').hidden=sec==='motion';
-  if(sec!=='motion'){const k={lsBA:'info_ba',lsDet:'info_det',lsBeh:'info_beh'}[sec];$('lsInfo').innerHTML=`<div class="lsinfo"><b>${TN[sec][S.lang][0]}</b>${T_(k)}<canvas data-tp="${sec}" width="320" height="206" style="width:100%;border-radius:8px;background:#000"></canvas></div>`}
-}
+let selScene=0,delArm=0;
 const lsTog=(k,lab)=>`<button type="button" data-lsk="${k}" aria-pressed="${!!S.ls[k]}">${lab}</button>`;
 const lsSeg=(k,opts)=>`<div class="seg" style="width:100%">${opts.map(([v,l])=>`<button type="button" data-lsv="${k}" data-v="${v}" aria-pressed="${String(S.ls[k])===String(v)}">${T_(l)}</button>`).join('')}</div>`;
 const lsRange=(k,mn,mx,st,fmt)=>`<input type="range" id="ls_${k}" min="${mn}" max="${mx}" step="${st}" value="${S.ls[k]}"><span class="val" id="v_ls_${k}">${fmt(S.ls[k])}</span>`;
@@ -281,9 +305,9 @@ function scTypeVis(){const c=custDef(S.tpl);if(!c)return;const s=sc(c.scenes[sel
 function custChanged(rebuild){const c=custDef(S.tpl);if(!c)return;regCustom(c);S.fps=TPL[S.tpl].fps;if(frame>=0)frame=Math.min(frame,9999);buildTL();save();draw();updMeta();clearTimeout(galT);galT=setTimeout(galDraw,300);
   if(rebuild){const y=$('rbody').scrollTop;chapters();sync();thumbs();syncSound();galDraw();$('rbody').scrollTop=y}else scTypeVis();
   if(playing)restartAudio()}
-function newCustom(c){c=c||PRESET();if(!c.name)c.name=T_('untitled')+' '+(S.custom.length+1);S.custom.push(c);regCustom(c);selScene=0;S.tpl='';pick('c_'+c.id);rt='comp';if(mt==='media'||mt==='tpl'||mt==='logo'||mt==='bv')mt=innerWidth<=860?'comp':mt;chapters();sync();galDraw();tabs();
+function newCustom(c){c=c||PRESET();if(!c.name)c.name=T_('untitled')+' '+(S.custom.length+1);S.custom.push(c);regCustom(c);selScene=0;S.tpl='';pick('c_'+c.id);rt='scene';if(innerWidth<=860)mt='scene';cat='all';tq='';{const q=$('tq');if(q)q.value=''}chapters();sync();galDraw();tabs();
   const bs=document.querySelector('[data-sec=builder]');if(bs)bs.scrollIntoView({block:'start'})}
-function pick(id){if(id===S.tpl||!TPL[id])return;const wasC=!!custDef(S.tpl),wasLs=!!(TPL[S.tpl]&&TPL[S.tpl].ls);S.tpl=id;S.fps=TPL[S.tpl].fps;frame=0;if(isSample)loadSamples();if(custDef(id)){selScene=0;delArm=0}lsSize(id);{const T=TPL[id];if(T.sz&&S.size!==T.sz){S.szBack=S.size;S.size=T.sz;sizeCanvas()}else if(!T.sz&&S.szBack&&TPL[S.szFrom]&&S.size===TPL[S.szFrom].sz){S.size=S.szBack;S.szBack=null;sizeCanvas()}S.szFrom=id}if(wasC||custDef(id)||(TPL[id]&&TPL[id].ls)||wasLs){chapters()}refresh();galDraw();autoSound(true);restartAudio();if(lt==='bv'&&typeof bvPanel==='function')bvPanel()}
+function pick(id){if(id===S.tpl||!TPL[id])return;const wasC=!!custDef(S.tpl),wasLs=!!(TPL[S.tpl]&&TPL[S.tpl].ls);S.tpl=id;S.fps=TPL[S.tpl].fps;frame=0;if(isSample)loadSamples();if(custDef(id)){selScene=0;delArm=0}lsSize(id);{const T=TPL[id];if(T.sz&&S.size!==T.sz){const pz=TPL[S.szFrom]&&TPL[S.szFrom].sz;if(!(pz&&pz===S.size&&S.szBack))S.szBack=S.size;/* keep the ratio you chose, not the one the last template set */S.size=T.sz;sizeCanvas()}else if(!T.sz&&S.szBack&&TPL[S.szFrom]&&S.size===TPL[S.szFrom].sz){S.size=S.szBack;S.szBack=null;sizeCanvas()}S.szFrom=id}if(wasC||custDef(id)||(TPL[id]&&TPL[id].ls)||wasLs){chapters()}refresh();galDraw();autoSound(true);restartAudio()}
 function autoSound(reset){if(isLg(S.tpl)){stopAudio();syncSound();sync();return}if(S.sndMode==='auto'){const sg=SUG[S.tpl]||SUG.stack;if(reset)S.aStart=0;if(S.lib!==sg.lib||!aud)libLoad(sg.lib,true);else syncSound()}else if(S.sndMode==='none'){stopAudio();aud=null;audName='';S.lib='';syncSound();restartAudio()}save();sync()}
 let galT=0;
 function setBg(v){if(v)S.bgs[S.tpl]=v;else delete S.bgs[S.tpl];blurKeyBump();sync();save();draw();clearTimeout(galT);galT=setTimeout(galDraw,250)}
@@ -293,12 +317,12 @@ function lkImgsUI(){const box=$('lkImgs');if(!box)return;const its=imgItems(),bx
   const sig=S.tpl+'|'+its.map(x=>x.k).join(',')+'|'+(isSample?1:0);
   if(box.dataset.sig!==sig){box.dataset.sig=sig;box.innerHTML=its.map((x,n)=>x.m!=null?`<label class="lkt" data-k="${x.k}"><img alt=""><i>${n+1}</i><button type="button" class="tedb" data-ted="${x.k}" aria-label="${T_('tedAria')} ${n+1}">✎</button><input type="file" data-mrep="${x.m}" accept="image/*" aria-label="${T_('lkImgsAria')} ${n+1}"><button type="button" class="lsx" data-mx="${x.m}" hidden aria-label="${T_('remove')}">×</button></label>`:`<label class="lkt" data-k="${x.k}"><canvas width="108" height="192"></canvas><i>${n+1}</i><button type="button" class="tedb" data-ted="${x.k}" aria-label="${T_('tedAria')} ${n+1}">✎</button><input type="file" data-slot="${x.k}" accept="image/*" aria-label="${T_('lkImgsAria')} ${n+1}"><button type="button" class="lsx" data-slotx="${x.k}" hidden aria-label="${T_('remove')}">×</button><div class="lkact"><button type="button" data-lkrep aria-label="${T_('tRep')}" title="${T_('tRep')}">↻</button><button type="button" data-lkdel aria-label="${T_('tDel')}" title="${T_('tDel')}">✕</button><button type="button" data-lkres hidden aria-label="${T_('tRes')}" title="${T_('tRes')}">↺</button></div><b class="lkoff">${T_('tOff')}</b></label>`).join('')}
   box.querySelectorAll('.lkt').forEach(t=>{const k=t.dataset.k,x=t.querySelector('[data-slotx],[data-mx]');
-    if(k.startsWith('m:')){const i=+k.slice(2),m=media[i],im=t.querySelector('img');if(m&&m.thumb&&im.getAttribute('src')!==m.thumb)im.src=m.thumb;const di=isSample?((DORD[S.tpl]||DORD.stack)[i]):-1,own=isSample?!!PHO[di]:true;if(x)x.hidden=!(isSample&&own);t.classList.toggle('own',isSample&&own);return}
+    if(k.startsWith('m:')){const i=+k.slice(2),m=media[i],im=t.querySelector('img');if(m&&m.thumb&&im.getAttribute('src')!==m.thumb)im.src=m.thumb;const di=isSample?(ordOf(S.tpl)[i]):-1,own=isSample?!!PHO[di]:true;if(x)x.hidden=!(isSample&&own);t.classList.toggle('own',isSample&&own);return}
     const nm=k.slice(3),o=SLOT[k],im=o||(k.startsWith('lk:')?(typeof LKI!=='undefined'&&LKI[nm]):(typeof RFI!=='undefined'&&RFI[nm])),c=t.querySelector('canvas'),q=c.getContext('2d');q.clearRect(0,0,108,192);q.fillStyle='#222';q.fillRect(0,0,108,192);
     if(im){const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,z=Math.max(108/iw,192/ih);q.drawImage(im,(108-iw*z)/2,(192-ih*z)/2,iw*z,ih*z)}
     const off=imgHid(k);if(x)x.hidden=!o;t.classList.toggle('own',!!o&&!off);t.classList.toggle('off',off);const rs=t.querySelector('[data-lkres]');if(rs)rs.hidden=!(off||o);const ed=t.querySelector('.tedb');if(ed)ed.hidden=off})}
 async function repMedia(i,f){if(!f)return;const c=await loadImage(f);if(!c){msg(T_('m_logoBad'));return}
-  if(isSample){const di=(DORD[S.tpl]||DORD.stack)[i];if(di==null)return;PHO[di]=c;SLOT_F['ph:'+di]=f;loadSamples()}else if(media[i]){const old=media[i];if(old.kind==='vid'&&old.el&&old.el.pause)old.el.pause();c.file=f;c.mb=old.mb;media[i]=c}
+  if(isSample){const di=ordOf(S.tpl)[i];if(di==null)return;PHO[di]=c;SLOT_F['ph:'+di]=f;if(S.phEd){S.phEd=Object.assign({},S.phEd);delete S.phEd[di]}loadSamples()}else if(media[i]){const old=media[i];if(old.kind==='vid'&&old.el&&old.el.pause)old.el.pause();c.file=f;c.mb=old.mb;media[i]=c}
   blurKeyBump();refresh();galDraw()}
 function slotUI(){lkImgsUI();document.querySelectorAll('[data-slot]').forEach(inp=>{const k=inp.dataset.slot,th=$('th_'+k),x=document.querySelector(`[data-slotx="${k}"]`);if(!th)return;th.innerHTML='';const im=SLOT[k];
   if(im){const c=document.createElement('canvas'),z=Math.min(1,56/im.width,40/im.height);c.width=Math.max(1,Math.round(im.width*z));c.height=Math.max(1,Math.round(im.height*z));c.getContext('2d').drawImage(im,0,0,c.width,c.height);th.appendChild(c)}if(x)x.hidden=!im})}
@@ -308,7 +332,7 @@ document.addEventListener('click',e=>{if(e.target.id==='lkImgsReset'){S.imgOff={
     if(e.target.closest('[data-lkrep]')){e.preventDefault();const inp=lt.querySelector('input[type=file]');if(inp)inp.click();return}
     if(e.target.closest('[data-lkdel]')){imgSetOff(k,true);delete SLOT[k];delete SLOT_F[k];if(typeof blurKeyBump==='function')blurKeyBump();slotUI();refresh();galDraw();return}
     if(e.target.closest('[data-lkres]')){if(imgHid(k))imgSetOff(k,false);else{delete SLOT[k];delete SLOT_F[k]}if(typeof blurKeyBump==='function')blurKeyBump();slotUI();refresh();galDraw();return}}
-  const mx=e.target.closest&&e.target.closest('[data-mx]');if(mx){const di=(DORD[S.tpl]||DORD.stack)[+mx.dataset.mx];delete PHO[di];delete SLOT_F['ph:'+di];loadSamples();refresh();galDraw();return}const b=e.target.closest&&e.target.closest('[data-slotx]');if(b){delete SLOT[b.dataset.slotx];delete SLOT_F[b.dataset.slotx];slotUI();refresh()}});
+  const mx=e.target.closest&&e.target.closest('[data-mx]');if(mx){const di=ordOf(S.tpl)[+mx.dataset.mx];delete PHO[di];delete SLOT_F['ph:'+di];loadSamples();refresh();galDraw();return}const b=e.target.closest&&e.target.closest('[data-slotx]');if(b){delete SLOT[b.dataset.slotx];delete SLOT_F[b.dataset.slotx];slotUI();refresh()}});
 function setK(k,v){S[k]=v;
   if(['f1','f2','t1','t2'].includes(k))loadFonts();
   if(/^(t1|t2|f1|f2|cov|ink|ct1|ct2|badge|mbLen|mbAng|mbCore)$/.test(k))blurKeyBump();
@@ -320,8 +344,6 @@ function setK(k,v){S[k]=v;
 document.addEventListener('click',e=>{
   const sh=e.target.closest('[data-sec]');if(sh){const k=sh.dataset.sec,o=closed.has(k);o?closed.delete(k):closed.add(k);sh.setAttribute('aria-expanded',o);sh.nextElementSibling.hidden=!o;return}
   if(e.target.closest('#newTpl')){newCustom();return}
-  const lsec=e.target.closest('[data-lsec]');if(lsec){const k=lsec.dataset.lsec;if(k==='motion'){if(LSEC.includes(S.tpl)||!TPL[S.tpl].logo)pick('lmBlueprint');else{logoPanel();galDraw()}}else pick(k);logoPanel();galDraw();return}
-  const lf=e.target.closest('[data-lf]');if(lf){lsf=lf.dataset.lf;logoPanel();galDraw();return}
   const lsk=e.target.closest('[data-lsk]');if(lsk){S.ls[lsk.dataset.lsk]=!S.ls[lsk.dataset.lsk];lsk.setAttribute('aria-pressed',!!S.ls[lsk.dataset.lsk]);lsChanged(false);return}
   const lsv=e.target.closest('[data-lsv]');if(lsv){const k=lsv.dataset.lsv;S.ls[k]=lsv.dataset.v;document.querySelectorAll(`[data-lsv=${k}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.ls[k]));lsChanged(k==='feel',['cam','baMode'].includes(k));cvPick();return}
   const sp=e.target.closest('[data-spot]');if(sp){S.ls.spotSel=+sp.dataset.spot;document.querySelectorAll('[data-spot]').forEach(b=>b.setAttribute('aria-pressed',b===sp));save();return}
@@ -343,10 +365,10 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#cExp')){const c=custDef(S.tpl);if(!c)return;deliver(new Blob([JSON.stringify({atelier:1,template:c},null,1)],{type:'application/json'}),(c.name||'template').replace(/[^\w\u0600-\u06FF-]+/g,'-')+'.atelier.json');return}
   if(e.target.closest('#cDel')){const c=custDef(S.tpl),btn=$('cDel');if(!c)return;if(!delArm){delArm=1;btn.textContent=T_('bDel2');setTimeout(()=>{delArm=0;const b2=$('cDel');if(b2)b2.textContent=T_('bDel')},3000);return}
     delArm=0;const id='c_'+c.id;S.custom=S.custom.filter(x=>x!==c);delete TPL[id];pick('stack');chapters();sync();galDraw();save();return}
-  const l=e.target.closest('[data-lt]');if(l){lt=l.dataset.lt;if(mt==='media'||mt==='tpl'||mt==='logo'||mt==='bv')mt=lt;tabs();return}
-  const r=e.target.closest('[data-rt]');if(r){rt=r.dataset.rt;if(mt==='comp'||mt==='anim'||mt==='out')mt=rt;tabs();return}
+  const r=e.target.closest('[data-rt]');if(r){goTab(r.dataset.rt);return}
   const m=e.target.closest('[data-mt]');if(m){setMob(m.dataset.mt);return}
-  if(e.target.closest('#explore,#chg,#toTpl')){setMob('tpl');lt='tpl';tabs();if(innerWidth<=860)$('pl').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.closest('#topExp')){goTab('out');if(innerWidth<=860)$('pr').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const ct=e.target.closest('[data-cat]');if(ct){cat=ct.dataset.cat;tq='';$('tq').value='';library();$('ltpl').scrollTop=0;galVis();return}
   const lb=e.target.closest('[data-lib]');if(lb){ensureAC();if(S.lib===lb.dataset.lib){S.sndMode='none';libLoad('')}else{S.sndMode='lib';libLoad(lb.dataset.lib)}sync();return}
   const sn=e.target.closest('[data-snd]');if(sn){ensureAC();S.sndMode=sn.dataset.snd;autoSound(true);if(S.sndMode==='auto'&&!playing)setPlay(true);return}
   if(e.target.closest('#mute')){ensureAC();S.muted=!S.muted;save();sync();if(S.muted)stopAudio();else startAudio();return}
@@ -360,7 +382,6 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#ratioBtn')){const i=SIZES.findIndex(z=>z.k===S.size);S.size=SIZES[(i+1)%SIZES.length].k;sizeCanvas();save();sync();draw();updMeta();return}
   const th=e.target.closest('[data-theme-set]');if(th){S.theme=th.dataset.themeSet;save();applyTheme();return}
   const lg=e.target.closest('[data-lang]');if(lg){S.lang=lg.dataset.lang;save();applyLang();return}
-  const d=e.target.closest('[data-do]');if(d){$(d.dataset.do).click();return}
   if(e.target.closest('#outx')){const v=$('outv');v.pause();v.style.display='none';return}
   if(e.target.closest('#fsb')){const st=$('stage');try{document.fullscreenElement?document.exitFullscreen():(st.requestFullscreen||st.webkitRequestFullscreen).call(st)}catch(_){}return}
   const t=e.target.closest('#thumbs button');if(t){const i=+t.dataset.i,a=t.dataset.a;
@@ -374,7 +395,6 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#shuf')){const rr=rng(Date.now());for(let i=media.length-1;i>0;i--){const j=Math.floor(rr()*(i+1));[media[i],media[j]]=[media[j],media[i]]}refresh();galDraw();return}
   if(e.target.closest('#clear')){pauseVids();media=[];isSample=false;msg('');refresh();galDraw();return}
   if(e.target.closest('#demo,#demo2')){pauseVids();isSample=true;Object.keys(PHO).forEach(k=>{delete PHO[k];delete SLOT_F['ph:'+k]});loadSamples();refresh();galDraw();return}
-  if(e.target.closest('#seed')){S.seed=(S.seed*7919+13)%100000;refresh();galDraw();return}
 });
 document.addEventListener('paste',e=>{const fl=[...((e.clipboardData&&e.clipboardData.files)||[])];if(fl.length){e.preventDefault();addFiles(fl)}});
 ['dragenter','dragover'].forEach(t=>document.addEventListener(t,e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault()}));
@@ -398,6 +418,8 @@ $('pr').addEventListener('input',e=>{const el=e.target,k=el.id;
   if(k==='lgInk'){setK('lgInk',el.value);return}
   if(!(k in S)||k==='tpl')return;
   setK(k,el.type==='checkbox'?el.checked:(el.type==='range'||['f1','f2','fps','mbAng','res','gifW','gifFps'].includes(k))?+el.value:el.value)});
+addEventListener('pointerup',()=>{if(playing&&!AC)startAudio()});
+$('tq').addEventListener('input',e=>{tq=e.target.value;library();$('ltpl').scrollTop=0;galVis()});
 $('play').onclick=()=>setPlay(!playing);
 $('scrub').addEventListener('input',async e=>{setPlay(false);frame=+e.target.value;await seekFor(frame);draw()});
 addEventListener('resize',()=>sync());

@@ -17,15 +17,8 @@ function elCard(g,x,y,w,h,col,ink,type,img){if(col){g.fillStyle=col;g.fillRect(x
   else{flower(g,x+w*.5,y+h*.2,w*.035,ink);const ws=String(elc('elMsg')).toUpperCase().split(/\s+/).filter(Boolean),n=Math.ceil(ws.length/2);
     ws.forEach((s,i)=>{const r=i<n?0:1,k=r?i-n:i,m=r?ws.length-n:n;tx(g,s,x+w*(.12+.76*(m>1?k/(m-1):.5)),y+h*(.5+r*.09+k*.025),sm,ink,'center',500,CRM)})}}
 
-/* ---- mockups: designs printed onto generated product photos (1080×1440 space) ---- */
+/* ---- image slots: photos placed by hand into named places of a template ---- */
 const SLOT={};const imgHid=k=>!!(S.imgOff&&S.imgOff[k]),imgSetOff=(k,v)=>{const o=Object.assign({},S.imgOff);if(v)o[k]=1;else delete o[k];S.imgOff=o};
-function warpQuad(g,src,q,N){N=N||12;const sw=src.width,sh=src.height,P=(u,v)=>[(1-v)*((1-u)*q[0][0]+u*q[1][0])+v*((1-u)*q[3][0]+u*q[2][0]),(1-v)*((1-u)*q[0][1]+u*q[1][1])+v*((1-u)*q[3][1]+u*q[2][1])];
-  const tri=(s0,s1,s2,d0,d1,d2)=>{const cx=(d0[0]+d1[0]+d2[0])/3,cy=(d0[1]+d1[1]+d2[1])/3,ex=p=>[p[0]+(p[0]-cx)*.02,p[1]+(p[1]-cy)*.02];g.save();g.beginPath();const a=ex(d0),b=ex(d1),c=ex(d2);g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(c[0],c[1]);g.closePath();g.clip();
-    const den=(s1[0]-s0[0])*(s2[1]-s0[1])-(s2[0]-s0[0])*(s1[1]-s0[1]);if(Math.abs(den)<1e-9){g.restore();return}
-    const m11=((d1[0]-d0[0])*(s2[1]-s0[1])-(d2[0]-d0[0])*(s1[1]-s0[1]))/den,m12=((d2[0]-d0[0])*(s1[0]-s0[0])-(d1[0]-d0[0])*(s2[0]-s0[0]))/den,m21=((d1[1]-d0[1])*(s2[1]-s0[1])-(d2[1]-d0[1])*(s1[1]-s0[1]))/den,m22=((d2[1]-d0[1])*(s1[0]-s0[0])-(d1[1]-d0[1])*(s2[0]-s0[0]))/den;
-    g.transform(m11,m21,m12,m22,d0[0]-m11*s0[0]-m12*s0[1],d0[1]-m21*s0[0]-m22*s0[1]);g.drawImage(src,0,0);g.restore()};
-  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u0=i/N,u1=(i+1)/N,v0=j/N,v1=(j+1)/N,s00=[u0*sw,v0*sh],s10=[u1*sw,v0*sh],s01=[u0*sw,v1*sh],s11=[u1*sw,v1*sh],d00=P(u0,v0),d10=P(u1,v0),d01=P(u0,v1),d11=P(u1,v1);tri(s00,s10,s11,d00,d10,d11);tri(s00,s11,s01,d00,d11,d01)}}
-function face(w,h,fn,img,col){const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);const g=c.getContext('2d');if(img){if(col){g.fillStyle=col;g.fillRect(0,0,c.width,c.height)}drawCoverImg(g,img,0,0,c.width,c.height)}else fn(g,c.width,c.height);return c}
 const MKS={};
 /* the eight cuts: card wall, photo, photo, photo, photo, headline photo, photo, cards — no logo of its own */
 const ELS=6,ELP={1:0,2:3,3:2,4:4,5:1,6:5};

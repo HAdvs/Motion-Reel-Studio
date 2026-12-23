@@ -1,7 +1,7 @@
 /* ======================================================================
    Logo-Lock set (9th references, 9:16): the logo stays locked in one spot
-   while the world cuts around it — normal / negative frames, brand slides,
-   mockups. Seven templates share one engine; every shot copies the cut
+   while the world cuts around it — normal / negative frames, brand slides
+   and product shots. Seven templates share one engine; every shot copies the cut
    point, logo spot and layout of its reference.
    lkLens · lkHoney · lkDune · lkSound · lkChrome · lkFlow · lkOrb
    ====================================================================== */
@@ -25,7 +25,7 @@ function lkPhoto(g,T,key,p,s,x,y,w,h){const full=x==null;x=x||0;y=y||0;w=w||720;
   rfImg(g,lkSrc(T,key),x,y,w,h,z,ox,oy)}
 /* gradient-filled logo (chrome / glow) from the logo mask */
 const LKG={};
-function lkLogoFill(g,cx,cy,w,stops,key,glow){const M=bvMask(),[x0,y0,x1,y1]=M.bb,bw=x1-x0,s=w/(bw*1024),k=M.k+key;let c=LKG[k];
+function lkLogoFill(g,cx,cy,w,stops,key,glow){const M=logoMask(),[x0,y0,x1,y1]=M.bb,bw=x1-x0,s=w/(bw*1024),k=M.k+key;let c=LKG[k];
   if(!c){c=document.createElement('canvas');c.width=c.height=1024;const q=c.getContext('2d');const gr=q.createLinearGradient(0,y0*1024,0,y1*1024);stops.forEach((st,i)=>gr.addColorStop(i/(stops.length-1),st));q.fillStyle=gr;q.fillRect(0,0,1024,1024);
     const sh=q.createLinearGradient(x0*1024,0,x1*1024,0);sh.addColorStop(0,'rgba(255,255,255,0)');sh.addColorStop(.42,'rgba(255,255,255,.55)');sh.addColorStop(.5,'rgba(255,255,255,0)');q.fillStyle=sh;q.globalCompositeOperation='overlay';q.fillRect(0,0,1024,1024);
     q.globalCompositeOperation='destination-in';q.drawImage(M.c,0,0);LKG[k]=c}
@@ -35,7 +35,7 @@ const LK_INK={w:'#ffffff',k:'#0b0b0b'};
 const LKT2={};
 function lkTint(M,col,k){const kk=M.k+'|t|'+k;let c=LKT2[kk];if(!c){c=document.createElement('canvas');c.width=c.height=1024;const q=c.getContext('2d');q.drawImage(M.c,0,0);q.globalCompositeOperation='source-in';q.fillStyle=col;q.fillRect(0,0,1024,1024);LKT2[kk]=c}return c}
 /* physical finishes: engraved (pressed into the surface), glass (frosted with lit edge) */
-function lkMatLogo(g,cx,cy,w,mode,ink){const M=bvMask(),[x0,y0,x1,y1]=M.bb,bw=x1-x0,s=w/(bw*1024),dx=cx-(x0+bw/2)*1024*s,dy=cy-((y0+y1)/2)*1024*s,S1=1024*s,u=Math.max(1,w*.012),dark=ink==='k';
+function lkMatLogo(g,cx,cy,w,mode,ink){const M=logoMask(),[x0,y0,x1,y1]=M.bb,bw=x1-x0,s=w/(bw*1024),dx=cx-(x0+bw/2)*1024*s,dy=cy-((y0+y1)/2)*1024*s,S1=1024*s,u=Math.max(1,w*.012),dark=ink==='k';
   const put=(c,ox,oy,al,blur)=>{g.save();g.globalAlpha=al;if(blur)g.filter='blur('+blur+'px)';g.drawImage(c,dx+ox,dy+oy,S1,S1);g.restore()};
   if(mode==='engrave'){put(lkTint(M,'rgba(255,255,255,1)','ew'),u*.9,u*1.1,dark?.55:.28);put(lkTint(M,'rgba(0,0,0,1)','ed'),-u*.7,-u*.8,dark?.5:.75,u*.25);put(lkTint(M,dark?'#2a2a2a':'#6b6b6b','ef'),0,0,.5,0)}
   else{const[c,q]=tmp(26,Math.ceil(S1)+8,Math.ceil(S1)+8);q.clearRect(0,0,c.width,c.height);q.drawImage(lkTint(M,'#ffffff','gw'),0,0,S1,S1);q.globalCompositeOperation='destination-out';q.globalAlpha=1;q.drawImage(lkTint(M,'#ffffff','gw'),u*1.6,u*1.8,S1,S1);q.globalCompositeOperation='source-over';

@@ -1,5 +1,5 @@
 /* ======================================================================
-   Seventeen templates rebuilt from Haitham's reference loops (Dec 2026).
+   Sixteen templates rebuilt from Haitham's reference loops (Dec 2026).
    Each reference loop is a stepped animation: every pose is held for a set
    number of milliseconds. The tables below replay those poses and holds as
    measured frame by frame. The paper, envelope, folder, wall and puzzle
@@ -188,7 +188,7 @@ function v6build(P,ids){return function(){const b=Bld();for(let f=0;f<P.N;f++){c
    for(let i=0;i<9;i++){if(k<ON[i]||k>=OFF[i])continue;const c=CX[i%3],r=CY[(i/3)|0],w=(c[1]-c[0])*X,h=(r[1]-r[0])*Y,d=k-ON[i],a=(d<3?SW[d]:0)*Math.PI/180;
     g.save();g.translate((c[0]+c[1])/2*X,r[0]*Y+4*Y);g.rotate(a);g.shadowColor='rgba(0,0,0,.18)';g.shadowBlur=5*s;g.shadowOffsetY=2*s;g.fillStyle='#ddd';g.fillRect(-w/2,-4*Y,w,h);g.shadowColor='transparent';
     coverZ(g,mi(i),-w/2,-4*Y,w,h,1,0,0);g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.arc(0,2*Y,2.6*s,0,7);g.fill();g.fillStyle='rgba(255,255,255,.6)';g.beginPath();g.arc(-.7*s,1.3*Y,1*s,0,7);g.fill();g.restore()}}})}
-/* ---------- 15–16 Poster Stack / Poster Pile: a new folded poster lands on top each beat ---------- */
+/* ---------- 15–16 Poster Stack: a new folded poster lands on top each beat ---------- */
 {const P=v6P(v6rep(330,7));
  const poster=(g,m,cx,cy,w,h,a,X,Y,s,seed)=>{g.save();g.translate(cx,cy);g.rotate(a*Math.PI/180);g.shadowColor='rgba(0,0,0,.22)';g.shadowBlur=9*s;g.shadowOffsetY=2*s;g.fillStyle='#efede9';g.fillRect(-w/2,-h/2,w,h);g.shadowColor='transparent';
    coverZ(g,m,-w/2,-h/2,w,h,1,0,0);v6over(g,v6crumple(w,h,seed),-w/2,-h/2,w,h,'soft-light',.45);
@@ -196,8 +196,7 @@ function v6build(P,ids){return function(){const b=Bld();for(let f=0;f<P.N;f++){c
  const mk=(id,BASE,OFF,pv)=>v6reg(id,{pv,sz:'45',build:v6build(P,k=>[k%7,(k+6)%7,(k+5)%7]),
   draw(g,W,H,fr){const k=v6at(P,fr.t),X=W/720,Y=H/900,s=X;g.fillStyle='#d3d0cc';g.fillRect(0,0,W,H);
    for(let d=OFF.length-1;d>=0;d--){const o=OFF[d],b=BASE[(k-d+70)%7],ix=(k-d+70)%7;poster(g,mi(ix),(b[0]+o[0])*X,(b[1]+o[1])*Y,b[2]*X,b[3]*Y,b[4]+o[2],X,Y,s,20+ix)}}});
- mk('mkStack',v6rep([372,465,539,736,0],7),[[0,0,0],[-14,-22,-.6],[10,-30,.5],[-24,-12,1]],.3);
- mk('mkPile',[[362,452,505,711,0],[372,465,520,720,.8],[356,446,500,705,-1.2],[368,470,515,718,1.4],[360,458,510,712,-.7],[375,455,505,706,1],[364,463,512,716,-1.5]],[[0,0,0],[0,0,0],[0,0,0],[0,0,0]],.3)}
+ mk('mkStack',v6rep([372,465,539,736,0],7),[[0,0,0],[-14,-22,-.6],[10,-30,.5],[-24,-12,1]],.3);}
 /* ---------- 17 Paper Wall: sixteen crumpled sheets on a concrete wall turn into one photo ---------- */
 {const P=v6P([350,...v6rep(80,15),1500]);
  function concrete(W,H){const k='cc'+W+'x'+H;if(V6[k])return V6[k];const c=v6cv(W,H),g=c.getContext('2d'),r=rng(66);g.fillStyle='#8b8a7a';g.fillRect(0,0,W,H);
@@ -211,10 +210,10 @@ function v6build(P,ids){return function(){const b=Bld();for(let f=0;f<P.N;f++){c
     if(k>=n+1)v6clip(g,x,y,w,h,()=>coverZ(g,mi(0),gx,gy,cw*4,ch*4,1,0,0));else{g.fillStyle='#f6f6f4';g.fillRect(x,y,w,h)}
     {const t=v6crumple(w,h,100+n);v6over(g,t,x,y,w,h,'multiply',k>=n+1?.38:.6);v6over(g,t,x,y,w,h,k>=n+1?'soft-light':'screen',k>=n+1?.8:.4)}}}})}
 
-const V6IDS=['slFlap','slDoor','slRing','slSlats','slSpiral','slTorn','slWeave','slPaper','slStamp','mkFolder','mkGlassine','mkString','mkJigsaw','mkPins','mkStack','mkPile','mkWall'];
+const V6IDS=['slFlap','slDoor','slRing','slSlats','slSpiral','slTorn','slWeave','slPaper','slStamp','mkFolder','mkGlassine','mkString','mkJigsaw','mkPins','mkStack','mkWall'];
 {let at=ORDER.indexOf('scCollage');for(const id of V6IDS){if(at>=0)ORDER.splice(++at,0,id);else ORDER.push(id)}}
 for(const id of V6IDS){SUG[id]={lib:'',sfx:'tap'};BGD[id]='#d6d3cf'}
-Object.assign(NEED,{flash:6,slFlap:6,slDoor:6,slRing:10,slSlats:8,slSpiral:3,slTorn:8,slWeave:4,slPaper:4,slStamp:4,mkFolder:10,mkGlassine:4,mkString:6,mkJigsaw:1,mkPins:9,mkStack:7,mkPile:7,mkWall:1});
+Object.assign(NEED,{flash:6,slFlap:6,slDoor:6,slRing:10,slSlats:8,slSpiral:3,slTorn:8,slWeave:4,slPaper:4,slStamp:4,mkFolder:10,mkGlassine:4,mkString:6,mkJigsaw:1,mkPins:9,mkStack:7,mkWall:1});
 const V6TN={slFlap:[['Split Flap','One horizontal cut: the bottom half turns to the next photo first, then the top follows.'],['قلّاب أفقي','قطع أفقي واحد: النصف السفلي يتحول للصورة التالية أولاً ثم يلحقه العلوي.']],
  slDoor:[['Split Door','One vertical cut: the right half opens on the next photo, then the left follows.'],['باب منقسم','قطع عمودي واحد: النصف الأيمن يفتح على الصورة التالية ثم يلحقه الأيسر.']],
  slRing:[['Ring Binder','Pages turn on four binder rings, one photo per page.'],['ملف الحلقات','صفحات تُقلب على أربع حلقات، صورة لكل صفحة.']],
@@ -230,7 +229,6 @@ const V6TN={slFlap:[['Split Flap','One horizontal cut: the bottom half turns to 
  mkJigsaw:[['Jigsaw','Puzzle pieces drop into place until your photo is whole.'],['أحجية','قطع الأحجية تنزل في أماكنها حتى تكتمل صورتك.']],
  mkPins:[['Pinned Grid','Nine pinned photos swing up one by one in a 3×3 grid, then come down.'],['شبكة الدبابيس','تسع صور مثبتة بدبابيس تظهر واحدة تلو الأخرى في شبكة ٣×٣ ثم تختفي.']],
  mkStack:[['Poster Stack','A new folded poster lands neatly on top of the stack every beat.'],['رزمة بوسترات','بوستر مطوي جديد يستقر فوق الرزمة مع كل نبضة.']],
- mkPile:[['Poster Pile','Folded posters land on a loose pile, each at its own angle.'],['كومة بوسترات','بوسترات مطوية تتكوم فوق بعض، كل واحد بزاويته.']],
  mkWall:[['Paper Wall','Sixteen crumpled sheets on a concrete wall turn, one by one, into your photo.'],['جدار الورق','ست عشرة ورقة مجعدة على جدار خرساني تتحول واحدة تلو الأخرى إلى صورتك.']]};
 for(const id in V6TN)TN[id]={en:V6TN[id][0],ar:V6TN[id][1]};
 FS.push(['brand','editorial','fdText','text','mkFolder'],['brand','colour','fdKraft','color','mkFolder'],['brand','colour','ssPink','color','mkString'],['brand','colour','glBg','color','mkGlassine'],['brand','colour','glEnv','color','mkGlassine']);
@@ -239,6 +237,6 @@ Object.assign(L.ar,{f_fdText:'هنا عنوان الملف',f_fdKraft:'لون ا
 
 /* sample photos: one click brings every replaced sample back */
 Object.assign(L.en,{phRes:'Restore samples'});Object.assign(L.ar,{phRes:'استعادة الصور التجريبية'});
-{const _mc=$('mcount');if(_mc){const b=document.createElement('button');b.type='button';b.className='lnk';b.id='phRes';b.hidden=true;_mc.after(b);
-  b.addEventListener('click',()=>{Object.keys(PHO).forEach(k=>{delete PHO[k];delete SLOT_F['ph:'+k]});if(isSample)loadSamples();blurKeyBump();refresh();galDraw()})}
- const _th=thumbs;thumbs=function(){const r=_th.apply(this,arguments),b=$('phRes');if(b){b.textContent=T_('phRes');b.hidden=!(isSample&&Object.keys(PHO).length)}return r}}
+{const _mc=$('mcount');if(_mc){const b=document.createElement('button');b.type='button';b.className='lnk';b.id='phRes';b.hidden=true;$('shuf').after(b);
+  b.addEventListener('click',()=>{Object.keys(PHO).forEach(k=>{delete PHO[k];delete SLOT_F['ph:'+k]});S.phEd={};if(isSample)loadSamples();blurKeyBump();refresh();galDraw()})}
+ const _th=thumbs;thumbs=function(){const r=_th.apply(this,arguments),b=$('phRes');if(b){b.textContent=T_('phRes');$('demo').hidden=isSample;b.hidden=!(isSample&&(Object.keys(PHO).length||Object.keys(S.phEd||{}).length))}return r}}

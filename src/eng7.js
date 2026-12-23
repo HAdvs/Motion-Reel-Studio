@@ -8,13 +8,9 @@ const DEF={lgShAng:55,imgOff:{},elo:{},elt:{},elEdit:true,lgColOn:false,lgCol:'#
   cov:'#e48ab6',ink:'#3a1d16',stk:'#3a1d16',badge:'Premium',ct1:'Freshly made · Little moments · Riyadh',ct2:'Handcrafted daily · Made in KSA',th:10,tt:10,vel:true,
   cl:5,cr:2,gl:55,acc:'#ff2d55',zm:true,cend:true,cf:28,ph:5,
   ecard:'#efe9e2',eink:'#c8243c',eh:100,ec:1,e1:'40% off/all items · Starting now/through/December 1st',e2:'Code:/HOLIDAY40 · Available at/Motion Reel Studio',
-  words:'Scrapbook · Video · Mockups',paper:'#eeebe5',cap1:'MOTION REEL STUDIO',cap2:'Vellum & paper mockup kit',band:'#8fb3d9',sl:6,
+  words:'Scrapbook · Video · Stories',paper:'#eeebe5',cap1:'MOTION REEL STUDIO',cap2:'Vellum & paper print kit',band:'#8fb3d9',sl:6,
   paperFx:true,paperAmt:45,film:true,filmAmt:40,mbLen:8,mbAng:0,mbCore:36,aVol:85,aStart:0,aFade:true,lang:'ar',theme:'day',bgs:{},sfx:false,sfxKind:'auto',sfxVol:45,sndMode:'auto',muted:false,lgInk:'',lgTint:false,speed:100,trimIn:0,trimOut:100,qual:'high',batch:['916','45','11'],subOn:false,subTx:'',subPos:'bottom',subSty:'box',subSz:4,subFrom:0,subTo:100,bkP:'#2547D0',bkD:'#191919',bkL:'#F3EEE7',bkA:'#B3262C',elInk:'#b3262c',elCard1:'#ecdcd3',elCard2:'#a3b4bd',elDark:'#2b231f',elSlate:'#b4c2c8',elHeadInk:'#2a2826',elThanks:'Many thanks',elTop:'Good · Made · Simply',elMsg:'A little piece of our studio, in your home.',elTag:'Organic goods',elHead:'From our hands to you.',elClub:'The loyalty club',elClubTx:'Collect one flower with every purchase. Fill your card and enjoy a little treat on us.',elStamp:'Collect 8 flowers and get your next one on us.',bfStudio:'Haitham Studio',bfLoc:'Made in Riyadh',bfW1:'brand',bfW2:'folio',bfSub:'Brand Identity',bfLight:'#fdfdfd',bfInk:'#111111',bfP1:'Aurelia — Food',bfP2:'nōva — Architecture Studio',bfP3:'Tempra™ — Accommodation',bfP4:'Casa Dune — Accommodation',bfP5:'Wander Duo — Personal brand',bfP6:'AVEN — Travel',bfP7:'lumé — Fashion',bfP8:'kiru — Games and Puzzles',bfP9:'BELLĀ — Beauty',bfP10:'granita — Fashion',bfP11:'SAHRA — Food',nwT:'Quiet Luxury',mzTop:'Motion Reel Studio',mzTag:'Brand identity & packaging',mzEnd:'',mzName:true,bbC1:'#2547D0',bbC2:'#191919',bbC3:'#FFF1D8',bbC4:'#FF7138',bbType:'IBM Plex Sans',bbUrl:'',bbBy:'Haitham Studio',nwL:'Collection 01 · Riyadh · Studio edition · Handmade',lgTag:'Creative studio',v:3,res:1080,gifW:480,gifFps:12,lib:'',slT:'The Formula Does',slL:'Formulated to perform · Selected for function · Matter. Contact. Technique.',mdL:'moodboard · or…?'};
-Object.assign(DEF,{bvFrames:['hoodie','phone','cap','box','laptop','tote','card','cup','watch','store','glasses','tag'],bvPace:'build',bvLoops:1,bvOutro:4,bvIntro:true,bvSize:34,bvPunch:true,bvFlash:false,bvTint:'palette',bvFinish:'auto',bvLogoMode:'tint',bvInkAuto:true,bvInk:'#ffffff',
- bvC1:'#141414',bvC2:'#e9e2d6',bvC3:'#2547d0',bvTag:'Made to be remembered',bvUrl:'',bvMedia:false,bvBpm:120,bvPulseEnd:true,
- pvBeats:16,pvOut:4,pvAmp:60,pvDepth:45,pvSize:52,pvEcho:true,pvShake:true,pvText:true,pvMove:'spin',pvMat:'chrome',pvBgM:'rings',pvFace:'#f4f4f6',pvSide:'#2547d0',pvBg1:'#0a0b12',pvBg2:'#2547d0',pvGlow:'#5b7cff',
- ufHead:'',ufHeadW:'auto',ufBody:'',ufBodyW:'auto',bbBgC:'#fbfbfd',bbInk:'#141414',bbOn:'#ffffff'});
-Object.assign(DEF,{msOne:'billboard_v',msList:['billboard_v','tote_hold','box_min','tee_concrete','brick_poster','phone_jeans','cards_foil','bag_puddle'],msSize:60,msX:0,msY:0,msInk:'orig',msCol:'#111111',msBlend:'print',msOff:false,msBeats:4,msEnd:true,msBg:'#efebe4'});
+Object.assign(DEF,{ufHead:'',ufHeadW:'auto',ufBody:'',ufBodyW:'auto',bbBgC:'#fbfbfd',bbInk:'#141414',bbOn:'#ffffff'});
 Object.assign(DEF,{lgSize:100,lgPos:'auto',lgX:0,lgY:0,lgIcon:false});
 Object.assign(DEF,{rmTag:'Link your business with the digital world.',rmWord:'Linked',rmInfo:'Brand · Web · Growth',rmUrl:'Motion Reel Studio',rmCol:'#1f3c8c',rmBg:'#0e0e10',rgMono:true,
  rbTag:'Designed to feel different',rbTag2:'Built to work',rbAbout:'builds digital solutions designed to feel different. Built to work.',rbUrl:'Motion Reel Studio',rbHandle:'@MotionReelStudio',rbC1:'#1f3c8c',rbC2:'#f1eee7',rbC3:'#dde5f4',rbC4:'#13224f',rbC5:'#c98d92',
@@ -36,7 +32,7 @@ if(!S.lgOffV){S.lgShow=false;S.lgOffV=1}
 if(!S.sfxOffV){S.sfx=false;S.sfxOffV=1}
 if(S.t1==='Your'&&S.t2==='Mark'){S.t1='Motion Reel ';S.t2='Studio'}
 let RT='stack';
-const BGD={stack:'#000000',cut:'#000000',pile:'#e8e4dc',envelope:'#000000',pieces:'#000000',split:'#000000',pins:'#6f716c',collage:'#bdbdbf',slik:'#ecebe4',mood:'#f7f7f5'};
+const BGD={stack:'#000000',cut:'#000000',pile:'#e8e4dc',envelope:'#000000',pieces:'#000000',collage:'#bdbdbf',slik:'#ecebe4',mood:'#f7f7f5'};
 function hasBg(id){return !!(S.bgs&&S.bgs[id||RT])}
 function bgOf(id){id=id||RT;return (S.bgs&&S.bgs[id])||(id==='tiles'?S.cov:id==='scrap'?S.paper:id==='stack'||id==='cut'||id==='pieces'?S.bg:BGD[id])||'#000000'}
 function bgFill(g,W,H,tex){g.fillStyle=bgOf();g.fillRect(0,0,W,H);if(tex&&typeof fx==='function'){const pt=fx('paper');if(pt){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.3;drawCoverImg(g,pt,0,0,W,H);g.restore()}}}
@@ -559,9 +555,9 @@ const playVids=()=>vids().forEach(m=>{const p=m.el.play();p&&p.catch(()=>{})});
 
 /* ================= sound ================= */
 let AC=null,aud=null,audFile=null,audName='',aSrc=null,aGain=null,xSrc=null,xGain=null;
-function ensureAC(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+function ensureAC(){if(!AC){const ua=navigator.userActivation;if(ua&&!ua.hasBeenActive)return null; /* sound waits for the first tap: browsers block it before that */const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC}
 /* ---- motion sound effects: synthesised, synced to the cuts ---- */
-const SUG={stack:{lib:'stack',sfx:'tap'},tiles:{lib:'tiles',sfx:'paper'},cut:{lib:'cut',sfx:'whoosh'},pile:{lib:'pile',sfx:'paper'},envelope:{lib:'envelope',sfx:'paper'},scrap:{lib:'scrap',sfx:'paper'},pieces:{lib:'tiles',sfx:'shutter'},split:{lib:'split',sfx:'tap'},pins:{lib:'pins',sfx:'tap'},collage:{lib:'collage',sfx:'slap'},slik:{lib:'slik',sfx:'tick'},mood:{lib:'mood',sfx:'tap'}};
+const SUG={stack:{lib:'stack',sfx:'tap'},tiles:{lib:'tiles',sfx:'paper'},cut:{lib:'cut',sfx:'whoosh'},pile:{lib:'pile',sfx:'paper'},envelope:{lib:'envelope',sfx:'paper'},scrap:{lib:'scrap',sfx:'paper'},pieces:{lib:'tiles',sfx:'shutter'},collage:{lib:'collage',sfx:'slap'},slik:{lib:'slik',sfx:'tick'},mood:{lib:'mood',sfx:'tap'}};
 const SFXK=['tap','paper','whoosh','glitch','tick','shutter','thump','slap','chime'];
 const SDUR={slap:.2,tap:.09,paper:.24,whoosh:.42,glitch:.12,tick:.035,shutter:.1,thump:.3},SGAP={slap:.15,tap:.1,paper:.2,whoosh:.32,glitch:.08,tick:.1,shutter:.16,thump:.3};
 function sfxEvents(){
@@ -611,7 +607,7 @@ function startAudio(){stopAudio();if(!hasAudio()||!playing||busy||S.muted)return
   if(aud){const off=aOff()+t0;if(off<aud.duration){aSrc=ac.createBufferSource();aSrc.buffer=aud;aGain=ac.createGain();aGain.gain.value=S.aVol/100;aSrc.connect(aGain).connect(ac.destination);aSrc.start(when,off)}}
   if(sfxOn()){const b=sfxBuffer(ac,ac.sampleRate);if(t0<b.duration){xSrc=ac.createBufferSource();xSrc.buffer=b;xGain=ac.createGain();xGain.gain.value=S.sfxVol/100;xSrc.connect(xGain).connect(ac.destination);xSrc.start(when,t0)}}}
 function restartAudio(){if(hasAudio()&&playing)startAudio()}
-function decodeAudio(buf){const ac=ensureAC();return new Promise((res,rej)=>{try{const p=ac.decodeAudioData(buf,res,rej);if(p&&p.then)p.then(res,rej)}catch(e){rej(e)}})}
+function decodeAudio(buf){const ac=new OfflineAudioContext(2,1,44100);return new Promise((res,rej)=>{try{const p=ac.decodeAudioData(buf,res,rej);if(p&&p.then)p.then(res,rej)}catch(e){rej(e)}})}
 async function mixAudio(dur,sr){
   const len=Math.ceil(dur*sr),oc=new OfflineAudioContext(2,len,sr);
   if(aud){const src=oc.createBufferSource(),gn=oc.createGain();src.buffer=aud;src.connect(gn).connect(oc.destination);const v=S.aVol/100;

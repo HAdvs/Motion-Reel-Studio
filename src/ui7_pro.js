@@ -50,7 +50,7 @@ const HIST={st:[],i:-1,lock:false,t:0};const VOL=['lang','theme','muted','prevSi
 const snapS=()=>{const o={};for(const k in S)if(!VOL.includes(k))o[k]=S[k];return JSON.stringify(o)};
 function histTouch(){if(HIST.lock)return;clearTimeout(HIST.t);HIST.t=setTimeout(()=>{const s=snapS();if(s===HIST.st[HIST.i])return;HIST.st=HIST.st.slice(0,HIST.i+1);HIST.st.push(s);if(HIST.st.length>80)HIST.st.shift();HIST.i=HIST.st.length-1;histUI()},350)}
 function histGo(d){const j=HIST.i+d;if(j<0||j>=HIST.st.length)return;clearTimeout(HIST.t);HIST.i=j;HIST.lock=true;const o=JSON.parse(HIST.st[j]);Object.assign(S,o);
-  if(!TPL[S.tpl])S.tpl='stack';Object.keys(MKS).forEach(k=>delete MKS[k]);sizeCanvas();loadFonts();blurKeyBump();chapters();refresh();galDraw();autoSound();HIST.lock=false;histUI();msg(T_(d<0?'m_undo':'m_redo'))}
+  S.tpl=tplAlias(S.tpl);if(S.lib&&!LIB.some(x=>x.k===S.lib))S.lib='';Object.keys(MKS).forEach(k=>delete MKS[k]);sizeCanvas();loadFonts();blurKeyBump();chapters();refresh();galDraw();autoSound();HIST.lock=false;histUI();msg(T_(d<0?'m_undo':'m_redo'))}
 function histUI(){const u=$('undoB'),r=$('redoB');if(u)u.disabled=HIST.i<=0;if(r)r.disabled=HIST.i>=HIST.st.length-1}
 
 /* ---------- projects in IndexedDB ---------- */
@@ -65,7 +65,7 @@ function projRecord(name){return{id:curPid,name:name||(S.projName||T_('untitledP
 async function projSave(){if(projBusy)return;try{if(!curPid){curPid=newPid();try{localStorage.setItem('atelier-cur',curPid)}catch(e){}}const old=await pGet(curPid);const r=projRecord(old&&old.name);await pPut(r);const st=$('projSt');if(st)st.textContent=T_('p_saved')}catch(e){console.warn('save',e)}}
 function proTouch(){histTouch();if(projBusy)return;clearTimeout(projT);const st=$('projSt');if(st)st.textContent=T_('p_saving');projT=setTimeout(projSave,1200)}
 async function projOpen(id,silent){let r;try{r=await pGet(id)}catch(e){return}if(!r)return;projBusy=true;curPid=id;try{localStorage.setItem('atelier-cur',id)}catch(e){}
-  try{pauseVids();{const lib=S.custom;Object.assign(S,r.state);if(!(r.state&&r.state.sfxOffV))S.sfx=false;S.sfxOffV=1;if(Array.isArray(lib))S.custom=lib}S.projName=r.name;if(!TPL[S.tpl])S.tpl='stack';
+  try{pauseVids();{const lib=S.custom;Object.assign(S,r.state);if(!(r.state&&r.state.sfxOffV))S.sfx=false;S.sfxOffV=1;if(Array.isArray(lib))S.custom=lib}S.projName=r.name;S.tpl=tplAlias(S.tpl);if(S.lib&&!LIB.some(x=>x.k===S.lib))S.lib='';
     if(r.sample||!r.media.length){isSample=true;loadSamples()}else{media=[];isSample=false;for(const it of r.media){let m=null;try{m=isVid(it.file)?await loadVideo(it.file):await loadImage(it.file)}catch(e){}if(m){m.file=it.file;m.mb=it.mb;media.push(m)}}}
     logoImg=null;logoName='';logoFile=null;if(r.logo){const c=await loadImage(r.logo);if(c){const el=keyLogo(c.el);el.__id=Date.now().toString(36);logoImg=el;logoName=r.logo.name||'logo';logoFile=r.logo}}
     Object.keys(SLOT).forEach(k=>delete SLOT[k]);Object.keys(SLOT_F).forEach(k=>delete SLOT_F[k]);Object.keys(PHO).forEach(k=>delete PHO[k]);for(const[k,f] of Object.entries(r.slots||{})){if(!f)continue;const c=await loadImage(f);if(c){if(k.startsWith('ph:'))PHO[k.slice(3)]=c;else{c.el.__sid=Date.now().toString(36)+k;SLOT[k]=c.el}SLOT_F[k]=f}}if(isSample)loadSamples();

@@ -1,20 +1,17 @@
 /* ======================================================================
-   Three templates rebuilt from Haitham's reference reels (Dec 2026, set 2).
+   Two templates rebuilt from Haitham's reference reels (Dec 2026, set 2).
    tiles   Vellum Print (replaces the old "Vellum") — a print under two vellum sheets and a taped
            logo label: the label peels off, the sheets curl away, the print splits and its halves
            flip through your photos, a logo poster and a tagline, then everything folds back.
-   pins    Grid Nine   (replaces the old "Pin grid") — a 3×3 grid on paper builds photo by photo
-           in a snake order, holds, empties in the same order and builds again.
    caYear  Identity Year (new) — a white calendar page with six two-month slots; for each slot
            project cards flick by in stop motion, then the last one settles into its slot.
    ====================================================================== */
 {const drop=id=>{for(let i=FS.length-1;i>=0;i--){const r=FS[i];if(typeof r[4]!=='string')continue;const ids=r[4].split(/\s+/);if(!ids.includes(id))continue;const left=ids.filter(x=>x!==id);if(left.length)r[4]=left.join(' ');else FS.splice(i,1)}};
-  drop('tiles');drop('pins');if(typeof IMGMAP!=='undefined'){delete IMGMAP.tiles;delete IMGMAP.pins}}
+  drop('tiles');if(typeof IMGMAP!=='undefined')delete IMGMAP.tiles}
 Object.assign(DEF,{vlTag:'made for motion',vlFoot:'made in riyadh / out now',vlPaper:'#e3dccf',vlInk:'#25224a',vlPoster:'#d9dbe0',
-  pnBg:'#e9e7e1',pnNext:false,
   caTitle:'Motion Reel Studio',caYear:'2026',caHandle:'@motionreelstudio',caMonths:'january - february / march - april / may - june / july - august / september - october / november - december',
   caShort:'jan - feb / mar - apr / may - june / july - aug / sept - oct / nov - dec',caBg:'#fbfbfb',caInk:'#1a1a1a'});
-for(const k of ['vlTag','vlFoot','vlPaper','vlInk','vlPoster','pnBg','pnNext','caTitle','caYear','caHandle','caMonths','caShort','caBg','caInk'])if(S[k]===undefined)S[k]=DEF[k];
+for(const k of ['vlTag','vlFoot','vlPaper','vlInk','vlPoster','caTitle','caYear','caHandle','caMonths','caShort','caBg','caInk'])if(S[k]===undefined)S[k]=DEF[k];
 
 /* ---------- page-curl helpers: clip a convex polygon by a half-plane, reflect across a line ---------- */
 function kdClip(poly,M,n,keep){const out=[],side=p=>((p[0]-M[0])*n[0]+(p[1]-M[1])*n[1])*keep;for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],sa=side(a),sb=side(b);if(sa>=0)out.push(a);if((sa>=0)!==(sb>=0)){const t=sa/(sa-sb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}return out}
@@ -82,18 +79,6 @@ function vlFace(g,W,H,U,k,base){if(k===0){base();return}
   if(k===10){const L=rfList('vlFoot','/');rfTxt(g,L[0]||'',W*.3,H*.78,U*.022,'#e9e3d6','center',400,'"Instrument Serif",serif');rfTxt(g,L[1]||'',W*.7,H*.78,U*.022,'#e9e3d6','center',400,'"Instrument Serif",serif')}}
 BGD.tiles='#e3dccf';SUG.tiles={lib:'vellum',sfx:'paper'};NEED.tiles=11;
 
-/* ====================== pins — Grid Nine ====================== */
-const PN_ORD=[0,1,2,5,4,3,6,7,8],PN_T=[0,6,10,14,20,24,30,34,38];
-TPL.pins={fps:30,pv:.3,exact:1,clean:1,sz:'916',
-  build(){const b=Bld();for(let f=0;f<192;f++){const st=pnState(f),ids=[];st.on.forEach((on,i)=>{if(on)ids.push(mi(st.set*9+i))});
-      const ev=PN_T.some(t=>t===f||t+96===f||t+134===f);b.push({ph:'pn',t:f,sx:ev?'tap':null},ids)}return b.T},
-  draw(g,W,H,fr){const st=pnState(fr.t),U=rfU(W,H);g.fillStyle=rfS('pnBg');g.fillRect(0,0,W,H);
-    const x0=W*84/720,cw=W*179/720,gx=W*8/720,y0=H*287/1280,ch=H*233/1280,gy=H*6/1280;
-    st.on.forEach((on,i)=>{if(!on)return;const c=i%3,r=Math.floor(i/3);coverZ(g,mi(st.set*9+i),x0+c*(cw+gx),y0+r*(ch+gy),cw,ch,1.02,0,0)});kcGrain(g,W,H,fr.t,.12)}};
-function pnState(f){const on=Array(9).fill(false);let set=0;const add=(t0)=>PN_ORD.forEach((cell,k)=>{if(f>=t0+PN_T[k])on[cell]=true});
-  if(f<96)add(0);else if(f<134){PN_ORD.forEach((cell,k)=>{on[cell]=f<96+PN_T[k]})}else{add(134);if(S.pnNext)set=1}return{on,set}}
-BGD.pins='#e9e7e1';SUG.pins={lib:'grid9',sfx:'tap'};NEED.pins=9;
-
 /* ====================== caYear — Identity Year ====================== */
 const CA_ST=[0,67,142,218,272,323,410];
 TPL.caYear={fps:30,pv:.97,exact:1,clean:1,sz:'916',
@@ -122,15 +107,13 @@ BGD.caYear='#fbfbfb';SUG.caYear={lib:'year',sfx:'tick'};NEED.caYear=12;
 
 TN.tiles={en:['Vellum Print','A print under two vellum sheets and a taped logo label: the label peels off, the sheets curl away, the halves flip through your photos, a logo poster and a tagline, then everything folds back.'],
   ar:['طبعة الورق الشفاف','طبعة تحت ورقتين شفافتين وملصق شعار: الملصق ينتزع، الورقتان تنطويان، ثم يتقلّب نصفا الصورة بين صورك وملصق الشعار وعبارتك، ويعود كل شيء مكانه.']};
-TN.pins={en:['Grid Nine','A 3×3 grid on paper builds photo by photo, holds, empties in the same order and builds again.'],ar:['شبكة التسعة','شبكة 3×3 على الورق تُبنى صورةً صورة، تثبت، ثم تُفكّ بنفس الترتيب وتُبنى من جديد.']};
 TN.caYear={en:['Identity Year','A white calendar page with six two-month slots: project cards flick by in stop motion, then the last one settles into its slot.'],ar:['سنة الهوية','صفحة تقويم بيضاء بستة خانات لكل شهرين: بطاقات المشاريع تتقلّب بحركة إيقافية ثم تستقر آخرها في خانتها.']};
 TN.vellum={en:['Vellum',''],ar:['الورق الشفاف','']};TN.grid9={en:['Grid Nine',''],ar:['شبكة التسعة','']};TN.year={en:['Identity Year',''],ar:['سنة الهوية','']};
 LIB.push({k:'vellum',n:'Vellum'},{k:'grid9',n:'Grid Nine'},{k:'year',n:'Identity Year'});
 FS.push(['brand','editorial','vlTag','text','tiles'],['brand','editorial','vlFoot','text','tiles'],['brand','colour','vlPaper','color','tiles'],['brand','colour','vlInk','color','tiles'],['brand','colour','vlPoster','color','tiles'],
-  ['brand','colour','pnBg','color','pins'],['brand','colour','pnNext','check','pins'],
   ['brand','editorial','caTitle','text','caYear'],['brand','editorial','caYear','text','caYear'],['brand','editorial','caHandle','text','caYear'],['brand','editorial','caMonths','text','caYear'],['brand','editorial','caShort','text','caYear'],
   ['brand','colour','caBg','color','caYear'],['brand','colour','caInk','color','caYear']);
-Object.assign(L.en,{f_vlTag:'Here: tagline on a photo',f_vlFoot:'Here: two small lines ( / between)',f_vlPaper:'Paper',f_vlInk:'Logo ink',f_vlPoster:'Logo poster',f_pnBg:'Paper',f_pnNext:'Second build uses the next nine photos',
+Object.assign(L.en,{f_vlTag:'Here: tagline on a photo',f_vlFoot:'Here: two small lines ( / between)',f_vlPaper:'Paper',f_vlInk:'Logo ink',f_vlPoster:'Logo poster',
   f_caTitle:'Here: title',f_caYear:'Here: year',f_caHandle:'Here: handle',f_caMonths:'Here: six slot labels ( / between)',f_caShort:'Here: short labels on the cards ( / between)',f_caBg:'Page',f_caInk:'Ink'});
-Object.assign(L.ar,{f_vlTag:'هنا العبارة على الصورة',f_vlFoot:'هنا سطران صغيران ( / بينهما)',f_vlPaper:'الورق',f_vlInk:'لون الشعار',f_vlPoster:'خلفية ملصق الشعار',f_pnBg:'الورق',f_pnNext:'البناء الثاني بالصور التسع التالية',
+Object.assign(L.ar,{f_vlTag:'هنا العبارة على الصورة',f_vlFoot:'هنا سطران صغيران ( / بينهما)',f_vlPaper:'الورق',f_vlInk:'لون الشعار',f_vlPoster:'خلفية ملصق الشعار',
   f_caTitle:'هنا العنوان',f_caYear:'هنا السنة',f_caHandle:'هنا الحساب',f_caMonths:'هنا عناوين الخانات الست ( / بينها)',f_caShort:'هنا العناوين القصيرة على البطاقات ( / بينها)',f_caBg:'الصفحة',f_caInk:'لون الحبر'});
