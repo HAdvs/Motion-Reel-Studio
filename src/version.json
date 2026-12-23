@@ -1,10 +1,21 @@
 {
-  "version": "1.0.0",
-  "date": "2026-12-18",
+  "version": "1.0.1",
+  "date": "2026-12-23",
   "minApp": 1,
   "notes": [
-    {"v": "1.0.0", "date": "2026-12-18", "important": true,
-     "en": "Cloud-ready engine for the Android app. 17 stepped templates (splits, envelopes, jigsaw, pinned grid, poster stack, paper wall), the Show logo option off by default.",
-     "ar": "محرك جاهز للسحابة وتطبيق Android. 17 قالباً جديداً (التقسيمات، الظروف، الأحجية، شبكة الدبابيس، رزمة البوسترات، جدار الورق)، وخيار إظهار الشعار متوقف افتراضياً."}
+    {
+      "v": "1.0.1",
+      "date": "2026-12-23",
+      "important": false,
+      "en": "Sound effects are off by default and play only when you turn them on. Cover story: the barcode is removed. Flash cuts: the printed logo and product photos are removed; it now shows your photos or the sample photos. New unified sample photos (1080 x 1440) in the photo templates, with a Restore samples button in Media.",
+      "ar": "المؤثرات الصوتية متوقفة افتراضياً ولا تعمل إلا إذا شغّلتها. قالب غلاف مجلة: حُذف الباركود. قالب لقطات خاطفة: حُذف الشعار المطبوع وصور المنتجات، ويعرض الآن صورك أو الصور التجريبية. صور تجريبية جديدة وموحّدة (1080 × 1440) في قوالب الصور، مع زر استعادة الصور التجريبية في الوسائط."
+    },
+    {
+      "v": "1.0.0",
+      "date": "2026-12-18",
+      "important": true,
+      "en": "Cloud-ready engine for the Android app. 17 stepped templates (splits, envelopes, jigsaw, pinned grid, poster stack, paper wall), the Show logo option off by default.",
+      "ar": "محرك جاهز للسحابة وتطبيق Android. 17 قالباً جديداً (التقسيمات، الظروف، الأحجية، شبكة الدبابيس، رزمة البوسترات، جدار الورق)، وخيار إظهار الشعار متوقف افتراضياً."
+    }
   ]
 }

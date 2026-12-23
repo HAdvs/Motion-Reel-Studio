@@ -1,6 +1,6 @@
 /* ======================================================================
    flash      — eight hard cuts, six frames each (48 f @30, 3:4), a brand
-                stationery reel: card wall, logo, photos, headline, cards.
+                stationery reel: card wall, photos, headline, cards.
    brandfolio — a studio portfolio reel (354 f @24): typed title on a
                 faint grid, then for each project a name card and a strip
                 of three images on black.
@@ -10,9 +10,6 @@ const SCR='"Pinyon Script","Great Vibes",cursive',CRM='"Cormorant Garamond",Geor
 const elc=k=>S[k]||DEF[k];
 function flower(g,x,y,r,col,al){g.save();g.globalAlpha*=al==null?1:al;g.fillStyle=col;for(let i=0;i<5;i++){const a=i/5*Math.PI*2-Math.PI/2;g.beginPath();g.ellipse(x+Math.cos(a)*r*.55,y+Math.sin(a)*r*.55,r*.48,r*.34,a,0,7);g.fill()}
   g.globalCompositeOperation='destination-out';g.beginPath();g.arc(x,y,r*.22,0,7);g.fill();g.restore()}
-/* brand mark for the flash reel: the uploaded logo tinted, or the name set in script */
-function elMark(g,cx,cy,w,col,al){if(logoImg){drawMark(g,markMask('el'),cx,cy,w,col,al==null?1:al,null,26);return}
-  const s=WMt(),px=fitText(g,s,w*.86,400,SCR);g.save();g.globalAlpha*=al==null?1:al;tx(g,s,cx-w*.04,cy,px,col,'center',400,SCR);g.restore();flower(g,cx+w*.47,cy-px*.18,px*.16,col,al)}
 function wrapLines(g,s,maxW,font){g.save();g.font=font;const out=[];let cur='';String(s||'').split(/\s+/).filter(Boolean).forEach(w=>{const t=cur?cur+' '+w:w;if(g.measureText(t).width>maxW&&cur){out.push(cur);cur=w}else cur=t});if(cur)out.push(cur);g.restore();return out}
 function elCard(g,x,y,w,h,col,ink,type,img){if(col){g.fillStyle=col;g.fillRect(x,y,w,h)}if(img){drawCoverImg(g,img,x,y,w,h);return}const sm=w*.052,words=String(elc('elTop')).split('·').map(s=>s.trim()).filter(Boolean);
   if(type===0){words.forEach((s,i)=>tx(g,s.toUpperCase(),x+w*(.14+i*.36),y+h*(.12+i*.045),sm,ink,'center',500,CRM,sm*.05));
@@ -29,36 +26,22 @@ function warpQuad(g,src,q,N){N=N||12;const sw=src.width,sh=src.height,P=(u,v)=>[
     g.transform(m11,m21,m12,m22,d0[0]-m11*s0[0]-m12*s0[1],d0[1]-m21*s0[0]-m22*s0[1]);g.drawImage(src,0,0);g.restore()};
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u0=i/N,u1=(i+1)/N,v0=j/N,v1=(j+1)/N,s00=[u0*sw,v0*sh],s10=[u1*sw,v0*sh],s01=[u0*sw,v1*sh],s11=[u1*sw,v1*sh],d00=P(u0,v0),d10=P(u1,v0),d01=P(u0,v1),d11=P(u1,v1);tri(s00,s10,s11,d00,d10,d11);tri(s00,s11,s01,d00,d11,d01)}}
 function face(w,h,fn,img,col){const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);const g=c.getContext('2d');if(img){if(col){g.fillStyle=col;g.fillRect(0,0,c.width,c.height)}drawCoverImg(g,img,0,0,c.width,c.height)}else fn(g,c.width,c.height);return c}
-const MKQ={flat:[[[25,312],[743,222],[841,1204],[124,1294]],[[650,368],[1058,453],[892,1277],[473,1195]]],butter:[[84,703],[766,225],[1020,429],[330,928]],bottle:[149,564,606,1094],plate:[537,710,281]};
 const MKS={};
-function mkScene(name){const ink=elc('elInk'),key=[name,ink,elc('elCard1'),elc('elTag'),elc('elTop'),elc('elThanks'),elc('elMsg'),WMt(),logoImg&&logoImg.__id,fontsV,...['elMk1','elMk2','elMk3','elMk4','elMk5'].map(k=>SLOT[k]?SLOT[k].__sid:'')].join('|');
-  if(MKS[name]&&MKS[name].k===key)return MKS[name].c;const bg=fx('mk_'+name),c=document.createElement('canvas');c.width=1080;c.height=1440;const g=c.getContext('2d');g.drawImage(bg,0,0,1080,1440);
-  if(name==='bottle'){const[x0,y0,x1,y1]=MKQ.bottle,w=x1-x0,h=y1-y0,F=face(w*1.25,h,(q,W2,H2)=>{elMark(q,W2/2,H2*.36,W2*.6,ink);tx(q,elc('elTag'),W2/2,H2*.5,W2*.045,ink,'center',500,CRM);
-      const ws=String(elc('elTop')).toUpperCase().split('·').map(s=>s.trim()).filter(Boolean).join('  ·  ');tx(q,ws,W2/2,H2*.62,W2*.03,ink,'center',600,CRM,W2*.004);flower(q,W2/2,H2*.74,W2*.03,ink)},SLOT.elMk1);
-    const tm=Math.PI*.42,n=Math.ceil(w/2);g.save();g.globalCompositeOperation='multiply';for(let i=0;i<n;i++){const d=(i+.5)/n*2-1,th=Math.asin(d*Math.sin(tm)),u=(th/tm+1)/2;g.drawImage(F,u*F.width,0,Math.max(1,F.width/n*1.4),F.height,x0+i*2,y0,2.2,h)}g.restore()}
-  if(name==='plate'){const[cx,cy,r]=MKQ.plate,F=face(r*2,r*2,(q,W2,H2)=>{elMark(q,W2/2,H2/2,W2*.42,ink)},SLOT.elMk2);g.save();g.beginPath();g.arc(cx,cy,r,0,7);g.clip();g.globalCompositeOperation='multiply';g.drawImage(F,cx-r,cy-r);g.restore()}
-  if(name==='flat'){const L=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),q1=MKQ.flat[0],q2=MKQ.flat[1];
-    const F1=face(L(q1[0],q1[1]),L(q1[0],q1[3]),(q,W2,H2)=>elCard(q,0,0,W2,H2,null,ink,0),SLOT.elMk3);g.save();g.globalCompositeOperation='multiply';warpQuad(g,F1,q1);g.restore();
-    g.save();g.beginPath();q2.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.clip();g.drawImage(bg,0,0,1080,1440);g.restore();
-    const F2=face(L(q2[0],q2[1]),L(q2[0],q2[3]),(q,W2,H2)=>elCard(q,0,0,W2,H2,null,ink,1),SLOT.elMk4);g.save();g.globalCompositeOperation='multiply';warpQuad(g,F2,q2);g.restore()}
-  if(name==='butter'){const q=MKQ.butter,L=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),F=face(L(q[0],q[1]),L(q[0],q[3]),(x,W2,H2)=>{elMark(x,W2/2,H2*.22,W2*.22,ink);tx(x,elc('elThanks'),W2/2,H2*.52,H2*.26,ink,'center',400,SCR);tx(x,String(elc('elTag')).toUpperCase(),W2/2,H2*.78,H2*.075,ink,'center',600,CRM,H2*.01)},SLOT.elMk5);
-    g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.88;warpQuad(g,F,q);g.restore()}
-  MKS[name]={k:key,c};return c}
-const ELS=6;
+/* the eight cuts: card wall, photo, photo, photo, photo, headline photo, photo, cards — no logo of its own */
+const ELS=6,ELP={1:0,2:3,3:2,4:4,5:1,6:5};
 TPL.flash={fps:30,pv:.35,exact:1,clean:1,sz:'34',
-  build(){const b=Bld();for(let f=0;f<48;f++){const k=Math.floor(f/ELS),ph=(S.elMock!==false?{5:3}:{2:0,3:1,4:2,5:3,6:4})[k];b.push({ph:'el',t:f,k,sx:f%ELS===0?'shutter':null},ph==null||(k===5&&SLOT.elPh)?[]:[mi(ph)])}return b.T},
+  build(){const b=Bld();for(let f=0;f<48;f++){const k=Math.floor(f/ELS),ph=ELP[k];b.push({ph:'el',t:f,k,sx:f%ELS===0?'shutter':null},ph==null||(k===5&&SLOT.elPh)?[]:[mi(ph)])}return b.T},
   draw(g,W,H,fr){const k=fr.k,ink=elc('elInk'),U=Math.min(W,H*.75);
     if(k===0){g.fillStyle=elc('elDark');g.fillRect(0,0,W,H);g.save();g.translate(W*.47,H*.53);g.rotate(.4);const cw=U*.4,chh=U*.56,gp=U*.03;
       for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const x=i*(cw+gp)-cw/2+(j%2?0:0),y=j*(chh+gp)-chh/2,c=(i+j)&1;elCard(g,x,y,cw,chh,c?elc('elCard2'):elc('elCard1'),c?elc('elCard1'):ink,((i+j*3)&2)?1:0,SLOT[c?'elImgB':'elImgA'])}g.restore()}
-    else if(k===1){g.fillStyle=bgOf();g.fillRect(0,0,W,H);elMark(g,W*.5,H*.49,U*.36,ink);tx(g,elc('elTag'),W*.5+U*.11,H*.49+U*.065,U*.03,ink,'center',500,CRM)}
-    else if(k===5){if(SLOT.elPh)drawCoverImg(g,SLOT.elPh,0,0,W,H);else coverZ(g,mi(3),0,0,W,H,1,0,0);const f=`500 ${U*.026}px ${CRM}`,L=wrapLines(g,String(elc('elHead')).toUpperCase(),U*.34,f);L.forEach((s,i)=>tx(g,s,W/2,H*.255+i*U*.032,U*.026,elc('elHeadInk'),'center',500,CRM,U*.001));elMark(g,W/2,H*.925,U*.12,'#ffffff',.85)}
+    else if(k===5){if(SLOT.elPh)drawCoverImg(g,SLOT.elPh,0,0,W,H);else coverZ(g,mi(ELP[5]),0,0,W,H,1,0,0);const f=`500 ${U*.026}px ${CRM}`,L=wrapLines(g,String(elc('elHead')).toUpperCase(),U*.34,f);L.forEach((s,i)=>tx(g,s,W/2,H*.255+i*U*.032,U*.026,elc('elHeadInk'),'center',500,CRM,U*.001))}
     else if(k===7){g.fillStyle=elc('elSlate');g.fillRect(0,0,W,H);const card=(cx,cy,w,h,r,fill,fn)=>{g.save();g.translate(cx,cy);g.rotate(r);g.shadowColor='rgba(20,30,40,.28)';g.shadowBlur=U*.03;g.shadowOffsetY=U*.012;g.fillStyle=fill;g.fillRect(-w/2,-h/2,w,h);g.shadowColor='transparent';fn(w,h);g.restore()};
       const cream=elc('elCard1');
-      card(W*.41,H*.28,U*.47,U*.35,-.045,cream,(w,h)=>{if(SLOT.elC1){drawCoverImg(g,SLOT.elC1,-w/2,-h/2,w,h);return}g.strokeStyle=ink;g.lineWidth=U*.004;g.strokeRect(-w/2+U*.012,-h/2+U*.012,w-U*.024,h-U*.024);elMark(g,0,-h*.04,w*.48,ink);tx(g,elc('elTag'),w*.1,h*.12,U*.02,ink,'center',500,CRM)});
+      card(W*.41,H*.28,U*.47,U*.35,-.045,cream,(w,h)=>{if(SLOT.elC1){drawCoverImg(g,SLOT.elC1,-w/2,-h/2,w,h);return}g.strokeStyle=ink;g.lineWidth=U*.004;g.strokeRect(-w/2+U*.012,-h/2+U*.012,w-U*.024,h-U*.024);tx(g,elc('elTag'),0,0,U*.034,ink,'center',500,CRM)});
       card(W*.47,H*.7,U*.5,U*.3,.06,cream,(w,h)=>{if(SLOT.elC3){drawCoverImg(g,SLOT.elC3,-w/2,-h/2,w,h);return}for(let i=0;i<8;i++){const r=Math.floor(i/4),c=i%4;flower(g,-w*.33+c*w*.2,-h*.2+r*h*.27,w*.055,i<3?ink:'#ffffff',i<3?.92:.95)}tx(g,elc('elStamp'),0,h*.36,U*.019,ink,'center',500,CRM)});
-      card(W*.69,H*.48,U*.48,U*.36,-.06,ink,(w,h)=>{if(SLOT.elC2){drawCoverImg(g,SLOT.elC2,-w/2,-h/2,w,h);return}tx(g,String(elc('elClub')).toUpperCase(),-w*.4,-h*.38,U*.017,'#f3e9e2','left',500,CRM,U*.001);elMark(g,-w*.03,-h*.02,w*.8,'#f3e9e2');
+      card(W*.69,H*.48,U*.48,U*.36,-.06,ink,(w,h)=>{if(SLOT.elC2){drawCoverImg(g,SLOT.elC2,-w/2,-h/2,w,h);return}tx(g,String(elc('elClub')).toUpperCase(),-w*.4,-h*.38,U*.017,'#f3e9e2','left',500,CRM,U*.001);
         const L=wrapLines(g,elc('elClubTx'),w*.42,`500 ${U*.016}px ${CRM}`);L.forEach((s,i)=>tx(g,s,w*.44,h*.2+i*U*.02,U*.016,'#f3e9e2','right',500,CRM))})}
-    else{const mk={2:'bottle',3:'plate',4:'flat',6:'butter'}[k];if(S.elMock!==false&&fx('mk_'+mk))drawCoverImg(g,mkScene(mk),0,0,W,H);else coverZ(g,mi({2:0,3:1,4:2,6:4}[k]),0,0,W,H,1,0,0)}}};
+    else coverZ(g,mi(ELP[k]),0,0,W,H,1,0,0)}};
 BGD.flash='#e8e2dd';SUG.flash={lib:'',sfx:'shutter'};
 
 /* ---------------- brandfolio ---------------- */

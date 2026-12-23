@@ -66,8 +66,6 @@ nwTpl('cover',{beats:24,bg:'#ece6dd',sfx:'tick',pv:.35,hits:[[0,'slap']].concat(
     tx(g,'Nº '+String(k+1).padStart(2,'0'),W*.05,H*.035,U*.024,'#fff','left',600);tx(g,(nwL(2)||'').toUpperCase()+'  ·  '+yr(),W*.95,H*.035,U*.022,'#fff','right',500,undefined,U*.004);
     const lines=[nwL(0),nwL(1),nwT()];lines.forEach((s,i)=>{const st=4+i*4;if(bt<st||!s)return;const n=Math.ceil(c01((bt-st)/.9)*s.length),y=H*(.6+i*.075);
       g.fillStyle='#fff';g.fillRect(W*.05,y-U*.03,U*.006,U*.06);tx(g,s.slice(0,n),W*.075,y,U*(i===2?.062:.042),'#fff','left',i===2?'italic 600':'600',i===2?SER:undefined)});
-    const bx=W*.8,by=H*.89,bw=W*.15,bh=H*.05;g.fillStyle='#fff';g.fillRect(bx,by,bw,bh);const r=rng(9);let x=bx+bw*.06;g.fillStyle='#111';while(x<bx+bw*.94){const w=bw*(.008+r()*.02);g.fillRect(x,by+bh*.1,w,bh*.62);x+=w+bw*(.008+r()*.018)}
-    tx(g,'9 771234 567003',bx+bw/2,by+bh*.86,bh*.14,'#111','center',500);
     if(t<.12){g.fillStyle=`rgba(255,255,255,${(1-t/.12)*.35})`;g.fillRect(0,0,W,H)}}});
 
 /* 5 — Blinds: horizontal slats turn over to reveal the next photo */

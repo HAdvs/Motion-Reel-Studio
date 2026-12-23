@@ -214,7 +214,7 @@ function v6build(P,ids){return function(){const b=Bld();for(let f=0;f<P.N;f++){c
 const V6IDS=['slFlap','slDoor','slRing','slSlats','slSpiral','slTorn','slWeave','slPaper','slStamp','mkFolder','mkGlassine','mkString','mkJigsaw','mkPins','mkStack','mkPile','mkWall'];
 {let at=ORDER.indexOf('scCollage');for(const id of V6IDS){if(at>=0)ORDER.splice(++at,0,id);else ORDER.push(id)}}
 for(const id of V6IDS){SUG[id]={lib:'',sfx:'tap'};BGD[id]='#d6d3cf'}
-Object.assign(NEED,{slFlap:6,slDoor:6,slRing:10,slSlats:8,slSpiral:3,slTorn:8,slWeave:4,slPaper:4,slStamp:4,mkFolder:10,mkGlassine:4,mkString:6,mkJigsaw:1,mkPins:9,mkStack:7,mkPile:7,mkWall:1});
+Object.assign(NEED,{flash:6,slFlap:6,slDoor:6,slRing:10,slSlats:8,slSpiral:3,slTorn:8,slWeave:4,slPaper:4,slStamp:4,mkFolder:10,mkGlassine:4,mkString:6,mkJigsaw:1,mkPins:9,mkStack:7,mkPile:7,mkWall:1});
 const V6TN={slFlap:[['Split Flap','One horizontal cut: the bottom half turns to the next photo first, then the top follows.'],['قلّاب أفقي','قطع أفقي واحد: النصف السفلي يتحول للصورة التالية أولاً ثم يلحقه العلوي.']],
  slDoor:[['Split Door','One vertical cut: the right half opens on the next photo, then the left follows.'],['باب منقسم','قطع عمودي واحد: النصف الأيمن يفتح على الصورة التالية ثم يلحقه الأيسر.']],
  slRing:[['Ring Binder','Pages turn on four binder rings, one photo per page.'],['ملف الحلقات','صفحات تُقلب على أربع حلقات، صورة لكل صفحة.']],
@@ -236,3 +236,9 @@ for(const id in V6TN)TN[id]={en:V6TN[id][0],ar:V6TN[id][1]};
 FS.push(['brand','editorial','fdText','text','mkFolder'],['brand','colour','fdKraft','color','mkFolder'],['brand','colour','ssPink','color','mkString'],['brand','colour','glBg','color','mkGlassine'],['brand','colour','glEnv','color','mkGlassine']);
 Object.assign(L.en,{f_fdText:'Here: folder title',f_fdKraft:'Folder',f_ssPink:'Envelope',f_glBg:'Background',f_glEnv:'Envelope'});
 Object.assign(L.ar,{f_fdText:'هنا عنوان الملف',f_fdKraft:'لون الملف',f_ssPink:'لون الظرف',f_glBg:'الخلفية',f_glEnv:'لون الظرف'});
+
+/* sample photos: one click brings every replaced sample back */
+Object.assign(L.en,{phRes:'Restore samples'});Object.assign(L.ar,{phRes:'استعادة الصور التجريبية'});
+{const _mc=$('mcount');if(_mc){const b=document.createElement('button');b.type='button';b.className='lnk';b.id='phRes';b.hidden=true;_mc.after(b);
+  b.addEventListener('click',()=>{Object.keys(PHO).forEach(k=>{delete PHO[k];delete SLOT_F['ph:'+k]});if(isSample)loadSamples();blurKeyBump();refresh();galDraw()})}
+ const _th=thumbs;thumbs=function(){const r=_th.apply(this,arguments),b=$('phRes');if(b){b.textContent=T_('phRes');b.hidden=!(isSample&&Object.keys(PHO).length)}return r}}

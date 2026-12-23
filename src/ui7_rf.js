@@ -44,8 +44,6 @@ Object.assign(L.ar,{
  f_rcoHex:'اللون الجديد',f_rcoBg:'خلفية الورق'});
 BKMAP.bkA.push('rmCol','rbC5');BKMAP.bkP.push('rbC1');BKMAP.bkL.push('rbC2');BKMAP.bkD.push('rbC4');
 rfLoad();
-/* the reference templates come with their sound effects on */
-{const _pick=pick;pick=function(id){const r=_pick.apply(this,arguments);if(RFORD.includes(id)&&!S.sfx&&!S.rfSfxSet){S.sfx=true;S.rfSfxSet=true;save();if(typeof sync==='function')sync();restartAudio()}return r}}
 /* ================= rfShield — Brand Flash ================= */
 TN.rfShield={en:['Brand Flash','Sixty hard cuts in seven seconds: posters, stage screen, stats, boxes, cards, phone, app icon and the logo grid — your logo, name, copy and photos in the same type and the same layout.'],ar:['فلاش الهوية','ستون قطعاً سريعاً في سبع ثوانٍ: ملصقات، شاشة مسرح، أرقام، علب، بطاقات، جوال، أيقونة تطبيق وشبكة الشعار — بشعارك واسمك ونصوصك وصورك بنفس الخط ونفس التوزيع.']};
 TN.rfshield={en:['Brand Flash',''],ar:['فلاش الهوية','']};
