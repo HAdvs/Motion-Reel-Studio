@@ -102,5 +102,6 @@ TPL.lgFlash={fps:30,pv:.75,exact:1,logo:1,
   draw(g,W,H,f){const t=f.t;if(t<44){const u=f.uses[0];g.fillStyle='#000';g.fillRect(0,0,W,H);if(u)coverZ(g,u.i,0,0,W,H,1.06-(t%3)*.01,0,0);return}
     lgBg(g,W,H,false);const ink=lgInk(),a=logoArt(ink);if(!a)return;const b=lgBox(W,H,a),al=outFade(t,120),s=1.06-.06*eOut(clamp01((t-44)/36));
     g.save();g.globalAlpha=al;g.drawImage(a.c,W/2-b.w*s/2,b.y+b.h/2-b.h*s/2,b.w*s,b.h*s);lgTag(g,W,H,b,clamp01((t-56)/14),0,ink);g.restore()}};
+MAT.lgFlash=f=>f.t<44;
 Object.assign(BGD,{lgReveal:'#f3f1ec',lgLetters:'#e9e5dd',lgStamp:'#ece6da',lgTrack:'#121212',lgShine:'#0d0d0f',lgSplit:'#1b1b1b',lgFlash:'#f3f1ec'});
 ['lgReveal','lgLetters','lgStamp','lgTrack','lgShine','lgSplit','lgFlash'].forEach(k=>SUG[k]={lib:'',sfx:'tap'});

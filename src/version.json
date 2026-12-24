@@ -1,8 +1,15 @@
 {
-  "version": "1.2.1",
+  "version": "1.3.0",
   "date": "2026-12-24",
   "minApp": 1,
   "notes": [
+    {
+      "v": "1.3.0",
+      "date": "2026-12-24",
+      "important": false,
+      "en": "The background colour now reaches every template and every scene. Light and dark scenes take a lighter or darker tone of it, texts and lines keep their contrast, and full-frame photos get a margin in the same colour (Background → Photo margin).",
+      "ar": "لون الخلفية صار يغيّر كل القوالب وكل المشاهد: المشاهد الفاتحة والداكنة تأخذ درجة منه، والنصوص والخطوط تبقى واضحة، والصور التي تملأ الإطار تحاط بهامش من اللون نفسه (الخلفية ← هامش الصور)."
+    },
     {
       "v": "1.2.1",
       "date": "2026-12-24",

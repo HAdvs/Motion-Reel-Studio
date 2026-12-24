@@ -55,10 +55,12 @@ TPL.psFrame={fps:25,pv:.95,exact:1,clean:1,sz:'916',
     if(f>=431){const ta=f===431?.35:1,IT='italic 500 ';
       g.save();g.globalAlpha=ta;g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=6*X;
       const l1=String(S.psLine1||''),l2=String(S.psLine2||'');
-      if(l1)rfTxt(g,l1,360*X,125*Y,rfFit(g,l1,600*X,27*X,'italic 500','"Cormorant Garamond",serif'),'#ffffff','center','italic 500','"Cormorant Garamond",serif');
-      if(l2)rfTxt(g,l2,360*X,166*Y,rfFit(g,l2,420*X,43*X,'italic 500','"Cormorant Garamond",serif'),'#ffffff','center','italic 500','"Cormorant Garamond",serif');
+      if(l1)rfTxt(g,l1,360*X,125*Y,rfFit(g,l1,600*X,27*X,'italic 500','"Cormorant Garamond",serif'),bgi('#ffffff','#2d4560'),'center','italic 500','"Cormorant Garamond",serif');
+      if(l2)rfTxt(g,l2,360*X,166*Y,rfFit(g,l2,420*X,43*X,'italic 500','"Cormorant Garamond",serif'),bgi('#ffffff','#2d4560'),'center','italic 500','"Cormorant Garamond",serif');
       g.restore()}
-    if(f>=433){const p=Math.min(1,(f-432)/5);g.save();g.strokeStyle='#ffffff';g.lineWidth=3.6*X;g.lineCap='round';g.lineJoin='round';
+    const wi=bgi('#ffffff','#2d4560');
+    /* on a light wall the arrow is dark, and turns white where it crosses the poster */
+    if(f>=433)for(const pass of wi==='#ffffff'?[0]:[1,2]){const p=Math.min(1,(f-432)/5);g.save();if(pass){g.beginPath();g.rect(27*X,210*Y,667*X,898*Y);if(pass===1)g.rect(0,0,W,H);g.clip('evenodd')}g.strokeStyle=pass===2?'#ffffff':wi;g.lineWidth=3.6*X;g.lineCap='round';g.lineJoin='round';
       const P=[];for(let i=0;i<=60;i++){const t=i/60;let x,y;
         if(t<.62){const u=t/.62;x=cb(460,560,650,652,u);y=cb(177,170,232,380,u)}else{const u=(t-.62)/.38;x=cb(652,652,632,603,u);y=cb(380,468,520,548,u)}P.push([x*X,y*Y])}
       const n=Math.max(1,Math.round(60*p));g.beginPath();g.moveTo(P[0][0],P[0][1]);for(let i=1;i<=n;i++)g.lineTo(P[i][0],P[i][1]);g.stroke();
@@ -74,16 +76,16 @@ function imOff(f){let s=0;for(let k=0;k<IM_SLOTS;k++)s+=imStep(f-(IM_MID0+IM_PER
 function imImg(k){k=((k%IM_SLOTS)+IM_SLOTS)%IM_SLOTS;if(IM_EMPTY.includes(k))return -1;return k<13?k:13}
 TPL.imStack={fps:30,pv:.02,exact:1,clean:1,sz:'916',
   build(){const b=Bld();for(let f=0;f<IM_N;f++){const s=imOff(f),c=Math.round(s),ids=[];for(let d=-1;d<=1;d++){const m=imImg(c+d);if(m>=0)ids.push(mi(m))}b.push({ph:'im',t:f,sx:null},ids)}return b.T},
-  draw(g,W,H,fr){const f=fr.t,X=W/720,Y=H/1280,s=imOff(f);g.fillStyle='#000';g.fillRect(0,0,W,H);
+  draw(g,W,H,fr){const f=fr.t,X=W/720,Y=H/1280,s=imOff(f),K=c=>bgi(c,'#000000');g.fillStyle=bgc('#000');g.fillRect(0,0,W,H);
     const base=Math.floor(s);
     for(let k=base-2;k<=base+3;k++){const m=imImg(k);if(m<0)continue;const d=k-s,a=Math.min(1,Math.abs(d)),sc=1-.05*a,cx=(360-d*592)*X,w=590*sc*X,h=786*sc*Y;
       if(cx+w/2<0||cx-w/2>W)continue;g.save();v5rr(g,cx-w/2,684*Y-h/2,w,h,26*X);g.clip();coverZ(g,mi(m),cx-w/2,684*Y-h/2,w,h,1,0,0);g.restore()}
     const SF='"Inter",'+UI;
-    rfTxt(g,String(S.imHead||''),344*X,152*Y,22*X,'#7c7c80','center',600,SF);
-    rfTxt(g,String(S.imTime||''),343*X,182*Y,22*X,'#7c7c80','center',500,SF);
+    rfTxt(g,String(S.imHead||''),344*X,152*Y,22*X,K('#7c7c80'),'center',600,SF);
+    rfTxt(g,String(S.imTime||''),343*X,182*Y,22*X,K('#7c7c80'),'center',500,SF);
     const ct=String(S.imCount||'');if(ct){g.save();g.font='600 '+20*X+'px '+SF;const tw=g.measureText(ct).width;g.restore();const rx=666*X,ix=rx-tw-21*X,iy=229*Y,q=6.6*X;
-      g.fillStyle='#4d7fd1';[[0,0],[1,0],[0,1],[1,1]].forEach(([a,b])=>{v5rr(g,ix+a*(q+1.6*X),iy-q-.8*X+b*(q+1.6*X),q,q,1.4*X);g.fill()});
-      rfTxt(g,ct,rx,iy,20*X,'#4d7fd1','right',600,SF)}}};
+      g.fillStyle=K('#4d7fd1');[[0,0],[1,0],[0,1],[1,1]].forEach(([a,b])=>{v5rr(g,ix+a*(q+1.6*X),iy-q-.8*X+b*(q+1.6*X),q,q,1.4*X);g.fill()});
+      rfTxt(g,ct,rx,iy,20*X,K('#4d7fd1'),'right',600,SF)}}};
 
 /* ---------- Grid Flicker ---------- */
 const GD_N=187,GD_X=[[0,230],[245,474],[491,720]],GD_Y=[[158,467],[486,792],[812,1119]],
@@ -114,7 +116,7 @@ TPL.scCollage={fps:24,pv:.4,exact:1,clean:1,sz:'916',
       SC_CLR.forEach(c=>{if(f>=c[0]){g.save();g.beginPath();g.rect(c[1]*X,c[2]*Y,(c[3]-c[1])*X,(c[4]-c[2])*Y);g.clip();g.drawImage(lin,0,0);g.restore()}})}
     if(f>=208){const a=Math.min(1,(f-207)/11);kcMark(g,W/2,H*.5,W*.46,rfS('scLogo'),a,'',H*.07)}}};
 
-BGD.ctCut='#0b1a3a';BGD.psFrame='#2d4560';BGD.imStack='#000000';BGD.gdFlick='#f1f1f1';BGD.scCollage='#2c3c52';
+BGP.psFrame='psWall';BGP.gdFlick='gdBg';BGP.scCollage='scBg';BGK.psFrame={psWall:['c']};BGK.gdFlick={gdBg:['c']};BGK.scCollage={scBg:['c'],scLogo:['i','#2c3c52']};MAT.ctCut=1;MAT.scCollage=f=>f.t<203;MAT.psFrame=f=>f.t<PS_POST;BGD.ctCut='#0b1a3a';BGD.psFrame='#2d4560';BGD.imStack='#000000';BGD.gdFlick='#f1f1f1';BGD.scCollage='#2c3c52';
 SUG.ctCut={lib:'ctcut',sfx:'tap'};SUG.psFrame={lib:'psframe',sfx:'tap'};SUG.imStack={lib:'imstack',sfx:'tap'};SUG.gdFlick={lib:'gdflick',sfx:'tap'};SUG.scCollage={lib:'sccollage',sfx:'tap'};
 NEED.ctCut=19;NEED.psFrame=67;NEED.imStack=14;NEED.gdFlick=12;NEED.scCollage=10;
 {let at=ORDER.indexOf('vgGrid');for(const id of ['ctCut','psFrame','imStack','gdFlick','scCollage']){if(at>=0){ORDER.splice(++at,0,id)}else ORDER.push(id)}}

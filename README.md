@@ -12,6 +12,7 @@ python3 src/build.py      # regenerates dist/index.html from src/*.js, src/head7
 ```
 - `src/eng7*.js` — rendering engine and templates
 - `src/catalog.js` — how templates are grouped, named and described in the library
+- Background colour: a template must follow the colour the user picks. Paint scene backgrounds with `bgc(own)` (the colour itself) or `bgt(own)` (a light or dark tone of it), inks on them with `bgi(ink, own)`, list palette fields in `BGK`/`BGP`, and give full-frame photo scenes a margin through `MAT` (all in `src/eng7.js`)
 - `src/ui7_*.js` — interface (panels, library, editors, direct editing in `ui7_els.js`)
 - `dist/ph`, `dist/fx`, `dist/snd` — sample photos, textures/logo, sound library
 

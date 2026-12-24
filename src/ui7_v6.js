@@ -65,7 +65,7 @@ function v6build(P,ids){return function(){const b=Bld();for(let f=0;f<P.N;f++){c
 /* ---------- 5 Spiral Pad: a spiral-bound poster whose halves flip ---------- */
 {const P=v6P(v6rep(400,6)),ST=[[0,0],[1,0],[1,1],[2,1],[2,2],[0,2]];
  v6reg('slSpiral',{pv:.2,sz:'45',build:v6build(P,k=>[...new Set(ST[k])]),
-  draw(g,W,H,fr){const k=v6at(P,fr.t),X=W/720,Y=H/900,s=X,[a,b]=ST[k];g.fillStyle='#d7d4d0';g.fillRect(0,0,W,H);
+  draw(g,W,H,fr){const k=v6at(P,fr.t),X=W/720,Y=H/900,s=X,[a,b]=ST[k];g.fillStyle=bgc('#d7d4d0');g.fillRect(0,0,W,H);
    const px=90*X,pw=540*X,py=62*Y,ph=776*Y,sy=450*Y;
    g.save();g.shadowColor='rgba(0,0,0,.18)';g.shadowBlur=10*s;g.shadowOffsetY=3*s;g.fillStyle='#ddd';g.fillRect(px,py,pw,ph);g.restore();
    v6clip(g,px,py,pw,sy-py,()=>coverZ(g,mi(a),px,py,pw,ph,1,0,0));v6clip(g,px,sy+2*Y,pw,py+ph-sy-2*Y,()=>coverZ(g,mi(b),px,py,pw,ph,1,0,0));
@@ -106,14 +106,14 @@ function v6build(P,ids){return function(){const b=Bld();for(let f=0;f<P.N;f++){c
    for(let i=nx-1;i>=0;i--){g.lineTo(x+i*dx+dx/2+r,y+h);g.arc(x+i*dx+dx/2,y+h,r,0,Math.PI,true)}g.lineTo(x,y+h);
    for(let i=ny-1;i>=0;i--){g.lineTo(x,y+i*dy+dy/2+r);g.arc(x,y+i*dy+dy/2,r,Math.PI/2,-Math.PI/2,true)}g.closePath()}
  v6reg('slStamp',{pv:0,sz:'45',build:v6build(P,ids),
-  draw(g,W,H,fr){const k=v6at(P,fr.t),X=W/720,Y=H/900,s=X;g.fillStyle='#e4ded6';g.fillRect(0,0,W,H);v6over(g,v6grain(W,H),0,0,W,H,'overlay',.4);
+  draw(g,W,H,fr){const k=v6at(P,fr.t),X=W/720,Y=H/900,s=X;g.fillStyle=bgc('#e4ded6');g.fillRect(0,0,W,H);v6over(g,v6grain(W,H),0,0,W,H,'overlay',.4);
    const x=154*X,y=164*Y,w=412*X,h=562*Y;g.save();g.shadowColor='rgba(60,40,20,.28)';g.shadowBlur=8*s;g.shadowOffsetY=2*s;stampPath(g,x,y,w,h,6*s,19*s);g.fillStyle='#f3efe9';g.fill();g.restore();
    g.save();stampPath(g,x,y,w,h,6*s,19*s);g.clip();slide(g,k,x,y,w,h,s);v6over(g,v6grain(W,H),0,0,W,H,'overlay',.3);g.restore()}})}
 /* ---------- 10 Folder Window: a photo strip steps through a die-cut folder window ---------- */
 {const P=v6P(v6rep(380,10));
  v6reg('mkFolder',{pv:.1,sz:'45',build:v6build(P,k=>[k%10,(k+9)%10,(k+8)%10]),
   draw(g,W,H,fr){const k=v6at(P,fr.t),X=W/720,Y=H/900,s=X,kr=rfS('fdKraft');
-   const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#dcdad7');bg.addColorStop(1,'#cbc8c4');g.fillStyle=bg;g.fillRect(0,0,W,H);
+   const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,bgc('#dcdad7'));bg.addColorStop(1,ub()?mixHex(ub(),'#000000',.08):'#cbc8c4');g.fillStyle=bg;g.fillRect(0,0,W,H);
    /* the insert card under the folder */
    g.save();g.shadowColor='rgba(0,0,0,.16)';g.shadowBlur=8*s;g.shadowOffsetY=2*s;g.fillStyle=mixHex(kr,'#ffffff',.06);g.fillRect(-10*X,455*Y,300*X,315*Y);g.restore();
    const card=(m,x)=>{g.fillStyle='#f3f1ee';g.fillRect(x-3*X,494*Y,119*X,228*Y);coverZ(g,m,x,497*Y,113*X,222*Y,1,0,0)};
@@ -146,14 +146,15 @@ function v6build(P,ids){return function(){const b=Bld();for(let f=0;f<P.N;f++){c
    g.save();g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=9*s;g.lineCap='round';g.beginPath();g.moveTo(L+8*X,T+6*Y);g.lineTo(300*X,575*Y);g.lineTo(L+8*X,B-8*Y);g.moveTo(R-8*X,T+6*Y);g.lineTo(420*X,575*Y);g.lineTo(R-8*X,B-8*Y);g.moveTo(300*X,575*Y);g.lineTo(420*X,575*Y);g.stroke();g.restore();
    v6over(g,v6crumple(W,H,8),L,T,R-L,B-T,'soft-light',.22)}})}
 /* ---------- 12 String Envelope: the string unwinds, the flap opens, the photos come out ---------- */
-{const P=v6P([300,400,400,400,500,400,300,400,300,700,300,300,300,300,300,300,300,1000]),
+const MKSP=v6P([300,400,400,400,500,400,300,400,300,700,300,300,300,300,300,300,300,1000]);
+{const P=MKSP,
  STR=[[[318,435,300,560,200,700,175,900]],[[318,300,250,150,160,250,195,330],[195,330,230,420,300,520,330,610]],[[320,425,150,560,80,700,250,760],[250,760,400,800,560,760,640,850]],[[320,425,220,250,140,120,200,190],[200,190,240,250,210,400,232,520]]];
  v6reg('mkString',{pv:.55,sz:'45',build:v6build(P,k=>k<8?[]:k<13?[0]:[k-12]),
   draw(g,W,H,fr){const k=v6at(P,fr.t),X=W/720,Y=H/900,s=X,pk=rfS('ssPink');
    if(k>=11){const z=k===11?1:k===12?1.1:1;coverZ(g,mi(k<13?0:k-12),0,0,W,H,z,0,0);v6over(g,v6grain(W,H),0,0,W,H,'overlay',.18);return}
-   if(k>=9){g.fillStyle=k===9?pk:'#e9e6e1';g.fillRect(0,0,W,H);const r=k===9?[15,75,645,825]:[20,30,630,870];g.save();g.shadowColor='rgba(0,0,0,.2)';g.shadowBlur=10*s;g.fillStyle='#f2efea';g.fillRect(r[0]*X,r[1]*Y,r[2]*X,r[3]*Y);g.restore();
+   if(k>=9){g.fillStyle=bgc(k===9?pk:'#e9e6e1');g.fillRect(0,0,W,H);const r=k===9?[15,75,645,825]:[20,30,630,870];g.save();g.shadowColor='rgba(0,0,0,.2)';g.shadowBlur=10*s;g.fillStyle='#f2efea';g.fillRect(r[0]*X,r[1]*Y,r[2]*X,r[3]*Y);g.restore();
     coverZ(g,mi(0),(r[0]+22)*X,(r[1]+22)*Y,(r[2]-44)*X,(r[3]-22)*Y,1,0,0);v6over(g,v6crumple(W,H,12),r[0]*X,r[1]*Y,r[2]*X,r[3]*Y,'soft-light',.25);return}
-   g.fillStyle=k>=5?mixHex(pk,'#000000',.04):'#d9d5d0';g.fillRect(0,0,W,H);
+   g.fillStyle=bgc(k>=5?mixHex(pk,'#000000',.04):'#d9d5d0');g.fillRect(0,0,W,H);
    if(k===6||k===7||k===8){}
    if(k===6){g.fillStyle='#ece9e4';g.fillRect(30*X,0,638*X,190*Y)}
    const top=k>=7?-1:160*Y;
@@ -164,7 +165,7 @@ function v6build(P,ids){return function(){const b=Bld();for(let f=0;f<P.N;f++){c
     if(k<5)btn(314,300);btn(320,420);
     if(k<4){g.save();g.strokeStyle='rgba(245,242,238,.95)';g.lineWidth=2*s;g.beginPath();for(const c of STR[k]){g.moveTo(c[0]*X,c[1]*Y);g.bezierCurveTo(c[2]*X,c[3]*Y,c[4]*X,c[5]*Y,c[6]*X,c[7]*Y)}
      if(k===0){g.moveTo(314*X,300*Y);g.lineTo(326*X,425*Y);g.moveTo(326*X,300*Y);g.lineTo(312*X,425*Y)}g.stroke();g.restore()}}
-   else{g.fillStyle=pk;g.fillRect(0,0,W,H);g.fillStyle='#efebe6';const y0=k===7?537:500;g.fillRect(33*X,y0*Y,642*X,(900-y0)*Y);if(k===8)coverZ(g,mi(0),60*X,862*Y,600*X,60*Y,1,0,0)}
+   else{g.fillStyle=bgc(pk);g.fillRect(0,0,W,H);g.fillStyle='#efebe6';const y0=k===7?537:500;g.fillRect(33*X,y0*Y,642*X,(900-y0)*Y);if(k===8)coverZ(g,mi(0),60*X,862*Y,600*X,60*Y,1,0,0)}
    v6over(g,v6grain(W,H),0,0,W,H,'overlay',.2)}})}
 /* ---------- 13 Jigsaw: puzzle pieces drop into place until the photo is whole ---------- */
 {const P=v6P([300,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,130,70,130,70,70,200,130,70,70,70,340,70,70,70,1570]),
@@ -177,14 +178,14 @@ function v6build(P,ids){return function(){const b=Bld();for(let f=0;f<P.N;f++){c
  function piece(g,i,j,X,Y){const x=(X0+i*PW)*X,y=(Y0+j*PH)*Y,w=PW*X,h=PH*Y;g.beginPath();g.moveTo(x,y);
   edge(g,x,y,x+w,y,j>0?-HT[j][i]:0);edge(g,x+w,y,x+w,y+h,i<4?VT[j][i+1]:0);edge(g,x+w,y+h,x,y+h,j<6?HT[j+1][i]:0);edge(g,x,y+h,x,y,i>0?-VT[j][i]:0);g.closePath()}
  v6reg('mkJigsaw',{pv:1,sz:'45',build:v6build(P,k=>[0]),
-  draw(g,W,H,fr){const k=v6at(P,fr.t),X=W/720,Y=H/900,s=X;g.fillStyle='#ffffff';g.fillRect(0,0,W,H);
+  draw(g,W,H,fr){const k=v6at(P,fr.t),X=W/720,Y=H/900,s=X;g.fillStyle=bgc('#ffffff');g.fillRect(0,0,W,H);
    for(let j=0;j<7;j++)for(let i=0;i<5;i++)if(A[j][i]<=k){g.save();piece(g,i,j,X,Y);g.clip();v6full(g,mi(0),W,H);g.restore()}
    g.save();g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=1.3*s;for(let j=0;j<7;j++)for(let i=0;i<5;i++)if(A[j][i]<=k){piece(g,i,j,X,Y);g.stroke()}g.restore()}})}
 /* ---------- 14 Pinned Grid: nine pinned photos swing up one by one, then come down ---------- */
 {const P=v6P([170,170,170,170,130,170,170,170,170,130,170,170,170,170,130,170,170,170,170,130,170,170,170,170,130,170,170,170]),
  CX=[[82,262],[272,452],[458,645]],CY=[[33,295],[317,579],[589,844]],ON=[0,1,2,5,4,3,6,7,8],OFF=[20,21,22,25,24,23,26,27,99],SW=[-2.2,-1.1,-.45];
  v6reg('mkPins',{pv:.35,sz:'45',build:v6build(P,k=>ON.map((a,i)=>k>=a&&k<OFF[i]?i:-1).filter(i=>i>=0)),
-  draw(g,W,H,fr){const k=v6at(P,fr.t),X=W/720,Y=H/900,s=X;g.fillStyle='#e8e8e0';g.fillRect(0,0,W,H);v6over(g,v6grain(W,H),0,0,W,H,'overlay',.18);
+  draw(g,W,H,fr){const k=v6at(P,fr.t),X=W/720,Y=H/900,s=X;g.fillStyle=bgc('#e8e8e0');g.fillRect(0,0,W,H);v6over(g,v6grain(W,H),0,0,W,H,'overlay',.18);
    for(let i=0;i<9;i++){if(k<ON[i]||k>=OFF[i])continue;const c=CX[i%3],r=CY[(i/3)|0],w=(c[1]-c[0])*X,h=(r[1]-r[0])*Y,d=k-ON[i],a=(d<3?SW[d]:0)*Math.PI/180;
     g.save();g.translate((c[0]+c[1])/2*X,r[0]*Y+4*Y);g.rotate(a);g.shadowColor='rgba(0,0,0,.18)';g.shadowBlur=5*s;g.shadowOffsetY=2*s;g.fillStyle='#ddd';g.fillRect(-w/2,-4*Y,w,h);g.shadowColor='transparent';
     coverZ(g,mi(i),-w/2,-4*Y,w,h,1,0,0);g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.arc(0,2*Y,2.6*s,0,7);g.fill();g.fillStyle='rgba(255,255,255,.6)';g.beginPath();g.arc(-.7*s,1.3*Y,1*s,0,7);g.fill();g.restore()}}})}
@@ -194,12 +195,12 @@ function v6build(P,ids){return function(){const b=Bld();for(let f=0;f<P.N;f++){c
    coverZ(g,m,-w/2,-h/2,w,h,1,0,0);v6over(g,v6crumple(w,h,seed),-w/2,-h/2,w,h,'soft-light',.45);
    g.fillStyle='rgba(255,255,255,.28)';g.fillRect(-w/2,-1*Y,w,2*Y);g.fillStyle='rgba(0,0,0,.12)';g.fillRect(-w/2,1*Y,w,1.5*Y);g.fillStyle='rgba(255,255,255,.2)';g.fillRect(-1*X,-h/2,2*X,h);g.restore()};
  const mk=(id,BASE,OFF,pv)=>v6reg(id,{pv,sz:'45',build:v6build(P,k=>[k%7,(k+6)%7,(k+5)%7]),
-  draw(g,W,H,fr){const k=v6at(P,fr.t),X=W/720,Y=H/900,s=X;g.fillStyle='#d3d0cc';g.fillRect(0,0,W,H);
+  draw(g,W,H,fr){const k=v6at(P,fr.t),X=W/720,Y=H/900,s=X;g.fillStyle=bgc('#d3d0cc');g.fillRect(0,0,W,H);
    for(let d=OFF.length-1;d>=0;d--){const o=OFF[d],b=BASE[(k-d+70)%7],ix=(k-d+70)%7;poster(g,mi(ix),(b[0]+o[0])*X,(b[1]+o[1])*Y,b[2]*X,b[3]*Y,b[4]+o[2],X,Y,s,20+ix)}}});
  mk('mkStack',v6rep([372,465,539,736,0],7),[[0,0,0],[-14,-22,-.6],[10,-30,.5],[-24,-12,1]],.3);}
 /* ---------- 17 Paper Wall: sixteen crumpled sheets on a concrete wall turn into one photo ---------- */
 {const P=v6P([350,...v6rep(80,15),1500]);
- function concrete(W,H){const k='cc'+W+'x'+H;if(V6[k])return V6[k];const c=v6cv(W,H),g=c.getContext('2d'),r=rng(66);g.fillStyle='#8b8a7a';g.fillRect(0,0,W,H);
+ function concrete(W,H){const k='cc'+W+'x'+H+ub();if(V6[k])return V6[k];const c=v6cv(W,H),g=c.getContext('2d'),r=rng(66);g.fillStyle=bgc('#8b8a7a');g.fillRect(0,0,W,H);
   for(let i=0;i<260;i++){g.fillStyle=`rgba(${r()<.5?'40,40,30':'200,200,185'},${r()*.08})`;g.beginPath();g.arc(r()*W,r()*H,(10+r()*80)*W/506,0,7);g.fill()}
   for(let i=0;i<70;i++){const x=r()*W;g.fillStyle=`rgba(40,40,30,${.04+r()*.08})`;g.fillRect(x,0,(1+r()*6)*W/506,H)}
   g.globalCompositeOperation='overlay';g.globalAlpha=.5;g.drawImage(v6grain(W,H),0,0,W,H);return V6[k]=c}
@@ -210,6 +211,7 @@ function v6build(P,ids){return function(){const b=Bld();for(let f=0;f<P.N;f++){c
     if(k>=n+1)v6clip(g,x,y,w,h,()=>coverZ(g,mi(0),gx,gy,cw*4,ch*4,1,0,0));else{g.fillStyle='#f6f6f4';g.fillRect(x,y,w,h)}
     {const t=v6crumple(w,h,100+n);v6over(g,t,x,y,w,h,'multiply',k>=n+1?.38:.6);v6over(g,t,x,y,w,h,k>=n+1?'soft-light':'screen',k>=n+1?.8:.4)}}}})}
 
+BGP.mkGlassine='glBg';BGK.mkGlassine={glBg:['c']};['slFlap','slDoor','slRing','slSlats','slTorn','slWeave','slPaper','mkJigsaw'].forEach(k=>{MAT[k]=1});MAT.mkString=f=>v6at(MKSP,f.t)>=11;
 const V6IDS=['slFlap','slDoor','slRing','slSlats','slSpiral','slTorn','slWeave','slPaper','slStamp','mkFolder','mkGlassine','mkString','mkJigsaw','mkPins','mkStack','mkWall'];
 {let at=ORDER.indexOf('scCollage');for(const id of V6IDS){if(at>=0)ORDER.splice(++at,0,id);else ORDER.push(id)}}
 for(const id of V6IDS){SUG[id]={lib:'',sfx:'tap'};BGD[id]='#d6d3cf'}

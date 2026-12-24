@@ -26,7 +26,7 @@ function vgLayers(f){const L=[];if(f<69||f>=356)return L;
 TPL.vgGrid={fps:30,pv:.5,exact:1,clean:1,sz:'916',
   build(){const b=Bld();for(let f=0;f<VG_N;f++){const ids=new Set([mi(0)]);vgLayers(f).forEach(e=>ids.add(mi(e[1])));b.push({ph:'vg',t:f,sx:null},[...ids])}return b.T},
   draw(g,W,H,fr){const f=fr.t,U=rfU(W,H),SY=H*VG_SEAM;
-    if(f>=438){g.fillStyle='#000';g.fillRect(0,0,W,H);return}
+    if(f>=438){g.fillStyle=bgt('#000');g.fillRect(0,0,W,H);return}
     const full=(m)=>coverZ(g,m,0,0,W,H,1.02,0,0);
     if(f>=69&&f<356){full(mi(0));vgLayers(f).forEach(e=>{const x=W*e[2],y=H*e[3],w=W*(e[4]-e[2]),h=H*(e[5]-e[3]);g.save();g.beginPath();g.rect(x,y,w,h);g.clip();
         if(e[6]==='f')coverZ(g,mi(e[1]),x,y,w,h,1.02,0,0);else full(mi(e[1]));g.restore()});
@@ -38,8 +38,8 @@ TPL.vgGrid={fps:30,pv:.5,exact:1,clean:1,sz:'916',
     else{lp=f<393?1:f<406?1-(f-393)/13:0;tb=f<356?1:f<367?1-E(356,367):0;tt=f<369?1:f<382?1-E(369,382):0}
     const frost=()=>{let c=KCC.vgFrost;if(!c){c=KCC.vgFrost=document.createElement('canvas')}const w=Math.max(40,Math.round(W/6)),h=Math.max(70,Math.round(H/6)),k=w+'x'+h+'|'+mi(0)+'|'+(f>>1);
         if(c.k!==k){c.width=w;c.height=h;let t=KCC.vgTmp;if(!t)t=KCC.vgTmp=document.createElement('canvas');t.width=w;t.height=h;coverZ(t.getContext('2d'),mi(0),0,0,w,h,1.02,0,0);const cg=c.getContext('2d');cg.filter='blur('+Math.max(2,w/28)+'px)';cg.drawImage(t,0,0);cg.filter='none';c.k=k}
-        g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(c,0,0,W,H);g.globalAlpha=.62;g.fillStyle=rfS('vgHaze');g.fillRect(0,0,W,H);g.restore()};
-    const VC=['rgba(226,232,242,.97)','rgba(250,251,253,.97)','rgba(205,212,224,.96)'],topR=[0,0,W,SY],botR=[0,SY,W,H-SY];
+        g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(c,0,0,W,H);g.globalAlpha=ub()?.74:.62;g.fillStyle=rfS('vgHaze');g.fillRect(0,0,W,H);g.restore()};
+    const VC=ub()?[rfA(bgl(Math.min(1,lum(ub())+.18)),.97),rfA(bgl(Math.min(1,lum(ub())+.34)),.97),rfA(bgl(Math.max(0,lum(ub())-.06)),.96)]:['rgba(226,232,242,.97)','rgba(250,251,253,.97)','rgba(205,212,224,.96)'],topR=[0,0,W,SY],botR=[0,SY,W,H-SY];
     if(tb<1)vgPeel(g,botR,[0,H],[W*1.15,SY-H*.3],tb,frost,U,VC);if(tt<1)vgPeel(g,topR,[0,SY],[W*.85,-H*.55],tt,frost,U,VC);
     if(tt<.02&&tb<.02){g.save();g.fillStyle='rgba(255,255,255,.4)';g.fillRect(0,SY-H*.005,W,H*.01);g.fillStyle='rgba(255,255,255,.7)';g.fillRect(0,SY-H*.005,W,U*.0025);g.restore()}
     vgLabel(g,W,H,U,SY,lp)}};
@@ -61,7 +61,7 @@ function vgLabel(g,W,H,U,SY,p){if(p>=1)return;const cx=W*.44,cy=SY+H*.005,lw=W*.
     const gr=g.createLinearGradient(-s/2,0,s/2,0);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#d9dce4');g.fillStyle=gr;g.beginPath();g.moveTo(-s/2,-s/2);g.quadraticCurveTo(0,-s*.7,s/2,-s/2);g.lineTo(s/2,s/2);g.quadraticCurveTo(0,s*.3,-s/2,s/2);g.closePath();g.fill();
     g.fillStyle=rfS('vgLabel');g.fillRect(s*.1,-s*.45,s*.35,s*.5)}
   g.restore()}
-BGD.vgGrid='#2346c8';SUG.vgGrid={lib:'vggrid',sfx:'tap'};NEED.vgGrid=23;
+BGP.vgGrid='vgHaze';BGK.vgGrid={vgHaze:['c']};MAT.vgGrid=1;BGD.vgGrid='#2346c8';SUG.vgGrid={lib:'vggrid',sfx:'tap'};NEED.vgGrid=23;
 {const i=ORDER.indexOf('tiles');if(i>=0)ORDER.splice(i+1,0,'vgGrid');else ORDER.push('vgGrid')}
 TN.vgGrid={en:['Vellum Grid','A photo under frosted vellum and a taped logo label: the label peels, the sheets curl away, the photos swap in halves, thirds and cards, a tile grid rebuilds them, and it all folds back on.'],
   ar:['شبكة الورق الشفاف','صورة تحت ورق شفاف وملصق شعار: الملصق ينتزع والورق ينطوي، ثم تتبدّل الصور بالأنصاف والأثلاث والبطاقات، وتبنيها شبكة مربعات، ثم يعود كل شيء مكانه.']};

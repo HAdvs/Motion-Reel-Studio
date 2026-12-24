@@ -98,9 +98,11 @@ const lgMark=(c,M)=>{if(c&&!c.__lg){c.__lg=1;if(M&&M.bb){c.__lgw=M.bb[2]-M.bb[0]
    const rot=(+S.lgRot||0)*Math.PI/180,op=S.lgOp==null?1:+S.lgOp/100;if(!rot&&op>=1)return fn.apply(this,arguments);g.save();g.globalAlpha*=op;if(rot){g.translate(t.cx,t.cy);g.rotate(rot);g.translate(-t.cx,-t.cy)}try{return fn.apply(this,arguments)}finally{g.restore()}}return fn.apply(this,arguments)};
  rfOutline=lgFxW(rfW(rfOutline));rfPen=lgFxW(rfW(rfPen));rfLogoPath=lgFxW(rfW(rfLogoPath))}
 /* drawn marks (masks tinted by the template) pass through the same placement */
+/* the frame itself, or a layer of the frame's size (or of the scene inside its colour margin) */
+const lgSame=c=>c===LGF||(c.width===LGF.width&&c.height===LGF.height)||!!MATC&&c.width===MATC[0]&&c.height===MATC[1];
 function lgPrim(self,fn,args,ci,asp){const g=args[0];
-  if(lgFxOn()&&!LGFXB&&LGF&&g&&g.canvas&&(g.canvas===LGF||(g.canvas.width===LGF.width&&g.canvas.height===LGF.height))){const a=Array.prototype.slice.call(args);return lgFx(g,q=>{a[0]=q;return lgPrim(self,fn,a,ci,asp)})}
-  if(!LGF||!g||!g.canvas||!(g.canvas===LGF||(g.canvas.width===LGF.width&&g.canvas.height===LGF.height)))return fn.apply(self,args);
+  if(lgFxOn()&&!LGFXB&&LGF&&g&&g.canvas&&lgSame(g.canvas)){const a=Array.prototype.slice.call(args);return lgFx(g,q=>{a[0]=q;return lgPrim(self,fn,a,ci,asp)})}
+  if(!LGF||!g||!g.canvas||!lgSame(g.canvas))return fn.apply(self,args);
   LGCNT.n++;if(lgDef())return fn.apply(self,args);if(S.lgShow===false)return;
   const w=args[ci+2],t=lgXf(g,args[ci],args[ci+1],w,w*asp);args[ci]=t.cx;args[ci+1]=t.cy;args[ci+2]=w*t.s;
   const rot=(+S.lgRot||0)*Math.PI/180,op=S.lgOp==null?1:+S.lgOp/100;if(!rot&&op>=1)return fn.apply(self,args);

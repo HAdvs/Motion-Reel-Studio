@@ -34,8 +34,40 @@ if(S.t1==='Your'&&S.t2==='Mark'){S.t1='Motion Reel ';S.t2='Studio'}
 let RT='stack';
 const BGD={stack:'#000000',cut:'#000000',pile:'#e8e4dc',envelope:'#000000',pieces:'#000000',collage:'#bdbdbf',slik:'#ecebe4',mood:'#f7f7f5'};
 function hasBg(id){return !!(S.bgs&&S.bgs[id||RT])}
-function bgOf(id){id=id||RT;return (S.bgs&&S.bgs[id])||(id==='tiles'?S.cov:id==='scrap'?S.paper:id==='stack'||id==='cut'||id==='pieces'?S.bg:BGD[id])||'#000000'}
+function bgOf(id){id=id||RT;const k=BGP[id];return (S.bgs&&S.bgs[id])||(k&&S[k])||BGD[id]||'#000000'}
 function bgFill(g,W,H,tex){g.fillStyle=bgOf();g.fillRect(0,0,W,H);if(tex&&typeof fx==='function'){const pt=fx('paper');if(pt){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.3;drawCoverImg(g,pt,0,0,W,H);g.restore()}}}
+/* ---- the picked background colour reaches every scene of a template ----
+   ub   the colour picked for this template, or '' while it keeps its own colours
+   bgc  the picked colour, or the scene's own
+   bgt  the picked colour kept as light or as dark as the scene was, so everything drawn on it stays readable
+   bgi  an ink made for one background: kept while it reads on the picked colour, otherwise moved towards black or white
+   BGP  the palette field that is the background of a template
+   BGK  palette fields that follow the picked colour: c = the colour, t = its light or dark tone, i = an ink on it, l = the colour at a fixed lightness
+   MAT  scenes where photos fill the whole frame get a margin in the picked colour (1 = always, function = per frame, 'own' = drawn by the template) */
+const BGP={stack:'bg',cut:'bg',pieces:'bg',scrap:'paper'},BGK={},MAT={};
+DEF.bgMat=5;if(S.bgMat===undefined)S.bgMat=5;
+const ub=()=>(S.bgs&&S.bgs[RT])||'',bgc=d=>ub()||d;
+const RGBM=new Map(),BGIM=new Map(),lumA=c=>(.299*c[0]+.587*c[1]+.114*c[2])/255;
+function rgbA(c){let v=RGBM.get(c);if(v)return v;const s=String(c).trim();let m=/^#([0-9a-f]{3})$/i.exec(s);if(m)v=[...m[1]].map(x=>parseInt(x+x,16)).concat(1);else if((m=/^#([0-9a-f]{6})$/i.exec(s))){const n=parseInt(m[1],16);v=[n>>16,n>>8&255,n&255,1]}
+  else if((m=/^rgba?\(([^)]+)\)$/i.exec(s))){const p=m[1].split(',').map(Number);v=[p[0],p[1],p[2],p[3]==null?1:p[3]]}else v=[0,0,0,1];if(RGBM.size>400)RGBM.clear();RGBM.set(c,v);return v}
+const hexA=c=>'#'+c.slice(0,3).map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const mixA=(a,b,t)=>a.map((v,i)=>i<3?v+(b[i]-v)*t:v);
+/* the picked colour at a given lightness (0..1) */
+function bgl(l,u){const c=rgbA(u||ub()),m=lumA(c);return hexA(l>=m?mixA(c,[255,255,255],m>=1?0:(l-m)/(1-m)):mixA(c,[0,0,0],1-l/m))}
+function bgt(d,k){const u=ub();if(!u)return d;const l=lumA(rgbA(d)),m=lumA(rgbA(u));let o=l>.6?(m>=.76?u:bgl(.76,u)):l<.3?(m<=.2?u:bgl(.17,u)):u;if(k)o=hexA(mixA(rgbA(o),k>0?[255,255,255]:[0,0,0],Math.abs(k)));return o}
+function bgi(c,d,on){const u=on||ub();if(!u)return c;const key=c+'|'+d+'|'+u;let r=BGIM.get(key);if(r)return r;const C=rgbA(c),lu=lumA(rgbA(u)),dk=lu>.5,P=dk?[0,0,0]:[255,255,255];
+  if(C[3]<1)r=(lumA(C)<.5)===dk?c:`rgba(${P.join(',')},${C[3]})`;
+  else{const own=Math.abs(lumA(C)-lumA(rgbA(d))),keep=Math.max(.18,Math.min(.42,own)),aim=Math.max(keep,Math.min(own,(dk?lu:1-lu)*.92));let t=0,o=C;
+    if(Math.abs(lumA(C)-lu)<keep)do{t+=.1;o=mixA(C,P,Math.min(1,t))}while(t<1&&((lumA(o)-lu)*(dk?-1:1)<aim));r=t?hexA(o):c}
+  if(BGIM.size>600)BGIM.clear();BGIM.set(key,r);return r}
+const bgField=(k,v)=>{const m=BGK[RT]&&BGK[RT][k];if(!m||!ub())return v;return m[0]==='c'?ub():m[0]==='t'?bgt(v):m[0]==='l'?bgl(m[1]):bgi(v,m[1])};
+/* margin in the picked colour: width in pixels, and four strips for scenes that open up to the full frame */
+const matW=(W,H)=>ub()&&+S.bgMat>0?Math.round(Math.min(W,H)*S.bgMat/100):0;
+function matEdge(g,W,H,k){const m=matW(W,H)*Math.min(1,k);if(!(m>0))return;g.save();g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle=ub();g.fillRect(0,0,W,m);g.fillRect(0,H-m,W,m);g.fillRect(0,0,m,H);g.fillRect(W-m,0,m,H);g.restore()}
+/* copy a part of the picture drawn so far, in the units of the scene */
+function selfImg(g,sx,sy,sw,sh,dx,dy,dw,dh){const m=g.getTransform();g.drawImage(g.canvas,sx*m.a+m.e,sy*m.d+m.f,sw*m.a,sh*m.d,dx,dy,dw,dh)}
+let MATC=null;function drawTpl(g,W,H,f){const T=TPL[RT],m=MAT[RT],k=m&&m!=='own'&&(m===1||m(f))?matW(W,H):0;if(!k)return T.draw(g,W,H,f);
+  g.fillStyle=ub();g.fillRect(0,0,W,H);g.save();g.beginPath();g.rect(k,k,W-2*k,H-2*k);g.clip();g.translate(k,k);const p=MATC;MATC=[W-2*k,H-2*k];try{T.draw(g,W-2*k,H-2*k,f)}finally{MATC=p;g.restore()}}
 const save=()=>{try{localStorage.setItem('atelier-reel-4',JSON.stringify(S))}catch(e){}if(typeof proTouch==='function')proTouch()};
 let media=[],isSample=true,logoImg=null,logoFile=null,SLOT_F={},layout=[],TL=[],frame=0,playing=true,busy=false,fontsV=0,curT=0;
 
@@ -287,10 +319,10 @@ TPL.stack={fps:24,pv:.3,
       if(S.border){g.strokeStyle='#fff';g.lineWidth=Math.max(2,W/360);g.strokeRect(x,y,w,h)}
     }
     if(f.logo&&S.lpos!=='none'){
-      g.save();if(S.diff)g.globalCompositeOperation='difference';
+      g.save();if(S.diff)g.globalCompositeOperation='difference';const lc=S.diff?'#fff':bgi('#ffffff','#000000');
       const N=logoImg?1:S.lines,tw=logoImg?Math.min(W*S.lw/100,W*.5):W*S.lw/100,tmp=document.createElement('canvas').getContext('2d');
-      const ph=logoImg?tw*logoImg.height/logoImg.width*1.1:Math.min(H*.142,logoLine(tmp,0,0,tw,'#fff')*1.0);
-      const y0=H/2-ph*(N-1)/2;for(let i=0;i<N;i++)logoLine(g,W/2,y0+i*ph,tw,'#fff');
+      const ph=logoImg?tw*logoImg.height/logoImg.width*1.1:Math.min(H*.142,logoLine(tmp,0,0,tw,lc)*1.0);
+      const y0=H/2-ph*(N-1)/2;for(let i=0;i<N;i++)logoLine(g,W/2,y0+i*ph,tw,lc);
       g.restore();
     }
   }};
@@ -347,17 +379,18 @@ TPL.cut={fps:24,pv:.3,
   draw(g,W,H,f){
     g.fillStyle=bgOf();g.fillRect(0,0,W,H);
     if(f.ph==='black')return;
-    if(f.ph==='logo'){const fl=f.j<5&&f.j%2===1;g.save();logoLine(g,W/2,H/2,W*.6,fl?S.acc:'#fff');if(f.j<4&&S.gl>0){g.globalCompositeOperation='difference';g.fillStyle='#fff';g.fillRect(0,H*(.44+.04*f.j),W,H*.03)}g.restore();return}
+    if(f.ph==='logo'){const fl=f.j<5&&f.j%2===1;g.save();logoLine(g,W/2,H/2,W*.6,fl?S.acc:bgi('#ffffff','#000000'));if(f.j<4&&S.gl>0){g.globalCompositeOperation='difference';g.fillStyle='#fff';g.fillRect(0,H*(.44+.04*f.j),W,H*.03)}g.restore();return}
     const u=f.uses[0],z=f.z,w=W*z,h=H*z;cover(g,media[u.i],(W-w)/2,(H-h)/2,w,h);
     const x=f.fx;if(!x||f.j<x.a||f.j>=x.a+x.len)return;
     g.save();
     if(x.ty==='invert'){g.globalCompositeOperation='difference';g.fillStyle='#fff';g.fillRect(0,0,W,H);g.globalCompositeOperation='color';g.fillStyle='rgba(40,160,170,.55)';g.fillRect(0,0,W,H)}
     if(x.ty==='block'){g.fillStyle=S.acc;g.globalAlpha=.9;x.rects.forEach(q=>g.fillRect(q[0]*W,q[1]*H,q[2]*W,q[3]*H));g.globalAlpha=1;g.globalCompositeOperation='difference';g.fillStyle='#fff';const q=x.rects[0];g.fillRect(q[0]*W+q[2]*W*.5,q[1]*H,q[2]*W*.5,q[3]*H*.5)}
     if(x.ty==='tint'){g.globalCompositeOperation='multiply';g.fillStyle=S.acc;g.globalAlpha=.65;g.fillRect(0,0,W,H)}
-    if(x.ty==='split'){x.rects.forEach(q=>{const y=q[1]*H,hh=Math.max(q[3],.08)*H*2,dx=(q[0]-.25)*W*.35;g.drawImage(g.canvas,0,y,W,hh,dx,y,W,hh)});g.globalCompositeOperation='screen';g.fillStyle=S.acc;g.globalAlpha=.25;x.rects.forEach(q=>g.fillRect(0,q[1]*H,W,q[3]*H*2))}
+    if(x.ty==='split'){x.rects.forEach(q=>{const y=q[1]*H,hh=Math.max(q[3],.08)*H*2,dx=(q[0]-.25)*W*.35;selfImg(g,0,y,W,hh,dx,y,W,hh)});g.globalCompositeOperation='screen';g.fillStyle=S.acc;g.globalAlpha=.25;x.rects.forEach(q=>g.fillRect(0,q[1]*H,W,q[3]*H*2))}
     g.restore();
   }};
 
+MAT.cut=1;MAT.pieces=1;MAT.pile=f=>f.ph==='bands';MAT.scrap=f=>f.ph==='vel'||f.ph==='half'||f.ph==='grid';
 /* 4 — Cascade (Kamakura): 3-band cascade → prints piling on a blue paper sweep → pinned 3x3 board */
 TPL.pile={fps:30,pv:.5,
   build(){
@@ -389,6 +422,10 @@ function textCard(g,w,h){
   g.save();g.translate(0,-h*.02);g.rotate(-.07);logoLine(g,0,0,w*.74,c);g.restore();
 }
 const ENV={x0:.025,x1:.967,y0:.116,hinge:.385,y1:.804};
+/* the envelope photo was shot on black: cut it out so a picked colour shows around and through the vellum */
+let envCut=null;function envArt(E){if(!E||!ub())return E;if(envCut&&envCut.of===E)return envCut;try{const c=document.createElement('canvas');c.width=E.width;c.height=E.height;const g=c.getContext('2d');g.drawImage(E,0,0);const id=g.getImageData(0,0,c.width,c.height),d=id.data;
+  for(let i=0;i<d.length;i+=4){const l=d[i]*.299+d[i+1]*.587+d[i+2]*.114,a=Math.max(0,Math.min(1,(l-12)/70));if(a<1&&a>0){const k=Math.min(1/a,190/Math.max(1,l));d[i]*=k;d[i+1]*=k;d[i+2]*=k}d[i+3]=255*a*.93}
+  g.putImageData(id,0,0);c.of=E;return envCut=c}catch(e){return E}}
 TPL.envelope={fps:30,pv:.3,
   build(){
     const b=Bld(),n=Math.max(1,media.length),cycles=Math.max(1,Math.min(n,S.ec));
@@ -403,7 +440,7 @@ TPL.envelope={fps:30,pv:.3,
   },
   draw(g,W,H,f){
     bgFill(g,W,H,hasBg());
-    const s=Math.min(W,H*.5625),E=fx('envelope'),iw=s*.7,ih=E?iw*E.height/E.width:iw*1.768,ix=W/2-iw/2,iy=H*.6-ih*(ENV.hinge+ENV.y1)/2;
+    const s=Math.min(W,H*.5625),E=envArt(fx('envelope')),iw=s*.7,ih=E?iw*E.height/E.width:iw*1.768,ix=W/2-iw/2,iy=H*.6-ih*(ENV.hinge+ENV.y1)/2;
     const Ex=ix+ENV.x0*iw,Ew=(ENV.x1-ENV.x0)*iw,Hy=iy+ENV.hinge*ih,By=iy+ENV.y1*ih,Eh=(ENV.y1-ENV.y0)*ih;
     if(E)g.drawImage(E,ix,iy,iw,ih);else{g.fillStyle='#bdbdbb';g.fillRect(Ex,Hy-Eh*.4,Ew,By-Hy+Eh*.4)}
     const u=f.u,h=f.h,pw=Ew*.55,phh=pw/.56,tw=Ew*.62,thh=tw/.6;
@@ -418,7 +455,7 @@ TPL.envelope={fps:30,pv:.3,
 const scrapWords=()=>String(S.words||'').split('·').map(s=>s.trim()).filter(Boolean);
 const scrapSt=word=>({w:.26,h:.058,x:.44,rot:-.15,draw:(g,w,h)=>{g.fillStyle='#161412';g.font=`500 ${h*.42}px "Cormorant Garamond",serif`;g.textAlign='center';g.textBaseline='middle';g.direction='ltr';g.fillText(String(word||'').toUpperCase(),0,h*.04)}});
 function paperBg(g,W,H){if(hasBg()){bgFill(g,W,H,true);return}if(!drawCoverImg(g,fx('paper'),0,0,W,H)){g.fillStyle=S.paper;g.fillRect(0,0,W,H);return}g.save();g.globalCompositeOperation='soft-light';g.globalAlpha=.85;g.fillStyle=S.paper;g.fillRect(0,0,W,H);g.restore()}
-function wordPage(g,W,H){paperBg(g,W,H);g.save();g.translate(W*.47,H*.5);g.rotate(-Math.PI/2);g.fillStyle='#161412';g.font=`400 ${W*.055}px "Cormorant Garamond",serif`;g.textAlign='center';g.textBaseline='middle';g.direction='ltr';g.fillText(String(scrapWords()[0]||'SCRAPBOOK').toUpperCase(),0,0);g.restore()}
+function wordPage(g,W,H){paperBg(g,W,H);g.save();g.translate(W*.47,H*.5);g.rotate(-Math.PI/2);g.fillStyle=bgi('#161412','#e9dfcb');g.font=`400 ${W*.055}px "Cormorant Garamond",serif`;g.textAlign='center';g.textBaseline='middle';g.direction='ltr';g.fillText(String(scrapWords()[0]||'SCRAPBOOK').toUpperCase(),0,0);g.restore()}
 const scrapPt=(W,H)=>i=>gg=>i===-2?wordPage(gg,W,H):full(gg,W,H,i);
 function tape(g,x,y,w,rot){const t=fx('tape');g.save();g.translate(x,y);g.rotate(rot);if(t){g.globalAlpha=.92;g.drawImage(t,-w/2,-w*t.height/t.width/2,w,w*t.height/t.width)}else{g.fillStyle='rgba(236,226,200,.78)';g.fillRect(-w/2,-w*.1,w,w*.2)}g.restore()}
 TPL.scrap={fps:30,pv:.33,
@@ -449,7 +486,7 @@ TPL.scrap={fps:30,pv:.33,
       paperBg(g,W,H);
       f.ids.forEach((i,c)=>{if(c>f.c)return;const asp=aspOf(i),w=Math.min(W*(.5+hash(21,c)*.22),H*.36*asp),h=w/asp,x=W*(.38+hash(22,c)*.24),y=H*(.36+hash(23,c)*.26),rot=(hash(24,c)-.5)*.07;
         print(g,i,x,y,w,h,rot,.035,W/45,1);if(hash(25,c)<.7)tape(g,x+(hash(26,c)-.5)*w*.4,y-h/2,w*.38,(hash(27,c)-.5)*.35);
-        if(c%3===1){g.save();g.fillStyle='rgba(22,20,18,.72)';g.font=`italic 400 ${W*.022}px "Cormorant Garamond",serif`;g.textAlign='left';g.direction='ltr';g.fillText('archive no. '+(c+1)+' — studio notes',x-w/2,y+h/2+W*.035);g.restore()}});
+        if(c%3===1){g.save();g.fillStyle=bgi('rgba(22,20,18,.72)','#e9dfcb');g.font=`italic 400 ${W*.022}px "Cormorant Garamond",serif`;g.textAlign='left';g.direction='ltr';g.fillText('archive no. '+(c+1)+' — studio notes',x-w/2,y+h/2+W*.035);g.restore()}});
       return;
     }
     if(f.ph==='desk'){
@@ -533,7 +570,7 @@ function buildTL(){TL=capBuild(TPL[S.tpl]);if(!TL.length)TL=[{ph:'none',uses:[]}
 function render(g,W,H,fi,tl,id,noFinish){
   curT=fi/S.fps;
   g.save();g.globalCompositeOperation='source-over';g.globalAlpha=1;
-  RT=id||S.tpl;const f=(tl||TL)[fi];if(!f||f.ph==='none'){g.fillStyle=bgOf();g.fillRect(0,0,W,H)}else{try{TPL[id||S.tpl].draw(g,W,H,f)}catch(e){console.error(e)}}
+  RT=id||S.tpl;const f=(tl||TL)[fi];if(!f||f.ph==='none'){g.fillStyle=bgOf();g.fillRect(0,0,W,H)}else{try{drawTpl(g,W,H,f)}catch(e){console.error(e)}}
   g.restore();
   if(!noFinish){g.save();try{finish(g,W,H,fi)}catch(e){console.error(e)}g.restore();if(typeof drawSub==='function'){g.save();try{drawSub(g,W,H,fi,(tl||TL).length)}catch(e){}g.restore()}}
 }

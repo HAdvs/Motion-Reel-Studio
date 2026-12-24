@@ -35,16 +35,16 @@ TPL.tiles={fps:30,pv:.42,exact:1,clean:1,sz:'916',
       if(f>=VL_FLIP0){const st=vlState(f);[st.t,st.b].forEach(k=>{if(k>0)ids.push(mi(k))})}
       b.push({ph:'vl',t:f,sx},ids)}return b.T},
   draw(g,W,H,fr){const f=fr.t,U=rfU(W,H),SY=vlSeam(H);
-    if(f<3){g.fillStyle='#000';g.fillRect(0,0,W,H);return}
+    if(f<3){g.fillStyle=bgt('#000');g.fillRect(0,0,W,H);return}
     const PR=[W*.07,H*.175,W*.86,H*.685];
-    const paper=(gg,w,h)=>{const c=rfS('vlPaper'),gr=gg.createLinearGradient(0,0,w,h);gr.addColorStop(0,mixHex(c,'#ffffff',.25));gr.addColorStop(.6,c);gr.addColorStop(1,mixHex(c,'#000000',.08));gg.fillStyle=gr;gg.fillRect(0,0,w,h)};
+    const paper=(gg,w,h)=>{const c=rfS('vlPaper'),gr=gg.createLinearGradient(0,0,w,h);gr.addColorStop(0,mixHex(c,'#ffffff',ub()?.06:.25));gr.addColorStop(.6,c);gr.addColorStop(1,mixHex(c,'#000000',.08));gg.fillStyle=gr;gg.fillRect(0,0,w,h)};
     const print=(gg,w,h,sh)=>{const x=w*.07,y=h*.175,pw=w*.86,ph=h*.685,u=Math.min(w,h*.5625);gg.save();if(sh){gg.shadowColor='rgba(40,30,20,.22)';gg.shadowBlur=u*.025;gg.shadowOffsetY=u*.008}gg.fillStyle='#ece7dd';gg.fillRect(x,y,pw,ph);gg.restore();
       const bd=u*.012;coverZ(gg,mi(0),x+bd,y+bd,pw-bd*2,ph-bd*2,1.02,0,0)};
     const base=()=>{paper(g,W,H);print(g,W,H,true)};
     /* frosted copy of the base scene for the vellum */
-    const frost=()=>{const k='vlf'+W+'x'+H+'|'+(fr.t>>1);let c=KCC.vlFrost;if(!c||c.w0!==W||c.h0!==H){c=document.createElement('canvas');c.width=Math.max(18,Math.round(W/22));c.height=Math.max(32,Math.round(H/22));c.w0=W;c.h0=H;KCC.vlFrost=c}
+    const frost=()=>{const k='vlf'+W+'x'+H+'|'+(fr.t>>1)+rfS('vlPaper');let c=KCC.vlFrost;if(!c||c.w0!==W||c.h0!==H){c=document.createElement('canvas');c.width=Math.max(18,Math.round(W/22));c.height=Math.max(32,Math.round(H/22));c.w0=W;c.h0=H;KCC.vlFrost=c}
       if(c.k!==k){const cg=c.getContext('2d');cg.setTransform(c.width/W,0,0,c.height/H,0,0);paper(cg,W,H);print(cg,W,H,false);cg.setTransform(1,0,0,1,0,0);c.k=k}
-      g.save();g.imageSmoothingQuality='high';g.drawImage(c,0,0,W,H);g.fillStyle='rgba(236,233,226,.6)';g.fillRect(0,0,W,H);g.restore()};
+      g.save();g.imageSmoothingQuality='high';g.drawImage(c,0,0,W,H);g.fillStyle=ub()?rfA(bgl(Math.max(.8,lum(ub()))),.55):'rgba(236,233,226,.6)';g.fillRect(0,0,W,H);g.restore()};
     const sheet=()=>frost();
     const tape=a=>{g.save();g.globalAlpha*=a;g.fillStyle='rgba(255,255,255,.35)';g.fillRect(0,SY-H*.007,W,H*.014);g.fillStyle='rgba(255,255,255,.55)';g.fillRect(0,SY-H*.007,W,U*.0025);g.restore()};
     const label=p=>{if(p>=1)return;const cx=W*.5,cy=SY+H*.004,lw=W*.3,lh=H*.05;g.save();g.translate(cx,cy);g.rotate(-.12);
@@ -73,11 +73,11 @@ TPL.tiles={fps:30,pv:.42,exact:1,clean:1,sz:'916',
 function vlState(f){let t=0,b=0;const n=Math.min(VL_EV,Math.floor((f-VL_FLIP0)/VL_STEP)+1);for(let i=0;i<n;i++){const k=i>=VL_EV-2?0:Math.floor(i/2)+1;if(i%2===0)b=k;else t=k}return{t,b}}
 function vlSeamLine(g,W,H,SY,U,a){g.save();g.globalAlpha=Math.max(0,Math.min(1,a));g.fillStyle='rgba(0,0,0,.18)';g.fillRect(0,SY,W,U*.005);g.fillStyle='rgba(255,255,255,.75)';g.fillRect(0,SY-U*.002,W,U*.0025);g.restore()}
 function vlFace(g,W,H,U,k,base){if(k===0){base();return}
-  if(k===3){g.fillStyle=rfS('vlPoster');g.fillRect(0,0,W,H);g.save();g.translate(W*.5,H*.5);g.rotate(-Math.PI/2);kcMark(g,0,0,H*.78,rfS('vlInk'),1,'',W*.42);g.restore();return}
-  coverZ(g,mi(k),0,0,W,H,1.03,0,0);
+  if(k===3){g.fillStyle=rfS('vlPoster');g.fillRect(0,0,W,H);g.save();g.translate(W*.5,H*.5);g.rotate(-Math.PI/2);kcMark(g,0,0,H*.78,bgi(rfS('vlInk'),'#d9dbe0'),1,'',W*.42);g.restore();return}
+  {const m=matW(W,H);if(m){g.fillStyle=ub();g.fillRect(0,0,W,H)}coverZ(g,mi(k),m,m,W-2*m,H-2*m,1.03,0,0)}
   if(k===6)rfTxt(g,rfS('vlTag'),W/2,H*.86,U*.032,'#f3efe6','center',400,'"Instrument Serif",serif');
   if(k===10){const L=rfList('vlFoot','/');rfTxt(g,L[0]||'',W*.3,H*.78,U*.022,'#e9e3d6','center',400,'"Instrument Serif",serif');rfTxt(g,L[1]||'',W*.7,H*.78,U*.022,'#e9e3d6','center',400,'"Instrument Serif",serif')}}
-BGD.tiles='#e3dccf';SUG.tiles={lib:'vellum',sfx:'paper'};NEED.tiles=11;
+BGP.tiles='vlPaper';BGK.tiles={vlPaper:['c'],vlPoster:['c']};MAT.tiles='own';BGD.tiles='#e3dccf';SUG.tiles={lib:'vellum',sfx:'paper'};NEED.tiles=11;
 
 /* ====================== caYear — Identity Year ====================== */
 const CA_ST=[0,67,142,218,272,323,410];
@@ -102,7 +102,7 @@ function caState(f){const done=[];let card=null;
     card={p,j,last:false,j0:(f-a)%4===0,m:mi(6+((p*5+j*7)%23)),r:(W,H)=>{const c=caCell(p,W,H);let w=W*(.42+rr[0]*.5),h=w*(.62+rr[1]*.7);if(h>H*.42){h=H*.42;w=Math.min(w,h/.62)}
       let cx=c[0]+c[2]/2+(rr[2]-.5)*W*.3,cy=c[1]+c[3]/2+(rr[3]-.5)*H*.1;cx=Math.max(w*.35,Math.min(W-w*.35,cx));return[cx-w/2,cy-h/2,w,h]}};break}
   return{done,card}}
-BGD.caYear='#fbfbfb';SUG.caYear={lib:'year',sfx:'tick'};NEED.caYear=12;
+BGP.caYear='caBg';BGK.caYear={caBg:['c'],caInk:['i','#fbfbfb']};BGD.caYear='#fbfbfb';SUG.caYear={lib:'year',sfx:'tick'};NEED.caYear=12;
 {const i=ORDER.indexOf('rfPad');if(i>=0)ORDER.splice(i+1,0,'caYear');else ORDER.push('caYear')}
 
 TN.tiles={en:['Vellum Print','A print under two vellum sheets and a taped logo label: the label peels off, the sheets curl away, the halves flip through your photos, a logo poster and a tagline, then everything folds back.'],

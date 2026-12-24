@@ -113,4 +113,4 @@ const FS=[
  ['output','format','fps','fps'],
 ];
 const sec=v=>(v/S.fps).toFixed(2)+'s';
-const FMT={hold:v=>v+'f',depth:v=>v,scale:v=>v+'%',lines:v=>v,lw:v=>v+'%',lf:sec,th:sec,tt:v=>v,cl:v=>v+'f',cr:v=>v,gl:v=>v+'%',cf:sec,ph:v=>v+'f',ec:v=>v,eh:sec,sl:v=>v+'f',paperAmt:v=>v+'%',filmAmt:v=>v+'%',mbLen:v=>v+'%',mbCore:v=>v+'%',aVol:v=>v+'%',sfxVol:v=>v+'%',aStart:v=>(+v).toFixed(1)+'s'};
+const FMT={bgMat:v=>v+'%',hold:v=>v+'f',depth:v=>v,scale:v=>v+'%',lines:v=>v,lw:v=>v+'%',lf:sec,th:sec,tt:v=>v,cl:v=>v+'f',cr:v=>v,gl:v=>v+'%',cf:sec,ph:v=>v+'f',ec:v=>v,eh:sec,sl:v=>v+'f',paperAmt:v=>v+'%',filmAmt:v=>v+'%',mbLen:v=>v+'%',mbCore:v=>v+'%',aVol:v=>v+'%',sfxVol:v=>v+'%',aStart:v=>(+v).toFixed(1)+'s'};

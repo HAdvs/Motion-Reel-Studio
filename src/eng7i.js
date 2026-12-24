@@ -7,7 +7,7 @@
    Every colour, line of text and image is a field or a media slot.
    ====================================================================== */
 const SCR='"Pinyon Script","Great Vibes",cursive',CRM='"Cormorant Garamond",Georgia,serif';
-const elc=k=>S[k]||DEF[k];
+const elc=k=>bgField(k,S[k]||DEF[k]);
 function flower(g,x,y,r,col,al){g.save();g.globalAlpha*=al==null?1:al;g.fillStyle=col;for(let i=0;i<5;i++){const a=i/5*Math.PI*2-Math.PI/2;g.beginPath();g.ellipse(x+Math.cos(a)*r*.55,y+Math.sin(a)*r*.55,r*.48,r*.34,a,0,7);g.fill()}
   g.globalCompositeOperation='destination-out';g.beginPath();g.arc(x,y,r*.22,0,7);g.fill();g.restore()}
 function wrapLines(g,s,maxW,font){g.save();g.font=font;const out=[];let cur='';String(s||'').split(/\s+/).filter(Boolean).forEach(w=>{const t=cur?cur+' '+w:w;if(g.measureText(t).width>maxW&&cur){out.push(cur);cur=w}else cur=t});if(cur)out.push(cur);g.restore();return out}
@@ -35,7 +35,7 @@ TPL.flash={fps:30,pv:.35,exact:1,clean:1,sz:'34',
       card(W*.69,H*.48,U*.48,U*.36,-.06,ink,(w,h)=>{if(SLOT.elC2){drawCoverImg(g,SLOT.elC2,-w/2,-h/2,w,h);return}tx(g,String(elc('elClub')).toUpperCase(),-w*.4,-h*.38,U*.017,'#f3e9e2','left',500,CRM,U*.001);
         const L=wrapLines(g,elc('elClubTx'),w*.42,`500 ${U*.016}px ${CRM}`);L.forEach((s,i)=>tx(g,s,w*.44,h*.2+i*U*.02,U*.016,'#f3e9e2','right',500,CRM))})}
     else coverZ(g,mi(ELP[k]),0,0,W,H,1,0,0)}};
-BGD.flash='#e8e2dd';SUG.flash={lib:'',sfx:'shutter'};
+BGP.flash='elDark';BGK.flash={elDark:['c'],elSlate:['c']};MAT.flash=1;BGD.flash='#e8e2dd';SUG.flash={lib:'',sfx:'shutter'};
 
 /* ---------------- brandfolio ---------------- */
 const BF={N:354,name:[46,74,102,131,159,187,215,243,271,299,327],strip:[60,88,116,144,172,200,228,256,284,312,340]};
@@ -46,16 +46,16 @@ TPL.brandfolio={fps:24,pv:.2,exact:1,clean:1,
   build(){const b=Bld(),hit={5:'tap',18:'tap',33:'tick'};BF.name.forEach(f=>hit[f]='thump');BF.strip.forEach(f=>hit[f]='whoosh');
     for(let f=0;f<BF.N;f++){let k=-1,st=0;BF.name.forEach((s,i)=>{if(f>=s)k=i});if(k>=0&&f>=BF.strip[k])st=1;b.push({ph:'bf',t:f,k,st,sx:hit[f]||null},st?[3*k,3*k+1,3*k+2].map(mi):[])}return b.T},
   draw(g,W,H,fr){const f=fr.t,U=Math.min(W,H*.5625),lab=U*.0185;
-    if(f<46){const bg=elc('bfLight'),ink=elc('bfInk');g.fillStyle=bg;g.fillRect(0,0,W,H);g.strokeStyle='rgba(0,0,0,.055)';g.lineWidth=Math.max(1,W*.003);g.beginPath();
+    if(f<46){const bg=elc('bfLight'),ink=elc('bfInk');g.fillStyle=bg;g.fillRect(0,0,W,H);g.strokeStyle=bgi('rgba(0,0,0,.055)','#fdfdfd');g.lineWidth=Math.max(1,W*.003);g.beginPath();
       [.225,.772].forEach(x=>{g.moveTo(W*x,0);g.lineTo(W*x,H)});[.365,.377,.621,.634].forEach(y=>{g.moveTo(0,H*y);g.lineTo(W,H*y)});g.stroke();
-      g.strokeStyle='rgba(0,0,0,.03)';g.lineWidth=1;g.beginPath();[.013,.212,.238,.759,.785,.987].forEach(x=>{g.moveTo(W*x,0);g.lineTo(W*x,H)});[.01,.355,.387,.611,.644,.99].forEach(y=>{g.moveTo(0,H*y);g.lineTo(W,H*y)});g.stroke();
+      g.strokeStyle=bgi('rgba(0,0,0,.03)','#fdfdfd');g.lineWidth=1;g.beginPath();[.013,.212,.238,.759,.785,.987].forEach(x=>{g.moveTo(W*x,0);g.lineTo(W*x,H)});[.01,.355,.387,.611,.644,.99].forEach(y=>{g.moveTo(0,H*y);g.lineTo(W,H*y)});g.stroke();
       tx(g,elc('bfStudio'),W/2,H*.2745,lab,ink,'center',500);tx(g,elc('bfLoc'),W/2,H*.7235,lab,ink,'center',500);
       if(f>=5){const w1=elc('bfW1'),w2=elc('bfW2'),px=Math.min(W*.12,fitText(g,elc('bfW1')+elc('bfW2'),W*.43,400,'"Instrument Serif",serif')),full=w1+w2;g.save();g.font=`400 ${px}px "Instrument Serif",serif`;const fw=g.measureText(full).width;g.restore();
-        tx(g,f>=18?full:w1,W/2-fw/2,H*.5,px,ink,'left',400,'"Instrument Serif",serif');if(f>=33)tx(g,yr()+'©',W/2,H*.5415,lab*.95,'#9a9a9a','center',400)}}
-    else{g.fillStyle=bgOf();g.fillRect(0,0,W,H);const k=fr.k,P=bfP(k),st=BFF[k%BFF.length];
-      tx(g,elc('bfStudio'),W/2,H*.2745,lab,'#f2f2f2','center',500);tx(g,yr()+'©',W/2,H*.2977,lab*.95,'#8a8a8a','center',400);
-      tx(g,P.c,W/2,H*.7035,lab,'#f2f2f2','center',500);tx(g,elc('bfSub'),W/2,H*.7245,lab*.95,'#8a8a8a','center',400);
-      if(!fr.st){let s=P.n;if(st.up)s=s.toUpperCase();if(st.lo)s=s.toLowerCase();const px=Math.min(st.sc?W*.14:W*.095,fitText(g,s,st.sc?W*.52:W*.44,st.w,st.f));tx(g,s,W/2,H*.5,px,'#ffffff','center',st.w,st.f,px*(st.ls||0))}
+        tx(g,f>=18?full:w1,W/2-fw/2,H*.5,px,ink,'left',400,'"Instrument Serif",serif');if(f>=33)tx(g,yr()+'©',W/2,H*.5415,lab*.95,bgi('#9a9a9a','#fdfdfd'),'center',400)}}
+    else{g.fillStyle=bgOf();g.fillRect(0,0,W,H);const k=fr.k,P=bfP(k),st=BFF[k%BFF.length],K=c=>bgi(c,'#000000');
+      tx(g,elc('bfStudio'),W/2,H*.2745,lab,K('#f2f2f2'),'center',500);tx(g,yr()+'©',W/2,H*.2977,lab*.95,K('#8a8a8a'),'center',400);
+      tx(g,P.c,W/2,H*.7035,lab,K('#f2f2f2'),'center',500);tx(g,elc('bfSub'),W/2,H*.7245,lab*.95,K('#8a8a8a'),'center',400);
+      if(!fr.st){let s=P.n;if(st.up)s=s.toUpperCase();if(st.lo)s=s.toLowerCase();const px=Math.min(st.sc?W*.14:W*.095,fitText(g,s,st.sc?W*.52:W*.44,st.w,st.f));tx(g,s,W/2,H*.5,px,K('#ffffff'),'center',st.w,st.f,px*(st.ls||0))}
       else{const cw=W*.392,ch=H*.29,gp=W*.0139,y=H*.5-ch/2;[[-1,1],[0,0],[1,2]].forEach(([p,o])=>coverZ(g,mi(3*k+o),W/2-cw/2+p*(cw+gp),y,cw,ch,1,0,0))}}}};
-BGD.brandfolio='#000000';SUG.brandfolio={lib:'brandfolio',sfx:'tick'};
+BGK.brandfolio={bfLight:['c'],bfInk:['i','#fdfdfd']};BGD.brandfolio='#000000';SUG.brandfolio={lib:'brandfolio',sfx:'tick'};
 ORDER.push('flash','brandfolio');
