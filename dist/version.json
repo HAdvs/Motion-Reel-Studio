@@ -1,8 +1,15 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "date": "2026-12-24",
   "minApp": 1,
   "notes": [
+    {
+      "v": "1.2.1",
+      "date": "2026-12-24",
+      "important": false,
+      "en": "Pack Identity and Digital Identity: small movements now match the reference frame by frame (badge, switch, colour tiles, wordmark, icon row and logo turn).",
+      "ar": "هوية العبوة وهوية رقمية: الحركات الصغيرة صارت مطابقة للمرجع إطاراً بإطار (الشارة، المفتاح، مربعات الألوان، اسم العلامة، صف الأيقونات ودوران الشعار)."
+    },
     {
       "v": "1.2.0",
       "date": "2026-12-24",
