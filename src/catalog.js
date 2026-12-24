@@ -68,6 +68,8 @@ const CATALOG={
  lkSound:['brand','Copper Audio','سماعات نحاسية','Audio product shots with copper textures.','لقطات سماعات بخامات نحاسية.'],
  lkChrome:['brand','Chrome Negative','كروم سالب','Every shot twice: positive, then negative.','كل لقطة مرتين: موجب ثم سالب.'],
  lkFlow:['brand','Lifestyle Product','منتج يومي','Product, lifestyle and interface around one icon.','منتج وحياة يومية وواجهة حول أيقونة واحدة.'],
+ lkPack:['brand','Pack Identity','هوية العبوة','A packaging identity in fast cuts: die lines, specs, duotone photos, one fixed logo.','هوية تغليف بقطع سريع: خطوط قصّ ومواصفات وصور بلونين وشعار ثابت.'],
+ lkDigi:['brand','Digital Identity','هوية رقمية','Phone, app icon, prompt bar, code and colours behind one fixed logo.','جوال وأيقونة وشريط كتابة وكود وألوان خلف شعار ثابت.'],
  lkOrb:['brand','Chrome Orb','كرة الكروم','A 3D chrome logo floats through glossy worlds.','شعار كروم ثلاثي الأبعاد يطفو بين عوالم لامعة.'],
 
  rfWall:['date','Wall Calendar','تقويم جداري','A clipped calendar flips month after month.','تقويم بمشبك يقلب شهراً بعد شهر.'],
@@ -76,7 +78,7 @@ const CATALOG={
  rfCards:['date','Name Cards','بطاقات الأسماء','Team cards with a photo, a name and handwriting.','بطاقات فريق بصورة واسم وخط يد.'],
  rfColor:['date','Colour of the Year','لون السنة','Colour chips count the years, then the new one floods in.','بطاقات ألوان تعدّ السنوات ثم يغمر اللون الجديد.']};
 /* the moment shown on a card when the template's own preview frame says little */
-const CARDPV={brandbook:.75,rfMono:.75,slik:.75,cover:.62,mkJigsaw:.45,mood:.62};
+const CARDPV={brandbook:.75,rfMono:.75,slik:.75,cover:.62,mkJigsaw:.45,mood:.62,lkPack:.9,lkDigi:.47};
 /* templates merged into a near-identical one: old projects open in it */
 const MERGED={split:'slFlap',pins:'mkPins',mkPile:'mkStack'};
 {const D=TN.lsBA;for(const id in CATALOG){const c=CATALOG[id];TN[id]={en:[c[1],c[3]],ar:[c[2],c[4]]}}}

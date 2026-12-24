@@ -83,7 +83,7 @@ const lgMark=(c,M)=>{if(c&&!c.__lg){c.__lg=1;if(M&&M.bb){c.__lgw=M.bb[2]-M.bb[0]
   return _rd0.apply(this,arguments)};
  const _rd=render;render=function(g,W,H,fi,tl,id){defLogo();lgSync();const TT=TPL[id||S.tpl];LGF=g.canvas;if(g.canvas===cv)LGHIT=null;try{return _rd.apply(this,arguments)}finally{LGF=null}};
  /* templates that draw no logo of their own get one shared overlay, driven by the same controls */
- const LGNAT=new Set(['scCollage','vgGrid','llLock','kcMint','kcEdit','stack','tiles','cut','envelope','slik','gallery','cover','blinds','iris','contact','window','diptych','cinema','mosaic','brandbook','rfMono','rfBuild','rfShield','lkLens','lkHoney','lkDune','lkSound','lkChrome','lkFlow','lkOrb',]);
+ const LGNAT=new Set(['scCollage','vgGrid','llLock','kcMint','kcEdit','stack','tiles','cut','envelope','slik','gallery','cover','blinds','iris','contact','window','diptych','cinema','mosaic','brandbook','rfMono','rfBuild','rfShield','lkLens','lkHoney','lkDune','lkSound','lkChrome','lkFlow','lkOrb','lkPack','lkDigi']);
  const lgNative=k=>{const T=TPL[k];return LGNAT.has(k)||!T||T.logo||T.ls||/^(lm|lg|ls)/.test(k)};
  {const _rd1=render;render=function(g,W,H,fi,tl,id){const n0=LGCNT.n;LGCNT.n=0;let r;try{r=_rd1.apply(this,arguments)}finally{var drawn=LGCNT.n;LGCNT.n+=n0}
   if(!lgNative(id||S.tpl)&&LGF===null&&S.lgOver!==false&&S.lgShow!==false&&logoImg&&g.canvas&&!LGOV){const asp=logoImg.height/Math.max(1,logoImg.width||1),vw=Math.min(W*.2,H*.14/Math.max(.2,asp)),vh=vw*asp;

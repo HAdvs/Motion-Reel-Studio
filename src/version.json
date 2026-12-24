@@ -1,8 +1,15 @@
 {
-  "version": "1.1.1",
-  "date": "2026-12-23",
+  "version": "1.2.0",
+  "date": "2026-12-24",
   "minApp": 1,
   "notes": [
+    {
+      "v": "1.2.0",
+      "date": "2026-12-24",
+      "important": false,
+      "en": "Two new templates in Brand stories: Pack Identity (die lines, specs and duotone scenes) and Digital Identity (phone, app icon, code and colours). Your logo stays fixed at the centre, and every text, colour and scene photo can be changed.",
+      "ar": "قالبان جديدان في قصص الهوية: هوية العبوة (خطوط قصّ ومواصفات وصور بلونين) وهوية رقمية (جوال وأيقونة وكود وألوان). شعارك ثابت في المنتصف، وكل النصوص والألوان وصور المشاهد قابلة للتغيير."
+    },
     {
       "v": "1.1.1",
       "date": "2026-12-24",

@@ -511,7 +511,7 @@ function specks(){if(!speckD){speckD=noiseTile(384,(a,i,r)=>{const x=r();if(x<.0
 function pat(g,c,W,ox,oy){const p=g.createPattern(c,'repeat');try{p.setTransform(new DOMMatrix().translate(ox,oy).scale(Math.max(.35,W/1080)))}catch(e){}return p}
 let greyP=null;function greyPaper(){if(greyP)return greyP;const im=fx('paper');if(!im)return null;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='saturation';g.fillStyle='#808080';g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='screen';g.fillStyle='rgba(40,40,40,1)';g.fillRect(0,0,c.width,c.height);return greyP=c}
 function finish(g,W,H,fi){
-  const CLN=TPL[RT]&&TPL[RT].clean&&S.fxClean===false;
+  const CLN=TPL[RT]&&(TPL[RT].clean&&S.fxClean===false||TPL[RT].lock&&!S.lkTex);
   if(S.mbOn&&S.mbLen>0)frameMB(g,W,H);
   if(S.film&&S.filmAmt>0&&!CLN){const k=S.filmAmt/100;
     if(!softC)softC=document.createElement('canvas');const sw=Math.max(8,Math.round(W/7)),sh=Math.max(8,Math.round(H/7));if(softC.width!==sw||softC.height!==sh){softC.width=sw;softC.height=sh}
