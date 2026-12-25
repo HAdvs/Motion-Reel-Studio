@@ -388,7 +388,7 @@ document.addEventListener('click',e=>{
   const p=e.target.closest('[data-pick]');if(p){pick(p.dataset.pick);return}
   const k=e.target.closest('[data-k]');if(k){S.size=k.dataset.k;sizeCanvas();save();sync();draw();updMeta();return}
   if(e.target.closest('#ratioBtn')){const i=SIZES.findIndex(z=>z.k===S.size);S.size=SIZES[(i+1)%SIZES.length].k;sizeCanvas();save();sync();draw();updMeta();return}
-  const th=e.target.closest('[data-theme-set]');if(th){S.theme=th.dataset.themeSet;save();applyTheme();return}
+  const th=e.target.closest('[data-theme-set]');if(th){S.theme=S.theme===th.dataset.themeSet?'':th.dataset.themeSet;save();applyTheme();return}
   const lg=e.target.closest('[data-lang]');if(lg){S.lang=lg.dataset.lang;save();applyLang();return}
   if(e.target.closest('#outx')){const v=$('outv');v.pause();v.style.display='none';return}
   if(e.target.closest('#fsb')){const st=$('stage');try{document.fullscreenElement?document.exitFullscreen():(st.requestFullscreen||st.webkitRequestFullscreen).call(st)}catch(_){}return}
