@@ -38,18 +38,20 @@ function pkFbm(w,h,fx,fy,seed,oct,gain){const out=new Float32Array(w*h);let amp=
     tot+=amp;amp*=gain||.5;fx*=2;fy*=2}
   for(let i=0;i<out.length;i++)out[i]/=tot;return out}
 /* a full-frame surface: fn(x,y,i) returns brightness 0..255, coloured through the duotone */
-function pkSurf(name,w,h,mk){const k=name+'|'+pkPal();const m=PKC.surf||(PKC.surf={});if(m[name]&&m[name].k===k)return m[name].c;const[c,g]=pkCv(w,h),id=g.createImageData(w,h),d=id.data,L=pkLut().o,fn=mk(w,h);
+function pkSurf(name,w,h,mk){const k=name+'|'+pkPal()+(S.paperFx?'':'|n');const m=PKC.surf||(PKC.surf={});if(m[name]&&m[name].k===k)return m[name].c;const[c,g]=pkCv(w,h),id=g.createImageData(w,h),d=id.data,L=pkLut().o,fn=mk(w,h);
   for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){let v=fn(x,y,i)|0;v=v<0?0:v>255?255:v;const j=v*3,q=i*4;d[q]=L[j];d[q+1]=L[j+1];d[q+2]=L[j+2];d[q+3]=255}
   g.putImageData(id,0,0);m[name]={k,c};return c}
+/* the dots in these papers follow the "paper grain & dots" switch */
+const pkGrit=n=>S.paperFx?rng(n):()=>.5;
 const PKSURF={
- paper:(w,h)=>{const n=pkFbm(w,h,12,260,11,3),m=pkFbm(w,h,3,5,12,3),r=rng(13);return(x,y,i)=>{const u=x/w,v=y/h;return 236-40*pkS(.27,0,v)*(.6+.4*u)-46*pkS(.74,1,v)*(.65+.35*u)+(n[i]-.5)*15+(m[i]-.5)*12+(r()-.5)*5}},
+ paper:(w,h)=>{const n=pkFbm(w,h,12,260,11,3),m=pkFbm(w,h,3,5,12,3),r=pkGrit(13);return(x,y,i)=>{const u=x/w,v=y/h;return 236-40*pkS(.27,0,v)*(.6+.4*u)-46*pkS(.74,1,v)*(.65+.35*u)+(n[i]-.5)*15+(m[i]-.5)*12+(r()-.5)*5}},
  cloud:(w,h)=>{const m=pkFbm(w,h,3,5,21,4),r=rng(23);return(x,y,i)=>229+(m[i]-.5)*26+(r()-.5)*3},
- emboss:(w,h)=>{const a=pkFbm(w,h,30,84,31,4,.62),r=rng(33);return(x,y,i)=>{const j=Math.min(a.length-1,i+w+1),v=y/h;return 234-16*pkS(.5,1,v)*(x/w)-(a[j]-a[i])*520+(r()-.5)*4}},
+ emboss:(w,h)=>{const a=pkFbm(w,h,30,84,31,4,.62),r=pkGrit(33);return(x,y,i)=>{const j=Math.min(a.length-1,i+w+1),v=y/h;return 234-16*pkS(.5,1,v)*(x/w)-(a[j]-a[i])*520+(r()-.5)*4}},
  dark:(w,h)=>{const n=pkFbm(w,h,40,150,41,2),r=rng(43);return(x,y,i)=>13+(n[i]-.5)*7+(r()-.5)*3},
  deep:(w,h)=>{const n=pkFbm(w,h,40,120,45,2),r=rng(47);return(x,y,i)=>6+(n[i]-.5)*5+(r()-.5)*2.4},
  plum:(w,h)=>{const n=pkFbm(w,h,60,160,51,2),m=pkFbm(w,h,2,4,52,2),r=rng(53);return(x,y,i)=>23+(m[i]-.5)*16+(n[i]-.5)*7+(r()-.5)*3},
- fibre:(w,h)=>{const n=pkFbm(w,h,9,120,61,3),m=pkFbm(w,h,3,5,62,3),r=rng(63);return(x,y,i)=>{const v=y/h;return 150+(m[i]-.52)*130+(n[i]-.5)*40+34*pkS(.22,0,v)+(r()-.5)*12}},
- grain:(w,h)=>{const r=rng(73),m=pkFbm(w,h,1.4,4,72,2);return(x,y,i)=>{const v=y/h,e=(m[i]-.5)*.16,l=pkS(.225+e,.02+e*.4,x/w-.035*Math.sin(v*5.2)),q=pkS(.80+e*.7,.985,x/w+.015*Math.sin(v*4+1)),a=Math.max(l,q),n=r();return 13+a*182*(.22+n*1.25)*(.45+.55*a)+(n-.5)*3+9*pkS(0,.3,a)}}};
+ fibre:(w,h)=>{const n=pkFbm(w,h,9,120,61,3),m=pkFbm(w,h,3,5,62,3),r=pkGrit(63);return(x,y,i)=>{const v=y/h;return 150+(m[i]-.52)*130+(n[i]-.5)*40+34*pkS(.22,0,v)+(r()-.5)*12}},
+ grain:(w,h)=>{const r=pkGrit(73),m=pkFbm(w,h,1.4,4,72,2);return(x,y,i)=>{const v=y/h,e=(m[i]-.5)*.16,l=pkS(.225+e,.02+e*.4,x/w-.035*Math.sin(v*5.2)),q=pkS(.80+e*.7,.985,x/w+.015*Math.sin(v*4+1)),a=Math.max(l,q),n=r();return 13+a*182*(.22+n*1.25)*(.45+.55*a)+(n-.5)*3+9*pkS(0,.3,a)}}};
 const pkBg=(g,n)=>{const full=n==='emboss'||n==='grain'||n==='fibre'||n==='paper';g.drawImage(pkSurf(n,full?720:360,full?1280:640,PKSURF[n]),0,0,720,1280)};
 /* a photo through the duotone; saturated green keeps its own colour */
 function pkDuo(src,w,h,z){const ds=src.__sid||(src.__pk||(src.__pk='p'+(++pkDuo.n))),k=ds+'|'+w+'x'+h+'|'+pkPal(),m=PKC.duo||(PKC.duo=new Map());if(m.has(k)){const c=m.get(k);m.delete(k);m.set(k,c);return c}

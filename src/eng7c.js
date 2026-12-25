@@ -43,7 +43,7 @@ const COL=[[5,.178,.819,.247,.752,0,'p',1],[15,.186,.600,.244,.527,-.07,'p',0],[
 function greyStock(g,W,H){
   if(hasBg()){bgFill(g,W,H,true);return}
   const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#d2d2d4');gr.addColorStop(1,'#a6a7aa');g.fillStyle=gr;g.fillRect(0,0,W,H);
-  const t=grain()[0];g.save();g.globalCompositeOperation='overlay';g.globalAlpha=.22;g.fillStyle=pat(g,t,W,0,0);g.fillRect(0,0,W,H);g.restore()}
+  if(!S.paperFx)return;const t=grain()[0];g.save();g.globalCompositeOperation='overlay';g.globalAlpha=.22;g.fillStyle=pat(g,t,W,0,0);g.fillRect(0,0,W,H);g.restore()}
 function colCard(g,W,H,c,i,k){
   const [,x0,x1,y0,y1,rot,ty,clip]=c,sc=Math.min(1,(W/H)/(9/16))||1,cw0=(x1-x0)*W,ch0=(y1-y0)*H*sc,cxp=(x0+x1)/2*W,cyp=H*.5+((y0+y1)/2-.5)*H*sc;
   const cw=cw0*Math.cos(Math.abs(rot))-0,ch=ch0*.985;

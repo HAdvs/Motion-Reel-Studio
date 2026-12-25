@@ -14,7 +14,7 @@ function v6at(P,f){const ms=(f*1000/V6FPS)%P.T;let i=0;while(i+1<P.st.length&&P.
 function v6rep(v,n){return Array(n).fill(v)}
 function v6cv(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
 /* cached textures */
-function v6grain(W,H){const k='gr'+W+'x'+H;if(V6[k])return V6[k];const c=v6cv(W/2,H/2),g=c.getContext('2d'),r=rng(77),id=g.createImageData(c.width,c.height);
+function v6grain(W,H){if(!S.paperFx)return V6.no||(V6.no=v6cv(1,1));const k='gr'+W+'x'+H;if(V6[k])return V6[k];const c=v6cv(W/2,H/2),g=c.getContext('2d'),r=rng(77),id=g.createImageData(c.width,c.height);
   for(let i=0;i<id.data.length;i+=4){const v=128+(r()-.5)*90;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}g.putImageData(id,0,0);
   /* a woven canvas look: faint cross threads */
   g.globalAlpha=.25;for(let y=0;y<c.height;y+=2){g.fillStyle=r()<.5?'#9a9a9a':'#b4b4b4';g.fillRect(0,y,c.width,1)}for(let x=0;x<c.width;x+=2){g.fillStyle=r()<.5?'#9a9a9a':'#b4b4b4';g.fillRect(x,0,1,c.height)}
@@ -200,7 +200,7 @@ const MKSP=v6P([300,400,400,400,500,400,300,400,300,700,300,300,300,300,300,300,
  mk('mkStack',v6rep([372,465,539,736,0],7),[[0,0,0],[-14,-22,-.6],[10,-30,.5],[-24,-12,1]],.3);}
 /* ---------- 17 Paper Wall: sixteen crumpled sheets on a concrete wall turn into one photo ---------- */
 {const P=v6P([350,...v6rep(80,15),1500]);
- function concrete(W,H){const k='cc'+W+'x'+H+ub();if(V6[k])return V6[k];const c=v6cv(W,H),g=c.getContext('2d'),r=rng(66);g.fillStyle=bgc('#8b8a7a');g.fillRect(0,0,W,H);
+ function concrete(W,H){const k='cc'+W+'x'+H+ub()+(S.paperFx?'':'n');if(V6[k])return V6[k];const c=v6cv(W,H),g=c.getContext('2d'),r=rng(66);g.fillStyle=bgc('#8b8a7a');g.fillRect(0,0,W,H);
   for(let i=0;i<260;i++){g.fillStyle=`rgba(${r()<.5?'40,40,30':'200,200,185'},${r()*.08})`;g.beginPath();g.arc(r()*W,r()*H,(10+r()*80)*W/506,0,7);g.fill()}
   for(let i=0;i<70;i++){const x=r()*W;g.fillStyle=`rgba(40,40,30,${.04+r()*.08})`;g.fillRect(x,0,(1+r()*6)*W/506,H)}
   g.globalCompositeOperation='overlay';g.globalAlpha=.5;g.drawImage(v6grain(W,H),0,0,W,H);return V6[k]=c}
