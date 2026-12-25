@@ -118,6 +118,24 @@ html.nat #cv{position:absolute;inset:0;margin:auto;max-width:none;max-height:non
   msg=function(t){const el=$('msg');if(el)el.textContent=t;if(t)emit('msg',{t:String(t)})};
   {let lt0=0;const _o=onDraw;onDraw=function(){_o();const t=performance.now();if(playing&&t-lt0<70)return;lt0=t;emit('f',frame+'/'+TL.length)}}
 
+  /* ---------- smooth playback on slower phones ----------
+     Frame rate is measured while playing. A template the phone can't draw at its own rate plays on a
+     smaller canvas; paused frames and every export keep the full size. */
+  {const Q=[1,.72,.55,.42],LV={};let n=0,t0=0,tl=0,key='';
+   const id=()=>S.tpl+'|'+S.size;
+   const apply=()=>{const z=size(),q=playing&&!busy?Q[LV[id()]||0]:1,w=Math.round(z.w/2*q),h=Math.round(z.h/2*q);if(cv.width===w&&cv.height===h)return false;cv.width=w;cv.height=h;fit();return true};
+   const _d=draw;draw=function(){
+     if(!busy)apply();_d.apply(this,arguments);
+     if(!playing||busy){n=0;return}
+     const t=performance.now();
+     if(key!==id()||t-tl>700){key=id();n=0;t0=t+400}tl=t;   /* skip the first moment: pictures and caches are loading */
+     if(t<t0)return;
+     if(!n){t0=t;n=1;return}n++;
+     if(t-t0<900)return;
+     const rate=(n-1)*1000/(t-t0);n=0;
+     if(rate<S.fps*.85&&(LV[key]||0)<Q.length-1)LV[key]=(LV[key]||0)+(rate<S.fps*.5&&(LV[key]||0)<Q.length-2?2:1)};
+   const _p=setPlay;setPlay=function(){const r=_p.apply(this,arguments);if(!busy&&apply())draw();return r}}
+
   /* ---------- on-canvas editing: the app shows the tools ---------- */
   elBarShow=function(show){const h=show?elSel():null,j=h?JSON.stringify({key:h.key,t:h.text,img:h.key.includes('#img')}):'';if(j===N.sel)return;N.sel=j;emit('sel',j||'{}')};
   elEditText=function(h){if(!h||h.key.includes('#img'))return;emit('edit',{key:h.key,t:h.text,orig:h.orig||h.text})};

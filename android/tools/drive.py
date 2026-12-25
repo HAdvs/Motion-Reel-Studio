@@ -43,7 +43,7 @@ def scale(v):
 adb('shell','settings','put','global','hide_error_dialogs','1');time.sleep(25);adb('shell','am','broadcast','-a','android.intent.action.CLOSE_SYSTEM_DIALOGS')
 for i in(1,3,5):adb('push',os.path.join(os.path.dirname(os.path.abspath(__file__)),f'../../dist/ph/p{i:02d}.jpg'),f'/sdcard/Pictures/demo{i}.jpg')
 adb('shell','content','call','--method','scan_volume','--uri','content://media','--arg','external_primary')
-say(adb('install','-r',APK,t=240).strip());adb('logcat','-c')
+say(adb('install','-r','-g',APK,t=240).strip());adb('logcat','-c')
 scale('1');adb('shell','am','start','-W','-n',ACT);time.sleep(3);shot('first');time.sleep(5);shot('library_moving')
 scale('0')
 for _ in range(3):
@@ -116,6 +116,10 @@ if tap('tab_library',wait=2):
         pause();back(1.6)
 tap('tab_account',wait=1.5,must=False);tap(text='تسجيل الدخول',wait=1.5,must=False);shot('auth');back();tap(text='قفل التطبيق',wait=1.5,must=False);shot('security');back()
 tap(text='فاتح',wait=1.5,must=False);tap(text='English',wait=3,must=False);shot('account_en');tap('tab_library',wait=2,must=False);shot('library_en')
+# the update screen, as a notification opens it, and any update notification the background check posted
+adb('shell','am','start','-W','-n',ACT,'--es','update','open');time.sleep(5);shot('updates')
+n=adb('shell','dumpsys','notification','--noredact',t=60)
+say('notifications:',[l.strip()[:160] for l in n.splitlines() if re.search(r'android\.(title|text|bigText)=.*(1\.\d|تحديث|[Uu]pdate)',l)][:8] or 'none')
 log=adb('logcat','-d',t=60);open(OUT+'/logcat.txt','w').write('\n'.join(l for l in log.splitlines() if re.search(r'chromium|FATAL|AndroidRuntime|motionreel|hadvs|MediaCodec|ANR in',l))[-60000:])
 crash='FATAL EXCEPTION' in log and PKG in log
 say('missing:',bad);say('crash:',crash);say('alive:',adb('shell','pidof',PKG).strip())

@@ -2,6 +2,7 @@ package sa.yourmark.motionreel
 
 import android.Manifest
 import android.app.LocaleManager
+import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.os.Build
 import android.os.Bundle
@@ -19,13 +20,20 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.core.os.LocaleListCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkManager
+import sa.yourmark.motionreel.push.UpdateAlerts
+import sa.yourmark.motionreel.sync.SyncWorker
 import sa.yourmark.motionreel.ui.AppRoot
 import sa.yourmark.motionreel.ui.AppState
 import sa.yourmark.motionreel.ui.theme.MotionTheme
 
 class MainActivity : AppCompatActivity() {
     private val st: AppState by viewModels()
-    private val notifPerm = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    /* a version found before notifications were allowed is announced as soon as they are */
+    private val notifPerm = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (ok) WorkManager.getInstance(this).enqueue(OneTimeWorkRequestBuilder<SyncWorker>().build())
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -34,13 +42,21 @@ class MainActivity : AppCompatActivity() {
         /* phones stay upright: the artboard is upright too. Tablets turn freely. */
         if (resources.configuration.smallestScreenWidthDp < 600) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         startInArabic(3)
+        if (savedInstanceState == null) fromNotification(intent)
         setContent {
             val theme by st.theme.collectAsState()
-            val user by st.user.collectAsState()
-            /* notifications are only about the account (new sign-ins, sync), so ask once there is one */
-            LaunchedEffect(user != null) { if (user != null && Build.VERSION.SDK_INT >= 33 && !App.instance.prefs.askedNotifications) { App.instance.prefs.askedNotifications = true; notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS) } }
+            /* new versions and, with an account, new sign-ins are announced, so ask once */
+            LaunchedEffect(Unit) { if (Build.VERSION.SDK_INT >= 33 && !App.instance.prefs.askedNotifications) { App.instance.prefs.askedNotifications = true; notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS) } }
             MotionTheme(theme) { AppRoot(st) }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); fromNotification(intent) }
+
+    private fun fromNotification(i: Intent) {
+        val what = i.getStringExtra(UpdateAlerts.EXTRA) ?: return
+        i.removeExtra(UpdateAlerts.EXTRA)
+        st.openUpdates(install = what == "install")
     }
 
     /** Like the tool, the app opens in Arabic the first time. The system can drop the request right after an install, so check that it held. */

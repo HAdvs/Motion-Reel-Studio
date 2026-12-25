@@ -9,6 +9,8 @@ import com.google.firebase.messaging.RemoteMessage
 import sa.yourmark.motionreel.App
 import sa.yourmark.motionreel.MainActivity
 import sa.yourmark.motionreel.R
+import sa.yourmark.motionreel.data.model.ToolInfo
+import sa.yourmark.motionreel.data.model.ToolRelease
 
 /** Push from the server: new-device sign-ins, sync notices and tool updates. */
 class PushService : FirebaseMessagingService() {
@@ -16,14 +18,22 @@ class PushService : FirebaseMessagingService() {
 
     override fun onMessageReceived(msg: RemoteMessage) {
         val kind = msg.data["kind"] ?: "sync"
+        if (kind == "update") { announceUpdate(msg.data); return }
         val title = msg.notification?.title ?: msg.data["title"] ?: getString(R.string.app_name)
         val body = msg.notification?.body ?: msg.data["body"] ?: return
         notify(this, kind, title, body)
     }
 
+    private fun announceUpdate(d: Map<String, String>) {
+        val version = d["version"] ?: return
+        val date = d["date"].orEmpty()
+        UpdateAlerts.announce(this, ToolInfo(version, date, d["minApp"]?.toIntOrNull() ?: 1,
+            listOf(ToolRelease(version, date, d["en"].orEmpty(), d["ar"].orEmpty(), d["important"] == "true"))))
+    }
+
     companion object {
         fun notify(svc: android.content.Context, kind: String, title: String, body: String) {
-            val ch = when (kind) { "security" -> App.CH_SECURITY; "update" -> App.CH_UPDATES; else -> App.CH_SYNC }
+            val ch = when (kind) { "security" -> App.CH_SECURITY; else -> App.CH_SYNC }
             val pi = PendingIntent.getActivity(svc, kind.hashCode(), Intent(svc, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             val n = NotificationCompat.Builder(svc, ch).setSmallIcon(R.drawable.ic_mark_mono).setContentTitle(title).setContentText(body)

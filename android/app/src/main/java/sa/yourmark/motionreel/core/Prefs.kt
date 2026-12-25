@@ -12,6 +12,9 @@ class Prefs(ctx: Context) {
     var notifiedToolVersion: String
         get() = p.getString("notified_tool", "") ?: ""
         set(v) = p.edit().putString("notified_tool", v).apply()
+    var updateAlerts: Boolean
+        get() = p.getBoolean("update_alerts", true)
+        set(v) = p.edit().putBoolean("update_alerts", v).apply()
     /** the app opens in Arabic the first time, then keeps whatever language is chosen */
     var languageSet: Boolean
         get() = p.getBoolean("lang_set", false)

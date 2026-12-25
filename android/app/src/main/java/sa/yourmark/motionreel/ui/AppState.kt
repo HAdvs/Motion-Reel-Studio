@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import org.json.JSONObject
 import sa.yourmark.motionreel.App
+import sa.yourmark.motionreel.push.UpdateAlerts
 import sa.yourmark.motionreel.core.FirebaseBoot
 import sa.yourmark.motionreel.data.ToolRepository
 import sa.yourmark.motionreel.data.model.CloudProject
@@ -143,8 +144,19 @@ class AppState : ViewModel() {
     suspend fun installTool(): Boolean {
         val r = _toolRemote.value ?: return false
         val ok = app.tool.install(r)
-        if (ok) { _toolActive.value = app.tool.active(); app.cloud.log("tool_updated", r.version); engine.restart() }
+        if (ok) { UpdateAlerts.dismiss(app); _toolActive.value = app.tool.active(); app.cloud.log("tool_updated", r.version); engine.restart() }
         return ok
+    }
+
+    fun setUpdateAlerts(on: Boolean) { prefs.updateAlerts = on; UpdateAlerts.subscribe(on) }
+
+    /** Opened from an update notification. An open project is closed (and saved) first, and then
+     *  the person starts the update, so that nothing is lost by restarting the engine under it. */
+    fun openUpdates(install: Boolean) {
+        val editing = "editor" in stack
+        if (editing) { engine.close(); stack.remove("editor") }
+        go("updates")
+        viewModelScope.launch { checkTool(); if (install && !editing && toolUpdate) installTool() }
     }
 
     companion object { val TABS = listOf("library", "projects", "account") }
