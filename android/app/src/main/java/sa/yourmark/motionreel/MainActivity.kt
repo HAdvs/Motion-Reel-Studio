@@ -1,9 +1,11 @@
 package sa.yourmark.motionreel
 
 import android.Manifest
+import android.app.LocaleManager
 import android.content.pm.ActivityInfo
 import android.os.Build
 import android.os.Bundle
+import android.os.LocaleList
 import android.view.KeyEvent
 import android.view.WindowManager
 import androidx.activity.compose.setContent
@@ -31,8 +33,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         /* phones stay upright: the artboard is upright too. Tablets turn freely. */
         if (resources.configuration.smallestScreenWidthDp < 600) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-        if (!App.instance.prefs.languageSet) { App.instance.prefs.languageSet = true
-            if (AppCompatDelegate.getApplicationLocales().isEmpty) AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("ar")) }
+        startInArabic(3)
         setContent {
             val theme by st.theme.collectAsState()
             val user by st.user.collectAsState()
@@ -40,6 +41,21 @@ class MainActivity : AppCompatActivity() {
             LaunchedEffect(user != null) { if (user != null && Build.VERSION.SDK_INT >= 33 && !App.instance.prefs.askedNotifications) { App.instance.prefs.askedNotifications = true; notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS) } }
             MotionTheme(theme) { AppRoot(st) }
         }
+    }
+
+    /** Like the tool, the app opens in Arabic the first time. The system can drop the request right after an install, so check that it held. */
+    private fun startInArabic(tries: Int) {
+        val prefs = App.instance.prefs
+        if (prefs.languageSet || isDestroyed) return
+        if (Build.VERSION.SDK_INT >= 33) {
+            val lm = getSystemService(LocaleManager::class.java)
+            if (!lm.applicationLocales.isEmpty) { prefs.languageSet = true; return }
+            lm.applicationLocales = LocaleList.forLanguageTags("ar")
+        } else {
+            if (!AppCompatDelegate.getApplicationLocales().isEmpty) { prefs.languageSet = true; return }
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("ar"))
+        }
+        if (tries > 0) window.decorView.postDelayed({ startInArabic(tries - 1) }, 1200)
     }
 
     /* with the app lock on, projects and the PIN pad stay out of screenshots and the recent-apps preview */
