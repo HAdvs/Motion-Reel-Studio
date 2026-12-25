@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -92,7 +93,7 @@ fun TemplatesTool(st: AppState) {
 
 /* ---------- media ---------- */
 @Composable
-private fun Thumb(img: ImageBitmap?, modifier: Modifier = Modifier, dim: Boolean = false, content: @Composable () -> Unit = {}) = Box(modifier.clip(RoundedCornerShape(12.dp)).background(tone.canvas)) {
+private fun Thumb(img: ImageBitmap?, modifier: Modifier = Modifier, dim: Boolean = false, content: @Composable BoxScope.() -> Unit = {}) = Box(modifier.clip(RoundedCornerShape(12.dp)).background(tone.canvas)) {
     if (img != null) Image(img, null, Modifier.fillMaxSize().graphicsLayer { alpha = if (dim) .35f else 1f }, contentScale = ContentScale.Crop); content()
 }
 @Composable private fun Tag(s: String, modifier: Modifier = Modifier) = Box(modifier.padding(5.dp).clip(RoundedCornerShape(6.dp)).background(Color(0x99000000)).padding(horizontal = 6.dp, vertical = 1.dp)) { Tx(s, size = 10.sp, weight = FontWeight.Medium, color = Color.White, num = true) }
