@@ -46,6 +46,7 @@ jobs:
           path: /tmp/shots
           if-no-files-found: ignore
       - name: Unsigned app package
+        if: always()
         run: |
           mkdir -p /tmp/ipa/Payload
           cd ios && xcodebuild build -project MotionReelStudio.xcodeproj -scheme MotionReelStudio -configuration Release \
@@ -66,5 +67,6 @@ jobs:
           grep -E "error:|Test Case|passed|failed|Failing|BUILD|TEST" /tmp/xcodebuild.log | tail -150 > /tmp/out/build.txt || true
           find ~/Library/Developer/CoreSimulator/Devices -path '*exports*' -name '*.mp4' 2>/dev/null | while read -r f; do echo "== ${f##*/}"; avmediainfo "$f" | grep -E "Asset:|Duration|Track [0-9]|Dimensions|Format|Data rate" ; done > /tmp/out/video.txt || true
           for f in /tmp/out/*.png; do [ -f "$f" ] && sips -Z 1000 "$f" >/dev/null; done
+          cp /tmp/ipa/MotionReelStudio-unsigned.ipa /tmp/out/ 2>/dev/null || true
           cd /tmp/out && git init -q && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "iOS run ${{ github.run_number }}"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" HEAD:ci-out

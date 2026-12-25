@@ -36,10 +36,11 @@ final class Tour: XCTestCase {
         // own photos, through the system picker
         any("tool_media").tap(); sleep(2)
         app.buttons["إضافة وسائط"].firstMatch.tap(); sleep(5); shot("10-picker")
-        for x in [0.83, 0.5] { app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.36)).tap(); sleep(1) }
+        // the picker belongs to the system, so it is tapped by position: two photos, then the tick
+        for x in [0.83, 0.5] { app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.49)).tap(); sleep(1) }
         shot("11-picked")
-        let add = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Add' OR label BEGINSWITH 'إضافة' OR label == 'تم' OR label == 'Done'")).firstMatch
-        if add.exists { add.tap() }
+        let add = app.buttons.matching(NSPredicate(format: "label == 'Add' OR label == 'إضافة' OR label == 'تم' OR label == 'Done'")).firstMatch
+        if add.exists && add.isHittable { add.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.093, dy: 0.165)).tap() }
         sleep(6); shot("12-own-photos")
         any("tool_media").tap(); sleep(1)
         // a colour change makes this a project worth keeping
