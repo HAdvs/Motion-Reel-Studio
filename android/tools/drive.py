@@ -120,6 +120,9 @@ tap(text='فاتح',wait=1.5,must=False);tap(text='English',wait=3,must=False);s
 adb('shell','am','start','-W','-n',ACT,'--es','update','open');time.sleep(5);shot('updates')
 n=adb('shell','dumpsys','notification','--noredact',t=60)
 say('notifications:',[l.strip()[:160] for l in n.splitlines() if re.search(r'android\.(title|text|bigText)=.*(1\.\d|تحديث|[Uu]pdate)',l)][:8] or 'none')
+d=adb('shell','dumpsys','jobscheduler',t=60);say('JOBS',[l.strip()[:200] for l in d.splitlines() if PKG in l][:8])
+say('NOTIF',[l.strip()[:200] for l in n.splitlines() if PKG in l or 'android.title' in l][:14])
+say('WM',[l[-220:] for l in adb('logcat','-d',t=60).splitlines() if re.search(r'WM-|SyncWorker|WorkerWrapper|NotificationService.*hadvs',l)][-14:])
 log=adb('logcat','-d',t=60);open(OUT+'/logcat.txt','w').write('\n'.join(l for l in log.splitlines() if re.search(r'chromium|FATAL|AndroidRuntime|motionreel|hadvs|MediaCodec|ANR in',l))[-60000:])
 crash='FATAL EXCEPTION' in log and PKG in log
 say('missing:',bad);say('crash:',crash);say('alive:',adb('shell','pidof',PKG).strip())

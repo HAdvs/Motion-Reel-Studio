@@ -96,3 +96,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: emulator-screens, path: screens/, if-no-files-found: ignore }
+
+      - name: Hand the screenshots back (test branch only)
+        if: always() && github.ref != 'refs/heads/main'
+        run: |
+          git fetch -q origin ci-out && git worktree add -q /tmp/ci origin/ci-out && cd /tmp/ci
+          cp "$GITHUB_WORKSPACE"/screens/updates.* "$GITHUB_WORKSPACE"/screens/library.* . 2>/dev/null || true
+          git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm "update screen check" && git push -q origin HEAD:ci-out
