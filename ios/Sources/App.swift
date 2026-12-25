@@ -11,6 +11,10 @@ struct MotionReelApp: App {
         let ar = Lang.isAr
         UserDefaults.standard.set([Lang.code], forKey: "AppleLanguages")
         UIView.appearance().semanticContentAttribute = ar ? .forceRightToLeft : .forceLeftToRight
+        // solid bars: nothing shows through them
+        let bar = UITabBarAppearance(); bar.configureWithOpaqueBackground()
+        UITabBar.appearance().standardAppearance = bar
+        UITabBar.appearance().scrollEdgeAppearance = bar
     }
 
     var body: some Scene {

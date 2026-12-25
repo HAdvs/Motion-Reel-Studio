@@ -121,22 +121,25 @@ struct EditorView: View {
     private func el(_ a: String, _ icon: String) -> some View { Button { engine.js("NAT.el(\(q(a)))") } label: { Image(systemName: icon).imageScale(.large) } }
 
     private var toolBar: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 2) {
-                ForEach(TOOLS.filter { $0.id == "tpl" || $0.id == "media" || engine.state.tools.isEmpty || engine.state.tools.contains($0.id) }) { t in
-                    Button {
-                        tool = tool == t.id ? nil : t.id
-                        if let x = tool, x != "tpl", x != "media" { engine.tool(x) }
-                    } label: {
-                        VStack(spacing: 4) { Image(systemName: t.icon).font(.system(size: 20)).frame(height: 24); Text(t.name).font(.caption2) }
-                            .frame(width: 66, height: 50)
-                            .foregroundStyle(tool == t.id ? Color.accentColor : .secondary)
+        HStack(spacing: 0) {
+            ForEach(TOOLS.filter { $0.id == "tpl" || $0.id == "media" || engine.state.tools.isEmpty || engine.state.tools.contains($0.id) }) { t in
+                Button {
+                    tool = tool == t.id ? nil : t.id
+                    if let x = tool, x != "tpl", x != "media" { engine.tool(x) }
+                } label: {
+                    VStack(spacing: 4) {
+                        Image(systemName: t.icon).font(.system(size: 20)).frame(height: 24)
+                        Text(t.name).font(.caption2).lineLimit(1).minimumScaleFactor(0.8)
                     }
-                    .accessibilityIdentifier("tool_" + t.id)
+                    .frame(maxWidth: .infinity, minHeight: 50)
+                    .contentShape(Rectangle())
+                    .foregroundStyle(tool == t.id ? Color.accentColor : .secondary)
                 }
-            }.padding(.horizontal, 6)
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("tool_" + t.id)
+            }
         }
-        .padding(.vertical, 4)
+        .padding(.horizontal, 4).padding(.vertical, 4)
         .background(Color(.systemBackground))
     }
 }

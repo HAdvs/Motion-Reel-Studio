@@ -30,7 +30,6 @@ final class Tour: XCTestCase {
         for (i, t) in ["tpl", "media", "text", "color", "scene", "motion", "sound"].enumerated() {
             let b = any("tool_" + t)
             if !b.exists { continue }
-            if !b.isHittable { app.swipeLeft() }
             b.tap(); sleep(3); shot("04-\(i)-\(t)"); b.tap(); sleep(1)
         }
 
