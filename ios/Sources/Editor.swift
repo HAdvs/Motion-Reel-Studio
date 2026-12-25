@@ -79,7 +79,14 @@ struct EditorView: View {
         .confirmationDialog(T("إعادة ضبط المشروع؟", "Reset this project?"), isPresented: $resetting, titleVisibility: .visible) {
             Button(T("إعادة الضبط", "Reset"), role: .destructive) { engine.js("NAT.reset()") }
         }
-        .alert(engine.message ?? "", isPresented: Binding(get: { engine.message != nil && !exporting }, set: { if !$0 { engine.message = nil } })) { Button(T("حسناً", "OK")) {} }
+        .overlay(alignment: .top) {
+            if let m = engine.message {
+                Text(m).font(.subheadline).padding(.horizontal, 16).padding(.vertical, 10)
+                    .background(Color(.secondarySystemGroupedBackground), in: Capsule()).shadow(radius: 6, y: 2)
+                    .padding(.top, 52).allowsHitTesting(false)
+                    .task(id: m) { try? await Task.sleep(for: .seconds(2.5)); if !Task.isCancelled { engine.message = nil } }
+            }
+        }
     }
 
     private var empty: some View {

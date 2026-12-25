@@ -57,7 +57,7 @@ function histUI(){const u=$('undoB'),r=$('redoB');if(u)u.disabled=HIST.i<=0;if(r
 let PDBp=null,curPid=null,projT=0,projBusy=false;
 const pdb=()=>PDBp||(PDBp=new Promise((res,rej)=>{try{const r=indexedDB.open('atelier-projects',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('p'))d.createObjectStore('p',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
 const pTx=async(mode,fn)=>{const d=await pdb();return new Promise((res,rej)=>{const t=d.transaction('p',mode),st=t.objectStore('p');let out;const q=fn(st);if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})};
-const pPut=r=>pTx('readwrite',s=>s.put(r)),pGet=id=>pTx('readonly',s=>s.get(id)),pAll=()=>pTx('readonly',s=>s.getAll()),pDel=id=>pTx('readwrite',s=>s.delete(id));
+let pPut=r=>pTx('readwrite',s=>s.put(r)),pGet=id=>pTx('readonly',s=>s.get(id)),pAll=()=>pTx('readonly',s=>s.getAll()),pDel=id=>pTx('readwrite',s=>s.delete(id));
 const newPid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function projThumb(){try{const c=document.createElement('canvas'),k=200/Math.max(cv.width,cv.height);c.width=Math.round(cv.width*k);c.height=Math.round(cv.height*k);c.getContext('2d').drawImage(cv,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)}catch(e){return''}}
 function projRecord(name){return{id:curPid,name:name||(S.projName||T_('untitledP')),updated:Date.now(),thumb:projThumb(),state:JSON.parse(snapS()),sample:isSample,

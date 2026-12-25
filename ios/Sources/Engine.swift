@@ -38,6 +38,7 @@ final class Engine: NSObject, ObservableObject, WKScriptMessageHandler, WKUIDele
       var yes=function(k,a){return ask(k,a)==='1'};
       /* the phone's own H.264/AAC encoder is used for video, so every iPhone behaves the same */
       try{Object.defineProperty(window,'VideoEncoder',{configurable:true,writable:true,value:{isConfigSupported:async function(){return{supported:false}}}})}catch(e){}
+      var warn=console.warn;console.warn=function(){try{send('log',[Array.prototype.map.call(arguments,function(a){return String(a&&a.message||a)}).join(' ')])}catch(e){}return warn.apply(console,arguments)};
       window.MRSNative={
         platform:function(){return 'ios'},
         appVersion:function(){return '1.0.0'},
@@ -60,6 +61,12 @@ final class Engine: NSObject, ObservableObject, WKScriptMessageHandler, WKUIDele
     static var inbox: URL { folder(FileManager.default.temporaryDirectory.appendingPathComponent("in")) }
     static var exports: URL { folder(FileManager.default.temporaryDirectory.appendingPathComponent("exports")) }
     static func folder(_ u: URL) -> URL { try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true); return u }
+
+    static func log(_ line: String) {
+        let u = exports.appendingPathComponent("engine.log")
+        if !FileManager.default.fileExists(atPath: u.path) { FileManager.default.createFile(atPath: u.path, contents: nil) }
+        if let h = try? FileHandle(forWritingTo: u) { _ = try? h.seekToEnd(); try? h.write(contentsOf: Data((line.prefix(500) + "\n").utf8)); try? h.close() }
+    }
 
     private func makeWeb() -> WKWebView {
         let c = WKWebViewConfiguration()
@@ -106,6 +113,7 @@ final class Engine: NSObject, ObservableObject, WKScriptMessageHandler, WKUIDele
         switch o.s("k") {
         case "emit" where a.count == 2: event(a[0] as? String ?? "", a[1] as? String ?? "")
         case "save": if let s = a.first as? String, let v = parseJSON(s) as? JSON { onSave(v) }
+        case "log": NSLog("engine: %@", a.first as? String ?? ""); Engine.log(a.first as? String ?? "")
         case "encAbort": encoder?.abort(); encoder = nil
         default: break
         }

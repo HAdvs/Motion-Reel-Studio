@@ -65,6 +65,7 @@ final class Tour: XCTestCase {
         app.tabBars.buttons["مشاريعي"].tap(); sleep(2)
         app.cells.firstMatch.tap()
         sleep(10); shot("14-reopened")
+        XCTAssertFalse(app.staticTexts["أضف صورك إلى القالب"].exists, "the photos did not come back")
         any("close").tap(); sleep(2)
         app.tabBars.buttons["الإعدادات"].tap(); sleep(2); shot("09-settings")
     }

@@ -174,6 +174,15 @@ html.nat #cv{position:absolute;inset:0;margin:auto;max-width:none;max-height:non
       const id=TPL[o.tpl]?o.tpl:S.tpl;if(S.tpl===id)S.tpl=Object.keys(TPL).find(k=>k!==id);loadSamples();sizeCanvas();blurKeyBump();pick(id);chapters();refresh();lsLogoUI();frame=0;
     }finally{projBusy=false;clearTimeout(HIST.t);HIST.st=[snapS()];HIST.i=0;histUI();N.base=sig();N.fresh=true}}
 
+  /* iPhone: files kept as Blobs in IndexedDB could not be read after the app was reopened,
+     so their bytes are stored instead and turned back into files when a project is read */
+  if(MRSN.platform&&MRSN.platform()==='ios'){
+    const walk=async(v,fn)=>{if(Array.isArray(v))return Promise.all(v.map(x=>walk(x,fn)));const h=await fn(v);if(h!==undefined)return h;
+      if(v&&typeof v==='object'&&Object.getPrototypeOf(v)===Object.prototype){const o={};for(const k in v)o[k]=await walk(v[k],fn);return o}return v};
+    const put=pPut,get=pGet;
+    pPut=async r=>put(await walk(r,async v=>v instanceof Blob?{__file:1,n:v.name||'file',t:v.type,b:await v.arrayBuffer()}:undefined));
+    pGet=async id=>walk(await get(id),async v=>v&&v.__file?new File([v.b],v.n,{type:v.t}):undefined)}
+
   const NAT=window.NAT={
     catalog:()=>JSON.stringify(natCatalog()),
     async open(o){N.sent={};N.sel='';N.sheet=null;if(N.opened)await flushSave();N.opened=true;
