@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -104,6 +105,8 @@ fun EditorScreen(st: AppState) {
     val s by e.state.collectAsState(); val opened by e.opened.collectAsState(); val gen by e.generation.collectAsState(); val sel by e.selected.collectAsState(); val edit by e.edit.collectAsState(); val sheet by e.sheet.collectAsState()
     val poster by st.opening.collectAsState(); val lib by st.library.data.collectAsState()
     var tool by remember { mutableStateOf<String?>(null) }; var exporting by remember { mutableStateOf(false) }; var menu by remember { mutableStateOf(false) }; var naming by remember { mutableStateOf(false) }; var resetting by remember { mutableStateOf(false) }
+    /* a tablet on its side keeps the tools beside the artboard */
+    val conf = LocalConfiguration.current; val wide = conf.screenWidthDp >= 840 && conf.screenWidthDp > conf.screenHeightDp
     val ime = WindowInsets.isImeVisible; val picks = rememberPicks()
     fun leave() { e.close(); st.back() }
     BackHandler { when { sel != null -> e.js("NAT.el('x')"); tool != null -> tool = null; else -> leave() } }
@@ -124,20 +127,30 @@ fun EditorScreen(st: AppState) {
                 PlainBtn(Ico.Redo, stringResource(R.string.redo), enabled = s.redo) { e.js("NAT.redo()") }
                 Btn(stringResource(R.string.export), Modifier.padding(start = 6.dp).testTag("export"), height = 42.dp, enabled = opened) { e.clearExport(); exporting = true }
             }
-            Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp), contentAlignment = Alignment.Center) {
-                key(gen) { AndroidView({ e.view(act) }, Modifier.fillMaxSize().testTag("artboard")) }
-                androidx.compose.animation.AnimatedVisibility(!opened, enter = fadeIn(tween(0)), exit = fadeOut(tween(320))) {
-                    Box(Modifier.fillMaxSize().background(tone.app), contentAlignment = Alignment.Center) {
-                        val t = lib.of(poster)
-                        if (t != null) BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { val r = t.w / t.h.toFloat(); TemplatePreview(t.id, "", st.library.hasPreview(t.id), Modifier.aspectRatio(r, maxWidth / maxHeight > r).clip(RoundedCornerShape(14.dp)), play = false, maxW = 720) }
-                        Box(Modifier.size(52.dp).lift(RoundedCornerShape(16.dp), !tone.dark).clip(RoundedCornerShape(16.dp)).background(tone.panel), contentAlignment = Alignment.Center) { Spinner(tone.t1, 22.dp) }
+            val stage: @Composable (Modifier) -> Unit = { m ->
+                Box(m.padding(horizontal = 14.dp, vertical = 6.dp), contentAlignment = Alignment.Center) {
+                    key(gen) { AndroidView({ e.view(act) }, Modifier.fillMaxSize().testTag("artboard")) }
+                    androidx.compose.animation.AnimatedVisibility(!opened, enter = fadeIn(tween(0)), exit = fadeOut(tween(320))) {
+                        Box(Modifier.fillMaxSize().background(tone.app), contentAlignment = Alignment.Center) {
+                            val t = lib.of(poster)
+                            if (t != null) BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { val r = t.w / t.h.toFloat(); TemplatePreview(t.id, "", st.library.hasPreview(t.id), Modifier.aspectRatio(r, maxWidth / maxHeight > r).clip(RoundedCornerShape(14.dp)), play = false, maxW = 720) }
+                            Box(Modifier.size(52.dp).lift(RoundedCornerShape(16.dp), !tone.dark).clip(RoundedCornerShape(16.dp)).background(tone.panel), contentAlignment = Alignment.Center) { Spinner(tone.t1, 22.dp) }
+                        }
                     }
+                    androidx.compose.animation.AnimatedVisibility(opened && s.count == 0 && s.need != 0, enter = fadeIn(), exit = fadeOut()) { EmptyArt(e) }
+                    androidx.compose.animation.AnimatedVisibility(sel != null, Modifier.align(Alignment.BottomCenter), enter = fadeIn() + slideInVertically { it / 2 }, exit = fadeOut() + slideOutVertically { it / 2 }) { ElementBar(e, sel?.text ?: "", sel?.image == true) }
                 }
-                androidx.compose.animation.AnimatedVisibility(opened && s.count == 0 && s.need != 0, enter = fadeIn(), exit = fadeOut()) { EmptyArt(e) }
-                androidx.compose.animation.AnimatedVisibility(sel != null, Modifier.align(Alignment.BottomCenter), enter = fadeIn() + slideInVertically { it / 2 }, exit = fadeOut() + slideOutVertically { it / 2 }) { ElementBar(e, sel?.text ?: "", sel?.image == true) }
             }
-            AnimatedVisibility(!ime, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) { Transport(st, s.playing, s.muted, s.logoOnly, s.fps) }
-            Desk(st, tool, s.tools, ime) { tool = if (tool == it) null else it }
+            val strip: @Composable () -> Unit = {
+                AnimatedVisibility(!ime, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) { Transport(st, s.playing, s.muted, s.logoOnly, s.fps) }
+            }
+            if (wide) Row(Modifier.weight(1f).fillMaxWidth()) {
+                Column(Modifier.weight(1f).fillMaxHeight().navigationBarsPadding().padding(bottom = 8.dp)) { stage(Modifier.weight(1f).fillMaxWidth()); strip() }
+                Desk(st, tool ?: "tpl", s.tools, ime, Modifier.width(400.dp).fillMaxHeight(), true) { tool = it }
+            } else {
+                stage(Modifier.weight(1f).fillMaxWidth()); strip()
+                Desk(st, tool, s.tools, ime, Modifier.fillMaxWidth()) { tool = if (tool == it) null else it }
+            }
         }
         if (exporting) ExportSheet(st) { exporting = false }
         sheet?.let { SheetEditor(e, it) }
@@ -191,12 +204,12 @@ private fun ElementBar(e: Engine, name: String, image: Boolean) {
 
 /** The white desk: the open tool on top, the row of tools under it. */
 @Composable
-private fun Desk(st: AppState, tool: String?, available: Set<String>, ime: Boolean, pick: (String) -> Unit) {
-    val sh = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp); val h = (LocalConfiguration.current.screenHeightDp * .4f).coerceIn(250f, 430f)
-    Column(Modifier.fillMaxWidth().padding(top = 6.dp).lift(sh, !tone.dark, 14.dp).clip(sh).background(tone.panel).navigationBarsPadding()) {
-        AnimatedVisibility(tool != null, enter = expandVertically(tween(260), Alignment.Top) + fadeIn(), exit = shrinkVertically(tween(220), Alignment.Top) + fadeOut()) {
+private fun Desk(st: AppState, tool: String?, available: Set<String>, ime: Boolean, modifier: Modifier, tall: Boolean = false, pick: (String) -> Unit) {
+    val sh = if (tall) RoundedCornerShape(topStart = 22.dp) else RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp); val h = (LocalConfiguration.current.screenHeightDp * .4f).coerceIn(250f, 430f)
+    Column(modifier.padding(top = 6.dp).lift(sh, !tone.dark, 14.dp).clip(sh).background(tone.panel).navigationBarsPadding()) {
+        AnimatedVisibility(tool != null, if (tall) Modifier.weight(1f) else Modifier, enter = expandVertically(tween(260), Alignment.Top) + fadeIn(), exit = shrinkVertically(tween(220), Alignment.Top) + fadeOut()) {
             var last by remember { mutableStateOf(tool ?: "tpl") }; if (tool != null) last = tool
-            Column(Modifier.fillMaxWidth().height((if (ime) 230f else h).dp)) {
+            Column(if (tall) Modifier.fillMaxSize() else Modifier.fillMaxWidth().height((if (ime) 230f else h).dp)) {
                 AnimatedContent(last, Modifier.weight(1f), transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(110)) }, label = "tool") { t ->
                     when (t) { "tpl" -> TemplatesTool(st); "media" -> MediaTool(st); else -> PanelTool(st, t) }
                 }

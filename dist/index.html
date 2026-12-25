@@ -8599,7 +8599,7 @@ html.nat #cv{position:absolute;inset:0;margin:auto;max-width:none;max-height:non
       need:tplNeed(S.tpl),own:tplOwn(S.tpl),cnt:media.length,sample:!!isSample,info:txt($('mcount')),edit:S.elEdit!==false,tools:tools(),lang:S.lang,res:+S.res||1080,qual:S.qual||'std',batch:S.batch||[]}}
   const mediaOut=()=>({sample:!!isSample,cap:medCap(),items:media.map((m,i)=>({i,th:m.thumb||'',vid:m.kind==='vid',mb:!!m.mb}))});
   function imgsOut(){const box=$('lkImgs');if(!box||!imgItems().length)return[];return[...box.querySelectorAll('.lkt')].map(t=>{const k=t.dataset.k,im=t.querySelector('img');return{k,th:im?im.getAttribute('src')||'':jpg(t.querySelector('canvas'),.7),own:t.classList.contains('own'),off:t.classList.contains('off'),m:k.startsWith('m:')?+k.slice(2):-1}})}
-  function sheetOut(){const k=N.sheet;if(!k)return null;const med=k==='media',d=$(med?'edDlg':'tedDlg');if(!d||d.hidden)return null;const box=med?d.querySelector('.pbox'):d.querySelector('.tedctl');
+  function sheetOut(){const k=N.sheet;if(!k)return null;const med=k==='media',d=$(med?'edDlg':'tedDlg');if(!d||d.hidden)return null;if(med&&$('edCv')&&$('edCv').width!==432){$('edCv').width=432;edPrev()}const box=med?d.querySelector('.pbox'):d.querySelector('.tedctl');
     const hide=new Set(['#tedOk','#tedX','[data-ex]']);const o=nodes(box,[]).map(x=>x.y==='btns'?Object.assign(x,{o:x.o.filter(b=>!hide.has(b.r)&&!/data-ex/.test(b.r))}):x).filter(x=>!hide.has(x.r)&&!(x.y==='btns'&&!x.o.length));
     return{kind:k,t:T_(med?'ed_t':'tedT'),n:o,pv:med?jpg($('edCv'),.75):jpg($('tedCv'),.75)}}
   const mark=b=>{N.dirty|=b;if(!N.t&&N.ready)N.t=setTimeout(flush,50)};
@@ -8620,6 +8620,19 @@ html.nat #cv{position:absolute;inset:0;margin:auto;max-width:none;max-height:non
   new MutationObserver(()=>{if(N.exp)emit('prog',{p:parseFloat($('pg').style.width)||0})}).observe($('pg'),{attributes:true,attributeFilter:['style']});
   {const _d=deliver;deliver=async function(b,n){N.done=true;return _d.apply(this,arguments)};
    const _k=seekFor;seekFor=async function(i){if(N.cancel&&busy)throw new Error('cancel');return _k.apply(this,arguments)}}
+
+  /* ---------- video: the page's own encoder when the phone gives it one, else the phone's encoder through the app ---------- */
+  if(!window.VideoEncoder)window.VideoEncoder={isConfigSupported:async()=>({supported:false})};
+  const b64=async b=>{const u=await new Promise((r,x)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=x;f.readAsDataURL(b)});return u.slice(u.indexOf(',')+1)};
+  async function phoneMP4(c,g,z){const QB={std:1,high:1.6,max:2.6}[S.qual]||1,br=Math.round(Math.min(60e6,Math.max(6e6,14e6*QB*z.w*z.h/2073600)));
+    if(!MRSN.encBegin||!MRSN.encBegin(z.w,z.h,S.fps,br))throw new Error('codec');
+    try{if(hasAudio()){const mx=await mixAudio(TL.length/S.fps,48000),a=mx.getChannelData(0),b=mx.numberOfChannels>1?mx.getChannelData(1):a,n=a.length,CH=48000;
+        for(let i=0;i<n;i+=CH){const m=Math.min(CH,n-i),p=new Int16Array(m*2);for(let j=0;j<m;j++){p[j*2]=Math.max(-1,Math.min(1,a[i+j]))*32767;p[j*2+1]=Math.max(-1,Math.min(1,b[i+j]))*32767}if(!MRSN.encAudio(await b64(new Blob([p.buffer]))))throw new Error('audio')}}
+      for(let i=0;i<TL.length;i++){await seekFor(i);render(g,z.w,z.h,i);const j=await new Promise(r=>c.toBlob(r,'image/jpeg',.96));if(!MRSN.encFrame(await b64(j)))throw new Error('frame');
+        $('pg').style.width=(96*(i+1)/TL.length)+'%';await new Promise(r=>setTimeout(r,0))}
+      const u=MRSN.encEnd();if(!u)throw new Error('mux');const r=await fetch(u);return new Blob([await r.arrayBuffer()],{type:'video/mp4'})}
+    catch(e){try{MRSN.encAbort()}catch(_){}throw e}}
+  {const _e=encodeMP4;encodeMP4=async function(c,g,z){try{return await _e.apply(this,arguments)}catch(e){if(e&&e.message==='cancel')throw e;console.warn('phone encoder',e&&e.message);return phoneMP4(c,g,z)}}}
 
   /* ---------- files handed over by the app ---------- */
   const files=async l=>(await Promise.all((l||[]).map(cFileFrom))).filter(Boolean);
@@ -8677,7 +8690,7 @@ html.nat #cv{position:absolute;inset:0;margin:auto;max-width:none;max-height:non
     async libAdd(ks){libBuild();await libAdd(ks);mark(3)},
     /* editors opened as native sheets */
     sheet(k,a){N.sent.sheet='';if(!k){N.sheet=null;['edDlg','tedDlg'].forEach(i=>{const d=$(i);if(d)d.hidden=true});return}
-      N.sheet=k==='media'||String(a).startsWith('m:')?'media':'image';if(N.sheet==='media')edDlg(k==='media'?+a:+String(a).slice(2));else tedOpen(a);mark(16)},
+      N.sheet=k==='media'||String(a).startsWith('m:')?'media':'image';if(N.sheet==='media'){edDlg(k==='media'?+a:+String(a).slice(2));const c=$('edCv');if(c){c.width=432;edPrev()}}else tedOpen(a);mark(16)},
     async sheetDone(){if(N.sheet==='image'&&tedK)await tedBake(tedK,tedP);NAT.sheet('');mark(15)},
     /* on-canvas element */
     el(a,big){elAct(a,!!big)},

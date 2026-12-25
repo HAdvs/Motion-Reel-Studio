@@ -82,6 +82,8 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import sa.yourmark.motionreel.R
 import sa.yourmark.motionreel.ui.theme.InterFont
 import sa.yourmark.motionreel.ui.theme.tone
 
@@ -278,7 +280,8 @@ fun Dot(c: Color, size: Dp = 8.dp, pulse: Boolean = false) {
     Box(Modifier.size(size).graphicsLayer { alpha = a }.clip(CircleShape).background(c))
 }
 
-fun ago(t: Long): String = if (t <= 0) "—" else DateUtils.getRelativeTimeSpanString(t, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString().map { if (it in '٠'..'٩') '0' + (it - '٠') else it }.joinToString("")
+@Composable
+fun ago(t: Long): String = if (t <= 0) "—" else if (System.currentTimeMillis() - t < 60_000) stringResource(R.string.now) else DateUtils.getRelativeTimeSpanString(t, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString().map { if (it in '٠'..'٩') '0' + (it - '٠') else it }.joinToString("")
 
 fun bytes(b: Long): String = when {
     b >= 1L shl 30 -> "%.1f GB".format(java.util.Locale.US, b / (1L shl 30).toDouble())

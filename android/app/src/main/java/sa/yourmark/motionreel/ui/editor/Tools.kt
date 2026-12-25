@@ -184,7 +184,7 @@ private fun PhotoLibrary(e: Engine, onClose: () -> Unit) {
 fun SheetEditor(e: Engine, d: SheetData) {
     val done = { e.js("NAT.sheetDone()"); e.clearSheet() }
     Sheet(done, d.title, scrim = Color(0x33000000)) {
-        d.preview?.let { Box(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) { Image(it, null, Modifier.height(210.dp).clip(RoundedCornerShape(14.dp)), contentScale = ContentScale.Fit) } }
+        d.preview?.let { Box(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) { Image(it, null, Modifier.height(210.dp).aspectRatio(it.width / it.height.toFloat()).clip(RoundedCornerShape(14.dp)), contentScale = ContentScale.Crop) } }
         LazyColumn(Modifier.heightIn(max = 330.dp), contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { items(d.n, key = { it.y + it.r + it.l }) { NodeView(e, it) } }
         Btn(stringResource(R.string.done), Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp), onClick = done)
     }

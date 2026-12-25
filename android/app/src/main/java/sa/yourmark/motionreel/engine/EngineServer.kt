@@ -25,6 +25,7 @@ class EngineServer(private val ctx: Context, private val override: () -> File?, 
         return when {
             path.startsWith("fonts/") -> asset(path, "font/woff2")
             path.startsWith("in/") -> File(Inbox.dir(ctx), path.removePrefix("in/")).takeIf { it.exists() }?.let { WebResourceResponse(mime(path), null, 200, "OK", cors, it.inputStream()) }
+            path.startsWith("out/") -> File(ctx.cacheDir, "exports/" + path.removePrefix("out/")).takeIf { it.exists() }?.let { WebResourceResponse(mime(path), null, 200, "OK", cors, it.inputStream()) }
             path.startsWith("engine/") -> engine(path.removePrefix("engine/").ifEmpty { "index.html" })
             else -> null
         } ?: missing()

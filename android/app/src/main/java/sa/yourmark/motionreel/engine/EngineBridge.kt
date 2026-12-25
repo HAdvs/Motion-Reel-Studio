@@ -34,5 +34,13 @@ class EngineBridge(private val e: Engine) {
         file = File(d, safe); out = FileOutputStream(file!!); return true
     }
     @JavascriptInterface fun fileChunk(b64: String): Boolean { (out ?: return false).write(Base64.decode(b64, Base64.DEFAULT)); return true }
+    /** The phone's own encoder, for exports the page cannot encode itself. */
+    private var enc: PhoneEncoder? = null
+    @JavascriptInterface fun encBegin(w: Int, h: Int, fps: Int, bitrate: Int): Boolean { enc?.abort(); enc = runCatching { PhoneEncoder(File(File(e.ctx.cacheDir, "exports").apply { mkdirs() }, "encode.mp4"), w, h, fps, bitrate) }.getOrNull(); return enc != null }
+    @JavascriptInterface fun encAudio(b64: String): Boolean = runCatching { enc!!.sound(Base64.decode(b64, Base64.DEFAULT)); true }.getOrDefault(false)
+    @JavascriptInterface fun encFrame(b64: String): Boolean = runCatching { enc!!.frame(Base64.decode(b64, Base64.DEFAULT)); true }.getOrDefault(false)
+    @JavascriptInterface fun encEnd(): String = runCatching { val f = enc!!.finish(); enc = null; "https://${EngineServer.HOST}/out/${f.name}" }.getOrDefault("")
+    @JavascriptInterface fun encAbort() { enc?.abort(); enc = null }
+
     @JavascriptInterface fun fileEnd(mime: String): Boolean { val f = file ?: return false; out?.close(); out = null; e.onFile(f, mime); return true }
 }

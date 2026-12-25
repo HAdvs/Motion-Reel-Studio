@@ -39,6 +39,8 @@ def swipe(x1,y1,x2,y2,ms=300,w=1.0):adb('shell','input','swipe',*map(str,(x1,y1,
 W,H=map(int,re.search(r'(\d+)x(\d+)',adb('shell','wm','size')).groups());say('screen',W,H)
 def scale(v):
     for k in('window_animation_scale','transition_animation_scale','animator_duration_scale'):adb('shell','settings','put','global',k,v)
+for i in(1,3,5):adb('push',os.path.join(os.path.dirname(os.path.abspath(__file__)),f'../../dist/ph/p{i:02d}.jpg'),f'/sdcard/Pictures/demo{i}.jpg')
+adb('shell','content','call','--method','scan_volume','--uri','content://media','--arg','external_primary')
 say(adb('install','-r',APK,t=240).strip());adb('logcat','-c')
 scale('1');adb('shell','am','start','-W','-n',ACT);time.sleep(3);shot('first');time.sleep(5);shot('library_moving')
 adb('shell','am','force-stop',PKG);scale('0');adb('shell','am','start','-W','-n',ACT);time.sleep(7);shot('library')
@@ -68,8 +70,8 @@ if tap('tpl_ctCut') or tap('tpl_flash'):
     if b:swipe(int(W*.2),(b[1]+b[3])//2,int(W*.8),(b[1]+b[3])//2,300)
     for k in('logo','scene','motion','sound'):
         if tap('tool_'+k,wait=2,must=k in('scene','motion')):shot('tool_'+k)
-    back();pause();t=find(text='الخط الزمني');b=find('artboard')
-    if t and b:
+    back();pause();t=find(text='الخط الزمني');x=find('export');b=[int(W*.035),x[3]+20,int(W*.965),t[1]-20] if t and x else None
+    if b:
         adb('shell','input','tap',str(t[2]-4),str((t[1]+t[3])//2));time.sleep(1.2);shot('first_frame')
         for fx,fy in((.5,.55),(.5,.5),(.5,.46),(.42,.4),(.6,.62)):
             adb('shell','input','tap',str(int(b[0]+(b[2]-b[0])*fx)),str(int(b[1]+(b[3]-b[1])*fy)));time.sleep(1.2)
@@ -78,7 +80,8 @@ if tap('tpl_ctCut') or tap('tpl_flash'):
         else:bad.append('element selection')
     tap('export',wait=2.5);shot('export')
     tap('export_go',wait=2);shot('exporting')
-    if wait_for('export_done',150):time.sleep(1.5);shot('export_done')
+    if wait_for('export_done',240):
+        time.sleep(1.5);shot('export_done');say(adb('shell','ls -la "/sdcard/Movies/Motion Reel Studio/"'));adb('pull','/sdcard/Movies/Motion Reel Studio',OUT+'/exported',t=90)
     else:shot('export_stuck')
     back(1.5);shot('after_export')
 for _ in range(6):
@@ -86,7 +89,18 @@ for _ in range(6):
     pause();back(1.6)
 tap('tab_library',wait=1.5,must=False);shot('library_with_project')
 if tap(text='ريل جديد',wait=1.5):shot('new');tap(text='تصميم قالب جديد',wait=1.5,must=False);shot('new_template');back(1.2)
-tap('tab_projects',wait=1.5);shot('projects');tap('tab_account',wait=1.5);shot('account')
+tap('tab_projects',wait=1.5);shot('projects')
+if tap('project',wait=5):
+    ready();shot('project_reopened')
+    if tap('tool_media',wait=2) and tap(text='إضافة صور',wait=4):
+        shot('system_photo_picker');p=[b for a,b in nodes() if a.get('content-desc','').startswith('Photo taken')]
+        for b in p[:2]:adb('shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2));time.sleep(.8)
+        if p and tap(starts='Add',wait=6):pause();shot('own_photos')
+        else:say('picker photos',len(p));back(1.5)
+    for _ in range(6):
+        if find('tab_account'):break
+        pause();back(1.6)
+tap('tab_account',wait=1.5);shot('account')
 tap(text='داكن',wait=1.5);shot('account_dark')
 if tap('tab_library',wait=2):
     shot('library_dark');tap('tpl_ctCut',wait=1.5,must=False);shot('template_dark');tap('open_samples',wait=6,must=False);ready();tap('tool_color',wait=2,must=False);shot('editor_dark')
