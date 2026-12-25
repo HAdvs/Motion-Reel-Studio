@@ -31,6 +31,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
+import sa.yourmark.motionreel.push.UpdateAlerts
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -184,17 +186,22 @@ fun DevicesScreen(st: AppState, pad: PaddingValues) {
 fun UpdatesScreen(st: AppState, pad: PaddingValues) {
     val tool by st.toolActive.collectAsState(); val remote by st.toolRemote.collectAsState()
     var busy by remember { mutableStateOf(false) }; var msg by remember { mutableStateOf<Int?>(null) }; val scope = rememberCoroutineScope()
+    var alerts by remember { mutableStateOf(st.prefs.updateAlerts) }; val web = LocalUriHandler.current
     val ar = st.language == "ar"; val r = remote; val upd = r != null && st.toolUpdate; val notes = r?.notes ?: tool.notes
     SubPage(stringResource(R.string.updates), pad, st::back) {
         item { Panel(Modifier.fillMaxWidth(), radius = 20.dp, pad = 18.dp) { Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Tx(stringResource(R.string.tool_version, tool.version), size = 17.sp, weight = FontWeight.SemiBold)
             Tx(stringResource(if (upd) R.string.update_available else R.string.up_to_date, r?.version ?: tool.version), size = 13.sp, color = tone.t2)
-            if (upd && r!!.minApp > BuildConfig.VERSION_CODE) Tx(stringResource(R.string.needs_app_update), size = 13.sp, color = tone.warn)
+            val needsApp = upd && r!!.minApp > BuildConfig.VERSION_CODE
+            if (upd) Tx(stringResource(if (r!!.notes.firstOrNull { it.version == r.version }?.mandatory == true) R.string.n_update_mandatory else R.string.n_update_optional), size = 13.sp, weight = FontWeight.Medium, color = tone.t2)
+            if (needsApp) Tx(stringResource(R.string.needs_app_update), size = 13.sp, color = tone.warn)
             msg?.let { Tx(stringResource(it), size = 13.sp, color = tone.t2) }
-            Btn(stringResource(if (upd) R.string.install_update else R.string.check_updates), Modifier.fillMaxWidth().padding(top = 8.dp), if (upd) Kind.Primary else Kind.Soft, busy = busy) {
+            if (needsApp) Btn(stringResource(R.string.download_app), Modifier.fillMaxWidth().padding(top = 8.dp), Kind.Primary) { runCatching { web.openUri(UpdateAlerts.DOWNLOAD_PAGE) } }
+            else Btn(stringResource(if (upd) R.string.install_update else R.string.check_updates), Modifier.fillMaxWidth().padding(top = 8.dp), if (upd) Kind.Primary else Kind.Soft, busy = busy) {
                 busy = true; scope.launch { if (upd) msg = if (st.installTool()) R.string.update_done else R.string.update_failed else { st.checkTool(); msg = null }; busy = false }
             }
         } } }
+        item { Group { Line(stringResource(R.string.update_alerts), stringResource(R.string.update_alerts_sub)) { Toggle(alerts, stringResource(R.string.update_alerts)) { alerts = it; st.setUpdateAlerts(it) } } } }
         item { Caption(stringResource(R.string.changelog), Modifier.padding(top = 8.dp)) }
         items(notes) { n -> Panel(Modifier.fillMaxWidth()) { Column { Row { Tx(n.version, size = 13.sp, weight = FontWeight.SemiBold, num = true); Tx("   " + n.date, size = 12.sp, color = tone.t3, num = true) }; Tx(if (ar) n.ar.ifBlank { n.en } else n.en, Modifier.padding(top = 4.dp), 13.sp, color = tone.t2) } } }
     }

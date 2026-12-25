@@ -1,0 +1,31 @@
+name: Announce app update
+
+on:
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"   # a send that failed is tried again
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: notify-update
+
+jobs:
+  push:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Send once per version
+        env:
+          FCM_SERVICE_ACCOUNT: ${{ secrets.FCM_SERVICE_ACCOUNT }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install --quiet google-auth requests
+          python3 android/tools/notify_update.py

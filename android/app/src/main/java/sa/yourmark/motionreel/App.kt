@@ -4,7 +4,9 @@ import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.os.Build
+import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import kotlinx.coroutines.CoroutineScope
@@ -21,6 +23,7 @@ import sa.yourmark.motionreel.data.LocalStore
 import sa.yourmark.motionreel.data.Net
 import sa.yourmark.motionreel.data.ToolRepository
 import sa.yourmark.motionreel.engine.Engine
+import sa.yourmark.motionreel.push.UpdateAlerts
 import sa.yourmark.motionreel.sync.SyncWorker
 import java.util.concurrent.TimeUnit
 
@@ -54,8 +57,10 @@ class App : Application() {
         engine.onCatalog = library::update
         engine.onExported = { cloud.log("export", it) }
         channels()
+        val online = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
         WorkManager.getInstance(this).enqueueUniquePeriodicWork("mrs-sync", ExistingPeriodicWorkPolicy.UPDATE,
-            PeriodicWorkRequestBuilder<SyncWorker>(1, TimeUnit.HOURS).build())
+            PeriodicWorkRequestBuilder<SyncWorker>(1, TimeUnit.HOURS).setConstraints(online).build())
+        UpdateAlerts.subscribe(prefs.updateAlerts)
     }
 
     private fun channels() {

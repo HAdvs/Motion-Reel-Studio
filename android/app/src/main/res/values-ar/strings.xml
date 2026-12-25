@@ -103,14 +103,13 @@
     <string name="move_later">تأخير</string>
     <string name="mute">كتم الصوت</string>
     <string name="my_template">قالبي</string>
-    <string name="n_update_body">الإصدار %1$s من المحرر جاهز. افتح التطبيق للتحديث.</string>
-    <string name="n_update_title">تحديث المحرر</string>
+    <string name="n_update_title">تحديث جديد %1$s · %2$s</string>
     <string name="name">الاسم</string>
     <string name="nav_account">الحساب</string>
     <string name="nav_create">ريل جديد</string>
     <string name="nav_projects">المشاريع</string>
     <string name="nav_templates">القوالب</string>
-    <string name="needs_app_update">هذا المحرك يحتاج إصداراً أحدث من التطبيق عبر Google Play.</string>
+    <string name="needs_app_update">هذا التحديث يحتاج نسخة أحدث من التطبيق.</string>
     <string name="never">أبداً</string>
     <string name="new_from_tpl">من قالب جاهز</string>
     <string name="new_from_tpl_s">89 قالباً متحركاً</string>
@@ -230,4 +229,10 @@
     <string name="x_working">جارٍ التجهيز…</string>
     <string name="your_media">وسائطك</string>
     <plurals name="tag_photos"><item quantity="one">صورة واحدة</item><item quantity="two">صورتان</item><item quantity="few">%s صور</item><item quantity="many">%s صورة</item><item quantity="other">%s صورة</item></plurals>
+    <string name="n_update_mandatory">تحديث إلزامي</string>
+    <string name="n_update_optional">تحديث اختياري</string>
+    <string name="n_update_now">تحديث الآن</string>
+    <string name="download_app">تنزيل التطبيق</string>
+    <string name="update_alerts">إشعارات التحديثات</string>
+    <string name="update_alerts_sub">إشعار واحد عند صدور كل نسخة</string>
 </resources>

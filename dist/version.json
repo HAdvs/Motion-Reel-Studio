@@ -1,8 +1,15 @@
 {
-  "version": "1.4.1",
+  "version": "1.5.0",
   "date": "2026-12-25",
   "minApp": 1,
   "notes": [
+    {
+      "v": "1.5.0",
+      "date": "2026-12-25",
+      "important": false,
+      "en": "Android app: a notification for every new version, with its number, date, summary, whether it is required, and a button to update. Turn it on or off in Updates. This needs the new app file (APK).",
+      "ar": "تطبيق أندرويد: إشعار عند كل نسخة جديدة برقمها وتاريخها وملخصها وهل هي إلزامية، مع زر للتحديث. يمكن إيقافه من صفحة التحديثات. يحتاج تثبيت ملف التطبيق الجديد (APK)."
+    },
     {
       "v": "1.4.1",
       "date": "2026-12-25",

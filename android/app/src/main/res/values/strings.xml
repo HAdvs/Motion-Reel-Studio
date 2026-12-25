@@ -104,14 +104,13 @@
     <string name="move_later">Move later</string>
     <string name="mute">Mute</string>
     <string name="my_template">My template</string>
-    <string name="n_update_body">Version %1$s of the editor is ready. Open the app to update.</string>
-    <string name="n_update_title">Editor update</string>
+    <string name="n_update_title">New update %1$s · %2$s</string>
     <string name="name">Name</string>
     <string name="nav_account">Account</string>
     <string name="nav_create">New reel</string>
     <string name="nav_projects">Projects</string>
     <string name="nav_templates">Templates</string>
-    <string name="needs_app_update">This engine needs a newer app version from Google Play.</string>
+    <string name="needs_app_update">This update needs a newer version of the app.</string>
     <string name="never">Never</string>
     <string name="new_from_tpl">From a template</string>
     <string name="new_from_tpl_s">89 moving templates</string>
@@ -231,4 +230,10 @@
     <string name="x_working">Preparing…</string>
     <string name="your_media">Your media</string>
     <plurals name="tag_photos"><item quantity="one">%s photo</item><item quantity="other">%s photos</item></plurals>
+    <string name="n_update_mandatory">Required update</string>
+    <string name="n_update_optional">Optional update</string>
+    <string name="n_update_now">Update now</string>
+    <string name="download_app">Download the app</string>
+    <string name="update_alerts">Update notifications</string>
+    <string name="update_alerts_sub">One notification for each new version</string>
 </resources>

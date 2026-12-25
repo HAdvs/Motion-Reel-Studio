@@ -68,13 +68,13 @@ class ToolRepository(private val ctx: Context) {
         fun parse(s: String): ToolInfo {
             val o = JSONObject(s); val n = o.optJSONArray("notes")
             val notes = (0 until (n?.length() ?: 0)).map { i -> val r = n!!.getJSONObject(i)
-                ToolRelease(r.optString("v"), r.optString("date"), r.optString("en"), r.optString("ar"), r.optBoolean("important")) }
+                ToolRelease(r.optString("v"), r.optString("date"), r.optString("en"), r.optString("ar"), r.optBoolean("important"), r.optBoolean("mandatory")) }
             return ToolInfo(o.optString("version"), o.optString("date"), o.optInt("minApp", 0), notes)
         }
 
         fun toJson(i: ToolInfo): String = JSONObject().apply {
             put("version", i.version); put("date", i.date); put("minApp", i.minApp)
-            put("notes", org.json.JSONArray().apply { i.notes.forEach { r -> put(JSONObject().apply { put("v", r.version); put("date", r.date); put("en", r.en); put("ar", r.ar); put("important", r.important) }) } })
+            put("notes", org.json.JSONArray().apply { i.notes.forEach { r -> put(JSONObject().apply { put("v", r.version); put("date", r.date); put("en", r.en); put("ar", r.ar); put("important", r.important); put("mandatory", r.mandatory) }) } })
         }.toString()
     }
 }
