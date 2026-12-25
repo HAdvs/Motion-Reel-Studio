@@ -16,4 +16,13 @@ python3 src/build.py      # regenerates dist/index.html from src/*.js, src/head7
 - `src/ui7_*.js` — interface (panels, library, editors, direct editing in `ui7_els.js`)
 - `dist/ph`, `dist/fx`, `dist/snd` — sample photos, textures/logo, sound library
 
-Third-party: mp4-muxer 5.2.2 (MIT), gifenc 1.0.3 (MIT).
+## Android app
+`android/` is a native app (Kotlin, Jetpack Compose). Its screens — library, editor, media, export, projects, account — are its own; the web page is not shown anywhere. The template engine from `src/` is bundled in the app and only draws the artboard, so every template looks exactly as it does here.
+- `engine/Engine.kt` runs the engine; `src/ui7_native.js` is the engine's side of the bridge. It describes each control as plain data and the app draws it, so a control added to the tool shows up in the app by itself.
+- `ui/theme/Theme.kt` holds the design tokens (the same values as `src/head7.html`), `ui/components/` the building blocks, `ui/editor/` the editor.
+- Works without an account and without a connection; signing in adds sync.
+- After changing or adding templates run `python3 android/tools/library.py [ids]` to redraw the moving previews, and `android/tools/engine_fonts.py` if the font list in `src/head7.html` changed.
+- `android/tools/drive.py` walks through the app on an emulator and takes a screenshot of every screen; the Android workflow runs it on each build.
+- Latest APK: [android-latest](https://github.com/HAdvs/Motion-Reel-Studio/releases/tag/android-latest)
+
+Third-party: template fonts and app fonts under SIL OFL 1.1; mp4-muxer 5.2.2 (MIT), gifenc 1.0.3 (MIT).

@@ -48,6 +48,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
@@ -129,7 +131,8 @@ fun NodeView(e: Engine, n: Node) {
             Btn(n.b.ifEmpty { stringResource(R.string.choose) }, kind = if (n.main) Kind.Primary else Kind.Soft, height = 38.dp) { picks.byAccept(n.acc, n.multi) { e.files(n.r, it) } }
         }
         "logo" -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(84.dp, 56.dp).clip(RoundedCornerShape(12.dp)).background(tone.canvas), contentAlignment = Alignment.Center) { n.thumb?.let { Image(it, null, Modifier.padding(8.dp), contentScale = ContentScale.Fit) } ?: Icon(Ico.Mark, null, tint = tone.t3) }
+            val pale = remember(n.thumb) { n.thumb?.let(::isPale) == true }
+            Box(Modifier.size(84.dp, 56.dp).clip(RoundedCornerShape(12.dp)).background(if (pale) Color(0xFF17181B) else if (tone.dark) Color(0xFFF4F5F6) else tone.canvas), contentAlignment = Alignment.Center) { n.thumb?.let { Image(it, null, Modifier.padding(8.dp), contentScale = ContentScale.Fit) } ?: Icon(Ico.Mark, null, tint = tone.t3) }
             Tx(n.l, Modifier.weight(1f).padding(horizontal = 12.dp), 13.sp, FontWeight.Medium, lines = 2)
             if (n.x.isNotEmpty()) PlainBtn(Ico.Close, stringResource(R.string.remove), size = 34.dp, icon2 = 16.dp, tint = tone.t3) { e.click(n.x) }
             Btn(n.b, height = 40.dp) { picks.file(arrayOf("image/*"), false) { e.files(n.r, it) } }
@@ -209,6 +212,11 @@ private fun SceneRow(e: Engine, i: Int, o: Opt) = Row(Modifier.fillMaxWidth().pr
     Tx("${i + 1}", Modifier.width(20.dp), 12.sp, FontWeight.SemiBold, tone.t3, num = true); Tx(o.l, Modifier.weight(1f), 13.sp, FontWeight.Medium, lines = 1); Tx(o.s, Modifier.padding(horizontal = 4.dp), 11.sp, color = tone.t3, num = true)
     listOf("up" to Ico.Up, "down" to Ico.Down, "dup" to Ico.Copy, "del" to Ico.Trash).forEach { (k, ic) -> PlainBtn(ic, k, size = 32.dp, icon2 = 16.dp, tint = tone.t2) { o.acts[k]?.let(e::click) } }
 }
+
+/** A light logo needs a dark tile behind it. */
+private fun isPale(b: ImageBitmap): Boolean { val a = b.asAndroidBitmap(); var sum = 0.0; var n = 0; val sx = (a.width / 24).coerceAtLeast(1); val sy = (a.height / 24).coerceAtLeast(1)
+    for (y in 0 until a.height step sy) for (x in 0 until a.width step sx) { val p = a.getPixel(x, y); if (AColor.alpha(p) > 120) { sum += .3 * AColor.red(p) + .59 * AColor.green(p) + .11 * AColor.blue(p); n++ } }
+    return n > 0 && sum / n > 165 }
 
 /* ---------- colour ---------- */
 fun parseHex(s: String): Color? = runCatching { Color(AColor.parseColor(if (s.startsWith("#")) s else "#$s")) }.getOrNull()

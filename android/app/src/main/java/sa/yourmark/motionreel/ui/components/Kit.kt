@@ -52,6 +52,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
@@ -67,6 +68,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -74,7 +76,9 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -88,7 +92,7 @@ fun ltr(s: String) = "\u2066$s\u2069"
 @Composable
 fun Tx(s: String, modifier: Modifier = Modifier, size: TextUnit = 14.sp, weight: FontWeight = FontWeight.Normal, color: Color = tone.t1, lines: Int = Int.MAX_VALUE,
        align: TextAlign? = null, num: Boolean = false) {
-    Text(s, modifier, color = color, fontSize = size, fontWeight = weight, maxLines = lines, overflow = TextOverflow.Ellipsis, textAlign = align,
+    Text(s, modifier, color = color, fontSize = size, fontWeight = weight, maxLines = lines, overflow = TextOverflow.Ellipsis, textAlign = align ?: if (LocalLayoutDirection.current == LayoutDirection.Rtl) TextAlign.Right else TextAlign.Left,
         fontFamily = if (num) InterFont else LocalTextStyle.current.fontFamily, lineHeight = (size.value * 1.5f).sp)
 }
 @Composable fun Title(s: String, modifier: Modifier = Modifier) = Tx(s, modifier, 24.sp, FontWeight.SemiBold)
@@ -196,13 +200,13 @@ fun Field(value: String, onChange: (String) -> Unit, modifier: Modifier = Modifi
     val bd by animateColorAsState(if (focus) tone.accL.copy(alpha = .55f) else Color.Transparent, label = "bd")
     val sh = RoundedCornerShape(12.dp)
     BasicTextField(value, onChange, modifier.fillMaxWidth(), singleLine = true, interactionSource = src, cursorBrush = SolidColor(tone.accL),
-        textStyle = LocalTextStyle.current.copy(color = tone.t1, fontSize = 15.sp), visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
+        textStyle = LocalTextStyle.current.copy(color = tone.t1, fontSize = 15.sp, textAlign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) TextAlign.Right else TextAlign.Left), visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
         keyboardOptions = KeyboardOptions(keyboardType = if (password && keyboard == KeyboardType.Text) KeyboardType.Password else keyboard, imeAction = ime),
         keyboardActions = KeyboardActions(onDone = { onDone(); defaultKeyboardAction(ImeAction.Done) }),
         decorationBox = { inner ->
             Row(Modifier.height(height).clip(sh).background(bg).border(1.2.dp, bd, sh).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (icon != null) { Icon(icon, null, tint = tone.t3, modifier = Modifier.size(19.dp)); Spacer(Modifier.width(10.dp)) }
-                Box(Modifier.weight(1f)) { if (value.isEmpty()) Tx(hint, size = 14.sp, color = tone.t3, lines = 1); inner() }
+                Box(Modifier.weight(1f), propagateMinConstraints = true) { if (value.isEmpty()) Tx(hint, size = 14.sp, color = tone.t3, lines = 1); inner() }
                 if (clear && value.isNotEmpty()) PlainBtn(Ico.Close, "×", size = 30.dp, icon2 = 16.dp, tint = tone.t3) { onChange("") }
             }
         })
@@ -230,13 +234,13 @@ fun Line(title: String, sub: String? = null, icon: ImageVector? = null, tint: Co
 }
 
 /* ---------- sheets ---------- */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun Sheet(onClose: () -> Unit, title: String? = null, full: Boolean = false, scrim: Color = Color(0x66000000), content: @Composable ColumnScope.() -> Unit) {
     ModalBottomSheet(onClose, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = tone.panel, contentColor = tone.t1, tonalElevation = 0.dp, scrimColor = scrim,
         shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp), contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
         dragHandle = { Box(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 6.dp), contentAlignment = Alignment.Center) { Box(Modifier.size(36.dp, 4.dp).clip(CircleShape).background(tone.line2)) } }) {
-        Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 14.dp)) {
+        Column(Modifier.fillMaxWidth().semantics { testTagsAsResourceId = true }.navigationBarsPadding().padding(bottom = 14.dp)) {
             if (title != null) Tx(title, Modifier.padding(horizontal = 20.dp, vertical = 8.dp), 17.sp, FontWeight.SemiBold)
             content()
         }

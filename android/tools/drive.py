@@ -16,15 +16,16 @@ def nodes():
         try:return[(e.attrib,[int(v) for v in re.findall(r'\d+',e.attrib['bounds'])]) for e in ET.fromstring(x).iter('node')]
         except Exception as ex:say('dump failed',r.strip()[:120]);time.sleep(1)
     return[]
-def find(rid=None,text=None):
+def find(rid=None,text=None,starts=None):
     for a,b in nodes():
         if rid and a.get('resource-id','').split('/')[-1]==rid:return b
         if text and text in(a.get('text',''),a.get('content-desc','')):return b
-def tap(rid=None,text=None,wait=1.2,must=True):
-    b=find(rid,text)
+        if starts and(a.get('text','').startswith(starts) or a.get('content-desc','').startswith(starts)):return b
+def tap(rid=None,text=None,wait=1.2,must=True,starts=None):
+    b=find(rid,text,starts)
     if not b:
-        say('NOT FOUND',rid or text)
-        if must:bad.append(rid or text)
+        say('NOT FOUND',rid or text or starts)
+        if must:bad.append(rid or text or starts)
         return False
     adb('shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2));time.sleep(wait);return True
 def wait_for(rid,sec=40,gone=False):
@@ -55,30 +56,43 @@ if tap('tpl_ctCut') or tap('tpl_flash'):
     tap('open_samples',wait=2);shot('editor_opening');time.sleep(6);shot('editor')
     ready();shot('editor_paused')
     tap('tool_tpl',wait=2);shot('tool_templates')
-    if tap('pick_ctCut',wait=4,must=False):shot('picked');pause()
+    if tap('pick_flash',wait=4,must=False):shot('picked');pause()
     for k in('media','text','color'):
         if tap('tool_'+k,wait=2):shot('tool_'+k)
+        if k=='media':
+            if tap(text='مكتبة الصور',wait=2.5):shot('photo_library');back(1.2)
+            if tap(text='صورة 2',wait=1.5):shot('photo_menu');tap(text='تحرير',wait=2.5);shot('photo_edit');tap(text='تم',wait=1.5)
+        if k=='color' and tap(starts='اللون #',wait=1.8):shot('color_sheet');back(1.2)
     if tap(text='اللون #000000',wait=1.5,must=False) or tap(text='#1c2b4a',wait=1.5,must=False):shot('color_changed');back(1)
     b=find('tool_text')
     if b:swipe(int(W*.2),(b[1]+b[3])//2,int(W*.8),(b[1]+b[3])//2,300)
     for k in('logo','scene','motion','sound'):
         if tap('tool_'+k,wait=2,must=k in('scene','motion')):shot('tool_'+k)
-    back();pause();b=find('artboard')
-    if b:
-        for fy in(.5,.42,.6,.3,.72,.85):
-            adb('shell','input','tap',str((b[0]+b[2])//2),str(int(b[1]+(b[3]-b[1])*fy)));time.sleep(1)
-            if find(text='توسيط أفقي'):shot('element_selected');back();break
+    back();pause();t=find(text='الخط الزمني');b=find('artboard')
+    if t and b:
+        adb('shell','input','tap',str(t[2]-4),str((t[1]+t[3])//2));time.sleep(1.2);shot('first_frame')
+        for fx,fy in((.5,.55),(.5,.5),(.5,.46),(.42,.4),(.6,.62)):
+            adb('shell','input','tap',str(int(b[0]+(b[2]-b[0])*fx)),str(int(b[1]+(b[3]-b[1])*fy)));time.sleep(1.2)
+            if find(text='توسيط أفقي'):
+                shot('element_selected');tap(text='تعديل النص',wait=2,must=False);shot('element_text');back(1);back(1);break
+        else:bad.append('element selection')
     tap('export',wait=2.5);shot('export')
     tap('export_go',wait=2);shot('exporting')
     if wait_for('export_done',150):time.sleep(1.5);shot('export_done')
     else:shot('export_stuck')
-    back(1.5);pause()
-    if find('tool_tpl'):back(2.5)
-    shot('after_editor');back(1.5)
-tap('tab_library',wait=1.5,must=False);tap('tab_library',wait=1.5,must=False);shot('library_with_project')
+    back(1.5);shot('after_export')
+for _ in range(6):
+    if find('tab_library'):break
+    pause();back(1.6)
+tap('tab_library',wait=1.5,must=False);shot('library_with_project')
+if tap(text='ريل جديد',wait=1.5):shot('new');tap(text='تصميم قالب جديد',wait=1.5,must=False);shot('new_template');back(1.2)
 tap('tab_projects',wait=1.5);shot('projects');tap('tab_account',wait=1.5);shot('account')
 tap(text='داكن',wait=1.5);shot('account_dark')
-if tap('tab_library',wait=2):shot('library_dark');tap('tpl_ctCut',wait=1.5,must=False);shot('template_dark');tap('open_samples',wait=6,must=False);ready();tap('tool_color',wait=2,must=False);shot('editor_dark');back();back(2);back()
+if tap('tab_library',wait=2):
+    shot('library_dark');tap('tpl_ctCut',wait=1.5,must=False);shot('template_dark');tap('open_samples',wait=6,must=False);ready();tap('tool_color',wait=2,must=False);shot('editor_dark')
+    for _ in range(6):
+        if find('tab_account'):break
+        pause();back(1.6)
 tap('tab_account',wait=1.5,must=False);tap(text='تسجيل الدخول',wait=1.5,must=False);shot('auth');back();tap(text='قفل التطبيق',wait=1.5,must=False);shot('security');back()
 tap(text='فاتح',wait=1.5,must=False);tap(text='English',wait=3,must=False);shot('account_en');tap('tab_library',wait=2,must=False);shot('library_en')
 log=adb('logcat','-d',t=60);open(OUT+'/logcat.txt','w').write('\n'.join(l for l in log.splitlines() if re.search(r'chromium|FATAL|AndroidRuntime|motionreel|hadvs|MediaCodec|ANR in',l))[-60000:])

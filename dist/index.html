@@ -8651,7 +8651,8 @@ html.nat #cv{position:absolute;inset:0;margin:auto;max-width:none;max-height:non
     async close(){setPlay(false);SELK=null;draw();await flushSave();emit('closed',{id:curPid})},
     save:()=>flushSave(),
     tool(t){N.tool=t;delete N.sent.panel;mark(5)},
-    pick(id){SELK=null;pick(id);if(!playing)setPlay(true);mark(15)},
+    /* a project still named after its template takes the new template's name */
+    pick(id){SELK=null;const nm=TN[S.tpl]?TN[S.tpl][S.lang][0]:'',own=S.projName&&S.projName!==nm;pick(id);if(!own&&TN[id]){S.projName=TN[id][S.lang][0];save()}if(!playing)setPlay(true);mark(15)},
     input(r,v){const el=at(r);if(!el)return;if(el.type==='checkbox')el.checked=!!v;else el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));if(el.tagName==='SELECT'||el.type==='color')el.dispatchEvent(new Event('change',{bubbles:true}));mark(21)},
     click(r){const el=at(r);if(el)el.click();mark(31)},
     fold(k,o){o?closed.delete(k):closed.add(k);const h=document.querySelector(`[data-sec="${k}"]`);if(h){h.setAttribute('aria-expanded',o);h.nextElementSibling.hidden=!o}mark(4)},
