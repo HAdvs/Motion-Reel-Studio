@@ -45,7 +45,7 @@ import sa.yourmark.motionreel.ui.AppState
 import sa.yourmark.motionreel.ui.components.Btn
 import sa.yourmark.motionreel.ui.components.Ico
 import sa.yourmark.motionreel.ui.components.Tx
-import sa.yourmark.motionreel.ui.components.lift
+import sa.yourmark.motionreel.ui.components.glass
 import sa.yourmark.motionreel.ui.components.press
 import sa.yourmark.motionreel.ui.theme.tone
 import kotlin.math.roundToInt
@@ -87,7 +87,7 @@ fun LockScreen(st: AppState) {
                             val num = k.length == 1
                             Box(Modifier.size(70.dp).press(when (k) { "bio" -> titleBio; "del" -> "⌫"; else -> k }, scale = .92f) {
                                 when (k) { "del" -> pin = pin.dropLast(1); "bio" -> bio(); else -> if (pin.length < 6) { pin += k; err = null; if (pin.length == 6) submit() } }
-                            }.lift(CircleShape, num && !tone.dark, 6.dp).clip(CircleShape).background(if (num) tone.panel else Color.Transparent), contentAlignment = Alignment.Center) {
+                            }.then(if (num) Modifier.glass(CircleShape, tone.panel, e = 6.dp) else Modifier.clip(CircleShape)), contentAlignment = Alignment.Center) {
                                 when (k) { "del" -> Icon(Ico.Back, null, tint = tone.t2, modifier = Modifier.size(24.dp)); "bio" -> Icon(Ico.Finger, null, tint = tone.accL, modifier = Modifier.size(30.dp)); else -> Tx(k, size = 25.sp, num = true) }
                             }
                         }

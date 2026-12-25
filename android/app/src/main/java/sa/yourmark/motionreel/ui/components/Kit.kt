@@ -56,7 +56,6 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -110,21 +109,18 @@ fun Modifier.press(label: String? = null, enabled: Boolean = true, role: Role = 
         .then(if (label != null) Modifier.semantics { contentDescription = label } else Modifier)
 }
 
-fun Modifier.lift(shape: Shape, on: Boolean = true, e: Dp = 10.dp): Modifier =
-    if (on) shadow(e, shape, clip = false, ambientColor = Color(0x12000000), spotColor = Color(0x1C000000)) else this
-
 /* ---------- surfaces ---------- */
 @Composable
-fun Panel(modifier: Modifier = Modifier, radius: Dp = 16.dp, pad: Dp = 14.dp, lift: Boolean = true, color: Color = tone.panel, onClick: (() -> Unit)? = null, content: @Composable BoxScope.() -> Unit) {
+fun Panel(modifier: Modifier = Modifier, radius: Dp = 22.dp, pad: Dp = 14.dp, lift: Boolean = true, color: Color = tone.panel, onClick: (() -> Unit)? = null, content: @Composable BoxScope.() -> Unit) {
     val sh = RoundedCornerShape(radius)
-    Box((if (onClick != null) modifier.press(onClick = onClick, scale = .985f) else modifier).lift(sh, lift && !tone.dark).clip(sh).background(color).padding(pad), content = content)
+    Box((if (onClick != null) modifier.press(onClick = onClick, scale = .985f) else modifier).glass(sh, color, lift).padding(pad), content = content)
 }
 
 /** A white square button that floats on the grey ground, as in the tool's top bar. */
 @Composable
 fun FloatBtn(icon: ImageVector, label: String, modifier: Modifier = Modifier, size: Dp = 42.dp, tint: Color = tone.t1, bg: Color = tone.panel, enabled: Boolean = true, onClick: () -> Unit) {
-    val sh = RoundedCornerShape(12.dp)
-    Box(modifier.size(size).press(label, enabled, onClick = onClick).lift(sh, !tone.dark, 6.dp).clip(sh).background(bg), contentAlignment = Alignment.Center) {
+    val sh = RoundedCornerShape(15.dp)
+    Box(modifier.size(size).press(label, enabled, onClick = onClick).glass(sh, bg, e = 6.dp), contentAlignment = Alignment.Center) {
         Icon(icon, null, tint = if (enabled) tint else tone.line2, modifier = Modifier.size(size * .5f))
     }
 }
@@ -141,8 +137,8 @@ enum class Kind { Primary, Soft, Soft2, Ghost, Danger }
 fun Btn(text: String, modifier: Modifier = Modifier, kind: Kind = Kind.Primary, icon: ImageVector? = null, enabled: Boolean = true, busy: Boolean = false, height: Dp = 48.dp, onClick: () -> Unit) {
     val bg = when (kind) { Kind.Primary -> tone.acc; Kind.Soft -> tone.canvas; Kind.Soft2 -> tone.panel; else -> Color.Transparent }
     val fg = when (kind) { Kind.Primary -> tone.accT; Kind.Danger -> tone.bad; else -> tone.t1 }
-    val sh = RoundedCornerShape(13.dp)
-    Row(modifier.height(height).press(text, enabled && !busy, scale = .97f, onClick = onClick).clip(sh).background(bg).graphicsLayer { alpha = if (enabled) 1f else .45f }.padding(horizontal = 16.dp),
+    val sh = CircleShape
+    Row(modifier.height(height).press(text, enabled && !busy, scale = .97f, onClick = onClick).then(if (kind == Kind.Ghost || kind == Kind.Danger) Modifier.clip(sh) else Modifier.glass(sh, bg, kind != Kind.Soft, 7.dp)).graphicsLayer { alpha = if (enabled) 1f else .45f }.padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
         if (busy) { Spinner(fg, 18.dp); Spacer(Modifier.width(10.dp)) } else if (icon != null) { Icon(icon, null, tint = fg, modifier = Modifier.size(19.dp)); Spacer(Modifier.width(8.dp)) }
         Tx(text, size = 14.sp, weight = FontWeight.Medium, color = fg, lines = 1)
@@ -162,11 +158,11 @@ fun Spinner(color: Color = tone.t2, size: Dp = 20.dp) {
 /** The tool's segmented control: a grey tray with a darker chip on the chosen item. */
 @Composable
 fun <K> Seg(items: List<Pair<K, String>>, value: K?, modifier: Modifier = Modifier, height: Dp = 38.dp, tray: Color = tone.canvas, onPick: (K) -> Unit) {
-    Row(modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(11.dp)).background(tray).padding(3.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+    Row(modifier.fillMaxWidth().height(height).glass(RoundedCornerShape(14.dp), tray, lifted = false, strength = .6f).padding(3.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         items.forEach { (k, l) ->
             val on = k == value
             val bg by animateColorAsState(if (on) tone.track else Color.Transparent, tween(180), label = "seg")
-            Box(Modifier.weight(1f).height(height - 6.dp).press(l, scale = .97f) { onPick(k) }.semantics { selected = on; role = Role.Tab }.clip(RoundedCornerShape(9.dp)).background(bg).padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.weight(1f).height(height - 6.dp).press(l, scale = .97f) { onPick(k) }.semantics { selected = on; role = Role.Tab }.then(if (on) Modifier.glass(RoundedCornerShape(11.dp), bg, lifted = false) else Modifier).padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
                 Tx(l, size = 13.sp, weight = FontWeight.Medium, color = if (on) tone.t1 else tone.t3, lines = 1)
             }
         }
@@ -176,8 +172,8 @@ fun <K> Seg(items: List<Pair<K, String>>, value: K?, modifier: Modifier = Modifi
 @Composable
 fun Chip(text: String, on: Boolean, modifier: Modifier = Modifier, count: Int? = null, ground: Boolean = false, onClick: () -> Unit) {
     val bg by animateColorAsState(when { on && ground -> tone.panel; on -> tone.track; ground -> Color.Transparent; else -> tone.canvas }, tween(180), label = "chip")
-    val sh = RoundedCornerShape(11.dp)
-    Row(modifier.defaultMinSize(minHeight = 36.dp).press(text, scale = .96f, onClick = onClick).semantics { selected = on }.lift(sh, on && ground && !tone.dark, 5.dp).clip(sh).background(bg).padding(horizontal = 13.dp, vertical = 7.dp),
+    val sh = CircleShape
+    Row(modifier.defaultMinSize(minHeight = 36.dp).press(text, scale = .96f, onClick = onClick).semantics { selected = on }.then(if (on || !ground) Modifier.glass(sh, bg, on && ground, 5.dp) else Modifier.clip(sh)).padding(horizontal = 13.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Tx(text, size = 13.sp, weight = FontWeight.Medium, color = if (on) tone.t1 else tone.t3, lines = 1)
         if (count != null && on) Tx("$count", size = 11.sp, color = tone.t3, num = true)
@@ -189,7 +185,7 @@ fun Toggle(on: Boolean, label: String? = null, onChange: (Boolean) -> Unit) {
     val bg by animateColorAsState(if (on) tone.accL else tone.track, tween(200), label = "tg")
     val x by animateDpAsState(if (on) 20.dp else 2.dp, spring(dampingRatio = .75f, stiffness = 700f), label = "tx")
     Box(Modifier.size(46.dp, 28.dp).press(label, role = Role.Switch, scale = .95f) { onChange(!on) }.semantics { selected = on }.clip(CircleShape).background(bg)) {
-        Box(Modifier.offset(x = x, y = 2.dp).size(24.dp).lift(CircleShape, true, 3.dp).clip(CircleShape).background(Color.White))
+        Box(Modifier.offset(x = x, y = 2.dp).size(24.dp).glassShadow(CircleShape, true, 3.dp).clip(CircleShape).background(Color.White))
     }
 }
 
@@ -200,13 +196,13 @@ fun Field(value: String, onChange: (String) -> Unit, modifier: Modifier = Modifi
     val src = remember { MutableInteractionSource() }
     val focus by src.collectIsFocusedAsState()
     val bd by animateColorAsState(if (focus) tone.accL.copy(alpha = .55f) else Color.Transparent, label = "bd")
-    val sh = RoundedCornerShape(12.dp)
+    val sh = RoundedCornerShape(16.dp)
     BasicTextField(value, onChange, modifier.fillMaxWidth(), singleLine = true, interactionSource = src, cursorBrush = SolidColor(tone.accL),
         textStyle = LocalTextStyle.current.copy(color = tone.t1, fontSize = 15.sp, textAlign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) TextAlign.Right else TextAlign.Left), visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
         keyboardOptions = KeyboardOptions(keyboardType = if (password && keyboard == KeyboardType.Text) KeyboardType.Password else keyboard, imeAction = ime),
         keyboardActions = KeyboardActions(onDone = { onDone(); defaultKeyboardAction(ImeAction.Done) }),
         decorationBox = { inner ->
-            Row(Modifier.height(height).clip(sh).background(bg).border(1.2.dp, bd, sh).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.height(height).glass(sh, bg, lifted = false, strength = .7f).border(1.2.dp, bd, sh).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (icon != null) { Icon(icon, null, tint = tone.t3, modifier = Modifier.size(19.dp)); Spacer(Modifier.width(10.dp)) }
                 Box(Modifier.weight(1f), propagateMinConstraints = true) { if (value.isEmpty()) Tx(hint, size = 14.sp, color = tone.t3, lines = 1); inner() }
                 if (clear && value.isNotEmpty()) PlainBtn(Ico.Close, "×", size = 30.dp, icon2 = 16.dp, tint = tone.t3) { onChange("") }
@@ -239,9 +235,10 @@ fun Line(title: String, sub: String? = null, icon: ImageVector? = null, tint: Co
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun Sheet(onClose: () -> Unit, title: String? = null, full: Boolean = false, scrim: Color = Color(0x66000000), content: @Composable ColumnScope.() -> Unit) {
-    ModalBottomSheet(onClose, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = tone.panel, contentColor = tone.t1, tonalElevation = 0.dp, scrimColor = scrim,
-        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp), contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
+    ModalBottomSheet(onClose, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = tone.sheet, contentColor = tone.t1, tonalElevation = 0.dp, scrimColor = scrim,
+        shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp), contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
         dragHandle = { Box(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 6.dp), contentAlignment = Alignment.Center) { Box(Modifier.size(36.dp, 4.dp).clip(CircleShape).background(tone.line2)) } }) {
+        BlurBehindWindow()
         Column(Modifier.fillMaxWidth().semantics { testTagsAsResourceId = true }.navigationBarsPadding().padding(bottom = 14.dp)) {
             if (title != null) Tx(title, Modifier.padding(horizontal = 20.dp, vertical = 8.dp), 17.sp, FontWeight.SemiBold)
             content()
@@ -257,7 +254,7 @@ fun Ask(title: String, body: String?, yes: String, no: String, danger: Boolean =
         if (body != null) Tx(body, Modifier.padding(top = 6.dp), 14.sp, color = tone.t2)
         Row(Modifier.padding(top = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Btn(no, Modifier.weight(1f), Kind.Soft, onClick = onNo)
-            Box(Modifier.weight(1f)) { if (danger) Row(Modifier.fillMaxWidth().height(48.dp).press(yes, onClick = onYes).clip(RoundedCornerShape(13.dp)).background(tone.bad.copy(alpha = .12f)), Arrangement.Center, Alignment.CenterVertically) { Tx(yes, weight = FontWeight.Medium, color = tone.bad) } else Btn(yes, Modifier.fillMaxWidth(), onClick = onYes) }
+            Box(Modifier.weight(1f)) { if (danger) Row(Modifier.fillMaxWidth().height(48.dp).press(yes, onClick = onYes).clip(RoundedCornerShape(24.dp)).background(tone.bad.copy(alpha = .14f)), Arrangement.Center, Alignment.CenterVertically) { Tx(yes, weight = FontWeight.Medium, color = tone.bad) } else Btn(yes, Modifier.fillMaxWidth(), onClick = onYes) }
         }
     }
 }

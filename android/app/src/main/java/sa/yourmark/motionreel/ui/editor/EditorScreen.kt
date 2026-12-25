@@ -87,7 +87,8 @@ import sa.yourmark.motionreel.ui.components.Spinner
 import sa.yourmark.motionreel.ui.components.TemplatePreview
 import sa.yourmark.motionreel.ui.components.ThinSlider
 import sa.yourmark.motionreel.ui.components.Tx
-import sa.yourmark.motionreel.ui.components.lift
+import sa.yourmark.motionreel.ui.components.ambient
+import sa.yourmark.motionreel.ui.components.glass
 import sa.yourmark.motionreel.ui.components.ltr
 import sa.yourmark.motionreel.ui.components.press
 import sa.yourmark.motionreel.ui.theme.tone
@@ -131,10 +132,10 @@ fun EditorScreen(st: AppState) {
                 Box(m.padding(horizontal = 14.dp, vertical = 6.dp), contentAlignment = Alignment.Center) {
                     key(gen) { AndroidView({ e.view(act) }, Modifier.fillMaxSize().testTag("artboard")) }
                     androidx.compose.animation.AnimatedVisibility(!opened, enter = fadeIn(tween(0)), exit = fadeOut(tween(320))) {
-                        Box(Modifier.fillMaxSize().background(tone.app), contentAlignment = Alignment.Center) {
+                        Box(Modifier.fillMaxSize().ambient(tone), contentAlignment = Alignment.Center) {
                             val t = lib.of(poster)
                             if (t != null) BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { val r = t.w / t.h.toFloat(); TemplatePreview(t.id, "", st.library.hasPreview(t.id), Modifier.aspectRatio(r, maxWidth / maxHeight > r).clip(RoundedCornerShape(14.dp)), play = false, maxW = 720) }
-                            Box(Modifier.size(52.dp).lift(RoundedCornerShape(16.dp), !tone.dark).clip(RoundedCornerShape(16.dp)).background(tone.panel), contentAlignment = Alignment.Center) { Spinner(tone.t1, 22.dp) }
+                            Box(Modifier.size(52.dp).glass(RoundedCornerShape(18.dp), tone.panel), contentAlignment = Alignment.Center) { Spinner(tone.t1, 22.dp) }
                         }
                     }
                     androidx.compose.animation.AnimatedVisibility(opened && s.count == 0 && s.need != 0, enter = fadeIn(), exit = fadeOut()) { EmptyArt(e) }
@@ -168,7 +169,7 @@ fun EditorScreen(st: AppState) {
 @Composable
 private fun EmptyArt(e: Engine) {
     val picks = LocalPicks.current
-    Column(Modifier.widthIn(max = 280.dp).clip(RoundedCornerShape(20.dp)).background(tone.panel).padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.widthIn(max = 280.dp).glass(RoundedCornerShape(28.dp), tone.sheet).padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Icon(Ico.Image, null, tint = tone.t3, modifier = Modifier.size(30.dp)); Tx(stringResource(R.string.empty_t), Modifier.padding(top = 10.dp, bottom = 14.dp), 15.sp, FontWeight.SemiBold)
         Btn(stringResource(R.string.add_media), Modifier.fillMaxWidth(), icon = Ico.Plus) { picks.photo(true, true) { e.js("NAT.addMedia($it)") } }
         Btn(stringResource(R.string.use_samples), Modifier.fillMaxWidth().padding(top = 8.dp), Kind.Soft) { e.js("NAT.demo()") }
@@ -181,7 +182,7 @@ private fun Transport(st: AppState, playing: Boolean, muted: Boolean, silent: Bo
     val e = st.engine; val head by e.head.collectAsState(); var drag by remember { mutableStateOf(false) }; var v by remember { mutableFloatStateOf(0f) }; val sh = RoundedCornerShape(15.dp)
     Throttled({ v }) { if (drag) e.js("NAT.seek(${(it as Float).roundToInt()})") }
     val f = if (drag) v else head.f.toFloat(); val t = { x: Float -> "%.1f".format(java.util.Locale.US, x / fps.coerceAtLeast(1)) }
-    Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp).lift(sh, !tone.dark, 6.dp).clip(sh).background(tone.panel).height(48.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp).glass(sh, tone.panel, e = 6.dp).height(48.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         PlainBtn(if (playing) Ico.Pause else Ico.Play, stringResource(if (playing) R.string.pause else R.string.play), Modifier.testTag("play"), icon2 = 22.dp) { e.js("NAT.play(${!playing})") }
         ThinSlider(f, 0f, (head.n - 1).coerceAtLeast(1).toFloat(), 1f, Modifier.weight(1f).padding(horizontal = 8.dp), stringResource(R.string.timeline), !playing, { v = head.f.toFloat(); drag = true }, { drag = false; e.js("NAT.seek(${v.roundToInt()})") }) { v = it }
         Tx(ltr("${t(f)} / ${t(head.n.toFloat())}"), remember(playing) { if (playing) Modifier.clearAndSetSemantics { } else Modifier }.padding(horizontal = 6.dp), 11.sp, color = tone.t2, num = true, lines = 1)
@@ -193,7 +194,7 @@ private fun Transport(st: AppState, playing: Boolean, muted: Boolean, silent: Bo
 @Composable
 private fun ElementBar(e: Engine, name: String, image: Boolean) {
     val sh = RoundedCornerShape(15.dp); fun a(x: String): () -> Unit = { e.js("NAT.el('$x')") }
-    Row(Modifier.padding(bottom = 6.dp).lift(sh, true, 14.dp).clip(sh).background(tone.panel).padding(horizontal = 4.dp, vertical = 3.dp).horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.padding(bottom = 6.dp).glass(sh, tone.sheet, e = 14.dp).padding(horizontal = 4.dp, vertical = 3.dp).horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
         Tx(name, Modifier.padding(horizontal = 10.dp).widthIn(max = 92.dp), 12.sp, FontWeight.Medium, tone.t2, 1)
         if (!image) PlainBtn(Ico.Edit, stringResource(R.string.edit_text), size = 38.dp, icon2 = 19.dp, onClick = a("ed"))
         PlainBtn(Ico.Smaller, stringResource(R.string.smaller), size = 38.dp, icon2 = 20.dp, onClick = a("sm")); PlainBtn(Ico.Bigger, stringResource(R.string.bigger), size = 38.dp, icon2 = 20.dp, onClick = a("bg"))
@@ -206,7 +207,7 @@ private fun ElementBar(e: Engine, name: String, image: Boolean) {
 @Composable
 private fun Desk(st: AppState, tool: String?, available: Set<String>, ime: Boolean, modifier: Modifier, tall: Boolean = false, pick: (String) -> Unit) {
     val sh = if (tall) RoundedCornerShape(topStart = 22.dp) else RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp); val h = (LocalConfiguration.current.screenHeightDp * .4f).coerceIn(250f, 430f)
-    Column(modifier.padding(top = 6.dp).lift(sh, !tone.dark, 14.dp).clip(sh).background(tone.panel).navigationBarsPadding()) {
+    Column(modifier.padding(top = 6.dp).glass(sh, tone.panel, e = 14.dp).navigationBarsPadding()) {
         AnimatedVisibility(tool != null, if (tall) Modifier.weight(1f) else Modifier, enter = expandVertically(tween(260), Alignment.Top) + fadeIn(), exit = shrinkVertically(tween(220), Alignment.Top) + fadeOut()) {
             var last by remember { mutableStateOf(tool ?: "tpl") }; if (tool != null) last = tool
             Column(if (tall) Modifier.fillMaxSize() else Modifier.fillMaxWidth().height((if (ime) 230f else h).dp)) {

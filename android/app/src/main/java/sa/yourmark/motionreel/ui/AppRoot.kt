@@ -64,6 +64,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.HazeStyle
+import dev.chrisbanes.haze.HazeTint
+import dev.chrisbanes.haze.haze
+import dev.chrisbanes.haze.hazeChild
 import kotlinx.coroutines.delay
 import sa.yourmark.motionreel.R
 import sa.yourmark.motionreel.ui.components.Btn
@@ -75,7 +80,10 @@ import sa.yourmark.motionreel.ui.components.Seg
 import sa.yourmark.motionreel.ui.components.Sheet
 import sa.yourmark.motionreel.ui.components.ThinSlider
 import sa.yourmark.motionreel.ui.components.Tx
-import sa.yourmark.motionreel.ui.components.lift
+import sa.yourmark.motionreel.ui.components.ambient
+import sa.yourmark.motionreel.ui.components.glass
+import sa.yourmark.motionreel.ui.components.glassShadow
+import sa.yourmark.motionreel.ui.components.sheen
 import sa.yourmark.motionreel.ui.components.press
 import sa.yourmark.motionreel.ui.editor.EditorScreen
 import sa.yourmark.motionreel.ui.screens.AccountScreen
@@ -106,7 +114,7 @@ fun AppRoot(st: AppState) {
     BackHandler(st.stack.size > 1 && screen != "editor") { st.back() }
     BackHandler(st.stack.size == 1 && screen in listOf("projects", "account")) { st.go("library") }
 
-    Box(Modifier.fillMaxSize().background(tone.app).semantics { testTagsAsResourceId = true }) {
+    Box(Modifier.fillMaxSize().ambient(tone).semantics { testTagsAsResourceId = true }) {
         AnimatedContent(screen, transitionSpec = {
             val tabs = initialState in AppState.TABS && targetState in AppState.TABS
             val dir = (if (forward) 1 else -1) * (if (rtl) -1 else 1)
@@ -143,12 +151,15 @@ fun AppRoot(st: AppState) {
 @Composable
 private fun Shell(route: String, go: (String) -> Unit, content: @Composable (PaddingValues) -> Unit) {
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding(); val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val haze = remember { HazeState() }
     Box(Modifier.fillMaxSize()) {
-        content(PaddingValues(top = top, bottom = bottom + 82.dp))
+        /* everything that scrolls is what the glass above it blurs; older phones get the tint alone */
+        Box(Modifier.fillMaxSize().haze(haze).ambient(tone)) { content(PaddingValues(top = top, bottom = bottom + 86.dp)) }
+        val glassy = HazeStyle(backgroundColor = tone.app, tints = listOf(HazeTint(tone.app.copy(alpha = if (tone.dark) .52f else .46f))), blurRadius = 26.dp, noiseFactor = .04f)
         /* pictures pass under the status bar, its icons stay readable */
-        Box(Modifier.fillMaxWidth().height(top + 10.dp).background(Brush.verticalGradient(0f to tone.app, .7f to tone.app.copy(alpha = .86f), 1f to tone.app.copy(alpha = 0f))))
-        val sh = RoundedCornerShape(20.dp)
-        Row(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 10.dp, start = 14.dp, end = 14.dp).widthIn(max = 420.dp).fillMaxWidth().lift(sh, !tone.dark, 18.dp).clip(sh).background(tone.panel).padding(5.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Box(Modifier.fillMaxWidth().height(top + 10.dp).background(Brush.verticalGradient(0f to tone.app.copy(alpha = .94f), .7f to tone.app.copy(alpha = .7f), 1f to tone.app.copy(alpha = 0f))))
+        val sh = RoundedCornerShape(32.dp)
+        Row(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 10.dp, start = 18.dp, end = 18.dp).widthIn(max = 420.dp).fillMaxWidth().glassShadow(sh, true, 18.dp).clip(sh).hazeChild(haze, glassy).sheen(sh).padding(5.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Tab(Ico.Templates, stringResource(R.string.nav_templates), route == "library", "tab_library", Modifier.weight(1f)) { go("library") }
             Tab(Ico.Folder, stringResource(R.string.nav_projects), route == "projects", "tab_projects", Modifier.weight(1f)) { go("projects") }
             Tab(Ico.User, stringResource(R.string.nav_account), route == "account", "tab_account", Modifier.weight(1f)) { go("account") }
@@ -158,9 +169,9 @@ private fun Shell(route: String, go: (String) -> Unit, content: @Composable (Pad
 
 @Composable
 private fun Tab(icon: ImageVector, label: String, on: Boolean, tag: String, modifier: Modifier, click: () -> Unit) {
-    val bg by animateColorAsState(if (on) tone.canvas else Color.Transparent, label = "tab")
+    val bg by animateColorAsState(if (on) (if (tone.dark) Color(0x29FFFFFF) else Color(0xC7FFFFFF)) else Color.Transparent, label = "tab")
     val fg = if (on) tone.t1 else tone.t3
-    Column(modifier.testTag(tag).height(54.dp).press(label, scale = .95f, onClick = click).semantics { selected = on }.clip(RoundedCornerShape(15.dp)).background(bg), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+    Column(modifier.testTag(tag).height(54.dp).press(label, scale = .95f, onClick = click).semantics { selected = on }.clip(RoundedCornerShape(27.dp)).background(bg).then(if (on) Modifier.sheen(RoundedCornerShape(27.dp)) else Modifier), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Icon(icon, null, tint = fg, modifier = Modifier.size(21.dp)); Tx(label, size = 11.sp, weight = FontWeight.Medium, color = fg, lines = 1)
     }
 }
@@ -174,8 +185,8 @@ private fun Toasts(st: AppState, modifier: Modifier) {
     LaunchedEffect(own) { own?.let { text = it; n++; st.toast(null) } }
     LaunchedEffect(n) { if (n > 0) { on = true; delay(2400); on = false } }
     AnimatedVisibility(on, modifier.statusBarsPadding().padding(top = 60.dp, start = 24.dp, end = 24.dp), enter = fadeIn() + slideInVertically { -it / 2 }, exit = fadeOut() + slideOutVertically { -it / 2 }) {
-        val sh = RoundedCornerShape(13.dp)
-        Box(Modifier.lift(sh, true, 12.dp).clip(sh).background(if (tone.dark) tone.track else tone.t1).padding(horizontal = 16.dp, vertical = 10.dp)) { Tx(text, size = 13.sp, weight = FontWeight.Medium, color = Color(0xFFF4F5F6), lines = 2) }
+        val sh = RoundedCornerShape(22.dp)
+        Box(Modifier.glass(sh, if (tone.dark) Color(0xE02A2D3A) else Color(0xDB15161C), e = 12.dp, strength = .25f).padding(horizontal = 16.dp, vertical = 10.dp)) { Tx(text, size = 13.sp, weight = FontWeight.Medium, color = Color(0xFFF4F5F6), lines = 2) }
     }
 }
 

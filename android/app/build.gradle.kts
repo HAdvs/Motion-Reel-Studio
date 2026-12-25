@@ -95,6 +95,7 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.compose.material3)
     implementation(libs.compose.animation)
+    implementation(libs.haze)
     implementation(libs.androidx.biometric)
     implementation(libs.androidx.security.crypto)
     implementation(platform(libs.firebase.bom))

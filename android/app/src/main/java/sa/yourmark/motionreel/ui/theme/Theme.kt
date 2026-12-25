@@ -36,17 +36,21 @@ data class Tone(
     val line: Color, val line2: Color, val t1: Color, val t2: Color, val t3: Color,
     val acc: Color, val accT: Color, val accL: Color,
     val good: Color, val warn: Color, val bad: Color,
+    /** Nearly solid glass, for sheets and messages where text must stay crisp. */
+    val sheet: Color,
 )
 
 val Day = Tone(false,
-    Color(0xFFEBECEE), Color(0xFFFFFFFF), Color(0xFFF4F5F6), Color(0xFFE2E4E6), Color(0xFFD5D7DA),
-    Color(0xFFE8EAEC), Color(0xFFD5D7DA), Color(0xFF17181B), Color(0xFF585C63), Color(0xFF8A8D94),
-    Color(0xFFC8E0FF), Color(0xFF17181B), Color(0xFF2F6BF6), Color(0xFF1F9D63), Color(0xFFB7791F), Color(0xFFD13B3B))
+    Color(0xFFEEF0F6), Color(0x9EFFFFFF), Color(0x0D141A30), Color(0x1A141A30), Color(0x24141A30),
+    Color(0x14141A30), Color(0x29141A30), Color(0xFF14151A), Color(0xFF494D57), Color(0xFF6B6F7A),
+    Color(0xF2C8E0FF), Color(0xFF17181B), Color(0xFF2F6BF6), Color(0xFF17804F), Color(0xFF9A6310), Color(0xFFC22F2F),
+    Color(0xEBF8F9FD))
 
 val Night = Tone(true,
-    Color(0xFF121212), Color(0xFF1A1A1D), Color(0xFF242428), Color(0xFF303237), Color(0xFF3B3E44),
-    Color(0xFF292B2F), Color(0xFF3F4247), Color(0xFFF4F5F6), Color(0xFFA5A8AF), Color(0xFF7B7F87),
-    Color(0xFFC8E0FF), Color(0xFF17181B), Color(0xFF5FA8FF), Color(0xFF4CC38A), Color(0xFFE2A63B), Color(0xFFFF6B6B))
+    Color(0xFF0B0C12), Color(0x14FFFFFF), Color(0x12FFFFFF), Color(0x24FFFFFF), Color(0x33FFFFFF),
+    Color(0x17FFFFFF), Color(0x2EFFFFFF), Color(0xFFF5F6F9), Color(0xFFB9BCC7), Color(0xFF9396A2),
+    Color(0xF2C8E0FF), Color(0xFF17181B), Color(0xFF6CB0FF), Color(0xFF52D095), Color(0xFFEDB04A), Color(0xFFFF7A7A),
+    Color(0xEB1A1C25))
 
 val LocalTone = staticCompositionLocalOf { Day }
 val tone: Tone @Composable get() = LocalTone.current
@@ -62,7 +66,7 @@ fun MotionTheme(mode: String, content: @Composable () -> Unit) {
     val base = TextStyle(fontFamily = if (ar) Plex else InterFont, fontSize = 14.sp, lineHeight = if (ar) 22.sp else 20.sp, color = t.t1,
         textDirection = if (ar) TextDirection.ContentOrRtl else TextDirection.ContentOrLtr, platformStyle = PlatformTextStyle(includeFontPadding = false))
     val scheme = (if (dark) darkColorScheme() else lightColorScheme()).copy(primary = t.accL, onPrimary = Color.White, background = t.app, onBackground = t.t1,
-        surface = t.panel, onSurface = t.t1, surfaceVariant = t.canvas, onSurfaceVariant = t.t2, outline = t.line2, error = t.bad, surfaceTint = Color.Transparent)
+        surface = t.sheet, onSurface = t.t1, surfaceVariant = t.canvas, onSurfaceVariant = t.t2, outline = t.line2, error = t.bad, surfaceTint = Color.Transparent)
     val view = LocalView.current
     if (!view.isInEditMode) SideEffect {
         val w = (view.context as? Activity)?.window ?: return@SideEffect
