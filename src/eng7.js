@@ -592,7 +592,7 @@ const playVids=()=>vids().forEach(m=>{const p=m.el.play();p&&p.catch(()=>{})});
 
 /* ================= sound ================= */
 let AC=null,aud=null,audFile=null,audName='',aSrc=null,aGain=null,xSrc=null,xGain=null;
-function ensureAC(){if(!AC){const ua=navigator.userActivation;if(ua&&!ua.hasBeenActive)return null; /* sound waits for the first tap: browsers block it before that */const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+function ensureAC(){if(!AC){const ua=navigator.userActivation;if(ua&&!ua.hasBeenActive&&!(window.MRSNative&&window.MRSNative.emit))return null; /* sound waits for the first tap: browsers block it before that */const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC}
 /* ---- motion sound effects: synthesised, synced to the cuts ---- */
 const SUG={stack:{lib:'stack',sfx:'tap'},tiles:{lib:'tiles',sfx:'paper'},cut:{lib:'cut',sfx:'whoosh'},pile:{lib:'pile',sfx:'paper'},envelope:{lib:'envelope',sfx:'paper'},scrap:{lib:'scrap',sfx:'paper'},pieces:{lib:'tiles',sfx:'shutter'},collage:{lib:'collage',sfx:'slap'},slik:{lib:'slik',sfx:'tick'},mood:{lib:'mood',sfx:'tap'}};
 const SFXK=['tap','paper','whoosh','glitch','tick','shutter','thump','slap','chime'];

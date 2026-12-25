@@ -26,7 +26,7 @@ class PushService : FirebaseMessagingService() {
             val ch = when (kind) { "security" -> App.CH_SECURITY; "update" -> App.CH_UPDATES; else -> App.CH_SYNC }
             val pi = PendingIntent.getActivity(svc, kind.hashCode(), Intent(svc, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-            val n = NotificationCompat.Builder(svc, ch).setSmallIcon(R.drawable.ic_mark).setContentTitle(title).setContentText(body)
+            val n = NotificationCompat.Builder(svc, ch).setSmallIcon(R.drawable.ic_mark_mono).setContentTitle(title).setContentText(body)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(body)).setAutoCancel(true).setContentIntent(pi)
                 .setPriority(if (kind == "security") NotificationCompat.PRIORITY_HIGH else NotificationCompat.PRIORITY_DEFAULT).build()
             runCatching { NotificationManagerCompat.from(svc).notify(System.currentTimeMillis().toInt(), n) }

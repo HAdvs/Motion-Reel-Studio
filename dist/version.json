@@ -1,8 +1,15 @@
 {
-  "version": "1.3.0",
-  "date": "2026-12-24",
+  "version": "1.4.0",
+  "date": "2026-12-25",
   "minApp": 1,
   "notes": [
+    {
+      "v": "1.4.0",
+      "date": "2026-12-25",
+      "important": false,
+      "en": "A native Android app: library with moving previews, editor, media, export and projects, all in the tool's own look. It opens without an account and works offline. Exported stills are now named motion-reel-….",
+      "ar": "تطبيق أندرويد أصلي بالكامل: مكتبة بمعاينات متحركة ومحرّر ووسائط وتصدير ومشاريع، بنفس أسلوب الأداة. يفتح بدون حساب ويعمل بدون اتصال."
+    },
     {
       "v": "1.3.0",
       "date": "2026-12-24",

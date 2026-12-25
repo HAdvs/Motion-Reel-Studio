@@ -24,7 +24,7 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = runNumber
-        versionName = "1.0.$runNumber"
+        versionName = "2.0.$runNumber"
         buildConfigField("String", "FB_API_KEY", q(cfg("FB_API_KEY")))
         buildConfigField("String", "FB_APP_ID", q(cfg("FB_APP_ID")))
         buildConfigField("String", "FB_PROJECT_ID", q(cfg("FB_PROJECT_ID")))
@@ -88,14 +88,12 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.process)
-    implementation(libs.androidx.navigation.compose)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.ui.graphics)
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.compose.foundation)
     implementation(libs.compose.material3)
-    implementation(libs.compose.material.icons)
     implementation(libs.compose.animation)
     implementation(libs.androidx.biometric)
     implementation(libs.androidx.security.crypto)

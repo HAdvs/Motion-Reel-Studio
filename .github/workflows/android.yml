@@ -72,6 +72,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: motion-reel-studio-android, path: out }
 
@@ -80,29 +81,18 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
 
-      - name: Install and launch on an Android 14 emulator
+      - name: Walk through the app on an Android 14 emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
           target: google_apis
           arch: x86_64
-          disable-animations: true
-          script: |
-            adb install -r out/MotionReelStudio-release.apk
-            adb logcat -c
-            adb shell am start -W -n com.hadvs.motionreelstudio/sa.yourmark.motionreel.MainActivity
-            sleep 12
-            adb shell screencap -p /sdcard/launch.png && adb pull /sdcard/launch.png out/launch.png
-            adb shell pidof com.hadvs.motionreelstudio || (adb logcat -d | tail -200; exit 1)
-            adb logcat -d | grep -E "FATAL EXCEPTION|AndroidRuntime" && (adb logcat -d | grep -A40 "FATAL EXCEPTION"; exit 1) || true
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disable-animations: false
+          script: python3 android/tools/drive.py out/MotionReelStudio-release.apk screens
 
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: emulator-screenshot, path: out/launch.png, if-no-files-found: ignore }
-
-      - name: Attach the launch screenshot to the release
-        if: github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: android-latest
-          files: out/launch.png
+        with: { name: emulator-screens, path: screens/, if-no-files-found: ignore }

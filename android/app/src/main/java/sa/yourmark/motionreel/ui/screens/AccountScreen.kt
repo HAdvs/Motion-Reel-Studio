@@ -1,122 +1,221 @@
 package sa.yourmark.motionreel.ui.screens
 
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Logout
-import androidx.compose.material.icons.outlined.Devices
-import androidx.compose.material.icons.outlined.Fingerprint
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.Password
-import androidx.compose.material.icons.outlined.PhoneAndroid
-import androidx.compose.material.icons.outlined.Laptop
-import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material.icons.outlined.TouchApp
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.fragment.app.FragmentActivity
+import kotlinx.coroutines.launch
+import sa.yourmark.motionreel.BuildConfig
 import sa.yourmark.motionreel.R
 import sa.yourmark.motionreel.core.Biometric
+import sa.yourmark.motionreel.data.model.ActivityItem
 import sa.yourmark.motionreel.ui.AppState
-import sa.yourmark.motionreel.ui.components.GlassButton
-import sa.yourmark.motionreel.ui.components.GlassField
-import sa.yourmark.motionreel.ui.components.SectionTitle
-import sa.yourmark.motionreel.ui.components.SettingRow
+import sa.yourmark.motionreel.ui.components.Ask
+import sa.yourmark.motionreel.ui.components.Btn
+import sa.yourmark.motionreel.ui.components.Caption
+import sa.yourmark.motionreel.ui.components.Field
+import sa.yourmark.motionreel.ui.components.FloatBtn
+import sa.yourmark.motionreel.ui.components.Group
+import sa.yourmark.motionreel.ui.components.Hair
+import sa.yourmark.motionreel.ui.components.Ico
+import sa.yourmark.motionreel.ui.components.Kind
+import sa.yourmark.motionreel.ui.components.Line
+import sa.yourmark.motionreel.ui.components.Panel
+import sa.yourmark.motionreel.ui.components.Seg
+import sa.yourmark.motionreel.ui.components.Sheet
+import sa.yourmark.motionreel.ui.components.Title
+import sa.yourmark.motionreel.ui.components.Toggle
+import sa.yourmark.motionreel.ui.components.Tx
 import sa.yourmark.motionreel.ui.components.ago
-import sa.yourmark.motionreel.ui.theme.LocalGlass
+import sa.yourmark.motionreel.ui.components.press
+import sa.yourmark.motionreel.ui.theme.tone
 
+private fun pads(pad: PaddingValues) = PaddingValues(start = 14.dp, end = 14.dp, top = pad.calculateTopPadding() + 8.dp, bottom = pad.calculateBottomPadding() + 16.dp)
+
+/** Account, look and security on one calm page. */
 @Composable
 fun AccountScreen(st: AppState, pad: PaddingValues) {
-    val g = LocalGlass.current
+    val user by st.user.collectAsState(); val sync by st.sync.collectAsState(); val online by st.online.collectAsState()
+    val theme by st.theme.collectAsState(); val tool by st.toolActive.collectAsState(); val devices by st.devices.collectAsState()
     val act = LocalContext.current as FragmentActivity
-    val user by st.user.collectAsState()
-    val devices by st.devices.collectAsState()
-    var lockOn by remember { mutableStateOf(st.secure.lockEnabled) }
-    var bioOn by remember { mutableStateOf(st.secure.biometricEnabled) }
-    var hasPin by remember { mutableStateOf(st.secure.hasPin) }
-    var after by remember { mutableIntStateOf(st.secure.lockAfterSec) }
-    var idle by remember { mutableIntStateOf(st.secure.idleLockMin) }
-    var pinDlg by remember { mutableStateOf(false) }
-    var allDlg by remember { mutableStateOf(false) }
-    var enableAfterPin by remember { mutableStateOf(false) }
-    val km = act.getSystemService(android.app.KeyguardManager::class.java)
-    val bioAvail = Biometric.available(act)
-    val sw = SwitchDefaults.colors(checkedTrackColor = g.accent, checkedThumbColor = androidx.compose.ui.graphics.Color.White, uncheckedTrackColor = g.fillHi, uncheckedBorderColor = g.edgeHi)
-    val afterOpts = listOf(0 to R.string.immediately, 30 to R.string.sec_30, 60 to R.string.min_1, 300 to R.string.min_5)
-    val idleOpts = listOf(1 to R.string.min_1, 5 to R.string.min_5, 15 to R.string.min_15, 0 to R.string.never)
+    var out by remember { mutableStateOf(false) }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = pads(pad), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        item { Row(Modifier.fillMaxWidth().height(52.dp).padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) { Title(stringResource(R.string.account_title), Modifier.weight(1f)); if (user != null) SyncPill(sync, online) } }
+        item {
+            val u = user
+            if (u == null) Panel(Modifier.fillMaxWidth(), radius = 20.dp, pad = 20.dp) {
+                Column {
+                    Icon(Ico.Cloud, null, tint = tone.accL, modifier = Modifier.size(28.dp))
+                    Tx(stringResource(R.string.cloud_card_t), Modifier.padding(top = 10.dp), 17.sp, FontWeight.SemiBold)
+                    Tx(stringResource(if (st.cloudReady) R.string.cloud_card_b else R.string.cloud_off_body), Modifier.padding(top = 4.dp, bottom = 16.dp), 13.sp, color = tone.t2)
+                    if (st.cloudReady) Btn(stringResource(R.string.sign_in), Modifier.fillMaxWidth()) { st.go("auth") }
+                }
+            } else Panel(Modifier.fillMaxWidth(), radius = 20.dp, pad = 16.dp) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    val n = u.displayName?.ifBlank { null } ?: u.email?.substringBefore('@') ?: "—"
+                    Box(Modifier.size(48.dp).clip(CircleShape).background(tone.acc), contentAlignment = Alignment.Center) { Tx(n.take(1).uppercase(), size = 19.sp, weight = FontWeight.SemiBold, color = tone.accT) }
+                    Column(Modifier.padding(start = 14.dp).weight(1f)) { Tx(n, size = 16.sp, weight = FontWeight.SemiBold, lines = 1); Tx(u.email ?: "", size = 12.sp, color = tone.t3, lines = 1) }
+                }
+            }
+        }
+        item { Panel(Modifier.fillMaxWidth()) { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Tx(stringResource(R.string.appearance), size = 13.sp, weight = FontWeight.Medium, color = tone.t2)
+            Seg(listOf("light" to stringResource(R.string.theme_light), "dark" to stringResource(R.string.theme_dark), "system" to stringResource(R.string.theme_system)), theme) { st.setTheme(it) }
+            Tx(stringResource(R.string.language), size = 13.sp, weight = FontWeight.Medium, color = tone.t2)
+            Seg(listOf("ar" to "العربية", "en" to "English"), st.language) { st.setLanguage(it) }
+        } } }
+        item { Group {
+            Line(stringResource(R.string.security), icon = Ico.Lock, value = stringResource(if (st.secure.lockEnabled) R.string.on else R.string.off), arrow = true, onClick = { st.go("security") }); Hair()
+            if (user != null) {
+                Line(stringResource(R.string.devices), icon = Ico.Phone, value = devices.count { !it.revoked }.takeIf { it > 0 }?.toString(), arrow = true, onClick = { st.go("devices") }); Hair()
+                Line(stringResource(R.string.activity), icon = Ico.Clock, arrow = true, onClick = { st.go("activity") }); Hair()
+            }
+            Line(stringResource(R.string.updates), icon = Ico.Swap, value = tool.version, arrow = true, onClick = { st.go("updates") }); Hair()
+            Line(stringResource(R.string.contact), icon = Ico.Globe, arrow = true, onClick = { runCatching { act.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://bio.site/H_Advs"))) } })
+        } }
+        if (user != null) item { Group { Line(stringResource(R.string.signout), icon = Ico.Out, tint = tone.bad, onClick = { out = true }) } }
+        item { Column(Modifier.fillMaxWidth().padding(top = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Logo(Modifier.height(24.dp)); Tx(stringResource(R.string.app_version, BuildConfig.VERSION_NAME), Modifier.padding(top = 8.dp), 11.sp, color = tone.t3)
+            Tx(stringResource(R.string.credit), size = 11.sp, color = tone.t3, align = TextAlign.Center)
+        } }
+    }
+    if (out) Ask(stringResource(R.string.signout), stringResource(R.string.signout_b), stringResource(R.string.signout), stringResource(R.string.cancel), true, { out = false }) { out = false; st.signOut() }
+}
 
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = pad.calculateTopPadding() + 12.dp, bottom = pad.calculateBottomPadding() + 24.dp)) {
-        item {
-            Text(stringResource(R.string.account_title), style = MaterialTheme.typography.displaySmall)
-            Text(user?.email ?: "", color = g.ink3, fontSize = 14.sp, modifier = Modifier.padding(bottom = 18.dp))
-            SectionTitle(stringResource(R.string.security))
-            SettingRow(Icons.Outlined.Lock, stringResource(R.string.lock_app), stringResource(R.string.lock_app_sub), trailing = {
-                Switch(lockOn, { v -> if (v && !hasPin && km?.isDeviceSecure != true) { enableAfterPin = true; pinDlg = true } else verifyThen(act) { st.secure.lockEnabled = v; lockOn = v; if (!v) st.lock.disable() } }, colors = sw)
-            })
-            if (bioAvail) SettingRow(Icons.Outlined.Fingerprint, stringResource(R.string.lock_bio), stringResource(R.string.lock_bio_sub), trailing = {
-                Switch(bioOn, { v -> st.secure.biometricEnabled = v; bioOn = v }, colors = sw)
-            })
-            SettingRow(Icons.Outlined.Password, stringResource(if (hasPin) R.string.lock_pin_change else R.string.lock_pin_set), stringResource(R.string.lock_pin_sub)) { verifyThen(act) { pinDlg = true } }
-            if (hasPin) SettingRow(Icons.Outlined.Password, stringResource(R.string.lock_pin_remove)) { verifyThen(act) { st.secure.clearPin(); hasPin = false } }
-            SettingRow(Icons.Outlined.Timer, stringResource(R.string.lock_after), stringResource(afterOpts.first { it.first == after }.second)) {
-                val i = afterOpts.indexOfFirst { it.first == after }; after = afterOpts[(i + 1) % afterOpts.size].first; st.secure.lockAfterSec = after
-            }
-            SettingRow(Icons.Outlined.TouchApp, stringResource(R.string.lock_idle), stringResource((idleOpts.firstOrNull { it.first == idle } ?: idleOpts[1]).second)) {
-                val i = idleOpts.indexOfFirst { it.first == idle }; idle = idleOpts[(i + 1) % idleOpts.size].first; st.secure.idleLockMin = idle
-            }
-            SectionTitle(stringResource(R.string.devices), Modifier.padding(top = 14.dp))
-        }
-        items(devices, key = { it.id }) { d ->
-            SettingRow(if (d.platform == "android") Icons.Outlined.PhoneAndroid else Icons.Outlined.Laptop,
-                d.model.ifBlank { d.platform } + if (d.current) " · " + stringResource(R.string.this_device) else "",
-                if (d.revoked) stringResource(R.string.revoked) else stringResource(R.string.last_seen, ago(d.lastSeen)),
-                trailing = { if (!d.current && !d.revoked) TextButton({ verifyThen(act) { st.revoke(d.id) } }) { Text(stringResource(R.string.revoke), color = g.bad) } })
-        }
-        item {
-            if (devices.isEmpty()) SettingRow(Icons.Outlined.Devices, stringResource(R.string.devices_empty))
-            Column(Modifier.padding(top = 18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                GlassButton(stringResource(R.string.signout), Modifier.fillMaxWidth(), icon = Icons.AutoMirrored.Outlined.Logout, primary = false) { st.signOut() }
-                TextButton({ allDlg = true }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.signout_all), color = g.bad) }
-            }
+@Composable
+fun SubPage(title: String, pad: PaddingValues, onBack: () -> Unit, content: androidx.compose.foundation.lazy.LazyListScope.() -> Unit) {
+    LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = pads(pad), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        item { Row(Modifier.fillMaxWidth().height(56.dp), verticalAlignment = Alignment.CenterVertically) { FloatBtn(Ico.Back, stringResource(R.string.back), onClick = onBack); Tx(title, Modifier.padding(start = 14.dp), 20.sp, FontWeight.SemiBold) } }
+        content()
+    }
+}
+
+@Composable
+fun SecurityScreen(st: AppState, pad: PaddingValues) {
+    val act = LocalContext.current as FragmentActivity
+    var lockOn by remember { mutableStateOf(st.secure.lockEnabled) }; var bioOn by remember { mutableStateOf(st.secure.biometricEnabled) }; var hasPin by remember { mutableStateOf(st.secure.hasPin) }
+    var after by remember { mutableIntStateOf(st.secure.lockAfterSec) }; var idle by remember { mutableIntStateOf(st.secure.idleLockMin) }
+    var pinDlg by remember { mutableStateOf(false) }; var enableAfterPin by remember { mutableStateOf(false) }
+    val km = act.getSystemService(android.app.KeyguardManager::class.java); val bioAvail = remember { Biometric.available(act) }
+    SubPage(stringResource(R.string.security), pad, st::back) {
+        item { Group {
+            Line(stringResource(R.string.lock_app), stringResource(R.string.lock_app_sub), Ico.Lock) { Toggle(lockOn, stringResource(R.string.lock_app)) { v ->
+                if (v && !hasPin && km?.isDeviceSecure != true) { enableAfterPin = true; pinDlg = true } else verifyThen(act) { st.secure.lockEnabled = v; lockOn = v; if (!v) st.lock.disable() } } }
+            if (bioAvail) { Hair(); Line(stringResource(R.string.lock_bio), stringResource(R.string.lock_bio_sub), Ico.Finger) { Toggle(bioOn, stringResource(R.string.lock_bio)) { st.secure.biometricEnabled = it; bioOn = it } } }
+            Hair(); Line(stringResource(if (hasPin) R.string.lock_pin_change else R.string.lock_pin_set), stringResource(R.string.lock_pin_sub), Ico.Grid, arrow = true, onClick = { verifyThen(act) { pinDlg = true } })
+            if (hasPin) { Hair(); Line(stringResource(R.string.lock_pin_remove), icon = Ico.Trash, tint = tone.bad, onClick = { verifyThen(act) { st.secure.clearPin(); hasPin = false } }) }
+        } }
+        if (lockOn) {
+            item { Panel(Modifier.fillMaxWidth()) { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Tx(stringResource(R.string.lock_after), size = 13.sp, weight = FontWeight.Medium, color = tone.t2)
+                Seg(listOf(0 to stringResource(R.string.immediately), 30 to stringResource(R.string.sec_30), 60 to stringResource(R.string.min_1), 300 to stringResource(R.string.min_5)), after) { after = it; st.secure.lockAfterSec = it }
+                Tx(stringResource(R.string.lock_idle), size = 13.sp, weight = FontWeight.Medium, color = tone.t2)
+                Seg(listOf(1 to stringResource(R.string.min_1), 5 to stringResource(R.string.min_5), 15 to stringResource(R.string.min_15), 0 to stringResource(R.string.never)), idle) { idle = it; st.secure.idleLockMin = it }
+            } } }
         }
     }
-
-    if (pinDlg) {
+    if (pinDlg) Sheet({ pinDlg = false }, stringResource(R.string.lock_pin_set)) {
         var a by remember { mutableStateOf("") }; var b by remember { mutableStateOf("") }; var e by remember { mutableStateOf(false) }
-        AlertDialog({ pinDlg = false }, title = { Text(stringResource(R.string.lock_pin_set)) },
-            text = { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                GlassField(a, { if (it.length <= 6 && it.all(Char::isDigit)) a = it }, stringResource(R.string.pin_new), password = true, keyboard = KeyboardType.NumberPassword)
-                GlassField(b, { if (it.length <= 6 && it.all(Char::isDigit)) b = it }, stringResource(R.string.pin_confirm), password = true, keyboard = KeyboardType.NumberPassword)
-                if (e) Text(stringResource(R.string.pin_mismatch), color = g.bad, fontSize = 13.sp)
-            } },
-            confirmButton = { TextButton({ if (a.length == 6 && a == b) { st.secure.setPin(a); hasPin = true; pinDlg = false; if (enableAfterPin) { st.secure.lockEnabled = true; lockOn = true; enableAfterPin = false } } else e = true }) { Text(stringResource(R.string.save)) } },
-            dismissButton = { TextButton({ pinDlg = false }) { Text(stringResource(R.string.cancel)) } })
+        Column(Modifier.padding(horizontal = 20.dp).imePadding(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Field(a, { if (it.length <= 6 && it.all(Char::isDigit)) a = it }, hint = stringResource(R.string.pin_new), password = true, keyboard = KeyboardType.NumberPassword)
+            Field(b, { if (it.length <= 6 && it.all(Char::isDigit)) b = it }, hint = stringResource(R.string.pin_confirm), password = true, keyboard = KeyboardType.NumberPassword)
+            if (e) Tx(stringResource(R.string.pin_mismatch), size = 13.sp, color = tone.bad)
+            Btn(stringResource(R.string.save), Modifier.fillMaxWidth()) {
+                if (a.length == 6 && a == b) { st.secure.setPin(a); hasPin = true; pinDlg = false; if (enableAfterPin) { st.secure.lockEnabled = true; lockOn = true; enableAfterPin = false } } else e = true
+            }
+        }
     }
-    if (allDlg) AlertDialog({ allDlg = false }, title = { Text(stringResource(R.string.signout_all)) }, text = { Text(stringResource(R.string.signout_all_confirm)) },
-        confirmButton = { TextButton({ allDlg = false; verifyThen(act) { st.signOutEverywhere() } }) { Text(stringResource(R.string.signout_all), color = g.bad) } },
-        dismissButton = { TextButton({ allDlg = false }) { Text(stringResource(R.string.cancel)) } })
+}
+
+@Composable
+fun DevicesScreen(st: AppState, pad: PaddingValues) {
+    val act = LocalContext.current as FragmentActivity
+    val devices by st.devices.collectAsState(); var all by remember { mutableStateOf(false) }
+    SubPage(stringResource(R.string.devices), pad, st::back) {
+        item { Group {
+            if (devices.isEmpty()) Line(stringResource(R.string.devices_empty), icon = Ico.Phone)
+            devices.forEachIndexed { i, d ->
+                if (i > 0) Hair()
+                Line(d.model.ifBlank { d.platform }, if (d.revoked) stringResource(R.string.revoked) else if (d.current) stringResource(R.string.this_device) else stringResource(R.string.last_seen, ago(d.lastSeen)), if (d.platform == "android") Ico.Phone else Ico.Laptop) {
+                    if (!d.current && !d.revoked) Tx(stringResource(R.string.revoke), Modifier.press(d.model + " " + stringResource(R.string.revoke)) { verifyThen(act) { st.revoke(d.id) } }.padding(8.dp), 13.sp, FontWeight.Medium, tone.bad)
+                }
+            }
+        } }
+        item { Btn(stringResource(R.string.signout_all), Modifier.fillMaxWidth(), Kind.Danger) { all = true } }
+    }
+    if (all) Ask(stringResource(R.string.signout_all), stringResource(R.string.signout_all_confirm), stringResource(R.string.signout), stringResource(R.string.cancel), true, { all = false }) { all = false; verifyThen(act) { st.signOutEverywhere() } }
+}
+
+@Composable
+fun UpdatesScreen(st: AppState, pad: PaddingValues) {
+    val tool by st.toolActive.collectAsState(); val remote by st.toolRemote.collectAsState()
+    var busy by remember { mutableStateOf(false) }; var msg by remember { mutableStateOf<Int?>(null) }; val scope = rememberCoroutineScope()
+    val ar = st.language == "ar"; val r = remote; val upd = r != null && st.toolUpdate; val notes = r?.notes ?: tool.notes
+    SubPage(stringResource(R.string.updates), pad, st::back) {
+        item { Panel(Modifier.fillMaxWidth(), radius = 20.dp, pad = 18.dp) { Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Tx(stringResource(R.string.tool_version, tool.version), size = 17.sp, weight = FontWeight.SemiBold)
+            Tx(stringResource(if (upd) R.string.update_available else R.string.up_to_date, r?.version ?: tool.version), size = 13.sp, color = tone.t2)
+            if (upd && r!!.minApp > BuildConfig.VERSION_CODE) Tx(stringResource(R.string.needs_app_update), size = 13.sp, color = tone.warn)
+            msg?.let { Tx(stringResource(it), size = 13.sp, color = tone.t2) }
+            Btn(stringResource(if (upd) R.string.install_update else R.string.check_updates), Modifier.fillMaxWidth().padding(top = 8.dp), if (upd) Kind.Primary else Kind.Soft, busy = busy) {
+                busy = true; scope.launch { if (upd) msg = if (st.installTool()) R.string.update_done else R.string.update_failed else { st.checkTool(); msg = null }; busy = false }
+            }
+        } } }
+        item { Caption(stringResource(R.string.changelog), Modifier.padding(top = 8.dp)) }
+        items(notes) { n -> Panel(Modifier.fillMaxWidth()) { Column { Row { Tx(n.version, size = 13.sp, weight = FontWeight.SemiBold, num = true); Tx("   " + n.date, size = 12.sp, color = tone.t3, num = true) }; Tx(if (ar) n.ar.ifBlank { n.en } else n.en, Modifier.padding(top = 4.dp), 13.sp, color = tone.t2) } } }
+    }
+}
+
+@Composable
+fun ActivityScreen(st: AppState, pad: PaddingValues) {
+    val acts by st.activity.collectAsState()
+    SubPage(stringResource(R.string.activity), pad, st::back) {
+        if (acts.isEmpty()) item { Tx(stringResource(R.string.activity_empty), Modifier.padding(8.dp), color = tone.t3) }
+        else item { Group { acts.forEachIndexed { i, a -> if (i > 0) Hair(); ActivityLine(a) } } }
+    }
+}
+
+@Composable
+private fun ActivityLine(a: ActivityItem) {
+    val (l, ic) = when (a.type) {
+        "signin" -> R.string.act_signin to Ico.User; "signout" -> R.string.act_signout to Ico.Out; "signout_all" -> R.string.act_signout_all to Ico.Out; "signin_failed" -> R.string.act_signin_failed to Ico.Lock
+        "unlock_failed" -> R.string.act_unlock_failed to Ico.Lock; "device_new" -> R.string.act_device_new to Ico.Phone; "device_revoked" -> R.string.act_device_revoked to Ico.Phone
+        "project_saved" -> R.string.act_project_saved to Ico.Folder; "project_deleted" -> R.string.act_project_deleted to Ico.Trash; "sync_conflict" -> R.string.act_sync_conflict to Ico.Copy
+        "export" -> R.string.act_export to Ico.Download; "tool_updated" -> R.string.act_tool_updated to Ico.Swap; else -> R.string.act_other to Ico.Clock
+    }
+    Line(stringResource(l), listOf(a.detail.takeIf { it.length > 1 && it != "android" }, a.device).filterNotNull().filter { it.isNotBlank() }.distinct().joinToString("  ·  "), ic, value = ago(a.at))
 }
