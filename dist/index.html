@@ -3221,7 +3221,7 @@ let RT='stack';
 const BGD={stack:'#000000',cut:'#000000',pile:'#e8e4dc',envelope:'#000000',pieces:'#000000',collage:'#bdbdbf',slik:'#ecebe4',mood:'#f7f7f5'};
 function hasBg(id){return !!(S.bgs&&S.bgs[id||RT])}
 function bgOf(id){id=id||RT;const k=BGP[id];return (S.bgs&&S.bgs[id])||(k&&S[k])||BGD[id]||'#000000'}
-function bgFill(g,W,H,tex){g.fillStyle=bgOf();g.fillRect(0,0,W,H);if(tex&&typeof fx==='function'){const pt=fx('paper');if(pt){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.3;drawCoverImg(g,pt,0,0,W,H);g.restore()}}}
+function bgFill(g,W,H,tex){g.fillStyle=bgOf();g.fillRect(0,0,W,H);if(tex&&S.paperFx&&typeof fx==='function'){const pt=fx('paper');if(pt){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.3;drawCoverImg(g,pt,0,0,W,H);g.restore()}}}
 /* ---- the picked background colour reaches every scene of a template ----
    ub   the colour picked for this template, or '' while it keeps its own colours
    bgc  the picked colour, or the scene's own
@@ -3267,7 +3267,7 @@ function drawCoverImg(g,im,x,y,w,h){if(!im)return false;const iw=im.width,ih=im.
 /* paper fill: real paper fibres, tinted */
 function paperFill(g,x,y,w,h,col,tex){
   g.fillStyle=col||'#f6f3ec';g.fillRect(x,y,w,h);
-  const t=fx(tex||'label');if(t){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.9;g.drawImage(t,x,y,w,h);g.restore()}
+  const t=(S.paperFx||tex&&tex!=='label'&&tex!=='paper')&&fx(tex||'label');if(t){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.9;g.drawImage(t,x,y,w,h);g.restore()}
 }
 
 /* ---------- helpers ---------- */
@@ -3463,7 +3463,7 @@ function boardSeq(b,startK,per,hold){
   for(let j=0;j<hold;j++)b.push({ph:'board',k:8},[...Array(9)].map((_,q)=>mi(startK+q)));
 }
 function drawBoard(g,W,H,f,bgName,tint,cw,cy0,pins){
-  if(hasBg())bgFill(g,W,H,true);else{if(!drawCoverImg(g,fx(bgName),0,0,W,H)){g.fillStyle='#f3f1ec';g.fillRect(0,0,W,H)}
+  if(hasBg())bgFill(g,W,H,true);else{if(bgName==='paper'&&!S.paperFx||!drawCoverImg(g,fx(bgName),0,0,W,H)){g.fillStyle='#f3f1ec';g.fillRect(0,0,W,H)}
   if(tint){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.35;g.fillStyle=tint;g.fillRect(0,0,W,H);g.restore()}}
   const w=W*cw,h=w*1.28,gap=W*.018,x0=W/2-(w*3+gap*2)/2,y0=H*cy0-(h*3+gap*2)/2,pin=fx('pin');
   f.uses.forEach((u,k)=>{if(k>f.k)return;const c=k%3,r=Math.floor(k/3),x=x0+c*(w+gap)+w/2,y=y0+r*(h+gap)+h/2;
@@ -3516,7 +3516,7 @@ TPL.stack={fps:24,pv:.3,
 /* 2 — Melt: two vellum sheets, half swaps, then 3x4 sheets one by one */
 function coverPage(g,W,H){
   g.fillStyle=bgOf('tiles');g.fillRect(0,0,W,H);
-  const pt=fx('paper');if(pt){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.22;drawCoverImg(g,pt,0,0,W,H);g.restore()}
+  const pt=S.paperFx&&fx('paper');if(pt){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.22;drawCoverImg(g,pt,0,0,W,H);g.restore()}
   const gr=g.createRadialGradient(W*.5,H*.35,W*.1,W*.5,H*.5,H*.8);gr.addColorStop(0,'rgba(255,255,255,.08)');gr.addColorStop(1,'rgba(0,0,0,.08)');g.fillStyle=gr;g.fillRect(0,0,W,H);
   logoLine(g,W/2,H*.53,W*.62,S.ink);
   const fs=Math.max(8,H*.0095);smallRow(g,S.ct1,H*.035,W*.07,W*.93,fs,S.ink,400);smallRow(g,S.ct2,H*.965,W*.07,W*.93,fs,S.ink,400);
@@ -3640,7 +3640,7 @@ TPL.envelope={fps:30,pv:.3,
 /* 6 — Scrapbook */
 const scrapWords=()=>String(S.words||'').split('·').map(s=>s.trim()).filter(Boolean);
 const scrapSt=word=>({w:.26,h:.058,x:.44,rot:-.15,draw:(g,w,h)=>{g.fillStyle='#161412';g.font=`500 ${h*.42}px "Cormorant Garamond",serif`;g.textAlign='center';g.textBaseline='middle';g.direction='ltr';g.fillText(String(word||'').toUpperCase(),0,h*.04)}});
-function paperBg(g,W,H){if(hasBg()){bgFill(g,W,H,true);return}if(!drawCoverImg(g,fx('paper'),0,0,W,H)){g.fillStyle=S.paper;g.fillRect(0,0,W,H);return}g.save();g.globalCompositeOperation='soft-light';g.globalAlpha=.85;g.fillStyle=S.paper;g.fillRect(0,0,W,H);g.restore()}
+function paperBg(g,W,H){if(hasBg()){bgFill(g,W,H,true);return}if(!S.paperFx||!drawCoverImg(g,fx('paper'),0,0,W,H)){g.fillStyle=S.paper;g.fillRect(0,0,W,H);return}g.save();g.globalCompositeOperation='soft-light';g.globalAlpha=.85;g.fillStyle=S.paper;g.fillRect(0,0,W,H);g.restore()}
 function wordPage(g,W,H){paperBg(g,W,H);g.save();g.translate(W*.47,H*.5);g.rotate(-Math.PI/2);g.fillStyle=bgi('#161412','#e9dfcb');g.font=`400 ${W*.055}px "Cormorant Garamond",serif`;g.textAlign='center';g.textBaseline='middle';g.direction='ltr';g.fillText(String(scrapWords()[0]||'SCRAPBOOK').toUpperCase(),0,0);g.restore()}
 const scrapPt=(W,H)=>i=>gg=>i===-2?wordPage(gg,W,H):full(gg,W,H,i);
 function tape(g,x,y,w,rot){const t=fx('tape');g.save();g.translate(x,y);g.rotate(rot);if(t){g.globalAlpha=.92;g.drawImage(t,-w/2,-w*t.height/t.width/2,w,w*t.height/t.width)}else{g.fillStyle='rgba(236,226,200,.78)';g.fillRect(-w/2,-w*.1,w,w*.2)}g.restore()}
@@ -3740,7 +3740,7 @@ function finish(g,W,H,fi){
     if(!softC)softC=document.createElement('canvas');const sw=Math.max(8,Math.round(W/7)),sh=Math.max(8,Math.round(H/7));if(softC.width!==sw||softC.height!==sh){softC.width=sw;softC.height=sh}
     const sg=softC.getContext('2d');sg.imageSmoothingQuality='high';sg.drawImage(g.canvas,0,0,sw,sh);
     g.save();g.imageSmoothingQuality='high';g.globalAlpha=.14*k;g.drawImage(softC,0,0,W,H);g.globalCompositeOperation='screen';g.globalAlpha=.12*k;g.drawImage(softC,0,0,W,H);g.restore();
-    const t=grain()[fi%3],r=rng(fi*13+5);g.save();g.globalCompositeOperation='overlay';g.globalAlpha=.32*k;g.fillStyle=pat(g,t,W,-r()*256,-r()*256);g.fillRect(0,0,W,H);g.restore();
+    const t=grain()[fi%3],r=rng(fi*13+5);g.save();g.globalCompositeOperation='overlay';g.globalAlpha=S.paperFx?.32*k:0;g.fillStyle=pat(g,t,W,-r()*256,-r()*256);g.fillRect(0,0,W,H);g.restore();
   }
   if(S.paperFx&&S.paperAmt>0&&!CLN){const k=S.paperAmt/100,cool=TPL[RT]&&TPL[RT].cool,pp=cool?greyPaper():fx('paper');
     g.save();
@@ -3885,7 +3885,7 @@ const COL=[[5,.178,.819,.247,.752,0,'p',1],[15,.186,.600,.244,.527,-.07,'p',0],[
 function greyStock(g,W,H){
   if(hasBg()){bgFill(g,W,H,true);return}
   const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#d2d2d4');gr.addColorStop(1,'#a6a7aa');g.fillStyle=gr;g.fillRect(0,0,W,H);
-  const t=grain()[0];g.save();g.globalCompositeOperation='overlay';g.globalAlpha=.22;g.fillStyle=pat(g,t,W,0,0);g.fillRect(0,0,W,H);g.restore()}
+  if(!S.paperFx)return;const t=grain()[0];g.save();g.globalCompositeOperation='overlay';g.globalAlpha=.22;g.fillStyle=pat(g,t,W,0,0);g.fillRect(0,0,W,H);g.restore()}
 function colCard(g,W,H,c,i,k){
   const [,x0,x1,y0,y1,rot,ty,clip]=c,sc=Math.min(1,(W/H)/(9/16))||1,cw0=(x1-x0)*W,ch0=(y1-y0)*H*sc,cxp=(x0+x1)/2*W,cyp=H*.5+((y0+y1)/2-.5)*H*sc;
   const cw=cw0*Math.cos(Math.abs(rot))-0,ch=ch0*.985;
@@ -5210,7 +5210,7 @@ function logoArt(ink){
 const clamp01=x=>Math.max(0,Math.min(1,x));
 function lgBox(W,H,a){const w=Math.min(W*.7,H*.22*a.w/a.h),h=w*a.h/a.w;return{w,h,x:W/2-w/2,y:H*.47-h/2}}
 function lgTag(g,W,H,b,al,dy,col){if(!S.lgTag||al<=0)return;g.save();g.globalAlpha*=al;tx(g,String(S.lgTag).toUpperCase(),W/2,b.y+b.h+H*.05+(dy||0),Math.max(7,W*.024),col,'center',500,`"Inter",${UI}`,W*.008);g.restore()}
-function lgBg(g,W,H,tex){if(hasBg()){bgFill(g,W,H,tex);return}g.fillStyle=bgOf();g.fillRect(0,0,W,H);if(tex){const pt=fx('paper');if(pt){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.55;drawCoverImg(g,pt,0,0,W,H);g.restore()}}}
+function lgBg(g,W,H,tex){if(hasBg()){bgFill(g,W,H,tex);return}g.fillStyle=bgOf();g.fillRect(0,0,W,H);if(tex&&S.paperFx){const pt=fx('paper');if(pt){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.55;drawCoverImg(g,pt,0,0,W,H);g.restore()}}}
 const tmpC=[];function tmp(i,w,h){let c=tmpC[i];if(!c){c=tmpC[i]=document.createElement('canvas')}if(c.width!==Math.ceil(w)||c.height!==Math.ceil(h)){c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h))}const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,c.width,c.height);return[c,g]}
 function lgFrames(n,hits,extra){const b=Bld();for(let f=0;f<n;f++){const o={ph:'lg',t:f,sx:hits[f]||null};if(extra)extra(o,f);b.push(o,o.ids||[])}return b.T}
 const outFade=(f,n,k)=>clamp01((n-f)/(k||12));
@@ -5493,7 +5493,7 @@ function lsBg(g,W,H,dark){const c1=bgOf(),c2=S.ls.bg2;
   if(S.ls.bgType==='linear'){const a=S.ls.angle*Math.PI/180,r=Math.hypot(W,H)/2,gr=g.createLinearGradient(W/2-Math.cos(a)*r,H/2-Math.sin(a)*r,W/2+Math.cos(a)*r,H/2+Math.sin(a)*r);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr}
   else if(S.ls.bgType==='radial'){const gr=g.createRadialGradient(W/2,H*.47,0,W/2,H*.47,Math.hypot(W,H)*.6);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr}else g.fillStyle=c1;
   g.fillRect(0,0,W,H)}
-function lsPost(g,W,H){if(S.ls.grain>0){g.save();g.globalCompositeOperation='overlay';g.globalAlpha=S.ls.grain/40*.6;g.fillStyle=pat(g,grain()[1],W,0,0);g.fillRect(0,0,W,H);g.restore()}
+function lsPost(g,W,H){if(S.ls.grain>0&&S.paperFx){g.save();g.globalCompositeOperation='overlay';g.globalAlpha=S.ls.grain/40*.6;g.fillStyle=pat(g,grain()[1],W,0,0);g.fillRect(0,0,W,H);g.restore()}
   if(S.ls.vig>0){const gr=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.25,W/2,H/2,Math.hypot(W,H)*.6);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,`rgba(0,0,0,${S.ls.vig/100*.75})`);g.fillStyle=gr;g.fillRect(0,0,W,H)}}
 const lsDark=()=>lum(S.ls.bgType==='solid'?bgOf():bgOf())<.45;
 const lsInk=()=>(S.lgColOn&&S.lgCol)||S.lgInk||(lsDark()?'#f2efe9':'#161616');
@@ -5617,7 +5617,7 @@ function detView(g,W,H,t){const a=lsArt(),dark=lsDark(),ink=lsInk(),mute=dark?'r
     buildView(g,W,H,a,G,B,{...opt,lw:opt.lw/z*1.4,pt:opt.pt/z*1.6,lines:false});g.restore();g.strokeStyle=dark?'rgba(255,255,255,.15)':'rgba(0,0,0,.12)';g.strokeRect(x,y0,cw,chh);tx(g,'0'+(i+1),x+W*.012,y0+chh+H*.025,W*.009,mute,'left',600);g.restore()})}
 const BEH={paper:['#efebe3','#1a1814','#7a7368'],white:['#ffffff','#141414','#8a8a8a'],dark:['#141414','#f2efe9','#8a8680']};
 function behBoard(g,W,H,id){const[bg,fg,mu]=BEH[S.ls.beStyle]||BEH.paper,a=logoArt(lum(bg)>.5?'#161616':'#f2efe9'),name=S.ls.beName||WMt()+' — '+T_('bb_vi'),fs=Math.max(6,W*.0095),yr=new Date().getFullYear();
-  g.fillStyle=bg;g.fillRect(0,0,W,H);if(S.ls.beStyle==='paper'){const pt=fx('paper');if(pt){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.16;drawCoverImg(g,pt,0,0,W,H);g.restore()}}
+  g.fillStyle=bg;g.fillRect(0,0,W,H);if(S.ls.beStyle==='paper'&&S.paperFx){const pt=fx('paper');if(pt){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.16;drawCoverImg(g,pt,0,0,W,H);g.restore()}}
   const head=(n)=>{tx(g,name.toUpperCase(),W*.05,H*.07,fs,mu);tx(g,n,W*.95,H*.07,fs,mu,'right');g.fillStyle=mu;g.globalAlpha=.4;g.fillRect(W*.05,H*.095,W*.9,1);g.globalAlpha=1;tx(g,(S.ls.beBy||'')+'  ·  '+yr,W*.05,H*.94,fs,mu)};
   const lab={cover:'01',idea:'02',build:'03',details:'04',ba:'05',colors:'06',final:'07'}[id]||'';
   if(!a){head(lab);return}const G=lsGeo(logoArt(lsInk()));
@@ -7141,7 +7141,7 @@ function mixHex(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(String(h).slice(i,i+2)
 function kcMark(g,x,y,w,ink,a,al,mh){const art=logoArt('#111111');if(!art)return 0;if(mh&&w*art.h/art.w>mh)w=mh*art.w/art.h;const h=w*art.h/art.w;let src=art.c;
   if(!(S.kcLgCol&&logoImg&&!isDefLogo())){const k='mk|'+(lgArtC.k||'')+'|'+ink+'|'+art.w;if(!KCC[k]){const c=document.createElement('canvas');c.width=art.w;c.height=art.h;const cg=c.getContext('2d');cg.drawImage(art.c,0,0);cg.globalCompositeOperation='source-in';cg.fillStyle=ink;cg.fillRect(0,0,c.width,c.height);KCC[k]=c}src=KCC[k]}
   const x0=al==='left'?x:al==='right'?x-w:x-w/2;g.save();if(a!=null)g.globalAlpha*=a;g.drawImage(src,x0,y-h/2,w,h);g.restore();return h}
-function kcGrain(g,W,H,t,a){const T=grain()[t%3],r=rng(t*17+3);g.save();g.globalCompositeOperation='overlay';g.globalAlpha=a;g.fillStyle=pat(g,T,W,-r()*256,-r()*256);g.fillRect(0,0,W,H);g.restore()}
+function kcGrain(g,W,H,t,a){if(!S.paperFx)return;const T=grain()[t%3],r=rng(t*17+3);g.save();g.globalCompositeOperation='overlay';g.globalAlpha=a;g.fillStyle=pat(g,T,W,-r()*256,-r()*256);g.fillRect(0,0,W,H);g.restore()}
 function kcWrap(g,s,maxW){const out=[];let line='';String(s).split(/\s+/).forEach(w=>{const t=line?line+' '+w:w;if(g.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t});if(line)out.push(line);return out}
 const KCSCR='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>';
 function kcScramble(s,p,seed){s=String(s);const n=Math.floor(s.length*Math.max(0,Math.min(1,p)));if(n>=s.length)return s;const r=rng(seed);let o=s.slice(0,n);for(let i=n;i<s.length;i++)o+=s[i]===' '?' ':KCSCR[Math.floor(r()*KCSCR.length)];return o}
@@ -7721,7 +7721,7 @@ function v6at(P,f){const ms=(f*1000/V6FPS)%P.T;let i=0;while(i+1<P.st.length&&P.
 function v6rep(v,n){return Array(n).fill(v)}
 function v6cv(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
 /* cached textures */
-function v6grain(W,H){const k='gr'+W+'x'+H;if(V6[k])return V6[k];const c=v6cv(W/2,H/2),g=c.getContext('2d'),r=rng(77),id=g.createImageData(c.width,c.height);
+function v6grain(W,H){if(!S.paperFx)return V6.no||(V6.no=v6cv(1,1));const k='gr'+W+'x'+H;if(V6[k])return V6[k];const c=v6cv(W/2,H/2),g=c.getContext('2d'),r=rng(77),id=g.createImageData(c.width,c.height);
   for(let i=0;i<id.data.length;i+=4){const v=128+(r()-.5)*90;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}g.putImageData(id,0,0);
   /* a woven canvas look: faint cross threads */
   g.globalAlpha=.25;for(let y=0;y<c.height;y+=2){g.fillStyle=r()<.5?'#9a9a9a':'#b4b4b4';g.fillRect(0,y,c.width,1)}for(let x=0;x<c.width;x+=2){g.fillStyle=r()<.5?'#9a9a9a':'#b4b4b4';g.fillRect(x,0,1,c.height)}
@@ -7907,7 +7907,7 @@ const MKSP=v6P([300,400,400,400,500,400,300,400,300,700,300,300,300,300,300,300,
  mk('mkStack',v6rep([372,465,539,736,0],7),[[0,0,0],[-14,-22,-.6],[10,-30,.5],[-24,-12,1]],.3);}
 /* ---------- 17 Paper Wall: sixteen crumpled sheets on a concrete wall turn into one photo ---------- */
 {const P=v6P([350,...v6rep(80,15),1500]);
- function concrete(W,H){const k='cc'+W+'x'+H+ub();if(V6[k])return V6[k];const c=v6cv(W,H),g=c.getContext('2d'),r=rng(66);g.fillStyle=bgc('#8b8a7a');g.fillRect(0,0,W,H);
+ function concrete(W,H){const k='cc'+W+'x'+H+ub()+(S.paperFx?'':'n');if(V6[k])return V6[k];const c=v6cv(W,H),g=c.getContext('2d'),r=rng(66);g.fillStyle=bgc('#8b8a7a');g.fillRect(0,0,W,H);
   for(let i=0;i<260;i++){g.fillStyle=`rgba(${r()<.5?'40,40,30':'200,200,185'},${r()*.08})`;g.beginPath();g.arc(r()*W,r()*H,(10+r()*80)*W/506,0,7);g.fill()}
   for(let i=0;i<70;i++){const x=r()*W;g.fillStyle=`rgba(40,40,30,${.04+r()*.08})`;g.fillRect(x,0,(1+r()*6)*W/506,H)}
   g.globalCompositeOperation='overlay';g.globalAlpha=.5;g.drawImage(v6grain(W,H),0,0,W,H);return V6[k]=c}
@@ -7989,18 +7989,20 @@ function pkFbm(w,h,fx,fy,seed,oct,gain){const out=new Float32Array(w*h);let amp=
     tot+=amp;amp*=gain||.5;fx*=2;fy*=2}
   for(let i=0;i<out.length;i++)out[i]/=tot;return out}
 /* a full-frame surface: fn(x,y,i) returns brightness 0..255, coloured through the duotone */
-function pkSurf(name,w,h,mk){const k=name+'|'+pkPal();const m=PKC.surf||(PKC.surf={});if(m[name]&&m[name].k===k)return m[name].c;const[c,g]=pkCv(w,h),id=g.createImageData(w,h),d=id.data,L=pkLut().o,fn=mk(w,h);
+function pkSurf(name,w,h,mk){const k=name+'|'+pkPal()+(S.paperFx?'':'|n');const m=PKC.surf||(PKC.surf={});if(m[name]&&m[name].k===k)return m[name].c;const[c,g]=pkCv(w,h),id=g.createImageData(w,h),d=id.data,L=pkLut().o,fn=mk(w,h);
   for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){let v=fn(x,y,i)|0;v=v<0?0:v>255?255:v;const j=v*3,q=i*4;d[q]=L[j];d[q+1]=L[j+1];d[q+2]=L[j+2];d[q+3]=255}
   g.putImageData(id,0,0);m[name]={k,c};return c}
+/* the dots in these papers follow the "paper grain & dots" switch */
+const pkGrit=n=>S.paperFx?rng(n):()=>.5;
 const PKSURF={
- paper:(w,h)=>{const n=pkFbm(w,h,12,260,11,3),m=pkFbm(w,h,3,5,12,3),r=rng(13);return(x,y,i)=>{const u=x/w,v=y/h;return 236-40*pkS(.27,0,v)*(.6+.4*u)-46*pkS(.74,1,v)*(.65+.35*u)+(n[i]-.5)*15+(m[i]-.5)*12+(r()-.5)*5}},
+ paper:(w,h)=>{const n=pkFbm(w,h,12,260,11,3),m=pkFbm(w,h,3,5,12,3),r=pkGrit(13);return(x,y,i)=>{const u=x/w,v=y/h;return 236-40*pkS(.27,0,v)*(.6+.4*u)-46*pkS(.74,1,v)*(.65+.35*u)+(n[i]-.5)*15+(m[i]-.5)*12+(r()-.5)*5}},
  cloud:(w,h)=>{const m=pkFbm(w,h,3,5,21,4),r=rng(23);return(x,y,i)=>229+(m[i]-.5)*26+(r()-.5)*3},
- emboss:(w,h)=>{const a=pkFbm(w,h,30,84,31,4,.62),r=rng(33);return(x,y,i)=>{const j=Math.min(a.length-1,i+w+1),v=y/h;return 234-16*pkS(.5,1,v)*(x/w)-(a[j]-a[i])*520+(r()-.5)*4}},
+ emboss:(w,h)=>{const a=pkFbm(w,h,30,84,31,4,.62),r=pkGrit(33);return(x,y,i)=>{const j=Math.min(a.length-1,i+w+1),v=y/h;return 234-16*pkS(.5,1,v)*(x/w)-(a[j]-a[i])*520+(r()-.5)*4}},
  dark:(w,h)=>{const n=pkFbm(w,h,40,150,41,2),r=rng(43);return(x,y,i)=>13+(n[i]-.5)*7+(r()-.5)*3},
  deep:(w,h)=>{const n=pkFbm(w,h,40,120,45,2),r=rng(47);return(x,y,i)=>6+(n[i]-.5)*5+(r()-.5)*2.4},
  plum:(w,h)=>{const n=pkFbm(w,h,60,160,51,2),m=pkFbm(w,h,2,4,52,2),r=rng(53);return(x,y,i)=>23+(m[i]-.5)*16+(n[i]-.5)*7+(r()-.5)*3},
- fibre:(w,h)=>{const n=pkFbm(w,h,9,120,61,3),m=pkFbm(w,h,3,5,62,3),r=rng(63);return(x,y,i)=>{const v=y/h;return 150+(m[i]-.52)*130+(n[i]-.5)*40+34*pkS(.22,0,v)+(r()-.5)*12}},
- grain:(w,h)=>{const r=rng(73),m=pkFbm(w,h,1.4,4,72,2);return(x,y,i)=>{const v=y/h,e=(m[i]-.5)*.16,l=pkS(.225+e,.02+e*.4,x/w-.035*Math.sin(v*5.2)),q=pkS(.80+e*.7,.985,x/w+.015*Math.sin(v*4+1)),a=Math.max(l,q),n=r();return 13+a*182*(.22+n*1.25)*(.45+.55*a)+(n-.5)*3+9*pkS(0,.3,a)}}};
+ fibre:(w,h)=>{const n=pkFbm(w,h,9,120,61,3),m=pkFbm(w,h,3,5,62,3),r=pkGrit(63);return(x,y,i)=>{const v=y/h;return 150+(m[i]-.52)*130+(n[i]-.5)*40+34*pkS(.22,0,v)+(r()-.5)*12}},
+ grain:(w,h)=>{const r=pkGrit(73),m=pkFbm(w,h,1.4,4,72,2);return(x,y,i)=>{const v=y/h,e=(m[i]-.5)*.16,l=pkS(.225+e,.02+e*.4,x/w-.035*Math.sin(v*5.2)),q=pkS(.80+e*.7,.985,x/w+.015*Math.sin(v*4+1)),a=Math.max(l,q),n=r();return 13+a*182*(.22+n*1.25)*(.45+.55*a)+(n-.5)*3+9*pkS(0,.3,a)}}};
 const pkBg=(g,n)=>{const full=n==='emboss'||n==='grain'||n==='fibre'||n==='paper';g.drawImage(pkSurf(n,full?720:360,full?1280:640,PKSURF[n]),0,0,720,1280)};
 /* a photo through the duotone; saturated green keeps its own colour */
 function pkDuo(src,w,h,z){const ds=src.__sid||(src.__pk||(src.__pk='p'+(++pkDuo.n))),k=ds+'|'+w+'x'+h+'|'+pkPal(),m=PKC.duo||(PKC.duo=new Map());if(m.has(k)){const c=m.get(k);m.delete(k);m.set(k,c);return c}

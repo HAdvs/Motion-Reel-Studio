@@ -29,7 +29,7 @@ function logoArt(ink){
 const clamp01=x=>Math.max(0,Math.min(1,x));
 function lgBox(W,H,a){const w=Math.min(W*.7,H*.22*a.w/a.h),h=w*a.h/a.w;return{w,h,x:W/2-w/2,y:H*.47-h/2}}
 function lgTag(g,W,H,b,al,dy,col){if(!S.lgTag||al<=0)return;g.save();g.globalAlpha*=al;tx(g,String(S.lgTag).toUpperCase(),W/2,b.y+b.h+H*.05+(dy||0),Math.max(7,W*.024),col,'center',500,`"Inter",${UI}`,W*.008);g.restore()}
-function lgBg(g,W,H,tex){if(hasBg()){bgFill(g,W,H,tex);return}g.fillStyle=bgOf();g.fillRect(0,0,W,H);if(tex){const pt=fx('paper');if(pt){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.55;drawCoverImg(g,pt,0,0,W,H);g.restore()}}}
+function lgBg(g,W,H,tex){if(hasBg()){bgFill(g,W,H,tex);return}g.fillStyle=bgOf();g.fillRect(0,0,W,H);if(tex&&S.paperFx){const pt=fx('paper');if(pt){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.55;drawCoverImg(g,pt,0,0,W,H);g.restore()}}}
 const tmpC=[];function tmp(i,w,h){let c=tmpC[i];if(!c){c=tmpC[i]=document.createElement('canvas')}if(c.width!==Math.ceil(w)||c.height!==Math.ceil(h)){c.width=Math.max(1,Math.ceil(w));c.height=Math.max(1,Math.ceil(h))}const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,c.width,c.height);return[c,g]}
 function lgFrames(n,hits,extra){const b=Bld();for(let f=0;f<n;f++){const o={ph:'lg',t:f,sx:hits[f]||null};if(extra)extra(o,f);b.push(o,o.ids||[])}return b.T}
 const outFade=(f,n,k)=>clamp01((n-f)/(k||12));

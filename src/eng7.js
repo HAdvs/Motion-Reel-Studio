@@ -37,7 +37,7 @@ let RT='stack';
 const BGD={stack:'#000000',cut:'#000000',pile:'#e8e4dc',envelope:'#000000',pieces:'#000000',collage:'#bdbdbf',slik:'#ecebe4',mood:'#f7f7f5'};
 function hasBg(id){return !!(S.bgs&&S.bgs[id||RT])}
 function bgOf(id){id=id||RT;const k=BGP[id];return (S.bgs&&S.bgs[id])||(k&&S[k])||BGD[id]||'#000000'}
-function bgFill(g,W,H,tex){g.fillStyle=bgOf();g.fillRect(0,0,W,H);if(tex&&typeof fx==='function'){const pt=fx('paper');if(pt){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.3;drawCoverImg(g,pt,0,0,W,H);g.restore()}}}
+function bgFill(g,W,H,tex){g.fillStyle=bgOf();g.fillRect(0,0,W,H);if(tex&&S.paperFx&&typeof fx==='function'){const pt=fx('paper');if(pt){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.3;drawCoverImg(g,pt,0,0,W,H);g.restore()}}}
 /* ---- the picked background colour reaches every scene of a template ----
    ub   the colour picked for this template, or '' while it keeps its own colours
    bgc  the picked colour, or the scene's own
@@ -83,7 +83,7 @@ function drawCoverImg(g,im,x,y,w,h){if(!im)return false;const iw=im.width,ih=im.
 /* paper fill: real paper fibres, tinted */
 function paperFill(g,x,y,w,h,col,tex){
   g.fillStyle=col||'#f6f3ec';g.fillRect(x,y,w,h);
-  const t=fx(tex||'label');if(t){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.9;g.drawImage(t,x,y,w,h);g.restore()}
+  const t=(S.paperFx||tex&&tex!=='label'&&tex!=='paper')&&fx(tex||'label');if(t){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.9;g.drawImage(t,x,y,w,h);g.restore()}
 }
 
 /* ---------- helpers ---------- */
@@ -279,7 +279,7 @@ function boardSeq(b,startK,per,hold){
   for(let j=0;j<hold;j++)b.push({ph:'board',k:8},[...Array(9)].map((_,q)=>mi(startK+q)));
 }
 function drawBoard(g,W,H,f,bgName,tint,cw,cy0,pins){
-  if(hasBg())bgFill(g,W,H,true);else{if(!drawCoverImg(g,fx(bgName),0,0,W,H)){g.fillStyle='#f3f1ec';g.fillRect(0,0,W,H)}
+  if(hasBg())bgFill(g,W,H,true);else{if(bgName==='paper'&&!S.paperFx||!drawCoverImg(g,fx(bgName),0,0,W,H)){g.fillStyle='#f3f1ec';g.fillRect(0,0,W,H)}
   if(tint){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.35;g.fillStyle=tint;g.fillRect(0,0,W,H);g.restore()}}
   const w=W*cw,h=w*1.28,gap=W*.018,x0=W/2-(w*3+gap*2)/2,y0=H*cy0-(h*3+gap*2)/2,pin=fx('pin');
   f.uses.forEach((u,k)=>{if(k>f.k)return;const c=k%3,r=Math.floor(k/3),x=x0+c*(w+gap)+w/2,y=y0+r*(h+gap)+h/2;
@@ -332,7 +332,7 @@ TPL.stack={fps:24,pv:.3,
 /* 2 — Melt: two vellum sheets, half swaps, then 3x4 sheets one by one */
 function coverPage(g,W,H){
   g.fillStyle=bgOf('tiles');g.fillRect(0,0,W,H);
-  const pt=fx('paper');if(pt){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.22;drawCoverImg(g,pt,0,0,W,H);g.restore()}
+  const pt=S.paperFx&&fx('paper');if(pt){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=.22;drawCoverImg(g,pt,0,0,W,H);g.restore()}
   const gr=g.createRadialGradient(W*.5,H*.35,W*.1,W*.5,H*.5,H*.8);gr.addColorStop(0,'rgba(255,255,255,.08)');gr.addColorStop(1,'rgba(0,0,0,.08)');g.fillStyle=gr;g.fillRect(0,0,W,H);
   logoLine(g,W/2,H*.53,W*.62,S.ink);
   const fs=Math.max(8,H*.0095);smallRow(g,S.ct1,H*.035,W*.07,W*.93,fs,S.ink,400);smallRow(g,S.ct2,H*.965,W*.07,W*.93,fs,S.ink,400);
@@ -456,7 +456,7 @@ TPL.envelope={fps:30,pv:.3,
 /* 6 — Scrapbook */
 const scrapWords=()=>String(S.words||'').split('·').map(s=>s.trim()).filter(Boolean);
 const scrapSt=word=>({w:.26,h:.058,x:.44,rot:-.15,draw:(g,w,h)=>{g.fillStyle='#161412';g.font=`500 ${h*.42}px "Cormorant Garamond",serif`;g.textAlign='center';g.textBaseline='middle';g.direction='ltr';g.fillText(String(word||'').toUpperCase(),0,h*.04)}});
-function paperBg(g,W,H){if(hasBg()){bgFill(g,W,H,true);return}if(!drawCoverImg(g,fx('paper'),0,0,W,H)){g.fillStyle=S.paper;g.fillRect(0,0,W,H);return}g.save();g.globalCompositeOperation='soft-light';g.globalAlpha=.85;g.fillStyle=S.paper;g.fillRect(0,0,W,H);g.restore()}
+function paperBg(g,W,H){if(hasBg()){bgFill(g,W,H,true);return}if(!S.paperFx||!drawCoverImg(g,fx('paper'),0,0,W,H)){g.fillStyle=S.paper;g.fillRect(0,0,W,H);return}g.save();g.globalCompositeOperation='soft-light';g.globalAlpha=.85;g.fillStyle=S.paper;g.fillRect(0,0,W,H);g.restore()}
 function wordPage(g,W,H){paperBg(g,W,H);g.save();g.translate(W*.47,H*.5);g.rotate(-Math.PI/2);g.fillStyle=bgi('#161412','#e9dfcb');g.font=`400 ${W*.055}px "Cormorant Garamond",serif`;g.textAlign='center';g.textBaseline='middle';g.direction='ltr';g.fillText(String(scrapWords()[0]||'SCRAPBOOK').toUpperCase(),0,0);g.restore()}
 const scrapPt=(W,H)=>i=>gg=>i===-2?wordPage(gg,W,H):full(gg,W,H,i);
 function tape(g,x,y,w,rot){const t=fx('tape');g.save();g.translate(x,y);g.rotate(rot);if(t){g.globalAlpha=.92;g.drawImage(t,-w/2,-w*t.height/t.width/2,w,w*t.height/t.width)}else{g.fillStyle='rgba(236,226,200,.78)';g.fillRect(-w/2,-w*.1,w,w*.2)}g.restore()}
@@ -556,7 +556,7 @@ function finish(g,W,H,fi){
     if(!softC)softC=document.createElement('canvas');const sw=Math.max(8,Math.round(W/7)),sh=Math.max(8,Math.round(H/7));if(softC.width!==sw||softC.height!==sh){softC.width=sw;softC.height=sh}
     const sg=softC.getContext('2d');sg.imageSmoothingQuality='high';sg.drawImage(g.canvas,0,0,sw,sh);
     g.save();g.imageSmoothingQuality='high';g.globalAlpha=.14*k;g.drawImage(softC,0,0,W,H);g.globalCompositeOperation='screen';g.globalAlpha=.12*k;g.drawImage(softC,0,0,W,H);g.restore();
-    const t=grain()[fi%3],r=rng(fi*13+5);g.save();g.globalCompositeOperation='overlay';g.globalAlpha=.32*k;g.fillStyle=pat(g,t,W,-r()*256,-r()*256);g.fillRect(0,0,W,H);g.restore();
+    const t=grain()[fi%3],r=rng(fi*13+5);g.save();g.globalCompositeOperation='overlay';g.globalAlpha=S.paperFx?.32*k:0;g.fillStyle=pat(g,t,W,-r()*256,-r()*256);g.fillRect(0,0,W,H);g.restore();
   }
   if(S.paperFx&&S.paperAmt>0&&!CLN){const k=S.paperAmt/100,cool=TPL[RT]&&TPL[RT].cool,pp=cool?greyPaper():fx('paper');
     g.save();
