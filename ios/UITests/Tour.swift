@@ -33,6 +33,22 @@ final class Tour: XCTestCase {
             b.tap(); sleep(3); shot("04-\(i)-\(t)"); b.tap(); sleep(1)
         }
 
+        // own photos, through the system picker
+        any("tool_media").tap(); sleep(2)
+        app.buttons["إضافة وسائط"].firstMatch.tap(); sleep(5); shot("10-picker")
+        for x in [0.83, 0.5] { app.coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.36)).tap(); sleep(1) }
+        shot("11-picked")
+        let add = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Add' OR label BEGINSWITH 'إضافة' OR label == 'تم' OR label == 'Done'")).firstMatch
+        if add.exists { add.tap() }
+        sleep(6); shot("12-own-photos")
+        any("tool_media").tap(); sleep(1)
+        // a colour change makes this a project worth keeping
+        any("tool_color").tap(); sleep(3)
+        let swatch = app.buttons["#1c2b4a"].firstMatch
+        if swatch.exists { swatch.tap() }
+        sleep(3); shot("13-colour")
+        any("tool_color").tap(); sleep(1)
+
         export.tap(); sleep(3); shot("05-export")
         any("export_go").tap(); sleep(3); shot("06-exporting")
         XCTAssertTrue(any("export_done").waitForExistence(timeout: 600), "video export did not finish")
@@ -41,6 +57,14 @@ final class Tour: XCTestCase {
         any("close").tap(); sleep(3)
 
         app.tabBars.buttons["مشاريعي"].tap(); sleep(2); shot("08-projects")
+        let saved = app.cells.firstMatch
+        XCTAssertTrue(saved.waitForExistence(timeout: 10), "the edited project was not saved")
+        // after a fresh launch the project must still be there and reopen with its photos
+        app.terminate(); app.launch(); sleep(3)
+        app.tabBars.buttons["مشاريعي"].tap(); sleep(2)
+        app.cells.firstMatch.tap()
+        sleep(10); shot("14-reopened")
+        any("close").tap(); sleep(2)
         app.tabBars.buttons["الإعدادات"].tap(); sleep(2); shot("09-settings")
     }
 }
