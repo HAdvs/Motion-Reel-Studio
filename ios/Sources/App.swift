@@ -1,0 +1,79 @@
+import SwiftUI
+
+@main
+struct MotionReelApp: App {
+    @StateObject private var app = AppModel()
+    @AppStorage("lang") private var lang = "ar"
+    @AppStorage("theme") private var theme = "system"
+    @Environment(\.scenePhase) private var phase
+
+    init() {
+        let ar = Lang.isAr
+        UserDefaults.standard.set([Lang.code], forKey: "AppleLanguages")
+        UIView.appearance().semanticContentAttribute = ar ? .forceRightToLeft : .forceLeftToRight
+    }
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environmentObject(app)
+                .environmentObject(app.engine)
+                .environment(\.layoutDirection, lang == "ar" ? .rightToLeft : .leftToRight)
+                .environment(\.locale, Locale(identifier: lang == "ar" ? "ar_SA@numbers=latn" : "en_US"))
+                .preferredColorScheme(theme == "light" ? .light : theme == "dark" ? .dark : nil)
+                .tint(Color(hex: "#2F6BF6")!)
+                .id(lang)
+        }
+        .onChange(of: phase) { _, p in if p != .active && !app.engine.export.isRunning { app.engine.js("NAT.play(false);NAT.save()") } }
+    }
+}
+
+struct RootView: View {
+    @EnvironmentObject var app: AppModel
+    var body: some View {
+        TabView {
+            LibraryView().tabItem { Label(T("القوالب", "Templates"), systemImage: "square.grid.2x2") }
+            ProjectsView().tabItem { Label(T("مشاريعي", "Projects"), systemImage: "folder") }
+            SettingsView().tabItem { Label(T("الإعدادات", "Settings"), systemImage: "gearshape") }
+        }
+        .fullScreenCover(isPresented: $app.editing) {
+            EditorView()
+                .environmentObject(app)
+                .environmentObject(app.engine)
+                .environment(\.layoutDirection, Lang.isAr ? .rightToLeft : .leftToRight)
+        }
+        .onAppear { app.engine.warm() }
+    }
+}
+
+struct SettingsView: View {
+    @AppStorage("lang") private var lang = "ar"
+    @AppStorage("theme") private var theme = "system"
+    @EnvironmentObject var app: AppModel
+    var body: some View {
+        NavigationStack {
+            Form {
+                SwiftUI.Section(T("المظهر", "Appearance")) {
+                    Picker(T("السمة", "Theme"), selection: $theme) {
+                        Text(T("حسب الجهاز", "Automatic")).tag("system")
+                        Text(T("فاتح", "Light")).tag("light")
+                        Text(T("داكن", "Dark")).tag("dark")
+                    }
+                    Picker(T("اللغة", "Language"), selection: $lang) {
+                        Text("العربية").tag("ar")
+                        Text("English").tag("en")
+                    }
+                }
+                SwiftUI.Section(T("عن التطبيق", "About")) {
+                    LabeledContent(T("الإصدار", "Version"), value: "1.0.0")
+                    LabeledContent(T("القوالب", "Templates"), value: "\(app.library.count)")
+                }
+            }
+            .navigationTitle(T("الإعدادات", "Settings"))
+        }
+        .onChange(of: lang) { _, l in
+            UIView.appearance().semanticContentAttribute = l == "ar" ? .forceRightToLeft : .forceLeftToRight
+            app.engine.js("NAT.lang(\(q(l)))")
+        }
+    }
+}

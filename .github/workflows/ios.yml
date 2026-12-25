@@ -1,0 +1,69 @@
+name: iOS app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ios-app]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tools
+        run: |
+          brew install xcodegen cairo
+          pip install cairosvg pillow
+      - name: Engine and resources
+        env:
+          DYLD_FALLBACK_LIBRARY_PATH: /opt/homebrew/lib
+        run: |
+          mkdir -p dist
+          python3 src/build.py
+          python3 ios/tools/prepare.py
+      - name: Project
+        run: cd ios && xcodegen generate
+      - name: Build and tour on the simulator
+        run: |
+          DEVICE=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone 16( Pro)? \(' | sed 's/ ($//')
+          echo "Device: $DEVICE"
+          set -o pipefail
+          cd ios && xcodebuild test -project MotionReelStudio.xcodeproj -scheme MotionReelStudio \
+            -destination "platform=iOS Simulator,name=$DEVICE" -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee /tmp/xcodebuild.log | grep -E "error:|warning: unre|Test Case|passed|failed|BUILD" || { grep -E "error" /tmp/xcodebuild.log | head -40; exit 1; }
+      - name: Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-shots
+          path: /tmp/shots
+          if-no-files-found: ignore
+      - name: Unsigned app package
+        run: |
+          mkdir -p /tmp/ipa/Payload
+          cd ios && xcodebuild build -project MotionReelStudio.xcodeproj -scheme MotionReelStudio -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build-device CODE_SIGNING_ALLOWED=NO -quiet
+          cp -R build-device/Build/Products/Release-iphoneos/MotionReelStudio.app /tmp/ipa/Payload/
+          cd /tmp/ipa && zip -qry MotionReelStudio-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-unsigned-ipa
+          path: /tmp/ipa/MotionReelStudio-unsigned.ipa
+      - name: Screenshots and log to the review branch
+        if: always() && github.ref == 'refs/heads/ios-app'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/out && cp /tmp/shots/*.png /tmp/out/ 2>/dev/null || true
+          grep -E "error:|Test Case|passed|failed|Failing|BUILD|TEST" /tmp/xcodebuild.log | tail -150 > /tmp/out/build.txt || true
+          for f in /tmp/out/*.png; do [ -f "$f" ] && sips -Z 1000 "$f" >/dev/null; done
+          cd /tmp/out && git init -q && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "iOS run ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" HEAD:ci-out
