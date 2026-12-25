@@ -65,8 +65,8 @@ struct SettingsView: View {
                     }
                 }
                 SwiftUI.Section(T("عن التطبيق", "About")) {
-                    LabeledContent(T("الإصدار", "Version"), value: "1.0.0")
-                    LabeledContent(T("القوالب", "Templates"), value: "\(app.library.count)")
+                    HStack { Text(T("الإصدار", "Version")); Spacer(); Text(verbatim: "1.0.0").foregroundStyle(.secondary) }
+                    HStack { Text(T("القوالب", "Templates")); Spacer(); Text(verbatim: "\(app.count)").foregroundStyle(.secondary) }
                 }
             }
             .navigationTitle(T("الإعدادات", "Settings"))
