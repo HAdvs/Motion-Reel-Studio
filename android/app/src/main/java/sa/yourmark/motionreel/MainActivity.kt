@@ -9,8 +9,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.core.os.LocaleListCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import sa.yourmark.motionreel.ui.AppRoot
 import sa.yourmark.motionreel.ui.AppState
@@ -24,9 +27,13 @@ class MainActivity : AppCompatActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        if (Build.VERSION.SDK_INT >= 33) notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS)
+        if (!App.instance.prefs.languageSet) { App.instance.prefs.languageSet = true
+            if (AppCompatDelegate.getApplicationLocales().isEmpty) AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("ar")) }
         setContent {
             val theme by st.theme.collectAsState()
+            val user by st.user.collectAsState()
+            /* notifications are only about the account (new sign-ins, sync), so ask once there is one */
+            LaunchedEffect(user != null) { if (user != null && Build.VERSION.SDK_INT >= 33 && !App.instance.prefs.askedNotifications) { App.instance.prefs.askedNotifications = true; notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS) } }
             MotionTheme(theme) { AppRoot(st) }
         }
     }

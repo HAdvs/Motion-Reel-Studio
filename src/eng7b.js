@@ -74,7 +74,7 @@ async function deliver(blob,name){
   if(name.endsWith('.gif')){const im=$('outi');im.src=u;im.style.display='block';msg(T_('m_below'));return}
   const v=$('outv');v.src=u;v.style.display='block';msg(T_('m_below'));
 }
-$('png').onclick=async()=>{await loadFonts();pauseVids();await seekFor(frame);const z=outSize(),c=document.createElement('canvas');c.width=z.w;c.height=z.h;render(c.getContext('2d'),z.w,z.h,frame);if(playing)playVids();c.toBlob(b=>deliver(b,'atelier-'+S.tpl+'-'+(frame+1)+'.png'),'image/png')};
+$('png').onclick=async()=>{await loadFonts();pauseVids();await seekFor(frame);const z=outSize(),c=document.createElement('canvas');c.width=z.w;c.height=z.h;render(c.getContext('2d'),z.w,z.h,frame);if(playing)playVids();c.toBlob(b=>deliver(b,'motion-reel-'+S.tpl+'-'+(frame+1)+'.png'),'image/png')};
 async function audioCfg(){
   if(!hasAudio()||!window.AudioEncoder)return null;
   for(const [codec,mux] of [['mp4a.40.2','aac'],['opus','opus']]){for(const sr of [48000,44100]){const c={codec,sampleRate:sr,numberOfChannels:2,bitrate:192000};try{if((await AudioEncoder.isConfigSupported(c)).supported)return{c,mux,sr}}catch(e){}}}
@@ -131,7 +131,7 @@ $('exp').onclick=async()=>{
   try{
     await loadFonts();const z=outSize(),c=document.createElement('canvas');c.width=z.w;c.height=z.h;const g=c.getContext('2d');
     let blob=null,ext='mp4';
-    if(window.VideoEncoder&&window.Mp4Muxer){try{blob=await encodeMP4(c,g,z)}catch(e){console.warn(e);blob=null}}
+    if(window.VideoEncoder&&window.Mp4Muxer){try{blob=await encodeMP4(c,g,z)}catch(e){if(e&&e.message==='cancel')throw e;console.warn(e);blob=null}}
     if(!blob){msg(T_('m_rec'));const r=await recordFallback(c,g,z);blob=r.blob;ext=r.ext}
     $('pg').style.width='100%';msg(T_('m_ready')+' — '+(blob.size/1048576).toFixed(1)+' MB');
     await deliver(blob,outName(ext,z));

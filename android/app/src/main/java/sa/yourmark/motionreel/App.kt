@@ -16,8 +16,11 @@ import sa.yourmark.motionreel.core.Prefs
 import sa.yourmark.motionreel.core.SecureStore
 import sa.yourmark.motionreel.data.AuthRepository
 import sa.yourmark.motionreel.data.CloudRepository
+import sa.yourmark.motionreel.data.Library
+import sa.yourmark.motionreel.data.LocalStore
 import sa.yourmark.motionreel.data.Net
 import sa.yourmark.motionreel.data.ToolRepository
+import sa.yourmark.motionreel.engine.Engine
 import sa.yourmark.motionreel.sync.SyncWorker
 import java.util.concurrent.TimeUnit
 
@@ -30,6 +33,9 @@ class App : Application() {
     lateinit var auth: AuthRepository; private set
     lateinit var cloud: CloudRepository; private set
     lateinit var tool: ToolRepository; private set
+    lateinit var library: Library; private set
+    lateinit var local: LocalStore; private set
+    lateinit var engine: Engine; private set
 
     override fun onCreate() {
         super.onCreate()
@@ -42,8 +48,13 @@ class App : Application() {
         auth = AuthRepository()
         cloud = CloudRepository(scope, secure.installId, "${Build.MANUFACTURER.replaceFirstChar { it.uppercase() }} ${Build.MODEL}", BuildConfig.VERSION_NAME)
         tool = ToolRepository(this)
+        library = Library(this)
+        local = LocalStore(this, scope)
+        engine = Engine(this, tool)
+        engine.onCatalog = library::update
+        engine.onExported = { cloud.log("export", it) }
         channels()
-        WorkManager.getInstance(this).enqueueUniquePeriodicWork("mrs-sync", ExistingPeriodicWorkPolicy.KEEP,
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork("mrs-sync", ExistingPeriodicWorkPolicy.UPDATE,
             PeriodicWorkRequestBuilder<SyncWorker>(1, TimeUnit.HOURS).build())
     }
 

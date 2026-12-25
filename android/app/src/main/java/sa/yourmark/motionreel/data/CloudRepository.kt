@@ -37,6 +37,9 @@ class CloudRepository(private val scope: CoroutineScope, private val deviceId: S
     val devices: StateFlow<List<DeviceSession>> = _devices
     private val _activity = MutableStateFlow<List<ActivityItem>>(emptyList())
     val activity: StateFlow<List<ActivityItem>> = _activity
+    /** projects deleted on another device, so the copy on this phone goes too */
+    private val _gone = MutableStateFlow<Set<String>>(emptySet())
+    val gone: StateFlow<Set<String>> = _gone
     /** fires when this session was ended from another device */
     private val _revoked = MutableStateFlow(false)
     val revoked: StateFlow<Boolean> = _revoked
@@ -57,8 +60,9 @@ class CloudRepository(private val scope: CoroutineScope, private val deviceId: S
             .addSnapshotListener(MetadataChanges.INCLUDE) { snap, err ->
                 if (err != null) { _sync.value = _sync.value.copy(phase = SyncPhase.ERROR); return@addSnapshotListener }
                 if (snap == null) return@addSnapshotListener
-                val list = snap.documents.mapNotNull { toProject(it) }.filter { !it.deleted }
-                _projects.value = list
+                val every = snap.documents.mapNotNull { toProject(it) }
+                _projects.value = every.filter { !it.deleted }
+                _gone.value = every.filter { it.deleted }.map { it.id }.toSet()
                 val pending = snap.documents.count { it.metadata.hasPendingWrites() }
                 val phase = when {
                     pending > 0 && !online -> SyncPhase.OFFLINE
@@ -99,7 +103,7 @@ class CloudRepository(private val scope: CoroutineScope, private val deviceId: S
 
     fun stop() {
         regs.forEach { it.remove() }; regs.clear(); uid = null
-        _projects.value = emptyList(); _devices.value = emptyList(); _activity.value = emptyList()
+        _projects.value = emptyList(); _gone.value = emptySet(); _devices.value = emptyList(); _activity.value = emptyList()
         _sync.value = SyncInfo(); _revoked.value = false
     }
 
@@ -144,10 +148,10 @@ class CloudRepository(private val scope: CoroutineScope, private val deviceId: S
     fun rename(id: String, name: String) = touch(id, mapOf("name" to name))
     fun delete(id: String) { touch(id, mapOf("deleted" to true)); log("project_deleted", id) }
 
-    fun duplicate(p: CloudProject) {
+    /** Stores a whole project (a copy, or one made before signing in). */
+    fun put(p: CloudProject) {
         val u = uid ?: return; val d = db ?: return
-        val ref = d.collection("users").document(u).collection("projects").document()
-        ref.set(projectMap(p.copy(id = ref.id, name = p.name + " ·2", rev = 1)))
+        d.collection("users").document(u).collection("projects").document(p.id).set(projectMap(p.copy(rev = p.rev.coerceAtLeast(1), device = deviceId)))
     }
 
     /**

@@ -1,62 +1,74 @@
 package sa.yourmark.motionreel.ui.theme
 
+import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import androidx.core.view.WindowCompat
+import sa.yourmark.motionreel.R
 
-/** The app's own palette: deep ink, frosted glass layers, and a soft iris-to-ice accent. */
+/**
+ * The tool's own design tokens: soft grey ground, white floating panels, small confident type
+ * and one pale blue for the main action. Same values as the web tool, day and night.
+ */
 @Immutable
-data class Glass(
+data class Tone(
     val dark: Boolean,
-    val bg: Color, val bg2: Color,
-    val ink: Color, val ink2: Color, val ink3: Color,
-    val fill: Color, val fillHi: Color, val edge: Color, val edgeHi: Color,
-    val accent: Color, val accent2: Color, val accent3: Color,
+    val app: Color, val panel: Color, val canvas: Color, val track: Color, val hover: Color,
+    val line: Color, val line2: Color, val t1: Color, val t2: Color, val t3: Color,
+    val acc: Color, val accT: Color, val accL: Color,
     val good: Color, val warn: Color, val bad: Color,
-    val aura1: Color, val aura2: Color, val aura3: Color,
 )
 
-val DarkGlass = Glass(true,
-    Color(0xFF07080B), Color(0xFF0E1016),
-    Color(0xFFF3F5FA), Color(0xB3E6E9F2), Color(0x73C9CDD8),
-    Color(0x14FFFFFF), Color(0x24FFFFFF), Color(0x1FFFFFFF), Color(0x47FFFFFF),
-    Color(0xFF9D8CFF), Color(0xFF6FD6FF), Color(0xFFFFC38A),
-    Color(0xFF63E6A8), Color(0xFFFFC56B), Color(0xFFFF6B7A),
-    Color(0xFF3B2F8F), Color(0xFF0F4E6E), Color(0xFF6B3A2E))
+val Day = Tone(false,
+    Color(0xFFEBECEE), Color(0xFFFFFFFF), Color(0xFFF4F5F6), Color(0xFFE2E4E6), Color(0xFFD5D7DA),
+    Color(0xFFE8EAEC), Color(0xFFD5D7DA), Color(0xFF17181B), Color(0xFF585C63), Color(0xFF8A8D94),
+    Color(0xFFC8E0FF), Color(0xFF17181B), Color(0xFF2F6BF6), Color(0xFF1F9D63), Color(0xFFB7791F), Color(0xFFD13B3B))
 
-val LightGlass = Glass(false,
-    Color(0xFFF4F5F8), Color(0xFFE9EBF1),
-    Color(0xFF0D0F14), Color(0xB31B1E27), Color(0x80434858),
-    Color(0x9EFFFFFF), Color(0xD9FFFFFF), Color(0x14000000), Color(0x26000000),
-    Color(0xFF5B48E8), Color(0xFF1C8FD6), Color(0xFFE07B2E),
-    Color(0xFF16A86A), Color(0xFFC98510), Color(0xFFD93446),
-    Color(0xFFC9C1FF), Color(0xFFB9E6FF), Color(0xFFFFD9BF))
+val Night = Tone(true,
+    Color(0xFF121212), Color(0xFF1A1A1D), Color(0xFF242428), Color(0xFF303237), Color(0xFF3B3E44),
+    Color(0xFF292B2F), Color(0xFF3F4247), Color(0xFFF4F5F6), Color(0xFFA5A8AF), Color(0xFF7B7F87),
+    Color(0xFFC8E0FF), Color(0xFF17181B), Color(0xFF5FA8FF), Color(0xFF4CC38A), Color(0xFFE2A63B), Color(0xFFFF6B6B))
 
-val LocalGlass = staticCompositionLocalOf { DarkGlass }
+val LocalTone = staticCompositionLocalOf { Day }
+val tone: Tone @Composable get() = LocalTone.current
+
+private val Plex = FontFamily(Font(R.font.plex_arabic_regular, FontWeight.Normal), Font(R.font.plex_arabic_medium, FontWeight.Medium), Font(R.font.plex_arabic_semibold, FontWeight.SemiBold))
+val InterFont = FontFamily(Font(R.font.inter_regular, FontWeight.Normal), Font(R.font.inter_medium, FontWeight.Medium), Font(R.font.inter_semibold, FontWeight.SemiBold))
 
 @Composable
 fun MotionTheme(mode: String, content: @Composable () -> Unit) {
-    val dark = when (mode) { "light" -> false; "dark" -> true; else -> isSystemInDarkTheme() }
-    val g = if (dark) DarkGlass else LightGlass
-    val scheme = if (dark) darkColorScheme(primary = g.accent, secondary = g.accent2, background = g.bg, surface = g.bg2, onBackground = g.ink, onSurface = g.ink, error = g.bad)
-                 else lightColorScheme(primary = g.accent, secondary = g.accent2, background = g.bg, surface = g.bg2, onBackground = g.ink, onSurface = g.ink, error = g.bad)
-    val t = Typography(
-        displaySmall = TextStyle(fontSize = 34.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.6).sp, color = g.ink),
-        headlineSmall = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.3).sp, color = g.ink),
-        titleMedium = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = g.ink),
-        bodyLarge = TextStyle(fontSize = 16.sp, color = g.ink2, lineHeight = 22.sp),
-        bodyMedium = TextStyle(fontSize = 14.sp, color = g.ink2, lineHeight = 20.sp),
-        labelMedium = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.2.sp, color = g.ink3),
-    )
-    CompositionLocalProvider(LocalGlass provides g) { MaterialTheme(colorScheme = scheme, typography = t, content = content) }
+    val dark = when (mode) { "dark" -> true; "light" -> false; else -> isSystemInDarkTheme() }
+    val t = if (dark) Night else Day
+    val ar = LocalConfiguration.current.locales[0].language == "ar"
+    val base = TextStyle(fontFamily = if (ar) Plex else InterFont, fontSize = 14.sp, lineHeight = if (ar) 22.sp else 20.sp, color = t.t1,
+        platformStyle = PlatformTextStyle(includeFontPadding = false))
+    val scheme = (if (dark) darkColorScheme() else lightColorScheme()).copy(primary = t.accL, onPrimary = Color.White, background = t.app, onBackground = t.t1,
+        surface = t.panel, onSurface = t.t1, surfaceVariant = t.canvas, onSurfaceVariant = t.t2, outline = t.line2, error = t.bad, surfaceTint = Color.Transparent)
+    val view = LocalView.current
+    if (!view.isInEditMode) SideEffect {
+        val w = (view.context as? Activity)?.window ?: return@SideEffect
+        w.decorView.setBackgroundColor(t.app.toArgb())
+        WindowCompat.getInsetsController(w, view).apply { isAppearanceLightStatusBars = !dark; isAppearanceLightNavigationBars = !dark }
+    }
+    MaterialTheme(colorScheme = scheme) {
+        CompositionLocalProvider(LocalTone provides t, LocalTextStyle provides base, content = content)
+    }
 }

@@ -1,15 +1,24 @@
 package sa.yourmark.motionreel.ui
 
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,131 +28,174 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.GridView
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.activity.compose.BackHandler
-import org.json.JSONObject
+import kotlinx.coroutines.delay
 import sa.yourmark.motionreel.R
-import sa.yourmark.motionreel.data.model.CloudProject
-import sa.yourmark.motionreel.engine.EditorScreen
-import sa.yourmark.motionreel.ui.components.Aurora
-import sa.yourmark.motionreel.ui.components.GlassPanel
+import sa.yourmark.motionreel.ui.components.Btn
+import sa.yourmark.motionreel.ui.components.Chip
+import sa.yourmark.motionreel.ui.components.Field
+import sa.yourmark.motionreel.ui.components.Ico
+import sa.yourmark.motionreel.ui.components.Line
+import sa.yourmark.motionreel.ui.components.Seg
+import sa.yourmark.motionreel.ui.components.Sheet
+import sa.yourmark.motionreel.ui.components.ThinSlider
+import sa.yourmark.motionreel.ui.components.Tx
+import sa.yourmark.motionreel.ui.components.lift
+import sa.yourmark.motionreel.ui.components.press
+import sa.yourmark.motionreel.ui.editor.EditorScreen
 import sa.yourmark.motionreel.ui.screens.AccountScreen
 import sa.yourmark.motionreel.ui.screens.ActivityScreen
 import sa.yourmark.motionreel.ui.screens.AuthScreen
-import sa.yourmark.motionreel.ui.screens.HomeScreen
+import sa.yourmark.motionreel.ui.screens.DevicesScreen
+import sa.yourmark.motionreel.ui.screens.LibraryScreen
 import sa.yourmark.motionreel.ui.screens.LockScreen
 import sa.yourmark.motionreel.ui.screens.ProjectsScreen
-import sa.yourmark.motionreel.ui.screens.SettingsScreen
+import sa.yourmark.motionreel.ui.screens.SecurityScreen
+import sa.yourmark.motionreel.ui.screens.TemplateScreen
 import sa.yourmark.motionreel.ui.screens.UpdatesScreen
-import sa.yourmark.motionreel.ui.theme.LocalGlass
+import sa.yourmark.motionreel.ui.theme.tone
+import kotlin.math.roundToInt
 
-private val TABS = listOf("home", "projects", "account", "settings")
-
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun AppRoot(st: AppState) {
     val locked by st.lock.locked.collectAsState()
-    val user by st.user.collectAsState()
     val ended by st.endedRemotely.collectAsState()
-    val stack = remember { mutableStateListOf("home") }
-    val route = stack.last()
-    fun go(r: String) { if (r in TABS) { stack.clear(); stack.add(r) } else stack.add(r) }
-    fun open(p: CloudProject?) {
-        st.openJson = if (p == null) "" else JSONObject().apply { put("id", p.id); put("name", p.name); put("state", p.state); put("rev", p.rev); put("tpl", p.tpl); put("files", p.files) }.toString()
-        go("editor")
-    }
-    BackHandler(stack.size > 1) { stack.removeAt(stack.lastIndex) }
+    var adding by remember { mutableStateOf(false) }
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val screen = if (locked) "lock" else st.stack.last()
+    var depth by remember { mutableIntStateOf(st.stack.size) }
+    val forward = st.stack.size >= depth
+    LaunchedEffect(st.stack.size) { depth = st.stack.size }
+    LaunchedEffect(Unit) { delay(700); st.engine.warm(st.language) }
+    BackHandler(st.stack.size > 1 && screen != "editor") { st.back() }
+    BackHandler(st.stack.size == 1 && screen in listOf("projects", "account")) { st.go("library") }
 
-    val screen = when { locked -> "lock"; st.cloudReady && user == null -> "auth"; else -> route }
-    AnimatedContent(screen, transitionSpec = {
-        if (targetState == "editor" || initialState == "editor") (fadeIn(tween(380)) + scaleIn(initialScale = .96f, animationSpec = tween(420))) togetherWith (fadeOut(tween(220)) + scaleOut(targetScale = 1.02f))
-        else (fadeIn(tween(320)) + slideInHorizontally(tween(360)) { it / 12 }) togetherWith (fadeOut(tween(200)) + slideOutHorizontally(tween(260)) { -it / 16 })
-    }, label = "root") { s ->
-        when (s) {
-            "lock" -> LockScreen(st)
-            "auth" -> AuthScreen(st)
-            "editor" -> EditorScreen(st) { stack.removeAt(stack.lastIndex).let { if (stack.isEmpty()) stack.add("home") } }
-            else -> Shell(s, ::go, { open(null) }) { pad ->
-                when (s) {
-                    "home" -> HomeScreen(st, pad, { open(it) }, { go("projects") }, { go("updates") }, { go("activity") })
-                    "projects" -> ProjectsScreen(st, pad) { open(it) }
-                    "account" -> AccountScreen(st, pad)
-                    "settings" -> SettingsScreen(st, pad, { go("updates") }, { go("activity") })
-                    "updates" -> UpdatesScreen(st, pad)
-                    "activity" -> ActivityScreen(st, pad)
+    Box(Modifier.fillMaxSize().background(tone.app).semantics { testTagsAsResourceId = true }) {
+        AnimatedContent(screen, transitionSpec = {
+            val tabs = initialState in AppState.TABS && targetState in AppState.TABS
+            val dir = (if (forward) 1 else -1) * (if (rtl) -1 else 1)
+            when {
+                tabs || targetState == "lock" || initialState == "lock" -> fadeIn(tween(220)) togetherWith fadeOut(tween(140))
+                targetState == "editor" || initialState == "editor" -> (fadeIn(tween(260)) + scaleIn(tween(300), if (forward) .95f else 1.03f)) togetherWith (fadeOut(tween(180)) + scaleOut(tween(220), if (forward) 1.03f else .95f))
+                else -> (fadeIn(tween(240)) + slideInHorizontally(tween(300)) { dir * it / 7 }) togetherWith (fadeOut(tween(160)) + slideOutHorizontally(tween(260)) { -dir * it / 12 })
+            }
+        }, label = "root", contentKey = { it }) { s ->
+            when {
+                s == "lock" -> LockScreen(st)
+                s == "editor" -> EditorScreen(st)
+                s == "auth" -> AuthScreen(st)
+                s.startsWith("template:") -> TemplateScreen(st, s.substringAfter(':'), st::back)
+                s in AppState.TABS -> Shell(s, st::go) { pad ->
+                    when (s) {
+                        "projects" -> ProjectsScreen(st, pad, st::openProject) { adding = true }
+                        "account" -> AccountScreen(st, pad)
+                        else -> LibraryScreen(st, pad, { st.go("template:$it") }, st::openProject) { adding = true }
+                    }
+                }
+                else -> {
+                    val pad = PaddingValues(top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding(), bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding())
+                    when (s) { "security" -> SecurityScreen(st, pad); "devices" -> DevicesScreen(st, pad); "activity" -> ActivityScreen(st, pad); else -> UpdatesScreen(st, pad) }
                 }
             }
         }
+        Toasts(st, Modifier.align(Alignment.TopCenter))
     }
-    if (ended) AlertDialog({ st.clearEnded() }, confirmButton = { TextButton({ st.clearEnded() }) { Text(stringResource(R.string.ok)) } },
-        title = { Text(stringResource(R.string.ended_title)) }, text = { Text(stringResource(R.string.ended_remote)) })
+    if (adding) NewSheet(st) { adding = false }
+    if (ended) Sheet({ st.clearEnded() }, stringResource(R.string.ended_title)) { Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) { Tx(stringResource(R.string.ended_remote), color = tone.t2); Btn(stringResource(R.string.ok), Modifier.fillMaxWidth()) { st.clearEnded() } } }
 }
 
 @Composable
-private fun Shell(route: String, go: (String) -> Unit, create: () -> Unit, content: @Composable (PaddingValues) -> Unit) {
-    val g = LocalGlass.current
-    val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+private fun Shell(route: String, go: (String) -> Unit, content: @Composable (PaddingValues) -> Unit) {
+    val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding(); val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     Box(Modifier.fillMaxSize()) {
-        Aurora()
-        content(PaddingValues(top = top, bottom = bottom + 96.dp))
-        Row(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 14.dp, start = 18.dp, end = 18.dp).widthIn(max = 520.dp).fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            GlassPanel(Modifier.weight(1f), corner = 30.dp, padding = 6.dp, strong = true) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                    Tab(Icons.Outlined.Home, stringResource(R.string.nav_home), route == "home") { go("home") }
-                    Tab(Icons.Outlined.GridView, stringResource(R.string.nav_projects), route == "projects") { go("projects") }
-                    Tab(Icons.Outlined.Person, stringResource(R.string.nav_account), route == "account") { go("account") }
-                    Tab(Icons.Outlined.Settings, stringResource(R.string.settings), route == "settings" || route == "updates" || route == "activity") { go("settings") }
-                }
-            }
-            Box(Modifier.size(62.dp).clip(CircleShape).background(Brush.linearGradient(listOf(g.accent, g.accent2))), contentAlignment = Alignment.Center) {
-                GlassPanel(Modifier.fillMaxSize(), corner = 31.dp, padding = 0.dp, onClick = create) {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Icon(Icons.Outlined.Add, stringResource(R.string.nav_create), tint = Color.White, modifier = Modifier.size(28.dp)) }
-                }
-            }
+        content(PaddingValues(top = top, bottom = bottom + 82.dp))
+        val sh = RoundedCornerShape(20.dp)
+        Row(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 10.dp, start = 14.dp, end = 14.dp).widthIn(max = 420.dp).fillMaxWidth().lift(sh, !tone.dark, 18.dp).clip(sh).background(tone.panel).padding(5.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Tab(Ico.Templates, stringResource(R.string.nav_templates), route == "library", "tab_library", Modifier.weight(1f)) { go("library") }
+            Tab(Ico.Folder, stringResource(R.string.nav_projects), route == "projects", "tab_projects", Modifier.weight(1f)) { go("projects") }
+            Tab(Ico.User, stringResource(R.string.nav_account), route == "account", "tab_account", Modifier.weight(1f)) { go("account") }
         }
     }
 }
 
 @Composable
-private fun Tab(icon: ImageVector, label: String, on: Boolean, click: () -> Unit) {
-    val g = LocalGlass.current
-    Box(Modifier.clip(RoundedCornerShape(24.dp)).background(if (on) g.fillHi else Color.Transparent)) {
-        GlassPanel(corner = 24.dp, padding = 0.dp, onClick = click, modifier = Modifier.background(Color.Transparent)) {
-            Column(Modifier.padding(horizontal = 14.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(icon, label, tint = if (on) g.ink else g.ink3, modifier = Modifier.size(22.dp))
-                Text(label, color = if (on) g.ink else g.ink3, fontSize = 10.sp)
+private fun Tab(icon: ImageVector, label: String, on: Boolean, tag: String, modifier: Modifier, click: () -> Unit) {
+    val bg by animateColorAsState(if (on) tone.canvas else Color.Transparent, label = "tab")
+    val fg = if (on) tone.t1 else tone.t3
+    Column(modifier.testTag(tag).height(54.dp).press(label, scale = .95f, onClick = click).semantics { selected = on }.clip(RoundedCornerShape(15.dp)).background(bg), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        Icon(icon, null, tint = fg, modifier = Modifier.size(21.dp)); Tx(label, size = 11.sp, weight = FontWeight.Medium, color = fg, lines = 1)
+    }
+}
+
+/** Short messages from the engine and the app, at the top, gone after a moment. */
+@Composable
+private fun Toasts(st: AppState, modifier: Modifier) {
+    var text by remember { mutableStateOf("") }; var on by remember { mutableStateOf(false) }; var n by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) { st.engine.messages.collect { if (it.isNotBlank() && st.stack.last() == "editor" && st.engine.opened.value) { text = it; n++ } } }
+    val own by st.toast.collectAsState()
+    LaunchedEffect(own) { own?.let { text = it; n++; st.toast(null) } }
+    LaunchedEffect(n) { if (n > 0) { on = true; delay(2400); on = false } }
+    AnimatedVisibility(on, modifier.statusBarsPadding().padding(top = 60.dp, start = 24.dp, end = 24.dp), enter = fadeIn() + slideInVertically { -it / 2 }, exit = fadeOut() + slideOutVertically { -it / 2 }) {
+        val sh = RoundedCornerShape(13.dp)
+        Box(Modifier.lift(sh, true, 12.dp).clip(sh).background(if (tone.dark) tone.track else tone.t1).padding(horizontal = 16.dp, vertical = 10.dp)) { Tx(text, size = 13.sp, weight = FontWeight.Medium, color = Color(0xFFF4F5F6), lines = 2) }
+    }
+}
+
+/** "+": start from photos, build a template from scenes, or bring back a project file. */
+@Composable
+private fun NewSheet(st: AppState, onClose: () -> Unit) {
+    var build by remember { mutableStateOf(false) }
+    val import = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> if (u != null) { onClose(); st.importProject(u) } }
+    Sheet(onClose, stringResource(if (build) R.string.new_template else R.string.nav_create)) {
+        if (!build) {
+            Line(stringResource(R.string.new_from_tpl), stringResource(R.string.new_from_tpl_s), Ico.Templates, arrow = true, onClick = { onClose(); st.go("library") })
+            Line(stringResource(R.string.new_template), stringResource(R.string.new_template_s), Ico.Plus, arrow = true, onClick = { build = true })
+            Line(stringResource(R.string.new_import), stringResource(R.string.new_import_s), Ico.Download, arrow = true, onClick = { import.launch(arrayOf("application/zip", "application/octet-stream", "application/x-zip-compressed")) })
+        } else {
+            val lib by st.library.data.collectAsState(); val ar = st.language == "ar"
+            val def = stringResource(R.string.my_template)
+            var name by remember { mutableStateOf("") }; var size by remember { mutableStateOf("916") }; var n by remember { mutableStateOf(5f) }; var style by remember { mutableStateOf(lib.styles.firstOrNull()?.key ?: "editorial") }
+            Column(Modifier.padding(horizontal = 20.dp).imePadding(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Field(name, { name = it }, hint = def)
+                Seg(lib.sizes, size) { size = it }
+                Row(verticalAlignment = Alignment.CenterVertically) { Tx(stringResource(R.string.slides), Modifier.padding(end = 14.dp), 13.sp, color = tone.t2); ThinSlider(n, 1f, 12f, 1f, Modifier.weight(1f)) { n = it }; Tx("${n.roundToInt()}", Modifier.padding(start = 12.dp), 13.sp, FontWeight.Medium, num = true) }
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) { lib.styles.forEach { s -> Chip(s.name(ar), s.key == style) { style = s.key } } }
+                Btn(stringResource(R.string.create), Modifier.fillMaxWidth()) { onClose(); st.newTemplate(name.ifBlank { def }, size, n.roundToInt(), style) }
             }
         }
     }
