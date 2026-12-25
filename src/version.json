@@ -1,8 +1,15 @@
 {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "date": "2026-12-25",
   "minApp": 1,
   "notes": [
+    {
+      "v": "1.4.1",
+      "date": "2026-12-25",
+      "important": true,
+      "en": "Android: smoother playback for heavy templates. The preview now adapts its size to the phone while playing; paused frames and exports stay at full quality. Logo templates no longer stall on every frame.",
+      "ar": "أندرويد: تشغيل أسلس للقوالب الثقيلة. المعاينة تضبط دقتها تلقائياً حسب الجوال أثناء التشغيل، والإطار المتوقف والتصدير بالجودة الكاملة. وأُزيل سبب تقطّع قوالب الشعار مع كل إطار."
+    },
     {
       "v": "1.4.0",
       "date": "2026-12-25",

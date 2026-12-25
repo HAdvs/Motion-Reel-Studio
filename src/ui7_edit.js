@@ -71,13 +71,12 @@ const lgMark=(c,M)=>{if(c&&!c.__lg){c.__lg=1;if(M&&M.bb){c.__lgw=M.bb[2]-M.bb[0]
 {const _bm=logoMask;logoMask=function(){const M=_bm.apply(this,arguments);lgMark(M.c,M);if(M.o)lgMark(M.o,M);if(M.ol)lgMark(M.ol,M);return M};
  const _bt=logoTinted;logoTinted=function(M,src,col){if(lgColOn()&&typeof col==='string')arguments[2]=S.lgCol;return lgMark(_bt.apply(this,arguments),M)};
  const _mm=markMask;markMask=function(){const r=_mm.apply(this,arguments);if(r&&r.c)lgMark(r.c,r);return r};
- let lgPx=null;const lgPix=()=>{if(!lgPx){const c=document.createElement('canvas');c.width=c.height=1;lgPx=[c,c.getContext('2d',{willReadFrequently:true})]}return lgPx};
  const _rd0=render;let LGBUSY=false;var LGOV=false;
  render=function(g,W,H,fi,tl,id){const T0=TPL[id||S.tpl];
   if(!LGBUSY&&T0&&(T0.ls||/^lm/.test(id||S.tpl)||T0.logo)&&!lgDef()){LGBUSY=true;try{const fbMove=!!(T0.ls||/^lm/.test(id||S.tpl));const[c,q]=tmp(27,W,H);q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;const saved={sz:S.lgSize,x:S.lgX,y:S.lgY,pos:S.lgPos,ah:S.lgAH,av:S.lgAV,r:S.lgRot,o:S.lgOp,sh:S.lgShow};
     if(fbMove){S.lgSize=100;S.lgX=0;S.lgY=0;S.lgPos='auto';S.lgAH='auto';S.lgAV='auto'}S.lgRot=0;S.lgOp=100;S.lgShow=true;
     try{render.apply(this,[q,W,H,fi,tl,id])}finally{S.lgSize=saved.sz;S.lgX=saved.x;S.lgY=saved.y;S.lgPos=saved.pos;S.lgAH=saved.ah;S.lgAV=saved.av;S.lgRot=saved.r;S.lgOp=saved.o;S.lgShow=saved.sh}
-    const[,pq]=lgPix();pq.drawImage(c,2,2,1,1,0,0,1,1);const px=pq.getImageData(0,0,1,1).data;/* a logo motion is the logo itself, so it is always drawn */g.fillStyle=`rgb(${px[0]},${px[1]},${px[2]})`;g.fillRect(0,0,W,H);
+    /* the margin takes the frame's corner colour. Stretching that pixel stays on the GPU; reading it back stalled every frame on phones. A logo motion is the logo itself, so it is always drawn. */g.drawImage(c,2,2,1,1,0,0,W,H);
     const sc=fbMove?(+S.lgSize||100)/100:1,ah=S.lgAH||'auto',av=S.lgAV||'auto';let ox=fbMove?(+S.lgX||0)/100*W:0,oy=fbMove?(+S.lgY||0)/100*H:0;if(fbMove){ox+=ah==='l'?-W*.22:ah==='r'?W*.22:0;oy+=av==='t'?-H*.22:av==='b'?H*.22:0;const p=S.lgPos||'auto';if(p!=='auto'){ox+=p.includes('l')?-W*.22:p.includes('r')?W*.22:0;oy+=p.startsWith('t')?-H*.22:p.startsWith('b')?H*.22:0}}
     g.save();g.globalAlpha=S.lgOp==null?1:+S.lgOp/100;g.translate(W/2+ox,H/2+oy);g.rotate((+S.lgRot||0)*Math.PI/180);g.scale(sc,sc);g.drawImage(c,-W/2,-H/2);g.restore();return}finally{LGBUSY=false}}
   return _rd0.apply(this,arguments)};
