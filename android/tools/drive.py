@@ -23,6 +23,17 @@ for w in (20,70):
     time.sleep(w);say('after',w,'notifications',notif());say('job',job())
 for l in log():say('log',l)
 adb('shell','am','start','-W','-n',ACT,'--es','update','open');time.sleep(8);say('updates page',texts())
+def tapnode(word):
+    adb('shell','uiautomator','dump','/sdcard/d.xml');x=adb('exec-out','cat','/sdcard/d.xml')
+    for n in re.findall(r'<node [^>]*>',x):
+        if word in n:
+            a,b,c,d=map(int,re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',n).groups());adb('shell','input','tap',str((a+c)//2),str((b+d)//2));return True
+    return False
+def shade(word,label):
+    adb('shell','input','keyevent','3');time.sleep(2);adb('shell','cmd','statusbar','expand-notifications');time.sleep(4)
+    say(label,'tap',word,tapnode(word));time.sleep(9);say(label,'page',texts()[:30])
+shade('تحديث جديد','warm')
+adb('shell','am','force-stop',PKG);adb('shell','am','start','-W','-n',ACT,'--es','update','open');time.sleep(12);say('cold page',texts()[:30])
 ids=re.findall(r'#androidx\.work\.systemjobscheduler:u0a\d+/(\d+)',adb('shell','dumpsys','jobscheduler'))
 adb('shell','input','keyevent','3');time.sleep(2);adb('logcat','-c')
 for i in sorted(set(ids)):say('force',i,adb('shell','cmd','jobscheduler','run','-f','-n','androidx.work.systemjobscheduler',PKG,i).strip())

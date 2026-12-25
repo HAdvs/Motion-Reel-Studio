@@ -45,7 +45,7 @@ object UpdateAlerts {
         val note = info.notes.firstOrNull { it.version == info.version }
         val arabic = (ctx.resources.configuration.locales[0] ?: Locale.getDefault()).language == "ar"
         val summary = note?.let { if (arabic) it.ar.ifBlank { it.en } else it.en.ifBlank { it.ar } }.orEmpty()
-        val kind = ctx.getString(if (note?.important == true) R.string.n_update_mandatory else R.string.n_update_optional)
+        val kind = ctx.getString(if (note?.mandatory == true) R.string.n_update_mandatory else R.string.n_update_optional)
         val needsApp = info.minApp > BuildConfig.VERSION_CODE
         val body = listOf((note?.date ?: info.date), summary).filter { it.isNotBlank() }.joinToString("\n")
 

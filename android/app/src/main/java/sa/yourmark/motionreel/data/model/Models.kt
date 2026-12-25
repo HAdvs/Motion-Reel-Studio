@@ -39,7 +39,7 @@ data class ActivityItem(
     val at: Long = 0L,
 )
 
-data class ToolRelease(val version: String, val date: String, val en: String, val ar: String, val important: Boolean)
+data class ToolRelease(val version: String, val date: String, val en: String, val ar: String, val important: Boolean, val mandatory: Boolean = false)
 
 data class ToolInfo(
     val version: String = "",

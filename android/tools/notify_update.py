@@ -15,6 +15,7 @@ def message(info):
     note = next((n for n in info.get('notes', []) if n.get('v') == info['version']), {})
     data = {'kind': 'update', 'version': info['version'], 'date': note.get('date') or info.get('date', ''),
             'minApp': str(info.get('minApp', 1)), 'important': 'true' if note.get('important') else 'false',
+            'mandatory': 'true' if note.get('mandatory') else 'false',
             # a push carries 4 KB at most
             'ar': note.get('ar', '')[:600], 'en': note.get('en', '')[:600]}
     return {'message': {'topic': 'updates', 'data': data, 'android': {'priority': 'high', 'ttl': '2419200s', 'collapse_key': 'update'}}}

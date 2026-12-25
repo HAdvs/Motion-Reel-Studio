@@ -193,7 +193,7 @@ fun UpdatesScreen(st: AppState, pad: PaddingValues) {
             Tx(stringResource(R.string.tool_version, tool.version), size = 17.sp, weight = FontWeight.SemiBold)
             Tx(stringResource(if (upd) R.string.update_available else R.string.up_to_date, r?.version ?: tool.version), size = 13.sp, color = tone.t2)
             val needsApp = upd && r!!.minApp > BuildConfig.VERSION_CODE
-            if (upd) Tx(stringResource(if (r!!.notes.firstOrNull { it.version == r.version }?.important == true) R.string.n_update_mandatory else R.string.n_update_optional), size = 13.sp, weight = FontWeight.Medium, color = tone.t2)
+            if (upd) Tx(stringResource(if (r!!.notes.firstOrNull { it.version == r.version }?.mandatory == true) R.string.n_update_mandatory else R.string.n_update_optional), size = 13.sp, weight = FontWeight.Medium, color = tone.t2)
             if (needsApp) Tx(stringResource(R.string.needs_app_update), size = 13.sp, color = tone.warn)
             msg?.let { Tx(stringResource(it), size = 13.sp, color = tone.t2) }
             if (needsApp) Btn(stringResource(R.string.download_app), Modifier.fillMaxWidth().padding(top = 8.dp), Kind.Primary) { runCatching { web.openUri(UpdateAlerts.DOWNLOAD_PAGE) } }

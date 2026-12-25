@@ -28,7 +28,7 @@ class PushService : FirebaseMessagingService() {
         val version = d["version"] ?: return
         val date = d["date"].orEmpty()
         UpdateAlerts.announce(this, ToolInfo(version, date, d["minApp"]?.toIntOrNull() ?: 1,
-            listOf(ToolRelease(version, date, d["en"].orEmpty(), d["ar"].orEmpty(), d["important"] == "true"))))
+            listOf(ToolRelease(version, date, d["en"].orEmpty(), d["ar"].orEmpty(), d["important"] == "true", d["mandatory"] == "true"))))
     }
 
     companion object {
