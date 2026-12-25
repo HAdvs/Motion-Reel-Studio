@@ -17,7 +17,7 @@
     <string name="activity">سجل النشاط</string>
     <string name="activity_empty">لا يوجد نشاط بعد.</string>
     <string name="add_media">إضافة صور</string>
-    <string name="add_n">إضافة المحدد (%1$d)</string>
+    <string name="add_n">إضافة المحدد (%1$s)</string>
     <string name="all">الكل</string>
     <string name="app_version">التطبيق %1$s</string>
     <string name="appearance">المظهر</string>
@@ -92,7 +92,7 @@
     <string name="lock_pin_sub">رمز احتياطي من 6 أرقام</string>
     <string name="lock_sub">مشاريعك محمية</string>
     <string name="lock_title">مقفل</string>
-    <string name="media_n">صورة %1$d</string>
+    <string name="media_n">صورة %1$s</string>
     <string name="min_1">دقيقة</string>
     <string name="min_15">15 دقيقة</string>
     <string name="min_5">5 دقائق</string>
@@ -129,7 +129,7 @@
     <string name="photo_library">مكتبة الصور</string>
     <string name="pick_photos">اضغط على الصور لاختيارها</string>
     <string name="pin_confirm">تأكيد الرمز</string>
-    <string name="pin_locked">محاولات كثيرة. انتظر %d ثانية.</string>
+    <string name="pin_locked">محاولات كثيرة. انتظر %s ثانية.</string>
     <string name="pin_mismatch">يجب أن يتطابق الرمزان وأن يكونا 6 أرقام.</string>
     <string name="pin_new">الرمز الجديد</string>
     <string name="pin_wrong">رمز خاطئ</string>
@@ -194,7 +194,7 @@
     <string name="this_device">هذا الجهاز</string>
     <string name="timeline">الخط الزمني</string>
     <string name="tool_version">محرك القوالب %1$s</string>
-    <string name="tpl_image_n">صورة القالب %1$d</string>
+    <string name="tpl_image_n">صورة القالب %1$s</string>
     <string name="tpl_images">صور القالب</string>
     <string name="undo">تراجع</string>
     <string name="unlock">فتح القفل</string>
@@ -228,5 +228,5 @@
     <string name="x_video_silent">فيديو MP4. حركات الشعار صامتة دائماً.</string>
     <string name="x_working">جارٍ التجهيز…</string>
     <string name="your_media">وسائطك</string>
-    <plurals name="tag_photos"><item quantity="one">صورة واحدة</item><item quantity="two">صورتان</item><item quantity="few">%d صور</item><item quantity="many">%d صورة</item><item quantity="other">%d صورة</item></plurals>
+    <plurals name="tag_photos"><item quantity="one">صورة واحدة</item><item quantity="two">صورتان</item><item quantity="few">%s صور</item><item quantity="many">%s صورة</item><item quantity="other">%s صورة</item></plurals>
 </resources>

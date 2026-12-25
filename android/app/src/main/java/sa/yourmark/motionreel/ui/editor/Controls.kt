@@ -79,6 +79,7 @@ import sa.yourmark.motionreel.ui.components.Sheet
 import sa.yourmark.motionreel.ui.components.ThinSlider
 import sa.yourmark.motionreel.ui.components.Toggle
 import sa.yourmark.motionreel.ui.components.Tx
+import sa.yourmark.motionreel.ui.components.ltr
 import sa.yourmark.motionreel.ui.components.press
 import sa.yourmark.motionreel.ui.theme.tone
 import android.graphics.Color as AColor
@@ -114,7 +115,7 @@ fun NodeView(e: Engine, n: Node) {
         "check" -> Row(Modifier.fillMaxWidth().defaultMinSize(minHeight = 40.dp), verticalAlignment = Alignment.CenterVertically) { Tx(n.l, Modifier.weight(1f).padding(end = 12.dp), 13.sp, color = tone.t2); Toggle(n.on, n.l) { e.check(n.r, it) } }
         "seg" -> if (n.l.isEmpty()) Seg(n.o.map { it.r to it.l }, n.o.firstOrNull { it.on }?.r) { e.click(it) } else Labeled(n) { Seg(n.o.map { it.r to it.l }, n.o.firstOrNull { it.on }?.r) { e.click(it) } }
         "chips" -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { if (n.l.isNotEmpty()) Tx(n.l, size = 13.sp, color = tone.t2)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { n.o.forEach { o -> Chip("\u200E" + o.l, o.on) { e.click(o.r) } } } }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { n.o.forEach { o -> Chip(if (o.l.firstOrNull()?.isDigit() == true) ltr(o.l) else o.l, o.on) { e.click(o.r) } } } }
         "acts" -> Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) { n.o.forEach { o -> Chip(o.l, o.on) { e.click(o.r) } } }
         "select" -> SelectRow(e, n)
         "text" -> TextRow(e, n)
@@ -144,7 +145,7 @@ fun NodeView(e: Engine, n: Node) {
         "stats" -> Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { n.o.forEach { o -> Column(Modifier.weight(1f).clip(RoundedCornerShape(11.dp)).background(tone.canvas).padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) { Tx(o.v, size = 16.sp, weight = FontWeight.SemiBold, num = true); Tx(o.l, size = 10.sp, color = tone.t3, lines = 1) } } }
         "scenes" -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { n.o.forEachIndexed { i, o -> SceneRow(e, i, o) } }
         "boards" -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { n.o.forEach { o -> Row(Modifier.fillMaxWidth().press(o.l, scale = .985f) { e.click(o.r) }.clip(RoundedCornerShape(12.dp)).background(if (o.sg) tone.track else tone.canvas).padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Tx("\u200E" + o.l, Modifier.weight(1f), 13.sp, FontWeight.Medium, lines = 1); PlainBtn(Ico.Up, "↑", size = 32.dp, icon2 = 17.dp, tint = tone.t2) { o.acts["up"]?.let(e::click) }; PlainBtn(Ico.Down, "↓", size = 32.dp, icon2 = 17.dp, tint = tone.t2) { o.acts["dn"]?.let(e::click) }; Box(Modifier.width(8.dp)); Toggle(o.on, o.l) { o.acts["t"]?.let(e::click) } } } }
+            Tx(o.l.substringAfter("/ "), Modifier.weight(1f), 13.sp, FontWeight.Medium, lines = 1); PlainBtn(Ico.Up, "↑", size = 32.dp, icon2 = 17.dp, tint = tone.t2) { o.acts["up"]?.let(e::click) }; PlainBtn(Ico.Down, "↓", size = 32.dp, icon2 = 17.dp, tint = tone.t2) { o.acts["dn"]?.let(e::click) }; Box(Modifier.width(8.dp)); Toggle(o.on, o.l) { o.acts["t"]?.let(e::click) } } } }
         "fonts" -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { n.o.forEach { f -> Column { Tx(f.l, size = 13.sp, weight = FontWeight.Medium); FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { f.sub.forEach { w -> Chip(w.l + "  ×", false) { e.click(w.r) } } } } } }
         "imgs" -> Unit
     }
@@ -162,7 +163,7 @@ private fun RangeRow(e: Engine, n: Node) {
     Row(Modifier.fillMaxWidth().height(40.dp), verticalAlignment = Alignment.CenterVertically) {
         Tx(n.l, Modifier.width(LABEL).padding(end = 10.dp), 13.sp, color = tone.t2, lines = 2)
         ThinSlider(v, n.min, n.max, n.st, Modifier.weight(1f), n.l, true, { held = true }, { held = false }) { v = it }
-        Tx("\u200E" + if (held) trim(v) else n.tx, Modifier.padding(start = 12.dp).widthIn(min = 40.dp), 12.sp, FontWeight.Medium, num = true, lines = 1)
+        Tx(ltr(if (held) trim(v) else n.tx), Modifier.padding(start = 12.dp).widthIn(min = 40.dp), 12.sp, FontWeight.Medium, num = true, lines = 1)
     }
 }
 private fun trim(f: Float): String = "%.3f".format(java.util.Locale.US, f).trimEnd('0').trimEnd('.')
@@ -193,7 +194,7 @@ private fun RatioCell(o: Opt, modifier: Modifier, onClick: () -> Unit) {
     val k = 20f / maxOf(o.w, o.h)
     Column(modifier.press(o.l, onClick = onClick).height(62.dp).clip(RoundedCornerShape(12.dp)).background(if (o.on) tone.track else tone.canvas), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Box(Modifier.height(24.dp), contentAlignment = Alignment.Center) { Box(Modifier.size((o.w * k).dp, (o.h * k).dp).clip(RoundedCornerShape(3.dp)).then(if (o.on) Modifier.background(tone.t1) else Modifier.border(1.4.dp, tone.t3, RoundedCornerShape(3.dp)))) }
-        Tx("\u200E" + o.l, Modifier.padding(top = 3.dp), 11.sp, FontWeight.Medium, if (o.on) tone.t1 else tone.t3, num = true)
+        Tx(ltr(o.l), Modifier.padding(top = 3.dp), 11.sp, FontWeight.Medium, if (o.on) tone.t1 else tone.t3, num = true)
     }
 }
 
@@ -217,7 +218,7 @@ fun hex(c: Color): String = "#%06x".format(c.toArgb() and 0xFFFFFF)
 private fun ColorRow(e: Engine, n: Node) {
     var open by remember { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth().press(n.l + " " + n.v, scale = .985f) { open = true }.height(42.dp), verticalAlignment = Alignment.CenterVertically) {
-        Tx(n.l, Modifier.weight(1f), 13.sp, color = tone.t2, lines = 1); Tx("\u200E" + n.tx.ifEmpty { n.v }.lowercase(), Modifier.padding(horizontal = 10.dp), 12.sp, color = tone.t3, num = true)
+        Tx(n.l, Modifier.weight(1f), 13.sp, color = tone.t2, lines = 1); Tx(ltr(n.tx.ifEmpty { n.v }.lowercase()), Modifier.padding(horizontal = 10.dp), 12.sp, color = tone.t3, num = true)
         Box(Modifier.size(30.dp).clip(RoundedCornerShape(9.dp)).background(parseHex(n.v) ?: tone.canvas).border(1.dp, tone.line2, RoundedCornerShape(9.dp)))
     }
     if (open) ColorSheet(n.l, n.v, { open = false }) { e.input(n.r, it) }

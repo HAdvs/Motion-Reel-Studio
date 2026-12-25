@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -47,6 +46,7 @@ import sa.yourmark.motionreel.ui.components.Ico
 import sa.yourmark.motionreel.ui.components.Kind
 import sa.yourmark.motionreel.ui.components.TemplatePreview
 import sa.yourmark.motionreel.ui.components.Tx
+import sa.yourmark.motionreel.ui.components.ltr
 import sa.yourmark.motionreel.ui.theme.tone
 import kotlin.math.absoluteValue
 
@@ -66,7 +66,7 @@ fun TemplateScreen(st: AppState, id: String, onBack: () -> Unit) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             FloatBtn(Ico.Back, stringResource(R.string.back), onClick = onBack)
             Tx(lib.cats.firstOrNull { it.key == t.cat }?.name(ar) ?: stringResource(R.string.mine), Modifier.weight(1f), 14.sp, FontWeight.Medium, tone.t2, align = TextAlign.Center)
-            Box(Modifier.padding(end = 4.dp)) { Tx("${pager.currentPage + 1} / ${list.size}", size = 12.sp, color = tone.t3, num = true) }
+            Box(Modifier.padding(end = 4.dp)) { Tx(ltr("${pager.currentPage + 1} / ${list.size}"), size = 12.sp, color = tone.t3, num = true) }
         }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val side = ((maxWidth - minOf(maxWidth * .74f, (maxHeight - 28.dp) * 9f / 16f)) / 2).coerceAtLeast(28.dp)
@@ -75,7 +75,7 @@ fun TemplateScreen(st: AppState, id: String, onBack: () -> Unit) {
                 Box(Modifier.fillMaxSize().padding(vertical = 14.dp).graphicsLayer {
                     val o = ((pager.currentPage - i) + pager.currentPageOffsetFraction).absoluteValue.coerceIn(0f, 1f); val k = 1f - .1f * o; scaleX = k; scaleY = k; alpha = 1f - .45f * o
                 }, contentAlignment = Alignment.Center) {
-                    TemplatePreview(p.id, p.name(ar), st.library.hasPreview(p.id), Modifier.then(if (p.w > p.h) Modifier.fillMaxWidth() else Modifier.fillMaxHeight()).aspectRatio(p.w / p.h.toFloat(), p.w <= p.h).clip(RoundedCornerShape(20.dp)), play = i == pager.currentPage, maxW = 720)
+                    TemplatePreview(p.id, p.name(ar), st.library.hasPreview(p.id), Modifier.aspectRatio(p.w / p.h.toFloat(), p.w <= p.h).clip(RoundedCornerShape(20.dp)), play = i == pager.currentPage, maxW = 720)
                 }
             }
         }

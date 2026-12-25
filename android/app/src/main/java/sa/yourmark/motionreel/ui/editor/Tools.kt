@@ -119,13 +119,13 @@ fun MediaTool(st: AppState) {
         }
         if (s.need != 0 || m.items.isNotEmpty() && imgs.isEmpty()) {
             if (imgs.isNotEmpty()) item(span = { GridItemSpan(maxLineSpan) }) { Tx(stringResource(R.string.your_media), Modifier.padding(top = 4.dp), 13.sp, FontWeight.SemiBold) }
-            items(m.items, key = { "m" + it.i }) { x -> Thumb(x.thumb, Modifier.aspectRatio(.8f).press(stringResource(R.string.media_n, x.i + 1)) { item = x }, x.i >= m.cap && m.cap > 0) {
+            items(m.items, key = { "m" + it.i }) { x -> Thumb(x.thumb, Modifier.aspectRatio(.8f).press(stringResource(R.string.media_n, "${x.i + 1}")) { item = x }, x.i >= m.cap && m.cap > 0) {
                 Tag("${x.i + 1}", Modifier.align(Alignment.TopStart)); Row(Modifier.align(Alignment.BottomEnd)) { if (x.blur) Tag("Blur"); if (x.video) Box(Modifier.padding(5.dp).size(20.dp).clip(CircleShape).background(Color(0x99000000)), contentAlignment = Alignment.Center) { Icon(Ico.Play, null, tint = Color.White, modifier = Modifier.size(11.dp)) } }
             } }
         }
     }
     item?.let { x -> val close = { item = null }; val n = m.items.size
-        Sheet(close, stringResource(R.string.media_n, x.i + 1)) {
+        Sheet(close, stringResource(R.string.media_n, "${x.i + 1}")) {
             Line(stringResource(R.string.edit), stringResource(if (x.video) R.string.edit_video_s else R.string.edit_photo_s), Ico.Edit, onClick = { close(); e.js("NAT.sheet('media',${x.i})") })
             Line(stringResource(R.string.replace), icon = Ico.Swap, onClick = { close(); picks.photo(false, false) { e.js("NAT.repMedia(${x.i},$it)") } })
             Line(stringResource(R.string.motion_blur), icon = Ico.Blur, onClick = { close(); e.js("NAT.act('b',${x.i})") }) { if (x.blur) Icon(Ico.Check, null, tint = tone.accL, modifier = Modifier.size(19.dp)) }
@@ -135,7 +135,7 @@ fun MediaTool(st: AppState) {
         }
     }
     img?.let { t -> val close = { img = null }; val k = e.q(t.k)
-        Sheet(close, stringResource(R.string.tpl_image_n, imgs.indexOfFirst { it.k == t.k } + 1)) {
+        Sheet(close, stringResource(R.string.tpl_image_n, "${imgs.indexOfFirst { it.k == t.k } + 1}")) {
             if (!t.off) Line(stringResource(R.string.edit), stringResource(R.string.edit_photo_s), Ico.Edit, onClick = { close(); e.js("NAT.sheet('image',$k)") })
             Line(stringResource(R.string.replace), icon = Ico.Swap, onClick = { close(); picks.photo(false, false) { e.js("NAT.setImg($k,$it)") } })
             if (t.own || t.off) Line(stringResource(R.string.restore), icon = Ico.Reset, onClick = { close(); e.js("NAT.imgBack($k)") })
@@ -175,7 +175,7 @@ private fun PhotoLibrary(e: Engine, onClose: () -> Unit) {
                 }
             }
         }
-        Btn(if (chosen.isEmpty()) stringResource(R.string.pick_photos) else stringResource(R.string.add_n, chosen.size), Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), enabled = chosen.isNotEmpty()) { e.js("NAT.libAdd(${JSONArray(chosen.toList())})"); onClose() }
+        Btn(if (chosen.isEmpty()) stringResource(R.string.pick_photos) else stringResource(R.string.add_n, "${chosen.size}"), Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), enabled = chosen.isNotEmpty()) { e.js("NAT.libAdd(${JSONArray(chosen.toList())})"); onClose() }
     }
 }
 

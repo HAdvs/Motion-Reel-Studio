@@ -42,9 +42,11 @@ fun ThinSlider(value: Float, min: Float, max: Float, step: Float, modifier: Modi
     val change by rememberUpdatedState(onChange); val start by rememberUpdatedState(onStart); val end by rememberUpdatedState(onEnd); val lo by rememberUpdatedState(min); val hi by rememberUpdatedState(max); val st by rememberUpdatedState(step)
     fun put(px: Float) { val k = (px / w).coerceIn(0f, 1f).let { if (rtl) 1 - it else it }; val raw = lo + k * (hi - lo); change((if (st > 0) lo + ((raw - lo) / st).roundToInt() * st else raw).coerceIn(lo, hi)) }
     val grip by animateFloatAsState(if (drag) 1f else 0f, label = "g")
+    val told = if (announce) value else 0f
+    val sem = remember(label, announce, told, min, max) { Modifier.semantics { if (label.isNotEmpty()) contentDescription = label; if (announce) progressBarRangeInfo = ProgressBarRangeInfo(told, min..maxOf(max, min + .0001f)); setProgress { change(it.coerceIn(lo, hi)); true } } }
     val rail = tone.line2; val fill = tone.accL; val knob = tone.t1
     Canvas(modifier.fillMaxWidth().height(40.dp).onSizeChanged { w = it.width.coerceAtLeast(1) }
-        .semantics { if (label.isNotEmpty()) contentDescription = label; if (announce) progressBarRangeInfo = ProgressBarRangeInfo(value, min..maxOf(max, min + .0001f)); setProgress { change(it.coerceIn(lo, hi)); true } }
+        .then(sem)
         .pointerInput(rtl) { detectTapGestures { start(); put(it.x); end() } }
         .draggable(rememberDraggableState { d -> x += d; put(x) }, Orientation.Horizontal, startDragImmediately = false, onDragStarted = { drag = true; x = it.x; start(); put(x) }, onDragStopped = { drag = false; end() })) {
         val k = if (max > min) ((value - min) / (max - min)).coerceIn(0f, 1f) else 0f; val y = size.height / 2; val px = size.width * (if (rtl) 1 - k else k)

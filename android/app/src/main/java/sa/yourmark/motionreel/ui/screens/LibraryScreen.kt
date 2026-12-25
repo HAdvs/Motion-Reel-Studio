@@ -56,13 +56,14 @@ import sa.yourmark.motionreel.ui.components.FloatBtn
 import sa.yourmark.motionreel.ui.components.Ico
 import sa.yourmark.motionreel.ui.components.TemplatePreview
 import sa.yourmark.motionreel.ui.components.Tx
+import sa.yourmark.motionreel.ui.components.ltr
 import sa.yourmark.motionreel.ui.components.press
 import sa.yourmark.motionreel.ui.theme.tone
 
 @Composable
 fun tags(t: Template): String {
-    val n = when { t.logo -> stringResource(R.string.tag_logo); t.scene -> stringResource(R.string.tag_scene); t.need == 1 -> stringResource(R.string.tag_photo1); t.need > 1 -> pluralStringResource(R.plurals.tag_photos, t.need, t.need); else -> stringResource(R.string.tag_media) }
-    return "\u200E" + t.ratio + "\u200E  ·  " + n
+    val n = when { t.logo -> stringResource(R.string.tag_logo); t.scene -> stringResource(R.string.tag_scene); t.need == 1 -> stringResource(R.string.tag_photo1); t.need > 1 -> pluralStringResource(R.plurals.tag_photos, t.need, "${t.need}"); else -> stringResource(R.string.tag_media) }
+    return ltr(t.ratio) + "  ·  " + n
 }
 
 @Composable

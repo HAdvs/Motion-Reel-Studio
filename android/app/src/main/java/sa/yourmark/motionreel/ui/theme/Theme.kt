@@ -20,6 +20,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import sa.yourmark.motionreel.R
@@ -59,7 +60,7 @@ fun MotionTheme(mode: String, content: @Composable () -> Unit) {
     val t = if (dark) Night else Day
     val ar = LocalConfiguration.current.locales[0].language == "ar"
     val base = TextStyle(fontFamily = if (ar) Plex else InterFont, fontSize = 14.sp, lineHeight = if (ar) 22.sp else 20.sp, color = t.t1,
-        platformStyle = PlatformTextStyle(includeFontPadding = false))
+        textDirection = if (ar) TextDirection.ContentOrRtl else TextDirection.ContentOrLtr, platformStyle = PlatformTextStyle(includeFontPadding = false))
     val scheme = (if (dark) darkColorScheme() else lightColorScheme()).copy(primary = t.accL, onPrimary = Color.White, background = t.app, onBackground = t.t1,
         surface = t.panel, onSurface = t.t1, surfaceVariant = t.canvas, onSurfaceVariant = t.t2, outline = t.line2, error = t.bad, surfaceTint = Color.Transparent)
     val view = LocalView.current

@@ -17,7 +17,7 @@
     <string name="activity">Activity</string>
     <string name="activity_empty">Nothing yet.</string>
     <string name="add_media">Add photos</string>
-    <string name="add_n">Add selected (%1$d)</string>
+    <string name="add_n">Add selected (%1$s)</string>
     <string name="all">All</string>
     <string name="app_name" translatable="false">Motion Reel Studio</string>
     <string name="app_version">App %1$s</string>
@@ -93,7 +93,7 @@
     <string name="lock_pin_sub">A 6-digit backup code</string>
     <string name="lock_sub">Your projects are protected</string>
     <string name="lock_title">Locked</string>
-    <string name="media_n">Photo %1$d</string>
+    <string name="media_n">Photo %1$s</string>
     <string name="min_1">1 minute</string>
     <string name="min_15">15 minutes</string>
     <string name="min_5">5 minutes</string>
@@ -130,7 +130,7 @@
     <string name="photo_library">Photo library</string>
     <string name="pick_photos">Tap photos to choose them</string>
     <string name="pin_confirm">Confirm PIN</string>
-    <string name="pin_locked">Too many tries. Wait %d s.</string>
+    <string name="pin_locked">Too many tries. Wait %s s.</string>
     <string name="pin_mismatch">The two codes must match and be 6 digits.</string>
     <string name="pin_new">New PIN</string>
     <string name="pin_wrong">Wrong PIN</string>
@@ -195,7 +195,7 @@
     <string name="this_device">this device</string>
     <string name="timeline">Timeline</string>
     <string name="tool_version">Template engine %1$s</string>
-    <string name="tpl_image_n">Template photo %1$d</string>
+    <string name="tpl_image_n">Template photo %1$s</string>
     <string name="tpl_images">Template photos</string>
     <string name="undo">Undo</string>
     <string name="unlock">Unlock</string>
@@ -229,5 +229,5 @@
     <string name="x_video_silent">MP4 video. Logo motions are always silent.</string>
     <string name="x_working">Preparing…</string>
     <string name="your_media">Your media</string>
-    <plurals name="tag_photos"><item quantity="one">%d photo</item><item quantity="other">%d photos</item></plurals>
+    <plurals name="tag_photos"><item quantity="one">%s photo</item><item quantity="other">%s photos</item></plurals>
 </resources>

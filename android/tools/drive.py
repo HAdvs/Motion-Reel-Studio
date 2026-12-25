@@ -42,31 +42,43 @@ say(adb('install','-r',APK,t=240).strip());adb('logcat','-c')
 scale('1');adb('shell','am','start','-W','-n',ACT);time.sleep(3);shot('first');time.sleep(5);shot('library_moving')
 adb('shell','am','force-stop',PKG);scale('0');adb('shell','am','start','-W','-n',ACT);time.sleep(7);shot('library')
 swipe(W//2,int(H*.75),W//2,int(H*.25));shot('library_scrolled');swipe(W//2,int(H*.25),W//2,int(H*.9),200);swipe(W//2,int(H*.25),W//2,int(H*.9),200)
+def pause():adb('shell','input','keyevent','127');time.sleep(1)
+def ready(sec=70):
+    t=time.time()
+    while time.time()-t<sec:
+        pause();x=[a for a,_ in nodes() if a.get('resource-id','').endswith('export')]
+        if x and x[0].get('enabled')=='true' and x[0].get('clickable')=='true':say('editor ready after',round(time.time()-t));return True
+        time.sleep(1)
+    say('editor never ready');bad.append('editor');return False
 if tap('tpl_ctCut') or tap('tpl_flash'):
     shot('template');swipe(int(W*.3),int(H*.4),int(W*.8),int(H*.4));shot('template_next')
-    tap('open_samples',wait=2);shot('editor_opening');wait_for('play',5)
-    t=time.time()
-    while time.time()-t<70:
-        b=find('undo');x=[a for a,_ in nodes() if a.get('resource-id','').endswith('export')]
-        if x and x[0].get('enabled')=='true' and x[0].get('clickable')=='true':break
-        time.sleep(1)
-    say('editor ready after',round(time.time()-t));time.sleep(3);shot('editor')
-    tap('play',wait=1);shot('editor_paused')
-    tap('tool_tpl');shot('tool_templates')
-    if tap('pick_flash',wait=5,must=False):shot('picked_flash')
-    tap('play',wait=1)
-    for k in('media','text','color'):tap('tool_'+k,wait=1.6);shot('tool_'+k)
-    swipe(int(W*.8),int(H*.965),int(W*.2),int(H*.965),300)
+    tap('open_samples',wait=2);shot('editor_opening');time.sleep(6);shot('editor')
+    ready();shot('editor_paused')
+    tap('tool_tpl',wait=2);shot('tool_templates')
+    if tap('pick_ctCut',wait=4,must=False):shot('picked');pause()
+    for k in('media','text','color'):
+        if tap('tool_'+k,wait=2):shot('tool_'+k)
+    if tap(text='اللون #000000',wait=1.5,must=False) or tap(text='#1c2b4a',wait=1.5,must=False):shot('color_changed');back(1)
+    b=find('tool_text')
+    if b:swipe(int(W*.2),(b[1]+b[3])//2,int(W*.8),(b[1]+b[3])//2,300)
     for k in('logo','scene','motion','sound'):
-        if tap('tool_'+k,wait=1.6,must=k in('scene','motion')):shot('tool_'+k)
-    back();tap('export',wait=2);shot('export')
+        if tap('tool_'+k,wait=2,must=k in('scene','motion')):shot('tool_'+k)
+    back();pause();b=find('artboard')
+    if b:
+        for fy in(.5,.42,.6,.3,.72,.85):
+            adb('shell','input','tap',str((b[0]+b[2])//2),str(int(b[1]+(b[3]-b[1])*fy)));time.sleep(1)
+            if find(text='توسيط أفقي'):shot('element_selected');back();break
+    tap('export',wait=2.5);shot('export')
     tap('export_go',wait=2);shot('exporting')
     if wait_for('export_done',150):time.sleep(1.5);shot('export_done')
-    back(1.5);back(1.5);back(2.5);shot('after_editor')
+    else:shot('export_stuck')
+    back(1.5);pause()
+    if find('tool_tpl'):back(2.5)
+    shot('after_editor');back(1.5)
 tap('tab_library',wait=1.5,must=False);tap('tab_library',wait=1.5,must=False);shot('library_with_project')
 tap('tab_projects',wait=1.5);shot('projects');tap('tab_account',wait=1.5);shot('account')
 tap(text='داكن',wait=1.5);shot('account_dark')
-if tap('tab_library',wait=2):shot('library_dark');tap('tpl_ctCut',wait=1.5,must=False);shot('template_dark');tap('open_samples',wait=9,must=False);tap('tool_color',wait=2,must=False);shot('editor_dark');back();back(2);back()
+if tap('tab_library',wait=2):shot('library_dark');tap('tpl_ctCut',wait=1.5,must=False);shot('template_dark');tap('open_samples',wait=6,must=False);ready();tap('tool_color',wait=2,must=False);shot('editor_dark');back();back(2);back()
 tap('tab_account',wait=1.5,must=False);tap(text='تسجيل الدخول',wait=1.5,must=False);shot('auth');back();tap(text='قفل التطبيق',wait=1.5,must=False);shot('security');back()
 tap(text='فاتح',wait=1.5,must=False);tap(text='English',wait=3,must=False);shot('account_en');tap('tab_library',wait=2,must=False);shot('library_en')
 log=adb('logcat','-d',t=60);open(OUT+'/logcat.txt','w').write('\n'.join(l for l in log.splitlines() if re.search(r'chromium|FATAL|AndroidRuntime|motionreel|hadvs|MediaCodec|ANR in',l))[-60000:])

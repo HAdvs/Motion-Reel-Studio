@@ -8625,15 +8625,17 @@ html.nat #cv{position:absolute;inset:0;margin:auto;max-width:none;max-height:non
   const files=async l=>(await Promise.all((l||[]).map(cFileFrom))).filter(Boolean);
 
   /* ---------- projects ---------- */
-  const userMade=()=>!isSample||!!logoFile||!!audFile||Object.keys(SLOT_F).length>0||snapS()!==N.base;
-  {const _ps=projSave;projSave=async function(){if(N.fresh&&!userMade())return;N.fresh=false;return _ps.apply(this,arguments)}}
+  /* the sound a template brings along is not an edit */
+  const sig=()=>{const o=JSON.parse(snapS());if(o.sndMode!=='lib'){delete o.lib;delete o.aStart}return JSON.stringify(o)};
+  const userMade=()=>!isSample||!!logoFile||!!audFile||Object.keys(SLOT_F).length>0||sig()!==N.base;
+  {const _ps=projSave;projSave=async function(){if(!N.opened||N.fresh&&!userMade())return;N.fresh=false;return _ps.apply(this,arguments)}}
   const flushSave=async()=>{if(!curPid)return;clearTimeout(projT);if(!N.fresh||userMade()){await projSave();clearTimeout(MRS_T);try{MRSN.saveProject(mrsRecord());if(MRS_REV>=0)MRS_REV++}catch(e){}}};
   function blank(o){projBusy=true;try{const keep={};['lang','theme','muted','v','custom','sfxOffV'].forEach(k=>{if(k in S)keep[k]=S[k]});pauseVids();stopAudio();
       Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,JSON.parse(JSON.stringify(DEF)),keep);S.ls=JSON.parse(JSON.stringify(LSD));S.projName=o.name||(TN[o.tpl]?TN[o.tpl][S.lang][0]:'');
       Object.keys(MKS).forEach(k=>delete MKS[k]);Object.keys(SLOT).forEach(k=>delete SLOT[k]);Object.keys(SLOT_F).forEach(k=>delete SLOT_F[k]);Object.keys(PHO).forEach(k=>delete PHO[k]);
       SELK=null;isSample=true;aud=null;audFile=null;audName='';logoImg=null;logoName='';logoFile=null;curPid=newPid();MRS_REV=0;MRS_CREATED=Date.now();
       const id=TPL[o.tpl]?o.tpl:S.tpl;if(S.tpl===id)S.tpl=Object.keys(TPL).find(k=>k!==id);loadSamples();sizeCanvas();blurKeyBump();pick(id);chapters();refresh();lsLogoUI();frame=0;
-    }finally{projBusy=false;clearTimeout(HIST.t);HIST.st=[snapS()];HIST.i=0;histUI();N.base=snapS();N.fresh=true}}
+    }finally{projBusy=false;clearTimeout(HIST.t);HIST.st=[snapS()];HIST.i=0;histUI();N.base=sig();N.fresh=true}}
 
   const NAT=window.NAT={
     catalog:()=>JSON.stringify(natCatalog()),
@@ -8644,7 +8646,8 @@ html.nat #cv{position:absolute;inset:0;margin:auto;max-width:none;max-height:non
           if(fl&&(!old||!old.media||!old.media.length))r=await cRecordFromFiles(r,fl);await pPut(r)}catch(e){console.warn(e)}
         SELK=null;N.fresh=false;await projOpen(o.id,true)}
       else{blank(o);if(o.media&&o.media.length){addFiles(await files(o.media));try{await loading}catch(e){}}}
-      syncSound();setPlay(true);fit();N.dirty=15;flush();emit('opened',{id:curPid})},
+      syncSound();setPlay(true);fit();N.dirty=15;flush();emit('opened',{id:curPid});
+      if(!o.id)setTimeout(()=>{if(N.fresh&&!userMade()){clearTimeout(HIST.t);HIST.st=[snapS()];HIST.i=0;histUI()}},900)},
     async close(){setPlay(false);SELK=null;draw();await flushSave();emit('closed',{id:curPid})},
     save:()=>flushSave(),
     tool(t){N.tool=t;delete N.sent.panel;mark(5)},

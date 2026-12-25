@@ -3,6 +3,7 @@ package sa.yourmark.motionreel
 import android.Manifest
 import android.os.Build
 import android.os.Bundle
+import android.view.KeyEvent
 import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -42,6 +43,17 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         if (App.instance.secure.lockEnabled) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+    }
+
+    /** A headset or keyboard media key plays and pauses the artboard. */
+    override fun onKeyDown(code: Int, event: KeyEvent?): Boolean {
+        val e = App.instance.engine
+        if (st.stack.last() == "editor" && e.opened.value) when (code) {
+            KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_HEADSETHOOK -> { e.js("NAT.play(${!e.state.value.playing})"); return true }
+            KeyEvent.KEYCODE_MEDIA_PLAY -> { e.js("NAT.play(true)"); return true }
+            KeyEvent.KEYCODE_MEDIA_PAUSE -> { e.js("NAT.play(false)"); return true }
+        }
+        return super.onKeyDown(code, event)
     }
 
     override fun onUserInteraction() { super.onUserInteraction(); App.instance.lock.touch() }

@@ -51,6 +51,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -144,6 +145,8 @@ private fun Shell(route: String, go: (String) -> Unit, content: @Composable (Pad
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding(); val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     Box(Modifier.fillMaxSize()) {
         content(PaddingValues(top = top, bottom = bottom + 82.dp))
+        /* pictures pass under the status bar, its icons stay readable */
+        Box(Modifier.fillMaxWidth().height(top + 10.dp).background(Brush.verticalGradient(0f to tone.app, .7f to tone.app.copy(alpha = .86f), 1f to tone.app.copy(alpha = 0f))))
         val sh = RoundedCornerShape(20.dp)
         Row(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 10.dp, start = 14.dp, end = 14.dp).widthIn(max = 420.dp).fillMaxWidth().lift(sh, !tone.dark, 18.dp).clip(sh).background(tone.panel).padding(5.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Tab(Ico.Templates, stringResource(R.string.nav_templates), route == "library", "tab_library", Modifier.weight(1f)) { go("library") }

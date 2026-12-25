@@ -63,6 +63,7 @@ import sa.yourmark.motionreel.ui.components.Seg
 import sa.yourmark.motionreel.ui.components.Sheet
 import sa.yourmark.motionreel.ui.components.Tx
 import sa.yourmark.motionreel.ui.components.bytes
+import sa.yourmark.motionreel.ui.components.ltr
 import sa.yourmark.motionreel.ui.theme.tone
 import java.io.File
 import kotlin.math.roundToInt
@@ -116,7 +117,7 @@ private fun Result(e: Engine, d: ExportState.Done, ratio: Float, onDone: () -> U
             else -> Box(m.height(130.dp), contentAlignment = Alignment.Center) { Icon(Ico.Folder, null, tint = tone.t3, modifier = Modifier.size(40.dp)) }
         }
         Row(Modifier.padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) { Icon(Ico.Check, null, tint = tone.good, modifier = Modifier.size(19.dp)); Tx(stringResource(if (d.saved) (if (d.mime.startsWith("video") || d.mime.startsWith("image")) R.string.x_saved else R.string.x_saved_dl) else R.string.x_ready), size = 15.sp, weight = FontWeight.SemiBold) }
-        Tx("\u200E" + d.file.name + "  ·  " + bytes(d.file.length()), Modifier.padding(bottom = 16.dp), 11.sp, color = tone.t3, lines = 1)
+        Tx(ltr(d.file.name + "  ·  " + bytes(d.file.length())), Modifier.padding(bottom = 16.dp), 11.sp, color = tone.t3, lines = 1)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Btn(stringResource(R.string.done), Modifier.weight(1f), Kind.Soft, onClick = onDone)
             Btn(stringResource(R.string.share), Modifier.weight(1f), icon = Ico.Share) { ctx.startActivity(Engine.shareIntent(ctx, d.file, d.mime)) }

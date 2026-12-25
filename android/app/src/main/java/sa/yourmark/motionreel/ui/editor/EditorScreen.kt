@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -88,6 +87,7 @@ import sa.yourmark.motionreel.ui.components.TemplatePreview
 import sa.yourmark.motionreel.ui.components.ThinSlider
 import sa.yourmark.motionreel.ui.components.Tx
 import sa.yourmark.motionreel.ui.components.lift
+import sa.yourmark.motionreel.ui.components.ltr
 import sa.yourmark.motionreel.ui.components.press
 import sa.yourmark.motionreel.ui.theme.tone
 import kotlin.math.roundToInt
@@ -118,7 +118,7 @@ fun EditorScreen(st: AppState) {
                 FloatBtn(Ico.Back, stringResource(R.string.back), onClick = ::leave)
                 Column(Modifier.weight(1f).padding(horizontal = 12.dp).press(stringResource(R.string.project_menu), opened, scale = .98f) { menu = true }) {
                     Row(verticalAlignment = Alignment.CenterVertically) { Tx(s.name.ifBlank { s.title }.takeIf { opened } ?: lib.of(poster)?.name(st.language == "ar") ?: "", Modifier.weight(1f, false), 14.sp, FontWeight.SemiBold, lines = 1); Icon(Ico.Down, null, tint = tone.t3, modifier = Modifier.padding(start = 4.dp).size(13.dp)) }
-                    Tx(if (opened) "\u200E${s.ratio}\u200E  ·  " + stringResource(R.string.seconds, "%.1f".format(java.util.Locale.US, s.seconds)) else " ", size = 11.sp, color = tone.t3, lines = 1)
+                    Tx(if (opened) ltr(s.ratio) + "  ·  " + stringResource(R.string.seconds, "%.1f".format(java.util.Locale.US, s.seconds)) else " ", size = 11.sp, color = tone.t3, lines = 1)
                 }
                 PlainBtn(Ico.Undo, stringResource(R.string.undo), Modifier.testTag("undo"), enabled = s.undo) { e.js("NAT.undo()") }
                 PlainBtn(Ico.Redo, stringResource(R.string.redo), enabled = s.redo) { e.js("NAT.redo()") }
@@ -129,7 +129,7 @@ fun EditorScreen(st: AppState) {
                 androidx.compose.animation.AnimatedVisibility(!opened, enter = fadeIn(tween(0)), exit = fadeOut(tween(320))) {
                     Box(Modifier.fillMaxSize().background(tone.app), contentAlignment = Alignment.Center) {
                         val t = lib.of(poster)
-                        if (t != null) BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { val r = t.w / t.h.toFloat(); TemplatePreview(t.id, "", st.library.hasPreview(t.id), (if (maxWidth / maxHeight > r) Modifier.fillMaxHeight() else Modifier.fillMaxWidth()).aspectRatio(r, maxWidth / maxHeight > r).clip(RoundedCornerShape(14.dp)), play = false, maxW = 720) }
+                        if (t != null) BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { val r = t.w / t.h.toFloat(); TemplatePreview(t.id, "", st.library.hasPreview(t.id), Modifier.aspectRatio(r, maxWidth / maxHeight > r).clip(RoundedCornerShape(14.dp)), play = false, maxW = 720) }
                         Box(Modifier.size(52.dp).lift(RoundedCornerShape(16.dp), !tone.dark).clip(RoundedCornerShape(16.dp)).background(tone.panel), contentAlignment = Alignment.Center) { Spinner(tone.t1, 22.dp) }
                     }
                 }
@@ -171,7 +171,7 @@ private fun Transport(st: AppState, playing: Boolean, muted: Boolean, silent: Bo
     Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp).lift(sh, !tone.dark, 6.dp).clip(sh).background(tone.panel).height(48.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         PlainBtn(if (playing) Ico.Pause else Ico.Play, stringResource(if (playing) R.string.pause else R.string.play), Modifier.testTag("play"), icon2 = 22.dp) { e.js("NAT.play(${!playing})") }
         ThinSlider(f, 0f, (head.n - 1).coerceAtLeast(1).toFloat(), 1f, Modifier.weight(1f).padding(horizontal = 8.dp), stringResource(R.string.timeline), !playing, { v = head.f.toFloat(); drag = true }, { drag = false }) { v = it }
-        Tx("\u200E${t(f)} / ${t(head.n.toFloat())}", (if (playing) Modifier.clearAndSetSemantics { } else Modifier).padding(horizontal = 6.dp), 11.sp, color = tone.t2, num = true, lines = 1)
+        Tx(ltr("${t(f)} / ${t(head.n.toFloat())}"), remember(playing) { if (playing) Modifier.clearAndSetSemantics { } else Modifier }.padding(horizontal = 6.dp), 11.sp, color = tone.t2, num = true, lines = 1)
         if (!silent) PlainBtn(if (muted) Ico.Mute else Ico.Sound, stringResource(if (muted) R.string.unmute else R.string.mute), tint = if (muted) tone.t3 else tone.t1) { e.js("NAT.mute(${!muted})") }
     }
 }

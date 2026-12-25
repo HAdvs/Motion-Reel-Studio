@@ -82,6 +82,9 @@ import sa.yourmark.motionreel.ui.theme.InterFont
 import sa.yourmark.motionreel.ui.theme.tone
 
 /* ---------- text ---------- */
+/** Keeps a number, ratio or file name in its own order inside an Arabic line. */
+fun ltr(s: String) = "\u2066$s\u2069"
+
 @Composable
 fun Tx(s: String, modifier: Modifier = Modifier, size: TextUnit = 14.sp, weight: FontWeight = FontWeight.Normal, color: Color = tone.t1, lines: Int = Int.MAX_VALUE,
        align: TextAlign? = null, num: Boolean = false) {
@@ -271,7 +274,7 @@ fun Dot(c: Color, size: Dp = 8.dp, pulse: Boolean = false) {
     Box(Modifier.size(size).graphicsLayer { alpha = a }.clip(CircleShape).background(c))
 }
 
-fun ago(t: Long): String = if (t <= 0) "—" else DateUtils.getRelativeTimeSpanString(t, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString()
+fun ago(t: Long): String = if (t <= 0) "—" else DateUtils.getRelativeTimeSpanString(t, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString().map { if (it in '٠'..'٩') '0' + (it - '٠') else it }.joinToString("")
 
 fun bytes(b: Long): String = when {
     b >= 1L shl 30 -> "%.1f GB".format(java.util.Locale.US, b / (1L shl 30).toDouble())

@@ -62,7 +62,7 @@ fun LockScreen(st: AppState) {
     LaunchedEffect(Unit) { if (bioOk || !st.secure.hasPin) bio() }
     fun submit() {
         val now = System.currentTimeMillis()
-        if (st.secure.lockoutUntil > now) { err = lockedFmt.format(((st.secure.lockoutUntil - now) / 1000).toInt() + 1); pin = ""; return }
+        if (st.secure.lockoutUntil > now) { err = lockedFmt.format(((st.secure.lockoutUntil - now) / 1000 + 1).toString()); pin = ""; return }
         if (st.secure.verifyPin(pin)) { st.lock.unlocked(); return }
         val n = st.secure.failedUnlocks + 1; st.secure.failedUnlocks = n
         if (n >= 5) st.secure.lockoutUntil = now + 30_000L * (1 shl minOf(n - 5, 6))
