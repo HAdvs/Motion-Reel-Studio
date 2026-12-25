@@ -39,11 +39,18 @@ def swipe(x1,y1,x2,y2,ms=300,w=1.0):adb('shell','input','swipe',*map(str,(x1,y1,
 W,H=map(int,re.search(r'(\d+)x(\d+)',adb('shell','wm','size')).groups());say('screen',W,H)
 def scale(v):
     for k in('window_animation_scale','transition_animation_scale','animator_duration_scale'):adb('shell','settings','put','global',k,v)
+# a slow emulator may still be settling: no system dialogs over the app, and a moment to finish booting
+adb('shell','settings','put','global','hide_error_dialogs','1');time.sleep(25);adb('shell','am','broadcast','-a','android.intent.action.CLOSE_SYSTEM_DIALOGS')
 for i in(1,3,5):adb('push',os.path.join(os.path.dirname(os.path.abspath(__file__)),f'../../dist/ph/p{i:02d}.jpg'),f'/sdcard/Pictures/demo{i}.jpg')
 adb('shell','content','call','--method','scan_volume','--uri','content://media','--arg','external_primary')
 say(adb('install','-r',APK,t=240).strip());adb('logcat','-c')
 scale('1');adb('shell','am','start','-W','-n',ACT);time.sleep(3);shot('first');time.sleep(5);shot('library_moving')
-adb('shell','am','force-stop',PKG);scale('0');adb('shell','am','start','-W','-n',ACT);time.sleep(7);shot('library')
+scale('0')
+for _ in range(3):
+    adb('shell','am','force-stop',PKG);time.sleep(1);adb('shell','am','start','-W','-n',ACT);time.sleep(7)
+    if find(starts='Pixel Launcher'):tap(text='Close app',must=False)
+    if find('tab_library'):break
+shot('library')
 swipe(W//2,int(H*.75),W//2,int(H*.25));shot('library_scrolled');swipe(W//2,int(H*.25),W//2,int(H*.9),200);swipe(W//2,int(H*.25),W//2,int(H*.9),200)
 def pause():adb('shell','input','keyevent','127');time.sleep(1)
 def ready(sec=70):
