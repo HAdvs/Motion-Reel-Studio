@@ -80,7 +80,7 @@ if tap('tpl_ctCut') or tap('tpl_flash'):
     back();pause();t=find(text='الخط الزمني');x=find('export');b=[int(W*.035),x[3]+20,int(W*.965),t[1]-20] if t and x else None
     if b:
         adb('shell','input','tap',str(t[2]-4),str((t[1]+t[3])//2));time.sleep(1.2);shot('first_frame')
-        for fx,fy in((.5,.55),(.5,.5),(.5,.46),(.42,.4),(.6,.62)):
+        for fx,fy in((.49,.47),(.49,.5),(.49,.44),(.42,.335),(.55,.42),(.5,.55)):
             adb('shell','input','tap',str(int(b[0]+(b[2]-b[0])*fx)),str(int(b[1]+(b[3]-b[1])*fy)));time.sleep(1.2)
             if find(text='توسيط أفقي'):
                 shot('element_selected');tap(text='تعديل النص',wait=2,must=False);shot('element_text');back(1);back(1);break

@@ -183,7 +183,7 @@ private fun Transport(st: AppState, playing: Boolean, muted: Boolean, silent: Bo
     val f = if (drag) v else head.f.toFloat(); val t = { x: Float -> "%.1f".format(java.util.Locale.US, x / fps.coerceAtLeast(1)) }
     Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp).lift(sh, !tone.dark, 6.dp).clip(sh).background(tone.panel).height(48.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         PlainBtn(if (playing) Ico.Pause else Ico.Play, stringResource(if (playing) R.string.pause else R.string.play), Modifier.testTag("play"), icon2 = 22.dp) { e.js("NAT.play(${!playing})") }
-        ThinSlider(f, 0f, (head.n - 1).coerceAtLeast(1).toFloat(), 1f, Modifier.weight(1f).padding(horizontal = 8.dp), stringResource(R.string.timeline), !playing, { v = head.f.toFloat(); drag = true }, { drag = false }) { v = it }
+        ThinSlider(f, 0f, (head.n - 1).coerceAtLeast(1).toFloat(), 1f, Modifier.weight(1f).padding(horizontal = 8.dp), stringResource(R.string.timeline), !playing, { v = head.f.toFloat(); drag = true }, { drag = false; e.js("NAT.seek(${v.roundToInt()})") }) { v = it }
         Tx(ltr("${t(f)} / ${t(head.n.toFloat())}"), remember(playing) { if (playing) Modifier.clearAndSetSemantics { } else Modifier }.padding(horizontal = 6.dp), 11.sp, color = tone.t2, num = true, lines = 1)
         if (!silent) PlainBtn(if (muted) Ico.Mute else Ico.Sound, stringResource(if (muted) R.string.unmute else R.string.mute), tint = if (muted) tone.t3 else tone.t1) { e.js("NAT.mute(${!muted})") }
     }
