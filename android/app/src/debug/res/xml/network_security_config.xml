@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Debug builds only: the machine running the Android emulator may be reached without HTTPS, for the Firebase emulators. -->
+<!-- Debug builds only: the machine running the Android emulator may be reached without HTTPS, for tests. -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false">
         <trust-anchors><certificates src="system" /></trust-anchors>

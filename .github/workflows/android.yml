@@ -40,7 +40,9 @@ jobs:
 
       - name: Unit tests, APK and AAB
         working-directory: android
-        run: gradle --no-daemon testDebugUnitTest assembleDebug assembleRelease bundleRelease
+        run: |
+          gradle --no-daemon testDebugUnitTest assembleDebug assembleRelease
+          MRS_PLAY=1 gradle --no-daemon bundleRelease   # Google Play updates its own installs
 
       - name: Collect outputs
         run: |
@@ -52,19 +54,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with: { name: motion-reel-studio-android, path: out/, retention-days: 30 }
-
-      - name: Publish the latest build as a release
-        if: github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: android-latest
-          name: Motion Reel Studio for Android (latest build)
-          prerelease: true
-          make_latest: false
-          body: "Build ${{ github.run_number }} from ${{ github.sha }}. Install MotionReelStudio-release.apk on a phone; the .aab is for Google Play once the upload key is set."
-          files: |
-            out/MotionReelStudio-release.apk
-            out/MotionReelStudio-release.aab
 
   device-test:
     needs: build
@@ -96,3 +85,28 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: emulator-screens, path: screens/, if-no-files-found: ignore }
+
+  # Phones install what is published here by themselves, so nothing is published before it has run on a device.
+  publish:
+    needs: [build, device-test]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: android-publish
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: motion-reel-studio-android, path: out }
+      - name: Put the build on the release page
+        run: |
+          gh release view android-latest >/dev/null 2>&1 || gh release create android-latest --prerelease --latest=false --title "Motion Reel Studio for Android (latest build)" --notes ""
+          gh release edit android-latest --notes "Install MotionReelStudio-release.apk on a phone. After that the app updates itself. The .aab is for Google Play once the upload key is set."
+          gh release upload android-latest out/MotionReelStudio-release.apk out/MotionReelStudio-release.aab --clobber
+      - name: Announce it to installed apps when APP_VERSION was raised
+        env: { FCM_SERVICE_ACCOUNT: "${{ secrets.FCM_SERVICE_ACCOUNT }}" }
+        run: |
+          python3 android/tools/publish_app.py out/MotionReelStudio-release.apk "${{ github.run_number }}" && if [ -f announced ]; then pip install --quiet google-auth requests; python3 android/tools/notify_update.py app; fi

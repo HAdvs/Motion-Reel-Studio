@@ -42,6 +42,7 @@ class AppState : ViewModel() {
     val activity = app.cloud.activity
     val online = app.net.online
     val shop = app.shop
+    val updater = app.updater
 
     /** the phone's copies and the account's projects, as one list */
     val projects: StateFlow<List<CloudProject>> = combine(user, app.cloud.projects, app.local.all) { u, cloud, local ->
@@ -141,7 +142,7 @@ class AppState : ViewModel() {
     }
 
     /* ---------- the engine's own updates ---------- */
-    suspend fun checkTool() { _toolRemote.value = app.tool.fetchRemote(); _toolActive.value = app.tool.active() }
+    suspend fun checkTool() { updater.check(); _toolRemote.value = app.tool.fetchRemote(); _toolActive.value = app.tool.active() }
     val toolUpdate: Boolean get() = _toolRemote.value?.let { ToolRepository.newer(it.version, _toolActive.value.version) } == true
     suspend fun installTool(): Boolean {
         val r = _toolRemote.value ?: return false
@@ -158,7 +159,7 @@ class AppState : ViewModel() {
         val editing = "editor" in stack
         if (editing) { engine.close(); stack.remove("editor") }
         go("updates")
-        viewModelScope.launch { checkTool(); if (install && !editing && toolUpdate) installTool() }
+        viewModelScope.launch { checkTool(); if (install && updater.release.value != null) { if (editing) delay(1500); updater.start() } else if (install && !editing && toolUpdate) installTool() }
     }
 
     companion object { val TABS = listOf("library", "store", "projects", "account") }

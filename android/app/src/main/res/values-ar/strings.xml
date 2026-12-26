@@ -320,4 +320,22 @@
     <string name="k_sfx">مؤثرات صوتية</string>
     <string name="k_music">موسيقى</string>
     <string name="k_pack">حزم</string>
+    <string name="n_app_title">نسخة جديدة من التطبيق %1$s</string>
+    <string name="n_app_body">اضغط للتنزيل والتثبيت. مشاريعك تبقى كما هي.</string>
+    <string name="n_app_done">تم تحديث التطبيق إلى %1$s</string>
+    <string name="n_app_open">اضغط لفتح التطبيق.</string>
+    <string name="app_name_v">التطبيق %1$s</string>
+    <string name="app_latest">لديك أحدث نسخة من التطبيق.</string>
+    <string name="app_new">النسخة %1$s متوفرة، حجمها %2$s</string>
+    <string name="app_downloading">جارٍ التنزيل %1$s</string>
+    <string name="app_installing">جارٍ التثبيت. يُغلق التطبيق لحظات ثم افتحه من جديد.</string>
+    <string name="app_allow_why">يطلب أندرويد إذنك مرة واحدة ليثبّت التطبيق تحديثاته. فعّل «السماح من هذا المصدر» ثم ارجع.</string>
+    <string name="app_allow">فتح الإذن</string>
+    <string name="app_update_now">تحديث الآن</string>
+    <string name="app_later">لاحقاً</string>
+    <string name="app_keep">يُنزَّل التحديث ويُثبَّت من هنا مباشرة. مشاريعك وإعداداتك تبقى كما هي.</string>
+    <string name="app_e_network">انقطع التنزيل. اضغط للمتابعة من حيث توقف.</string>
+    <string name="app_e_damaged">الملف لم يكتمل بشكل صحيح ولم يُثبَّت. حاول مرة أخرى.</string>
+    <string name="app_e_storage">المساحة لا تكفي. احذف بعض الملفات ثم حاول.</string>
+    <string name="app_e_cancelled">لم يكتمل التثبيت.</string>
 </resources>

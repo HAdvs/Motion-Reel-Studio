@@ -71,6 +71,7 @@ import dev.chrisbanes.haze.haze
 import dev.chrisbanes.haze.hazeChild
 import kotlinx.coroutines.delay
 import sa.yourmark.motionreel.R
+import sa.yourmark.motionreel.ui.components.Ask
 import sa.yourmark.motionreel.ui.components.Btn
 import sa.yourmark.motionreel.ui.components.Chip
 import sa.yourmark.motionreel.ui.components.Field
@@ -156,6 +157,10 @@ fun AppRoot(st: AppState) {
         Toasts(st, Modifier.align(Alignment.TopCenter))
     }
     if (adding) NewSheet(st) { adding = false }
+    /* someone without notifications hears about a new app here, once per version */
+    val fresh by st.updater.release.collectAsState(); var later by remember { mutableIntStateOf(st.prefs.laterApp) }
+    fresh?.let { r -> if (r.code > later && screen in AppState.TABS && !adding) Ask(stringResource(R.string.n_app_title, r.name), stringResource(R.string.app_keep), stringResource(R.string.app_update_now), stringResource(R.string.app_later),
+        onNo = { st.prefs.laterApp = r.code; later = r.code }) { st.prefs.laterApp = r.code; later = r.code; st.openUpdates(true) } }
     if (ended) Sheet({ st.clearEnded() }, stringResource(R.string.ended_title)) { Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) { Tx(stringResource(R.string.ended_remote), color = tone.t2); Btn(stringResource(R.string.ok), Modifier.fillMaxWidth()) { st.clearEnded() } } }
 }
 

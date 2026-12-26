@@ -12,6 +12,13 @@ class Prefs(ctx: Context) {
     var notifiedToolVersion: String
         get() = p.getString("notified_tool", "") ?: ""
         set(v) = p.edit().putString("notified_tool", v).apply()
+    /** newest build of the app that was announced, and the one the person put off */
+    var notifiedApp: Int
+        get() = p.getInt("notified_app", 0)
+        set(v) = p.edit().putInt("notified_app", v).apply()
+    var laterApp: Int
+        get() = p.getInt("later_app", 0)
+        set(v) = p.edit().putInt("later_app", v).apply()
     var updateAlerts: Boolean
         get() = p.getBoolean("update_alerts", true)
         set(v) = p.edit().putBoolean("update_alerts", v).apply()

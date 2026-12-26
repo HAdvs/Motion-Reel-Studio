@@ -321,4 +321,22 @@
     <string name="k_sfx">Sound effects</string>
     <string name="k_music">Music</string>
     <string name="k_pack">Creative packs</string>
+    <string name="n_app_title">New app version %1$s</string>
+    <string name="n_app_body">Tap to download and install. Your projects stay as they are.</string>
+    <string name="n_app_done">The app is updated to %1$s</string>
+    <string name="n_app_open">Tap to open the app.</string>
+    <string name="app_name_v">App %1$s</string>
+    <string name="app_latest">You have the latest app.</string>
+    <string name="app_new">Version %1$s is available, %2$s</string>
+    <string name="app_downloading">Downloading %1$s</string>
+    <string name="app_installing">Installing. The app closes for a moment, then open it again.</string>
+    <string name="app_allow_why">Android asks once before an app can install its own updates. Turn on “Allow from this source”, then come back.</string>
+    <string name="app_allow">Open the setting</string>
+    <string name="app_update_now">Update now</string>
+    <string name="app_later">Later</string>
+    <string name="app_keep">The update downloads and installs right here. Your projects and settings stay as they are.</string>
+    <string name="app_e_network">The download was interrupted. Press to carry on where it stopped.</string>
+    <string name="app_e_damaged">The file did not arrive intact and was not installed. Try again.</string>
+    <string name="app_e_storage">There is not enough space. Free some and try again.</string>
+    <string name="app_e_cancelled">The installation was not completed.</string>
 </resources>

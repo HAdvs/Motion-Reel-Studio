@@ -47,7 +47,20 @@ def access_token(key):
     return c.token
 
 
+def app():
+    """A new build of the app was published: tell the phones to look at it. No secret, no push; they look every hour anyway."""
+    raw = os.environ.get('FCM_SERVICE_ACCOUNT', '').strip()
+    if not raw:
+        print('::notice::FCM_SERVICE_ACCOUNT is not set, so no push was sent. Phones find the new app within about an hour.')
+        return 0
+    key = json.loads(raw)
+    body = {'message': {'topic': 'updates', 'data': {'kind': 'app'}, 'android': {'priority': 'high', 'ttl': '2419200s', 'collapse_key': 'app'}}}
+    return 0 if send(f"https://fcm.googleapis.com/v1/projects/{key['project_id']}/messages:send", access_token(key), body) else 1
+
+
 def main():
+    if sys.argv[1:] == ['app']:
+        return app()
     info = json.load(open(os.path.join(ROOT, 'src/version.json'), encoding='utf-8'))
     tag = 'notified-v' + info['version']
     if subprocess.run(['git', 'ls-remote', '--exit-code', '--tags', 'origin', 'refs/tags/' + tag], cwd=ROOT, capture_output=True).returncode == 0:

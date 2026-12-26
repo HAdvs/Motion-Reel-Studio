@@ -13,7 +13,11 @@ val localProps = Properties().apply {
 fun cfg(key: String): String = (System.getenv(key)?.takeIf { it.isNotBlank() } ?: localProps.getProperty(key) ?: "").trim()
 fun q(v: String) = "\"" + v.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
-val runNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+val runNumber = cfg("MRS_VERSION_CODE").ifEmpty { System.getenv("GITHUB_RUN_NUMBER") ?: "1" }.toInt()
+/* the version people see; raising it is what announces a new app to every phone */
+val appVersion = Properties().apply { rootProject.file("version.properties").inputStream().use { load(it) } }.getProperty("APP_VERSION")!!
+/* Google Play updates its own installs, and does not allow an app to do it itself */
+val forPlay = cfg("MRS_PLAY") == "1"
 
 android {
     namespace = "sa.yourmark.motionreel"
@@ -24,7 +28,9 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = runNumber
-        versionName = "2.0.$runNumber"
+        versionName = appVersion
+        buildConfigField("boolean", "SELF_UPDATE", "${!forPlay}")
+        buildConfigField("String", "UPDATE_URL", q("https://github.com/HAdvs/Motion-Reel-Studio/releases/download/android-latest/app.json"))
         buildConfigField("String", "FB_API_KEY", q(cfg("FB_API_KEY")))
         buildConfigField("String", "FB_APP_ID", q(cfg("FB_APP_ID")))
         buildConfigField("String", "FB_PROJECT_ID", q(cfg("FB_PROJECT_ID")))
@@ -65,6 +71,8 @@ android {
             versionNameSuffix = "-debug"
             /* CI only: a debug build that talks to the Firebase emulators on the machine running the phone emulator */
             buildConfigField("String", "EMULATOR_HOST", q(cfg("MRS_EMULATOR_HOST")))
+            /* tests only: another place to look for updates */
+            cfg("MRS_UPDATE_URL").takeIf { it.isNotEmpty() }?.let { buildConfigField("String", "UPDATE_URL", q(it)) }
         }
     }
 
@@ -76,6 +84,7 @@ android {
     buildFeatures { compose = true; buildConfig = true }
     packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
 
+    if (!forPlay) for (t in listOf("debug", "release")) sourceSets[t].manifest.srcFile("src/selfupdate/AndroidManifest.xml")
     sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/engineAssets"))
 }
 

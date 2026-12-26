@@ -11,6 +11,9 @@ class SyncWorker(ctx: Context, p: WorkerParameters) : CoroutineWorker(ctx, p) {
     override suspend fun doWork(): Result {
         val app = App.instance
         app.cloud.heartbeat()
+        /* a new app brings the newest editor with it, so it is announced alone */
+        app.updater.check()
+        app.updater.release.value?.let { UpdateAlerts.announceApp(applicationContext, it); return Result.success() }
         /* no answer: try again soon, with growing pauses, then leave it to the next hour */
         val remote = app.tool.fetchRemote() ?: return if (runAttemptCount < 5) Result.retry() else Result.success()
         UpdateAlerts.announce(applicationContext, remote)

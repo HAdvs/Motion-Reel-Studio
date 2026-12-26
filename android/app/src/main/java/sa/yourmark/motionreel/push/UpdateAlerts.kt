@@ -14,6 +14,7 @@ import sa.yourmark.motionreel.R
 import sa.yourmark.motionreel.core.FirebaseBoot
 import sa.yourmark.motionreel.data.ToolRepository
 import sa.yourmark.motionreel.data.model.ToolInfo
+import sa.yourmark.motionreel.update.AppRelease
 import java.util.Locale
 
 /**
@@ -62,6 +63,26 @@ object UpdateAlerts {
             .addAction(0, ctx.getString(if (needsApp) R.string.download_app else R.string.n_update_now), action)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT).build()
         if (runCatching { manager.notify(ID, n) }.isSuccess) app.prefs.notifiedToolVersion = info.version
+    }
+
+    private fun screen(ctx: Context, what: String?, code: Int): PendingIntent = PendingIntent.getActivity(ctx, code,
+        Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP).apply { if (what != null) putExtra(EXTRA, what) }, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+    private fun note(ctx: Context, title: String, body: String) = NotificationCompat.Builder(ctx, App.CH_UPDATES).setSmallIcon(R.drawable.ic_mark_mono).setContentTitle(title).setContentText(body)
+        .setAutoCancel(true).setPriority(NotificationCompat.PRIORITY_DEFAULT)
+
+    /** A new build of the app itself. "Update now" downloads and installs it. */
+    @Synchronized
+    fun announceApp(ctx: Context, r: AppRelease) {
+        val prefs = App.instance.prefs; val m = NotificationManagerCompat.from(ctx)
+        if (!prefs.updateAlerts || r.code <= prefs.notifiedApp || !m.areNotificationsEnabled()) return
+        val n = note(ctx, ctx.getString(R.string.n_app_title, r.name), ctx.getString(R.string.n_app_body)).setContentIntent(screen(ctx, "open", 4)).addAction(0, ctx.getString(R.string.n_update_now), screen(ctx, "install", 5)).build()
+        if (runCatching { m.notify(ID, n) }.isSuccess) prefs.notifiedApp = r.code
+    }
+
+    /** Android closes the app to replace it; this is the way back in. */
+    fun installed(ctx: Context) {
+        val m = NotificationManagerCompat.from(ctx); if (!m.areNotificationsEnabled()) return
+        runCatching { m.notify(ID, note(ctx, ctx.getString(R.string.n_app_done, BuildConfig.VERSION_NAME), ctx.getString(R.string.n_app_open)).setContentIntent(screen(ctx, null, 6)).build()) }
     }
 
     fun dismiss(ctx: Context) = NotificationManagerCompat.from(ctx).cancel(ID)
