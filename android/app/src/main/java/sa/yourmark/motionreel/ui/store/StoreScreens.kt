@@ -178,7 +178,7 @@ fun PlansScreen(st: AppState, pad: PaddingValues) {
             if (elsewhere) Tx(stringResource(R.string.sub_elsewhere), size = 13.sp, color = tone.t2)
             Tx(stringResource(R.string.plans_terms), size = 12.sp, color = tone.t3)
         } }
-        item { Btn(stringResource(R.string.restore), Modifier.fillMaxWidth(), Kind.Soft2, busy = busy == "restore") { if (user == null) st.go("auth") else shop.restore() } }
+        item { Btn(stringResource(R.string.restore_buys), Modifier.fillMaxWidth(), Kind.Soft2, busy = busy == "restore") { if (user == null) st.go("auth") else shop.restore() } }
     }
 }
 
@@ -212,7 +212,7 @@ fun PurchasesScreen(st: AppState, pad: PaddingValues) {
         if (orders.isNotEmpty()) item { Column { Caption(stringResource(R.string.my_orders)); Group { orders.filter { it.status in listOf("paid", "refunding", "refunded") }.forEachIndexed { i, o -> if (i > 0) Hair()
             Line((o.name.of(ar).ifBlank { o.item }) + " " + per(o.period), date(o.at) + if (o.status == "paid") "" else "  ·  " + stringResource(R.string.o_refunded), value = money(o.amount, o.currency, ar)) } } } }
         if (news.isNotEmpty()) item { Column { Caption(stringResource(R.string.my_news)); Group { news.forEachIndexed { i, n -> if (i > 0) Hair(); Column(Modifier.fillMaxWidth().padding(16.dp, 12.dp)) { Tx(words(n, ar), size = 13.sp); Tx(date(n.at), size = 11.sp, color = tone.t3) } } } } }
-        item { Btn(stringResource(R.string.restore), Modifier.fillMaxWidth(), Kind.Soft2, busy = busy == "restore") { shop.restore() } }
+        item { Btn(stringResource(R.string.restore_buys), Modifier.fillMaxWidth(), Kind.Soft2, busy = busy == "restore") { shop.restore() } }
         item { Tx(stringResource(R.string.keep_note), Modifier.fillMaxWidth(), 12.sp, color = tone.t3, align = TextAlign.Center) }
     }
 }
