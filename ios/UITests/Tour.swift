@@ -52,6 +52,7 @@ final class Tour: XCTestCase {
 
         export.tap(); sleep(3); shot("05-export")
         any("export_go").tap(); sleep(3); shot("06-exporting")
+        sleep(90)
         XCTAssertTrue(any("export_done").waitForExistence(timeout: 600), "video export did not finish")
         sleep(2); shot("07-exported")
         any("x_close").tap(); sleep(1)

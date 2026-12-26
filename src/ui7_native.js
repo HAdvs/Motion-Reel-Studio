@@ -179,9 +179,10 @@ html.nat #cv{position:absolute;inset:0;margin:auto;max-width:none;max-height:non
   if(MRSN.platform&&MRSN.platform()==='ios'){
     const walk=async(v,fn)=>{if(Array.isArray(v))return Promise.all(v.map(x=>walk(x,fn)));const h=await fn(v);if(h!==undefined)return h;
       if(v&&typeof v==='object'&&Object.getPrototypeOf(v)===Object.prototype){const o={};for(const k in v)o[k]=await walk(v[k],fn);return o}return v};
-    const put=pPut,get=pGet;
-    pPut=async r=>put(await walk(r,async v=>v instanceof Blob?{__file:1,n:v.name||'file',t:v.type,b:await v.arrayBuffer()}:undefined));
-    pGet=async id=>walk(await get(id),async v=>v&&v.__file?new File([v.b],v.n,{type:v.t}):undefined)}
+    const put=pPut,get=pGet,bytes=new WeakMap();   /* each photo is read once, not on every save */
+    const read=v=>{let b=bytes.get(v);if(!b){b=v.arrayBuffer();bytes.set(v,b)}return b};
+    pPut=async r=>put(await walk(r,async v=>v instanceof Blob?{__file:1,n:v.name||'file',t:v.type,b:await read(v)}:undefined));
+    pGet=async id=>walk(await get(id),async v=>{if(!v||!v.__file)return;const f=new File([v.b],v.n,{type:v.t});bytes.set(f,Promise.resolve(v.b));return f})}
 
   const NAT=window.NAT={
     catalog:()=>JSON.stringify(natCatalog()),
