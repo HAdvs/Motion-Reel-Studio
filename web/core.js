@@ -26,7 +26,7 @@ async function boot(onUser) {
     const c = { ...cfg }; delete c.emulator; const app = A.initializeApp(c, 'mrs'); Object.assign(FB, { A, U, F, ST, FN, auth: U.getAuth(app), db: F.getFirestore(app), st: ST.getStorage(app), fn: FN.getFunctions(app) });
     const e = cfg.emulator; if (e) { U.connectAuthEmulator(FB.auth, e.auth, { disableWarnings: true }); F.connectFirestoreEmulator(FB.db, e.host, e.firestore); ST.connectStorageEmulator(FB.st, e.host, e.storage); FN.connectFunctionsEmulator(FB.fn, e.host, 5001); }
     FB.auth.languageCode = UI.lang; FB.on = true;
-    U.onAuthStateChanged(FB.auth, async (u) => { FB.user = u; FB.admin = u ? (await u.getIdTokenResult().catch(() => ({ claims: {} }))).claims.admin === true : false; FB.known = true; onUser(u); });
+    U.onAuthStateChanged(FB.auth, async (u) => { FB.user = u; FB.admin = u ? (await u.getIdTokenResult().catch(() => ({ claims: {} }))).claims.admin === true : false; FB.known = true; if (u) F.setDoc(F.doc(FB.db, 'users', u.uid), { name: u.displayName || '' }, { merge: true }).catch(() => {}); onUser(u); });
   } catch (e) { console.warn('account service', e); FB.err = String(e); FB.known = true; onUser(null); }
 }
 const SAY = {
