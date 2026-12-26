@@ -8662,7 +8662,7 @@ document.addEventListener('click',async e=>{const t=e.target;if(!t.closest||!t.c
     await F.setDoc(F.doc(CL.db,'users',CL.user.uid),{signOutAllAt:F.serverTimestamp()},{merge:true}).catch(()=>{});return}
   const rv=t.closest('[data-crev]');if(rv){await F.setDoc(F.doc(CL.db,'users',CL.user.uid,'devices',rv.dataset.crev),{revoked:true},{merge:true}).catch(()=>{});clLog('device_revoked',rv.dataset.crev)}});
 {const _pd=projDlg;projDlg=function(open){const r=_pd(open);const d=document.getElementById('projDlg');if(d&&!document.getElementById('cloudBox')){const b=document.createElement('div');b.id='cloudBox';b.className='cbox';const hd=d.querySelector('.phd');if(hd)hd.after(b)}clPaint();return r}}
-setTimeout(clBoot,0);
+setTimeout(()=>clBoot(),0);
 /* ======================================================================
    Pro: everyone can try everything in the editor; saving a video that
    uses something marked Pro needs a plan (the way CapCut works).
