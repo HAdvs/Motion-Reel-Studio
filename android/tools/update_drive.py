@@ -68,13 +68,16 @@ if b:adb('shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2));time.sle
 else:adb('shell','appops','set',PKG,'REQUEST_INSTALL_PACKAGES','allow')
 # granting can restart the app; then the finished download is used from the phone
 adb('shell','input','keyevent','4');time.sleep(3)
-if not seek('Update','Install',sec=20):adb('shell','am','start','-W','-n',ACT,'-f','0x24000000','--es','update','install')
-ok('Android asks to install the update',bool(seek('Update','Install',sec=60)));shot('android_install');tap('Update','Install',wait=5)
+# Android may ask, or replace the app without a question when it already trusts the installer
+t=time.time();asked=False
+while time.time()-t<60 and code()!=CODE:
+    if find('Update','Install'):asked=True;shot('android_install');tap('Update','Install',wait=3);break
+    time.sleep(1)
+print('Android asked before installing:',asked)
 t=time.time()
 while time.time()-t<120 and code()!=CODE:time.sleep(2)
 ok('the new version is installed',code()==CODE,code());time.sleep(4);ok('a notification leads back to the app','تم تحديث التطبيق' in notes());adb('shell','cmd','statusbar','expand-notifications');time.sleep(2);shot('done_notification');adb('shell','cmd','statusbar','collapse')
 adb('shell','am','start','-W','-n',ACT,'-f','0x24000000','--es','update','open');time.sleep(8);ok('it is the latest now, and settings were kept',bool(seek('لديك أحدث نسخة من التطبيق.',sec=60)));shot('updated')
-# a second update from an app that installed itself: newer Androids ask nothing
 log=adb('logcat','-d');ok('no crash',not('FATAL EXCEPTION' in log and PKG in log))
 open(OUT+'/logcat.txt','w').write('\n'.join(l for l in log.splitlines() if re.search(r'FATAL|AndroidRuntime|motionreel|hadvs|PackageInstaller',l))[-50000:])
 print('update:','failed '+str(bad) if bad else 'all passed');sys.exit(1 if bad else 0)
