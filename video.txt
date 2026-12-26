@@ -1,0 +1,30 @@
+== Motion-Reel-Studio_Centre-Cuts_9x16_1080p.mp4
+Asset: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/Containers/Data/Application/DC4E978A-0FF6-4635-BAD5-4B4BDA975190/tmp/exports/Motion-Reel-Studio_Centre-Cuts_9x16_1080p.mp4
+Duration: 7.667 seconds (368000/48000)
+Track 1: Video 'vide'
+	Format Description 1:
+		Format: H.264 'avc1'
+		Dimensions: 1080 x 1920
+		Presentation Dimensions: 1080 x 1920
+	Duration: 7.667 seconds
+	Index   Media Start  Media Duration   Track Start  Track Duration 
+Track 2: Sound 'soun'
+	Format Description 1:
+		Format: MPEG-4 AAC 'aac '
+	Duration: 7.667 seconds
+	Index   Media Start  Media Duration   Track Start  Track Duration 
+== encode.mp4
+Asset: /Users/runner/Library/Developer/CoreSimulator/Devices/8D480244-9FA9-4171-AC1D-AF5BB496C7F2/data/Containers/Data/Application/DC4E978A-0FF6-4635-BAD5-4B4BDA975190/tmp/exports/encode.mp4
+Duration: 7.667 seconds (368000/48000)
+Track 1: Video 'vide'
+	Format Description 1:
+		Format: H.264 'avc1'
+		Dimensions: 1080 x 1920
+		Presentation Dimensions: 1080 x 1920
+	Duration: 7.667 seconds
+	Index   Media Start  Media Duration   Track Start  Track Duration 
+Track 2: Sound 'soun'
+	Format Description 1:
+		Format: MPEG-4 AAC 'aac '
+	Duration: 7.667 seconds
+	Index   Media Start  Media Duration   Track Start  Track Duration 

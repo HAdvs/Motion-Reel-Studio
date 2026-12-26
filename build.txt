@@ -1,0 +1,9 @@
+Ignoring --strip-bitcode because --sign was not passed
+Ignoring --strip-bitcode because --sign was not passed
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME MotionReelStudioUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER sa.yourmark.MotionReelStudioUITests.xctrunner --macro-expansion TESTPRODUCTNAME MotionReelStudioUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER sa.yourmark.MotionReelStudioUITests --copy-value UIDeviceFamily /Users/runner/work/Motion-Reel-Studio/Motion-Reel-Studio/ios/build/Build/Products/Debug-iphonesimulator/MotionReelStudioUITests-Runner.app/PlugIns/MotionReelStudioUITests.xctest/Info.plist --outdir /Users/runner/work/Motion-Reel-Studio/Motion-Reel-Studio/ios/build/Build/Products/Debug-iphonesimulator/MotionReelStudioUITests-Runner.app -- /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+Test Case '-[MotionReelStudioUITests.Tour testTour]' started.
+Test Case '-[MotionReelStudioUITests.Tour testTour]' passed (273.791 seconds).
+Test Suite 'Tour' passed at 2026-12-26 16:08:19.586.
+Test Suite 'MotionReelStudioUITests.xctest' passed at 2026-12-26 16:08:19.586.
+Test Suite 'All tests' passed at 2026-12-26 16:08:19.586.
+** TEST SUCCEEDED **
