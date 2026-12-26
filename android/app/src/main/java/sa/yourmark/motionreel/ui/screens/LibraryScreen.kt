@@ -58,6 +58,7 @@ import sa.yourmark.motionreel.ui.components.TemplatePreview
 import sa.yourmark.motionreel.ui.components.Tx
 import sa.yourmark.motionreel.ui.components.ltr
 import sa.yourmark.motionreel.ui.components.press
+import sa.yourmark.motionreel.ui.store.ProMark
 import sa.yourmark.motionreel.ui.theme.tone
 
 @Composable
@@ -129,7 +130,7 @@ private fun stringResourceOr(ar: Boolean) = if (ar) "قوالبي" else "My temp
 @Composable
 private fun TemplateCard(st: AppState, t: Template, ar: Boolean, onClick: () -> Unit) {
     Column(Modifier.testTag("tpl_" + t.id).press(t.name(ar), scale = .975f, onClick = onClick)) {
-        TemplatePreview(t.id, t.name(ar), st.library.hasPreview(t.id), Modifier.fillMaxWidth().aspectRatio(t.w / t.h.toFloat()).clip(RoundedCornerShape(16.dp)))
+        Box { TemplatePreview(t.id, t.name(ar), st.library.hasPreview(t.id), Modifier.fillMaxWidth().aspectRatio(t.w / t.h.toFloat()).clip(RoundedCornerShape(16.dp))); ProMark(st, t.id, Modifier.align(Alignment.TopStart).padding(8.dp)) }
         Tx(t.name(ar), Modifier.padding(top = 9.dp, start = 4.dp), 14.sp, FontWeight.Medium, lines = 1)
         Tx(tags(t), Modifier.padding(start = 4.dp), 11.sp, color = tone.t3, lines = 1)
     }

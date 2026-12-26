@@ -47,6 +47,7 @@ import sa.yourmark.motionreel.ui.components.Kind
 import sa.yourmark.motionreel.ui.components.TemplatePreview
 import sa.yourmark.motionreel.ui.components.Tx
 import sa.yourmark.motionreel.ui.components.ltr
+import sa.yourmark.motionreel.ui.store.ProMark
 import sa.yourmark.motionreel.ui.theme.tone
 import kotlin.math.absoluteValue
 
@@ -83,7 +84,7 @@ fun TemplateScreen(st: AppState, id: String, onBack: () -> Unit) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 28.dp).height(112.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Tx(x.name(ar), size = 21.sp, weight = FontWeight.SemiBold, lines = 1)
                 Tx(x.line(ar), Modifier.padding(top = 2.dp), 13.sp, color = tone.t2, lines = 2, align = TextAlign.Center)
-                Tx(tags(x), Modifier.padding(top = 4.dp), 12.sp, color = tone.t3)
+                Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) { ProMark(st, x.id); Tx(tags(x), size = 12.sp, color = tone.t3) }
             }
         }
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 14.dp, top = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

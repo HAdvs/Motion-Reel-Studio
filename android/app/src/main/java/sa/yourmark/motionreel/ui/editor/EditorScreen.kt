@@ -105,7 +105,7 @@ fun EditorScreen(st: AppState) {
     val e = st.engine; val act = LocalContext.current as Activity
     val s by e.state.collectAsState(); val opened by e.opened.collectAsState(); val gen by e.generation.collectAsState(); val sel by e.selected.collectAsState(); val edit by e.edit.collectAsState(); val sheet by e.sheet.collectAsState()
     val poster by st.opening.collectAsState(); val lib by st.library.data.collectAsState()
-    var tool by remember { mutableStateOf<String?>(null) }; var exporting by remember { mutableStateOf(false) }; var menu by remember { mutableStateOf(false) }; var naming by remember { mutableStateOf(false) }; var resetting by remember { mutableStateOf(false) }
+    var tool by remember { mutableStateOf<String?>(null) }; var exporting by remember { mutableStateOf(st.resume != null) }; var menu by remember { mutableStateOf(false) }; var naming by remember { mutableStateOf(false) }; var resetting by remember { mutableStateOf(false) }
     /* a tablet on its side keeps the tools beside the artboard */
     val conf = LocalConfiguration.current; val wide = conf.screenWidthDp >= 840 && conf.screenWidthDp > conf.screenHeightDp
     val ime = WindowInsets.isImeVisible; val picks = rememberPicks()
@@ -126,7 +126,7 @@ fun EditorScreen(st: AppState) {
                 }
                 PlainBtn(Ico.Undo, stringResource(R.string.undo), Modifier.testTag("undo"), enabled = s.undo) { e.js("NAT.undo()") }
                 PlainBtn(Ico.Redo, stringResource(R.string.redo), enabled = s.redo) { e.js("NAT.redo()") }
-                Btn(stringResource(R.string.export), Modifier.padding(start = 6.dp).testTag("export"), height = 42.dp, enabled = opened) { e.clearExport(); exporting = true }
+                Btn(stringResource(R.string.export), Modifier.padding(start = 6.dp).testTag("export"), height = 42.dp, enabled = opened) { e.clearExport(); st.resume = null; exporting = true }
             }
             val stage: @Composable (Modifier) -> Unit = { m ->
                 Box(m.padding(horizontal = 14.dp, vertical = 6.dp), contentAlignment = Alignment.Center) {

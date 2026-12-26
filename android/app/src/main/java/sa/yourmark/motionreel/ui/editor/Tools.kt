@@ -66,6 +66,7 @@ import sa.yourmark.motionreel.ui.components.Sheet
 import sa.yourmark.motionreel.ui.components.TemplatePreview
 import sa.yourmark.motionreel.ui.components.Tx
 import sa.yourmark.motionreel.ui.components.press
+import sa.yourmark.motionreel.ui.store.ProMark
 import sa.yourmark.motionreel.ui.theme.tone
 
 /* ---------- templates: change the template, keep the photos ---------- */
@@ -83,7 +84,7 @@ fun TemplatesTool(st: AppState) {
         LazyVerticalGrid(GridCells.Adaptive(76.dp), Modifier.fillMaxSize().testTag("tpl_grid"), grid, contentPadding = PaddingValues(16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             items(list, key = { it.id }) { t -> val on = t.id == s.tpl
                 Column(Modifier.testTag("pick_" + t.id).press(t.name(ar), scale = .95f) { st.engine.js("NAT.pick(${st.engine.q(t.id)})") }, horizontalAlignment = Alignment.CenterHorizontally) {
-                    Box(Modifier.fillMaxWidth().aspectRatio(.72f).border(if (on) 2.dp else 0.dp, if (on) tone.accL else Color.Transparent, RoundedCornerShape(13.dp)).padding(if (on) 3.5.dp else 0.dp)) { TemplatePreview(t.id, t.name(ar), st.library.hasPreview(t.id), Modifier.fillMaxSize().clip(RoundedCornerShape(if (on) 10.dp else 12.dp)), play = on, maxW = 200) }
+                    Box(Modifier.fillMaxWidth().aspectRatio(.72f).border(if (on) 2.dp else 0.dp, if (on) tone.accL else Color.Transparent, RoundedCornerShape(13.dp)).padding(if (on) 3.5.dp else 0.dp)) { TemplatePreview(t.id, t.name(ar), st.library.hasPreview(t.id), Modifier.fillMaxSize().clip(RoundedCornerShape(if (on) 10.dp else 12.dp)), play = on, maxW = 200); ProMark(st, t.id, Modifier.align(Alignment.TopStart).padding(5.dp)) }
                     Tx(t.name(ar), Modifier.padding(top = 5.dp), 11.sp, FontWeight.Medium, if (on) tone.t1 else tone.t2, 1, TextAlign.Center)
                 }
             }

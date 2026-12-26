@@ -53,6 +53,8 @@ class AppState : ViewModel() {
     }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     /** screens, last one on top */
+    /** the format to go on saving after a visit to the sign-in screen */
+    var resume: String? = null
     val stack = mutableStateListOf("library")
     fun go(r: String) { if (r in TABS) { stack.clear(); stack.add(r) } else if (stack.last() != r) stack.add(r) }
     fun back() { if (stack.size > 1) stack.removeAt(stack.lastIndex) }

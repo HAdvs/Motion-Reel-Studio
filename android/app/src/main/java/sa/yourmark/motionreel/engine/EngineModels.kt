@@ -16,7 +16,7 @@ data class EngineState(
     val id: String = "", val name: String = "", val tpl: String = "", val title: String = "", val about: String = "", val custom: Boolean = false,
     val playing: Boolean = false, val frames: Int = 1, val fps: Int = 30, val ratio: String = "9:16", val w: Int = 1080, val h: Int = 1920,
     val muted: Boolean = false, val logoOnly: Boolean = false, val undo: Boolean = false, val redo: Boolean = false,
-    val need: Int = -1, val own: Int = 0, val count: Int = 0, val sample: Boolean = true, val info: String = "", val tools: Set<String> = emptySet(),
+    val need: Int = -1, val own: Int = 0, val count: Int = 0, val sample: Boolean = true, val info: String = "", val tools: Set<String> = emptySet(), val res: Int = 1080,
 ) { val seconds: Float get() = frames / fps.coerceAtLeast(1).toFloat() }
 
 @Immutable data class Opt(val r: String, val l: String, val on: Boolean = false, val acc: Boolean = false, val s: String = "", val c: String = "", val w: Int = 0, val h: Int = 0,
@@ -55,7 +55,7 @@ object Parse {
     fun state(s: String): EngineState { val o = JSONObject(s); val t = o.optJSONArray("tools")
         return EngineState(o.optString("id"), o.optString("name"), o.optString("tpl"), o.optString("tn"), o.optString("td"), o.optBoolean("cust"), o.optBoolean("playing"), o.optInt("n", 1), o.optInt("fps", 30),
             o.optString("r"), o.optInt("w", 1080), o.optInt("h", 1920), o.optBoolean("muted"), o.optBoolean("lg"), o.optBoolean("undo"), o.optBoolean("redo"), o.optInt("need", -1), o.optInt("own"), o.optInt("cnt"),
-            o.optBoolean("sample"), o.optString("info"), if (t == null) emptySet() else (0 until t.length()).map { t.optString(it) }.toSet()) }
+            o.optBoolean("sample"), o.optString("info"), if (t == null) emptySet() else (0 until t.length()).map { t.optString(it) }.toSet(), o.optInt("res", 1080)) }
 
     fun media(s: String): MediaData { val o = JSONObject(s)
         return MediaData(o.optBoolean("sample"), o.optInt("cap"), o.optJSONArray("items").list { MediaItem(it.optInt("i"), dataImage(it.optString("th")), it.optBoolean("vid"), it.optBoolean("mb")) }) }

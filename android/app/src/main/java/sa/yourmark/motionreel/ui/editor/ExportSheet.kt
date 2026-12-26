@@ -64,6 +64,8 @@ import sa.yourmark.motionreel.ui.components.Sheet
 import sa.yourmark.motionreel.ui.components.Tx
 import sa.yourmark.motionreel.ui.components.bytes
 import sa.yourmark.motionreel.ui.components.ltr
+import sa.yourmark.motionreel.ui.store.ProWall
+import sa.yourmark.motionreel.ui.store.proNeeds
 import sa.yourmark.motionreel.ui.theme.tone
 import java.io.File
 import kotlin.math.roundToInt
@@ -72,7 +74,10 @@ import kotlin.math.roundToInt
 @Composable
 fun ExportSheet(st: AppState, onClose: () -> Unit) {
     val e = st.engine; val x by e.export.collectAsState(); val s by e.state.collectAsState(); val p by e.panel.collectAsState()
-    var kind by remember { mutableStateOf("mp4") }
+    var kind by remember { mutableStateOf(st.resume ?: "mp4") }; val why = proNeeds(st, s, kind); var wall by remember { mutableStateOf(st.resume != null) }
+    LaunchedEffect(Unit) { st.resume = null }
+    /* a plan or trial that starts while the question is open carries on with the save */
+    LaunchedEffect(wall, why.isEmpty()) { if (wall && why.isEmpty() && s.tpl.isNotEmpty() && x !is ExportState.Running) { wall = false; e.startExport(kind) } }
     LaunchedEffect(Unit) { e.tool("out") }
     DisposableEffect(Unit) { onDispose { e.keepAwake(false) } }
     LaunchedEffect(x is ExportState.Running) { e.keepAwake(x is ExportState.Running) }
@@ -80,14 +85,14 @@ fun ExportSheet(st: AppState, onClose: () -> Unit) {
         AnimatedContent(x, transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(120)) }, contentKey = { it::class }, label = "x") { v ->
             Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 when (v) {
-                    is ExportState.Idle, is ExportState.Failed -> {
+                    is ExportState.Idle, is ExportState.Failed -> if (wall && why.isNotEmpty()) ProWall(st, s, why, kind) else {
                         Seg(listOf("mp4" to stringResource(R.string.x_video), "gif" to "GIF", "png" to stringResource(R.string.x_still), "batch" to stringResource(R.string.x_sizes)), kind, height = 42.dp) { kind = it }
                         val want = when (kind) { "mp4" -> listOf("fmt"); "gif" -> listOf("gifs"); "batch" -> listOf("batch", "fmt"); else -> emptyList() }
                         val nodes = p?.takeIf { it.tool == "out" }?.secs?.filter { it.k in want }?.sortedBy { want.indexOf(it.k) }?.flatMap { it.n }?.filter { it.y != "btn" }.orEmpty()
                         Column(Modifier.fillMaxWidth().heightIn(max = 300.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) { nodes.forEach { NodeView(e, it) } }
                         Tx(stringResource(when (kind) { "mp4" -> if (s.logoOnly) R.string.x_video_silent else R.string.x_video_s; "gif" -> R.string.x_gif_s; "png" -> R.string.x_still_s; else -> R.string.x_sizes_s }), size = 12.sp, color = tone.t3)
                         if (v is ExportState.Failed) Tx(v.message.ifBlank { stringResource(R.string.x_failed) }, size = 13.sp, color = tone.bad)
-                        Btn(stringResource(when (kind) { "png" -> R.string.x_save_still; else -> R.string.x_start }), Modifier.fillMaxWidth().testTag("export_go"), height = 52.dp) { e.startExport(kind) }
+                        Btn(stringResource(when (kind) { "png" -> R.string.x_save_still; else -> R.string.x_start }), Modifier.fillMaxWidth().testTag("export_go"), height = 52.dp) { if (why.isEmpty()) e.startExport(kind) else wall = true }
                     }
                     is ExportState.Running -> Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                         val a by animateFloatAsState(v.progress, tween(300), label = "p"); val rail = tone.canvas; val fill = tone.accL

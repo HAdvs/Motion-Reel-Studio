@@ -347,4 +347,22 @@
     <string name="auto_ask">فعّل التحديث التلقائي</string>
     <string name="auto_ask_b">يطلب أندرويد إذنك مرة واحدة فقط: فعّل «السماح من هذا المصدر» ثم ارجع. بعدها تصل النسخ الجديدة وتُثبَّت داخل التطبيق دون أن تفعل شيئاً.</string>
     <string name="auto_ask_yes">تفعيل</string>
+    <string name="pro_title">هذا التصميم يستخدم Pro</string>
+    <string name="pro_tpl">قالب: %1$s</string>
+    <string name="pro_hd">جودة أعلى من 1080p</string>
+    <string name="pro_why">يمكنك متابعة التعديل مجاناً. لحفظه اشترك أو جرّب Pro. يبقى تصميمك كما هو ويكمل الحفظ وحده.</string>
+    <string name="pro_try_note">بلا دفع ولا تجديد. عند انتهائها تعود إلى الباقة المجانية.</string>
+    <string name="pro_1080">احفظ بجودة 1080p مجاناً</string>
+    <string name="pro_free">تجربة كل القوالب، وحفظ القوالب المجانية</string>
+    <string name="pro_all">حفظ قوالب Pro</string>
+    <string name="s_trial_on">بدأت فترتك التجريبية</string>
+    <string name="s_trial_used">استخدم هذا الحساب الفترة التجريبية من قبل</string>
+    <plurals name="pro_try">
+        <item quantity="zero">جرّب مجاناً</item>
+        <item quantity="one">جرّب مجاناً ليوم واحد</item>
+        <item quantity="two">جرّب مجاناً ليومين</item>
+        <item quantity="few">جرّب مجاناً %1$d أيام</item>
+        <item quantity="many">جرّب مجاناً %1$d يوماً</item>
+        <item quantity="other">جرّب مجاناً %1$d يوم</item>
+    </plurals>
 </resources>

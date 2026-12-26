@@ -24,7 +24,7 @@ import sa.yourmark.motionreel.core.FirebaseBoot
 import sa.yourmark.motionreel.data.sha
 
 data class Bi(val ar: String = "", val en: String = "") { fun of(arabic: Boolean) = if (arabic) ar.ifBlank { en } else en.ifBlank { ar } }
-data class Plan(val id: String, val name: Bi, val about: Bi, val rank: Int, val downloads: Int, val commercial: Boolean, val monthly: Boolean, val yearly: Boolean)
+data class Plan(val id: String, val name: Bi, val about: Bi, val rank: Int, val downloads: Int, val commercial: Boolean, val monthly: Boolean, val yearly: Boolean, val trialDays: Int = 0)
 data class Product(val id: String, val name: Bi, val about: Bi, val kind: String, val access: String, val minRank: Int, val priced: Boolean, val commercial: Boolean, val items: List<String>,
                    val poster: String, val preview: String, val format: String, val size: Long, val added: Long, val downloads: Long)
 data class Rights(val plan: String = "free", val rank: Int = 0, val until: Long = 0, val products: Set<String> = emptySet()) { val live get() = until > System.currentTimeMillis() }
@@ -34,6 +34,15 @@ data class Subscription(val plan: String, val period: String, val status: String
 data class Order(val id: String, val name: Bi, val item: String, val period: String, val method: String, val amount: Long, val currency: String, val status: String, val at: Long)
 data class Owned(val id: String, val name: Bi, val commercial: Boolean, val at: Long)
 data class News(val id: String, val type: String, val title: Bi, val body: Bi, val amount: Long, val currency: String, val date: Long, val at: Long, val read: Boolean)
+
+/** What the owner marked as Pro: free to try, a plan is needed to save it. */
+data class Pro(val on: Boolean = false, val hd: Boolean = false, val templates: Set<String> = emptySet()) {
+    fun marks(tpl: String) = on && tpl in templates
+    /** why saving this needs a plan ("tpl", "hd"), or nothing; never when there is no plan to buy */
+    fun needs(tpl: String, res: Int, kind: String, r: Rights, plans: List<Plan>): List<String> =
+        if (!on || r.live && r.rank > 0 || plans.none { it.id != "free" && (it.monthly || it.yearly) }) emptyList()
+        else listOfNotNull("tpl".takeIf { marks(tpl) }, "hd".takeIf { hd && res > 1080 && kind in listOf("mp4", "batch") })
+}
 
 /**
  * The store: the same products, plans and rights as on the web, read live from Firestore.
@@ -45,6 +54,7 @@ class Shop(private val ctx: Context, private val scope: CoroutineScope, val bill
 
     private val _products = MutableStateFlow<List<Product>>(emptyList()); val products: StateFlow<List<Product>> = _products
     private val _plans = MutableStateFlow<List<Plan>>(emptyList()); val plans: StateFlow<List<Plan>> = _plans
+    private val _pro = MutableStateFlow(Pro()); val pro: StateFlow<Pro> = _pro
     private val _rights = MutableStateFlow(Rights()); val rights: StateFlow<Rights> = _rights
     private val _sub = MutableStateFlow<Subscription?>(null); val sub: StateFlow<Subscription?> = _sub
     private val _owned = MutableStateFlow<List<Owned>>(emptyList()); val owned: StateFlow<List<Owned>> = _owned
@@ -67,6 +77,7 @@ class Shop(private val ctx: Context, private val scope: CoroutineScope, val bill
     fun start() {
         if (!FirebaseBoot.ready || open.isNotEmpty()) return
         open += db.collection("products").whereEqualTo("status", "published").limit(1000).addSnapshotListener { s, _ -> if (s != null) { _products.value = s.documents.mapNotNull(::product).sortedByDescending { it.added }; ask() } }
+        open += db.document("config/pro").addSnapshotListener { d, _ -> if (d != null) _pro.value = Pro(d.getBoolean("on") == true, d.getBoolean("hd") == true, (d.get("templates") as? List<*>)?.filterIsInstance<String>()?.toSet().orEmpty()) }
         open += db.collection("plans").whereEqualTo("active", true).addSnapshotListener { s, _ -> if (s != null) { _plans.value = s.documents.mapNotNull(::plan).sortedBy { it.rank }; ask() } }
     }
     private fun ask() = billing.load(_plans.value.filter { it.id != "free" }.map { it.id }, _products.value.filter { it.priced }.map { it.id })
@@ -107,6 +118,13 @@ class Shop(private val ctx: Context, private val scope: CoroutineScope, val bill
             val r = billing.buy(activity, key, tag(u), old)
             if (r != BuyResult.STARTED) { _busy.value = ""; when (r) { BuyResult.OWNED -> { check(); _said.emit("already_owned") }; BuyResult.UNAVAILABLE -> _said.emit("no_play"); BuyResult.FAILED -> _said.emit("try_again"); else -> Unit } }
         }
+    }
+
+    /** The free days are given by the server, once per account; nothing is charged and nothing renews. */
+    fun trial(plan: String) {
+        if (uid == null || _busy.value.isNotEmpty()) return
+        _busy.value = "trial"
+        scope.launch { val err = call("startTrial", mapOf("plan" to plan)).second; _busy.value = ""; _said.emit(err ?: "trial_on") }
     }
 
     private suspend fun claim(b: Bought, say: Boolean): Boolean = claiming.withLock {
@@ -152,7 +170,7 @@ class Shop(private val ctx: Context, private val scope: CoroutineScope, val bill
         private fun bi(v: Any?) = (v as? Map<*, *>)?.let { Bi(it["ar"] as? String ?: "", it["en"] as? String ?: "") } ?: Bi()
         private fun bi(d: DocumentSnapshot, k: String) = bi(d.get(k))
         private fun plan(d: DocumentSnapshot): Plan { val l = d.get("limits") as? Map<*, *>
-            return Plan(d.id, bi(d, "name"), bi(d, "about"), int(d, "rank"), (l?.get("downloadsPerMonth") as? Number)?.toInt() ?: 0, d.getBoolean("commercial") == true, long(d, "monthly") > 0, long(d, "yearly") > 0) }
+            return Plan(d.id, bi(d, "name"), bi(d, "about"), int(d, "rank"), (l?.get("downloadsPerMonth") as? Number)?.toInt() ?: 0, d.getBoolean("commercial") == true, long(d, "monthly") > 0, long(d, "yearly") > 0, int(d, "trialDays")) }
         private fun product(d: DocumentSnapshot) = Product(d.id, bi(d, "name"), bi(d, "about"), d.getString("kind") ?: "", d.getString("access") ?: "", int(d, "minRank"), long(d, "price") > 0, d.getString("license") == "commercial",
             (d.get("items") as? List<*>)?.filterIsInstance<String>().orEmpty(), d.getString("poster") ?: "", d.getString("preview") ?: "", d.getString("format") ?: "", long(d, "size"), long(d, "addedAt"), long(d, "downloads"))
     }

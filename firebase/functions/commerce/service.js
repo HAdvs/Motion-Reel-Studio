@@ -347,12 +347,17 @@ module.exports = function service({ db, provider, play, sign, exists, auth, now 
   };
   /* The public part of the settings: what the checkout page needs before anyone signs in. */
   SHAPES.store = { publishableKey: (x) => x === '' || /^pk_(test|live)_\w{10,80}$/.test(x), methods: (x) => Array.isArray(x) && x.every((m) => ['creditcard', 'applepay', 'stcpay'].includes(m)), bank: bool, appleLogin: bool, label: str(60) };
+  /* Which studio templates ask for a plan when saved, and whether saving above 1080p does. Public: the studio and the app read it. */
+  SHAPES.pro = { on: bool, hd: bool, templates: ids };
   async function adminSave(admin, q) {
-    const shape = Object.hasOwn(SHAPES, q.type) ? SHAPES[q.type] : refuse('bad_request'); const key = q.type === 'config' ? 'commerce' : q.type === 'store' ? 'store' : q.type === 'coupons' ? id(String(q.id).toUpperCase()) : id(q.id);
+    const shape = Object.hasOwn(SHAPES, q.type) ? SHAPES[q.type] : refuse('bad_request'); const key = q.type === 'config' ? 'commerce' : ['store', 'pro'].includes(q.type) ? q.type : q.type === 'coupons' ? id(String(q.id).toUpperCase()) : id(q.id);
     const data = q.data; if (!data || typeof data !== 'object') refuse('bad_request');
     for (const [k, v] of Object.entries(data)) if (!Object.hasOwn(shape, k) || !shape[k](v)) refuse('bad_field:' + k);
-    return db.runTransaction(async (tx) => { const ref = doc(q.type === 'store' ? 'config/store' : `${q.type}/${key}`); const old = await tx.get(ref);
-      if (!old.exists && !['config', 'store'].includes(q.type)) { const need = { plans: ['name', 'rank', 'monthly', 'yearly', 'limits', 'active'], products: ['name', 'kind', 'price', 'access', 'minRank', 'status'], categories: ['name', 'order'], coupons: ['active'] }[q.type]; for (const k of need) if (!(k in data)) refuse('missing:' + k); }
+    return db.runTransaction(async (tx) => {
+      /* nobody may be asked for a plan that is not on sale */
+      if (q.type === 'pro' && data.on === true) { const p = await tx.get(db.collection('plans').where('active', '==', true)); if (!p.docs.some((d) => d.id !== 'free' && (d.get('monthly') > 0 || d.get('yearly') > 0))) refuse('no_plan_on_sale'); }
+      const ref = doc(['store', 'pro'].includes(q.type) ? 'config/' + q.type : `${q.type}/${key}`); const old = await tx.get(ref);
+      if (!old.exists && !['config', 'store', 'pro'].includes(q.type)) { const need = { plans: ['name', 'rank', 'monthly', 'yearly', 'limits', 'active'], products: ['name', 'kind', 'price', 'access', 'minRank', 'status'], categories: ['name', 'order'], coupons: ['active'] }[q.type]; for (const k of need) if (!(k in data)) refuse('missing:' + k); }
       const extra = !old.exists && q.type === 'products' ? { downloads: 0, addedAt: now() } : {}; tx.set(ref, { ...data, ...extra, updatedAt: now() }, { merge: true });
       audit(tx, admin, 'admin.save', `${q.type}/${key}`, { fields: Object.keys(data) }); return { id: key }; });
   }

@@ -75,6 +75,7 @@ private val KINDS = linkedMapOf("template" to R.string.k_template, "logo" to R.s
 /** The words for what the server or Google Play answered. */
 fun shopWords(code: String): Int = when (code) {
     "bought" -> R.string.s_bought; "checking" -> R.string.s_checking; "restored" -> R.string.s_restored; "downloading" -> R.string.s_downloading; "payment_pending" -> R.string.s_pending
+    "trial_on" -> R.string.s_trial_on; "trial_used", "trial_unavailable" -> R.string.s_trial_used
     "already_owned" -> R.string.s_owned; "no_play" -> R.string.s_no_play; "nothing_to_restore" -> R.string.s_nothing; "offline" -> R.string.err_network; "purchase_of_other_account" -> R.string.s_other_account
     "has_other_subscription" -> R.string.s_has_other; "needs_plan" -> R.string.s_needs_plan; "needs_purchase" -> R.string.s_needs_purchase; "download_limit" -> R.string.s_limit; "file_missing" -> R.string.s_no_file; "product_unavailable", "plan_unavailable" -> R.string.s_gone
     else -> R.string.err_generic
@@ -154,7 +155,7 @@ fun ProductScreen(st: AppState, pad: PaddingValues, id: String) {
 
 @Composable
 fun PlansScreen(st: AppState, pad: PaddingValues) {
-    val shop = st.shop; val plans by shop.plans.collectAsState(); val offers by shop.billing.offers.collectAsState(); val sub by shop.sub.collectAsState(); val busy by shop.busy.collectAsState(); val user by st.user.collectAsState()
+    val shop = st.shop; val plans by shop.plans.collectAsState(); val offers by shop.billing.offers.collectAsState(); val sub by shop.sub.collectAsState(); val busy by shop.busy.collectAsState(); val user by st.user.collectAsState(); val pro by shop.pro.collectAsState()
     val ar = st.language == "ar"; val act = LocalContext.current as Activity; var period by rememberSaveable { mutableStateOf("monthly") }; val cur = sub?.takeIf { it.live }; val elsewhere = cur != null && cur.source != "play" && cur.source != "trial"
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pads(pad), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { Bar(st, stringResource(R.string.plans_t)) }
@@ -167,7 +168,7 @@ fun PlansScreen(st: AppState, pad: PaddingValues) {
                 if (p.id == "free") Tx(stringResource(R.string.l_free), size = 22.sp, weight = FontWeight.SemiBold) else if (offer != null) Row(verticalAlignment = Alignment.Bottom) { Tx(ltr(offer.price), size = 22.sp, weight = FontWeight.SemiBold); Tx("  " + stringResource(if (period == "yearly") R.string.each_year else R.string.each_month), size = 13.sp, color = tone.t2) }
                 Tx("•  " + if (p.downloads < 0) stringResource(R.string.dl_unlimited) else stringResource(R.string.dl_month, ltr("${p.downloads}")), size = 13.sp, color = tone.t2)
                 Tx("•  " + stringResource(if (p.commercial) R.string.use_commercial else R.string.use_personal), size = 13.sp, color = tone.t2)
-                Tx("•  " + stringResource(R.string.all_studio), size = 13.sp, color = tone.t2)
+                Tx("•  " + stringResource(if (!pro.on) R.string.all_studio else if (p.id == "free") R.string.pro_free else R.string.pro_all), size = 13.sp, color = tone.t2)
                 if (p.id != "free" && !elsewhere && !(here && cur?.period == period)) {
                     if (offer != null) Btn(stringResource(if (cur?.source == "play") R.string.b_move else R.string.b_subscribe), Modifier.fillMaxWidth().padding(top = 6.dp).testTag("subscribe_" + p.id), busy = busy == key, height = 50.dp) { if (user == null) st.go("auth") else shop.buy(act, key) }
                     else if (offers != null) Tx(stringResource(R.string.not_here), Modifier.padding(top = 4.dp), 13.sp, color = tone.t3)

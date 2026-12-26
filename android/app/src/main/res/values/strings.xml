@@ -348,4 +348,18 @@
     <string name="auto_ask">Turn on automatic updates</string>
     <string name="auto_ask_b">Android asks for your permission once: turn on “Allow from this source”, then come back. After that new versions arrive and install inside the app without you doing anything.</string>
     <string name="auto_ask_yes">Turn on</string>
+    <string name="pro_title">This design uses Pro</string>
+    <string name="pro_tpl">Template: %1$s</string>
+    <string name="pro_hd">Quality above 1080p</string>
+    <string name="pro_why">You can keep editing it for free. To save it, subscribe or try Pro. Your design stays as it is and saving continues by itself.</string>
+    <string name="pro_try_note">No payment, and it does not renew. When it ends you return to the free plan.</string>
+    <string name="pro_1080">Save in 1080p for free</string>
+    <string name="pro_free">Try every template, save the free ones</string>
+    <string name="pro_all">Save Pro templates</string>
+    <string name="s_trial_on">Your free trial has started</string>
+    <string name="s_trial_used">This account has already used its free trial</string>
+    <plurals name="pro_try">
+        <item quantity="one">Try free for %1$d day</item>
+        <item quantity="other">Try free for %1$d days</item>
+    </plurals>
 </resources>
