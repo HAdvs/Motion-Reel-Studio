@@ -43,7 +43,7 @@ private fun fetch(ctx: Context, url: String, maxW: Int): ImageBitmap? {
     val dir = File(ctx.cacheDir, "store").apply { mkdirs() }; val f = File(dir, sha(url))
     if (!f.exists()) {
         val c = URL(url).openConnection() as HttpURLConnection; c.connectTimeout = 8000; c.readTimeout = 15000
-        try { if (c.responseCode != 200) return null; val t = File.createTempFile("i", null, dir); c.inputStream.use { i -> t.outputStream().use { o -> i.copyTo(o) } }; t.renameTo(f) } finally { c.disconnect() }
+        try { if (c.responseCode != 200) return null; val t = File.createTempFile("img", null, dir); c.inputStream.use { i -> t.outputStream().use { o -> i.copyTo(o) } }; t.renameTo(f) } finally { c.disconnect() }
     }
     val b = BitmapFactory.Options().apply { inJustDecodeBounds = true }; BitmapFactory.decodeFile(f.path, b)
     var s = 1; while (b.outWidth / (s * 2) >= maxW) s *= 2

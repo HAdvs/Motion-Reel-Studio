@@ -22,7 +22,7 @@ private class TestBilling : Billing {
     }
     override suspend fun buy(activity: Activity, key: String, accountTag: String, replaces: String?): BuyResult {
         AlertDialog.Builder(activity).setMessage("TEST PURCHASE $key").setPositiveButton("TEST BUY") { _, _ ->
-            val b = Bought("test.$key.$accountTag.${System.currentTimeMillis()}.${replaces.orEmpty().hashCode()}", ':' in key, false, false); mine += b; bought.tryEmit(b)
+            val b = Bought("test.${key.replace(':', '~')}.$accountTag.${System.currentTimeMillis()}.${replaces.orEmpty().hashCode()}", ':' in key, false, false); mine += b; bought.tryEmit(b)
         }.setNegativeButton("TEST CANCEL") { _, _ -> cancelled.tryEmit(true) }.setCancelable(false).show()
         return BuyResult.STARTED
     }

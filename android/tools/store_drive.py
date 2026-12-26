@@ -46,7 +46,7 @@ for k in('window_animation_scale','transition_animation_scale','animator_duratio
 print(adb('install','-r','-g',APK,t=240).strip());adb('logcat','-c');adb('shell','am','start','-W','-n',ACT);time.sleep(12)
 ok('the store tab appears once there are products',bool(seek('tab_store',60)))
 tap('tab_store',wait=3);shot('store');ok('drafts stay hidden',find('منتج مفرد') is not None and find('مسودة') is None)
-tap('product_one',wait=3);shot('product');ok('the price comes from Google Play',bool(find('buy')))
+tap('product_one',wait=3);shot('product');ok('the price comes from Google Play',bool(find('buy')));ok('its picture loads',len(adb('exec-out','screencap','-p',b=True))>900000)
 tap('buy',wait=2);tap('البريد الإلكتروني',wait=1);adb('shell','input','text','buyer@test.mrs');tap('كلمة المرور',wait=1);adb('shell','input','text','secretpass1');adb('shell','input','keyevent','66');time.sleep(5);shot('signed_in')
 tap('buy',wait=2);tap('TEST CANCEL',wait=2);ok('cancelling buys nothing',state()['orders']==0)
 tap('buy',wait=2);tap('TEST BUY',wait=1);s=until(lambda s:s['products']==['one']);ok('a product bought in the app is owned, and acknowledged',bool(s) and s['acks']==1 and s['amounts']==[2999],state())
