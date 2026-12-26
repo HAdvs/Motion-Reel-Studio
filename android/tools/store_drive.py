@@ -83,7 +83,7 @@ def edit(t):
 def save():tap('export',wait=3);tap('صورة',wait=1.5);tap('export_go',wait=3)
 edit('tpl_ctCut');save();ok('saving a Pro template asks for a plan',bool(seek('pro_wall',15)));shot('pro_wall')
 tap('pro_trial',wait=3);tap('البريد الإلكتروني',wait=1);adb('shell','input','text','trier@test.mrs');tap('كلمة المرور',wait=1);adb('shell','input','text','secretpass1');adb('shell','input','keyevent','66');time.sleep(7)
-ok('after signing in the same design is open and still waiting',bool(seek('pro_trial',40)));shot('pro_after_sign_in');tap('pro_trial',wait=2)
+ok('after signing in the same design is open and still waiting',bool(seek('pro_trial',40)));shot('pro_after_sign_in');tap('pro_buy_pro',wait=2);ok('the payment window opens from the same place',bool(seek('TEST CANCEL',10)));tap('TEST CANCEL',wait=2);ok('cancelling it keeps the design waiting, unpaid',bool(seek('pro_trial',15)) and state()['trial'] is None);tap('pro_trial',wait=2)
 ok('the trial starts',bool(until(lambda s:s['trial']=='pro')),state());ok('and the save finishes by itself',bool(seek('export_done',60)));shot('pro_saved')
 log=adb('logcat','-d',t=90);crash='FATAL EXCEPTION' in log and PKG in log;open(OUT+'/logcat.txt','w').write('\n'.join(l for l in log.splitlines() if re.search(r'FATAL|AndroidRuntime|motionreel|hadvs|Firestore|Functions|Exception',l))[-60000:]);ok('no crash',not crash)
 print('store on Android:','failed '+str(bad) if bad else 'all passed');sys.exit(1 if bad else 0)

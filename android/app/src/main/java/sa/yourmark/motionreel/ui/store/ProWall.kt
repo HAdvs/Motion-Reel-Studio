@@ -67,7 +67,7 @@ fun ProWall(st: AppState, s: EngineState, why: List<String>, kind: String) {
         why.forEach { w -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) { Mark(); Tx(if (w == "tpl") stringResource(R.string.pro_tpl, s.title) else stringResource(R.string.pro_hd), size = 14.sp) } }
         Tx(stringResource(R.string.pro_why), size = 13.sp, color = tone.t2)
         if (trial != null) {
-            Btn(androidx.compose.ui.res.pluralStringResource(R.plurals.pro_try, trial.trialDays, trial.trialDays), Modifier.fillMaxWidth().testTag("pro_trial"), busy = busy == "trial", height = 52.dp) { go { shop.trial(trial.id) } }
+            Btn(androidx.compose.ui.res.pluralStringResource(R.plurals.pro_try, trial.trialDays, "${trial.trialDays}"), Modifier.fillMaxWidth().testTag("pro_trial"), busy = busy == "trial", height = 52.dp) { go { shop.trial(trial.id) } }
             Tx(stringResource(R.string.pro_try_note), size = 12.sp, color = tone.t3)
         }
         Seg(listOf("monthly" to stringResource(R.string.p_monthly), "yearly" to stringResource(R.string.p_yearly)), period, height = 42.dp) { period = it }
