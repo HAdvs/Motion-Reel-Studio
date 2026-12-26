@@ -1,14 +1,6 @@
 {
-  "version": "1.6.0",
-  "date": "2026-12-25",
+  "version": "1.7.0",
+  "date": "2026-12-26",
   "minApp": 1,
-  "notes": [
-    {
-      "v": "1.6.0",
-      "date": "2026-12-25",
-      "important": false,
-      "en": "A new Liquid Glass design for the Android app and the web studio: translucent layers, soft light on the edges, day and night modes and calmer motion. All features stay as they were. The glass design of the Android app needs the new app file (APK).",
-      "ar": "تصميم جديد بالزجاج السائل لتطبيق أندرويد وأداة الويب: طبقات شفافة وانعكاسات ناعمة على الحواف، بوضعين نهاري وليلي وحركة أهدأ. كل الوظائف كما هي. تصميم التطبيق الجديد يحتاج تثبيت ملف APK الجديد."
-    }
-  ]
+  "notes": []
 }

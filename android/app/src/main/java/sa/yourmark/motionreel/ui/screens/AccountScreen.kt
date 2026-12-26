@@ -202,7 +202,7 @@ fun UpdatesScreen(st: AppState, pad: PaddingValues) {
             }
         } } }
         item { Group { Line(stringResource(R.string.update_alerts), stringResource(R.string.update_alerts_sub)) { Toggle(alerts, stringResource(R.string.update_alerts)) { alerts = it; st.setUpdateAlerts(it) } } } }
-        item { Caption(stringResource(R.string.changelog), Modifier.padding(top = 8.dp)) }
+        if (notes.isNotEmpty()) item { Caption(stringResource(R.string.changelog), Modifier.padding(top = 8.dp)) }
         items(notes) { n -> Panel(Modifier.fillMaxWidth()) { Column { Row { Tx(n.version, size = 13.sp, weight = FontWeight.SemiBold, num = true); Tx("   " + n.date, size = 12.sp, color = tone.t3, num = true) }; Tx(if (ar) n.ar.ifBlank { n.en } else n.en, Modifier.padding(top = 4.dp), 13.sp, color = tone.t2) } } }
     }
 }
