@@ -44,10 +44,16 @@ def until(f,sec=40):
         if f(s):return s
         time.sleep(1.5)
     return None
+def launch(wait):
+    # Google services on a fresh emulator reconfigure themselves and take apps that use them down with them; start again then
+    for _ in range(4):
+        adb('shell','am','start','-W','-n',ACT,t=40);time.sleep(wait)
+        if adb('shell','pidof',PKG).strip():return
+        print('no process, starting again',flush=True)
 W,H=map(int,re.search(r'(\d+)x(\d+)',adb('shell','wm','size')).groups())
-adb('shell','settings','put','global','hide_error_dialogs','1');time.sleep(20)
+adb('shell','settings','put','global','hide_error_dialogs','1');time.sleep(75)
 for k in('window_animation_scale','transition_animation_scale','animator_duration_scale'):adb('shell','settings','put','global',k,'0')
-print(adb('install','-r','-g',APK,t=240).strip());adb('shell','appops','set',PKG,'REQUEST_INSTALL_PACKAGES','allow');adb('logcat','-c');adb('shell','am','start','-W','-n',ACT);time.sleep(12)
+print(adb('install','-r','-g',APK,t=240).strip());adb('shell','appops','set',PKG,'REQUEST_INSTALL_PACKAGES','allow');adb('logcat','-c');launch(12)
 ok('the store tab appears once there are products',bool(seek('tab_store',60)))
 tap('tab_store',wait=3);shot('store');ok('drafts stay hidden',find('منتج مفرد') is not None and find('مسودة') is None)
 tap('product_one',wait=3);shot('product');ok('the price comes from Google Play',bool(find('buy')));ok('its picture loads',len(adb('exec-out','screencap','-p',b=True))>900000)
@@ -63,9 +69,9 @@ for _ in range(4):
     adb('shell','input','keyevent','4');time.sleep(1.5)
 tap('tab_account',wait=2);shot('account');tap('الاشتراك والمشتريات',wait=3);shot('purchases');ok('the account page shows the plan and its renewal',bool(find('يتجدد تلقائياً*')) and bool(find('الإدارة في Google Play')))
 adb('shell','input','keyevent','4');time.sleep(1.5);tap('داكن',scroll=True,wait=2);tap('tab_store',wait=3);shot('store_dark');tap('tab_account',wait=1.5);tap('English',scroll=True,wait=4);tap('tab_store',wait=3);shot('store_en')
-adb('shell','am','force-stop',PKG);adb('shell','am','start','-W','-n',ACT);time.sleep(8);tap('tab_store',sec=60,wait=2);tap('product_subs',scroll=True,wait=2);ok('rights are still there after a restart',bool(seek('get',30)))
+adb('shell','am','force-stop',PKG);launch(8);tap('tab_store',sec=60,wait=2);tap('product_subs',scroll=True,wait=2);ok('rights are still there after a restart',bool(seek('get',30)))
 # Pro, as someone new: try it, be asked when saving, start the trial, and get the picture
-adb('shell','pm','clear',PKG);adb('shell','appops','set',PKG,'REQUEST_INSTALL_PACKAGES','allow');adb('shell','pm','grant',PKG,'android.permission.POST_NOTIFICATIONS');adb('shell','am','start','-W','-n',ACT);time.sleep(14)
+adb('shell','pm','clear',PKG);adb('shell','appops','set',PKG,'REQUEST_INSTALL_PACKAGES','allow');adb('shell','pm','grant',PKG,'android.permission.POST_NOTIFICATIONS');launch(14)
 seek('tpl_ctCut',60);time.sleep(3);ok('Pro templates carry the mark',find('Pro') is not None);shot('pro_library')
 def edit(t):
     tap(t,scroll=True,wait=2);shot('pro_template');tap('open_samples',wait=10);t0=time.time()
