@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env: # values for the emulators only
+      MRS_VERSION_CODE: "99999" # newer than anything published, so the update window stays out of the way
       MRS_EMULATOR_HOST: 10.0.2.2
       FB_API_KEY: AIzaSyEmulatorEmulatorEmulatorEmulator0
       FB_APP_ID: "1:123456789012:android:0123456789abcdef"
