@@ -27,7 +27,11 @@ def seek(q,sec=30,scroll=False):
         time.sleep(.8)
 def tap(q,sec=30,scroll=False,wait=1.2):
     b=seek(q,sec,scroll)
-    if not b:shot('missing_'+re.sub(r'\W','',q));bad.append('tap '+q);print('NOT FOUND',q,flush=True);return False
+    if not b:
+        shot('missing_'+re.sub(r'\W','',q));bad.append('tap '+q);print('NOT FOUND',q,flush=True)
+        if len(bad)==1:print(adb('logcat','-b','crash','-d','-t','80'),adb('shell','dumpsys','activity','exit-info',PKG)[:1500],flush=True)
+        if len(bad)>5:print('stopping: too much is missing');sys.exit(1)
+        return False
     adb('shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2));time.sleep(wait);return True
 def ok(name,p,info=''):
     print(('PASS ' if p else 'FAIL ')+name+('' if p else ' — '+str(info)),flush=True)
