@@ -67,10 +67,11 @@ adb('shell','am','force-stop',PKG);adb('shell','am','start','-W','-n',ACT);time.
 # Pro, as someone new: try it, be asked when saving, start the trial, and get the picture
 adb('shell','pm','clear',PKG);adb('shell','appops','set',PKG,'REQUEST_INSTALL_PACKAGES','allow');adb('shell','pm','grant',PKG,'android.permission.POST_NOTIFICATIONS');adb('shell','am','start','-W','-n',ACT);time.sleep(14)
 seek('tpl_ctCut',60);time.sleep(3);ok('Pro templates carry the mark',find('Pro') is not None);shot('pro_library')
-def edit(t):tap(t,scroll=True,wait=2);shot('pro_template');tap('open_samples',wait=22)
-    for _ in range(3):
-        if find('export'):break
-        adb('shell','input','tap',str(int(W*.885)),str(int(H*.862)));time.sleep(2.5)
+def edit(t):
+    tap(t,scroll=True,wait=2);shot('pro_template');tap('open_samples',wait=10);t0=time.time()
+    while time.time()-t0<90: # the page can only be read while the preview stands still
+        adb('shell','input','keyevent','127');time.sleep(1)
+        if any(a.get('resource-id','').endswith('export') and a.get('enabled')=='true' for a,_ in nodes()):return
 def save():tap('export',wait=3);tap('صورة',wait=1.5);tap('export_go',wait=3)
 edit('tpl_ctCut');save();ok('saving a Pro template asks for a plan',bool(seek('pro_wall',15)));shot('pro_wall')
 tap('pro_trial',wait=3);tap('البريد الإلكتروني',wait=1);adb('shell','input','text','trier@test.mrs');tap('كلمة المرور',wait=1);adb('shell','input','text','secretpass1');adb('shell','input','keyevent','66');time.sleep(7)
