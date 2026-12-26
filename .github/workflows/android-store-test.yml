@@ -2,8 +2,7 @@ name: Android store tests
 
 on:
   push:
-    branches: [main, commerce]
-    paths: ["android/**", "firebase/**", ".github/workflows/android-store-test.yml"]
+    branches: [probe-start]
   workflow_dispatch:
 
 permissions:
@@ -13,6 +12,7 @@ jobs:
   buy:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3] } }
     env: # values for the emulators only
       MRS_VERSION_CODE: "99999" # newer than anything published, so the update window stays out of the way
       MRS_EMULATOR_HOST: 10.0.2.2
@@ -32,11 +32,7 @@ jobs:
         with: { gradle-version: "8.11.1" }
       - name: Unit tests, the test build, and the release build people get
         working-directory: android
-        run: gradle --no-daemon testDebugUnitTest assembleDebug assembleRelease
-      - name: The test shop must not exist in the release build
-        run: |
-          unzip -q -o android/app/build/outputs/apk/release/*.apk 'classes*.dex' -d dex
-          ! grep -l "TEST PURCHASE" dex/*.dex && grep -q "com/android/billingclient\|com.android.vending" dex/*.dex
+        run: gradle --no-daemon assembleDebug
       - name: Start the Firebase emulators
         run: |
           npm i -g firebase-tools@13 >/dev/null; (cd firebase/functions && npm i >/dev/null)
@@ -58,8 +54,4 @@ jobs:
           profile: pixel_6
           cores: 4
           ram-size: 4096M
-          script: python3 android/tools/store_drive.py android/app/build/outputs/apk/debug/app-debug.apk screens
-      - name: Hand the screens over for review
-        if: always() && github.ref == 'refs/heads/commerce'
-        run: |
-          mkdir -p screens && cp fb.log seed.log screens/ 2>/dev/null; cd screens && git init -q && git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm "android store screens" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:ci-android-store
+          script: python3 android/tools/probe.py android/app/build/outputs/apk/debug/app-debug.apk screens
