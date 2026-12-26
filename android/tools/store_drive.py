@@ -35,7 +35,9 @@ def tap(q,sec=30,scroll=False,wait=1.2):
     adb('shell','input','tap',str((b[0]+b[2])//2),str((b[1]+b[3])//2));time.sleep(wait);return True
 def ok(name,p,info=''):
     print(('PASS ' if p else 'FAIL ')+name+('' if p else ' — '+str(info)),flush=True)
-    if not p:bad.append(name);shot('fail')
+    if not p:
+        bad.append(name);shot('fail')
+        if len(bad)==1:print(adb('logcat','-b','crash','-d','-t','60'),flush=True)
 def state():return json.load(urllib.request.urlopen('http://127.0.0.1:9557',timeout=20))
 def until(f,sec=40):
     t=time.time()

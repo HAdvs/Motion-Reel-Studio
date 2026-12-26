@@ -1,6 +1,8 @@
 package sa.yourmark.motionreel.ui.store
 
 import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,6 +37,9 @@ import sa.yourmark.motionreel.ui.components.Tx
 import sa.yourmark.motionreel.ui.components.ltr
 import sa.yourmark.motionreel.ui.theme.tone
 
+/** A sheet lives in its own window, whose context only wraps the screen's. */
+private tailrec fun Context.activity(): Activity? = when (this) { is Activity -> this; is ContextWrapper -> baseContext.activity(); else -> null }
+
 @Composable
 private fun Mark(modifier: Modifier = Modifier) = Box(modifier.clip(CircleShape).background(Color(0xFF17181B)).padding(horizontal = 8.dp, vertical = 1.dp)) { Tx("Pro", size = 11.sp, weight = FontWeight.SemiBold, color = Color.White, num = true) }
 
@@ -53,7 +58,7 @@ fun proNeeds(st: AppState, s: EngineState, kind: String): List<String> {
 @Composable
 fun ProWall(st: AppState, s: EngineState, why: List<String>, kind: String) {
     val shop = st.shop; val plans by shop.plans.collectAsState(); val offers by shop.billing.offers.collectAsState(); val busy by shop.busy.collectAsState(); val user by st.user.collectAsState(); val sub by shop.sub.collectAsState()
-    val ar = st.language == "ar"; val act = LocalContext.current as Activity; var period by rememberSaveable { mutableStateOf("monthly") }
+    val ar = st.language == "ar"; val act = LocalContext.current.activity(); var period by rememberSaveable { mutableStateOf("monthly") }
     val paid = plans.filter { it.id != "free" }; val trial = paid.firstOrNull { it.trialDays > 0 }.takeIf { sub == null }
     /* with an account the button acts; without one, signing in comes first and brings them back here */
     fun go(f: () -> Unit) { if (user == null) { st.resume = kind; st.go("auth") } else f() }
@@ -69,7 +74,7 @@ fun ProWall(st: AppState, s: EngineState, why: List<String>, kind: String) {
         paid.forEach { p -> val key = p.id + ":" + period; val o = offers?.get(key)
             if (o != null) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) { Tx(p.name.of(ar), size = 15.sp, weight = FontWeight.SemiBold); Tx(ltr(o.price) + " " + stringResource(if (period == "yearly") R.string.each_year else R.string.each_month), size = 13.sp, color = tone.t2) }
-                Btn(stringResource(R.string.b_subscribe), Modifier.testTag("pro_buy_" + p.id), if (trial == null && p == paid.first()) Kind.Primary else Kind.Soft, busy = busy == key, height = 44.dp) { go { shop.buy(act, key) } }
+                Btn(stringResource(R.string.b_subscribe), Modifier.testTag("pro_buy_" + p.id), if (trial == null && p == paid.first()) Kind.Primary else Kind.Soft, busy = busy == key, height = 44.dp) { go { act?.let { shop.buy(it, key) } } }
             }
         }
         if (offers != null && paid.none { offers!!.containsKey(it.id + ":" + period) }) Tx(stringResource(R.string.not_here), size = 13.sp, color = tone.t3)
