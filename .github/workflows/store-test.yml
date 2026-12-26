@@ -1,0 +1,37 @@
+name: Store and dashboard tests
+
+on:
+  push:
+    branches: [main, commerce]
+    paths: ["web/**", "src/**", "firebase/**", "test/store.test.mjs", ".github/workflows/store-test.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    env:
+      FIREBASE_WEB_CONFIG: '{"apiKey":"demo","authDomain":"demo-mrs-store.firebaseapp.com","projectId":"demo-mrs-store","storageBucket":"demo-mrs-store.appspot.com"}'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - run: npm i -g firebase-tools@13 && (cd firebase/functions && npm i) && cd test && npm i && npx playwright install --with-deps chromium
+      - name: Build against the emulators
+        run: |
+          FIREBASE_EMULATOR=1 MRS_PAY_FORM=http://127.0.0.1:9555/form.js python3 src/build.py
+          (cd dist && python3 -m http.server 8000 >/dev/null 2>&1 &)
+          # test values for the emulator only
+          printf 'OWNER_EMAIL=owner@test.mrs\nMOYASAR_BASE=http://127.0.0.1:9555/v1\n' > firebase/functions/.env.demo-mrs-store
+          printf 'MOYASAR_SECRET_KEY=sk_test_emulator\nMOYASAR_WEBHOOK_SECRET=emulator\n' > firebase/functions/.secret.local
+      - name: Buy, subscribe, transfer, refund
+        env: { FIREBASE_AUTH_EMULATOR_HOST: "127.0.0.1:9099", FIRESTORE_EMULATOR_HOST: "127.0.0.1:8080", SHOTS: "${{ github.workspace }}/shots" }
+        run: firebase emulators:exec --config firebase/firebase.json --project demo-mrs-store --only auth,firestore,storage,functions "node test/store.test.mjs"
+      - name: Hand the screens over for review
+        if: always() && github.ref == 'refs/heads/commerce'
+        run: |
+          cd shots && git init -q && git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm "store screens" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:ci-store

@@ -65,8 +65,10 @@ function entitlement({ sub, plan, free, purchases, now }) {
 
 /* packs: ids of the packs that contain the product. */
 function access(product, packs, ent, free, now) {
-  if (!product || product.status !== 'published') return { ok: false, why: 'product_unavailable' };
+  if (!product) return { ok: false, why: 'product_unavailable' };
+  // Bought once, kept for good: withdrawing a product from sale does not take it from its owners.
   if (ent && (ent.products.includes(product.id) || packs.some((k) => ent.products.includes(k)))) return { ok: true, by: 'purchase' };
+  if (product.status !== 'published') return { ok: false, why: 'product_unavailable' };
   if (product.access === 'free') return { ok: true, by: 'free' };
   const on = ent && ent.validUntil && now < ent.validUntil;
   if (product.access === 'plan' && on && ent.rank >= product.minRank) return { ok: true, by: 'plan' };

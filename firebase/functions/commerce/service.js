@@ -1,5 +1,5 @@
 /* Commerce service: every change of money or access goes through here, in transactions, on the server.
-   deps = { db, provider, sign(path) -> url, now() }. Nothing here trusts a price, a status or a date sent by a client. */
+   deps = { db, provider, sign(path) -> url, exists(path) -> bool, auth, now() }. Nothing here trusts a price, a status or a date sent by a client. */
 const { randomBytes } = require('crypto');
 const C = require('./core');
 const { stableId } = require('./moyasar');
@@ -7,7 +7,7 @@ const { refuse, DAY } = C;
 const FREE = { id: 'free', rank: 0, limits: { downloadsPerMonth: 0, exportsPerMonth: -1, maxExportHeight: 1920, storageBytes: 0 }, commercial: false };
 const CONFIG = { currency: 'SAR', graceDays: 3, bankDays: 7, bank: null, siteUrl: 'https://hadvs.github.io/Motion-Reel-Studio/' };
 
-module.exports = function service({ db, provider, sign, now = Date.now }) {
+module.exports = function service({ db, provider, sign, exists, auth, now = Date.now }) {
   const doc = (p) => db.doc(p);
   const val = (s) => (s.exists ? { id: s.id, ...s.data() } : null);
   const id = (x) => { if (typeof x !== 'string' || !/^[\w-]{1,80}$/.test(x)) refuse('bad_request'); return x; };
@@ -41,7 +41,7 @@ module.exports = function service({ db, provider, sign, now = Date.now }) {
       const order = { uid, kind, itemId, period: kind === 'plan' ? q.period : null, method, coupon: code, ...price, currency: cfg.currency,
         status: 'pending', reference: 'MRS-' + randomBytes(5).toString('hex').toUpperCase(), createdAt: t, expiresAt: t + (method === 'bank' ? cfg.bankDays : 1) * DAY };
       tx.create(ref, order);
-      if (method === 'bank' && order.amount > 0) tx.create(doc(`bankTransfers/${ref.id}`), { uid, orderId: ref.id, reference: order.reference, amount: order.amount, currency: order.currency, status: 'awaiting_transfer', createdAt: t });
+      if (method === 'bank' && order.amount > 0) tx.create(doc(`bankTransfers/${ref.id}`), { uid, orderId: ref.id, reference: order.reference, amount: order.amount, currency: order.currency, bank: cfg.bank, status: 'awaiting_transfer', createdAt: t });
       audit(tx, uid, 'order.create', `orders/${ref.id}`, { kind, itemId, amount: order.amount, method });
       return { orderId: ref.id, reference: order.reference, amount: order.amount, currency: order.currency, bank: method === 'bank' ? cfg.bank : null };
     });
@@ -83,7 +83,7 @@ module.exports = function service({ db, provider, sign, now = Date.now }) {
         change.periodStart = start; change.periodEnd = end;
         tx.set(doc(`subscriptions/${o.uid}`), sub); a.sub = { id: o.uid, ...sub }; a.plan = plan;
       } else {
-        const p = { uid: o.uid, productId: o.itemId, orderId, status: 'owned', license: item.license || 'personal', at: t };
+        const p = { uid: o.uid, productId: o.itemId, orderId, status: 'owned', license: item.license || 'personal', name: item.name || null, at: t };
         tx.set(doc(`purchases/${o.uid}_${o.itemId}`), p);
         tx.set(doc(`licenses/${orderId}`), { uid: o.uid, productId: o.itemId, orderId, type: p.license, key: randomBytes(12).toString('hex').toUpperCase(), status: 'active', at: t });
         a.purchases = a.purchases.filter((x) => x.productId !== o.itemId).concat(p);
@@ -91,7 +91,7 @@ module.exports = function service({ db, provider, sign, now = Date.now }) {
       tx.update(oRef, change);
       tx.set(doc(`payments/${pay.id}`), { orderId, uid: o.uid, amount: pay.amount, currency: pay.currency, method: pay.method, status: 'paid', at: t });
       tx.set(nRef, { n });
-      tx.set(doc(`invoices/${orderId}`), { uid: o.uid, orderId, number: 'INV-' + String(n).padStart(6, '0'), item: item.name || null, itemId: o.itemId, period: o.period, base: o.base, discount: o.discount, credit: o.credit, amount: o.amount, currency: o.currency, at: t });
+      tx.set(doc(`invoices/${orderId}`), { uid: o.uid, orderId, number: 'INV-' + String(n).padStart(6, '0'), item: item.name || null, kind: o.kind, method: o.method, coupon: o.coupon, renewal: !!o.renewal, itemId: o.itemId, period: o.period, base: o.base, discount: o.discount, credit: o.credit, amount: o.amount, currency: o.currency, at: t });
       if (o.coupon && !used.exists) { tx.set(useRef, { uid: o.uid, code: o.coupon, orderId, at: t }); if (coupon) tx.update(cRef, { uses: (coupon.uses || 0) + 1 }); }
       if (pay.token) tx.set(mRef, { token: pay.token, updatedAt: t });
       if (o.method === 'bank' && o.amount > 0) tx.update(doc(`bankTransfers/${orderId}`), { status: 'accepted', reviewedAt: t, reviewedBy: actor });
@@ -117,7 +117,7 @@ module.exports = function service({ db, provider, sign, now = Date.now }) {
   async function submitProof(uid, q) {
     const orderId = id(q.orderId); const sender = text(q.sender, 120); const bankRef = text(q.bankRef, 60);
     if (!/^\d{4}-\d\d-\d\d$/.test(q.date || '')) refuse('bad_request');
-    const path = `receipts/${uid}/${orderId}`;
+    const path = `receipts/${uid}/${orderId}/${id(q.receipt)}`; if (!(await exists(path))) refuse('receipt_missing');
     return db.runTransaction(async (tx) => {
       const ref = doc(`bankTransfers/${orderId}`); const b = val(await tx.get(ref));
       if (!b || b.uid !== uid) refuse('order_not_found'); if (!['awaiting_transfer', 'rejected', 'proof_received'].includes(b.status)) refuse('already_reviewed');
@@ -222,6 +222,7 @@ module.exports = function service({ db, provider, sign, now = Date.now }) {
     if (o.kind === 'product') { tx.set(doc(`purchases/${o.uid}_${o.itemId}`), { status: 'refunded' }, { merge: true }); tx.set(doc(`licenses/${orderId}`), { status: 'revoked' }, { merge: true }); a.purchases = a.purchases.filter((p) => p.productId !== o.itemId); }
     tx.update(ref, { status: 'refunded', refundedAt: t }); if (o.paymentId) tx.set(doc(`payments/${o.paymentId}`), { status: 'refunded', refundedAt: t }, { merge: true });
     if (o.method === 'bank' && o.amount > 0) tx.set(doc(`bankTransfers/${orderId}`), { status: 'refunded' }, { merge: true });
+    tx.set(doc(`invoices/${orderId}`), { refundedAt: t }, { merge: true });
     writeEnt(tx, o.uid, a); tell(tx, o.uid, 'refunded', { orderId, amount: o.amount }); audit(tx, actor, 'refund.done', `orders/${orderId}`, {});
   });
 
@@ -252,12 +253,14 @@ module.exports = function service({ db, provider, sign, now = Date.now }) {
     coupons: { percent: pct, amount: int, active: bool, startsAt: int, endsAt: int, maxUses: int, kind: oneOf('', 'plan', 'product'), items: ids, period: oneOf('', 'monthly', 'yearly') },
     config: { currency: (x) => /^[A-Z]{3}$/.test(x), graceDays: (x) => int(x) && x <= 30, bankDays: (x) => int(x) && x >= 1 && x <= 60, siteUrl: (x) => /^https:\/\//.test(x), bank: (x) => x === null || (x && str(120)(x.name) && str(120)(x.holder) && /^SA\d{22}$/.test(x.iban) && Object.keys(x).length === 3) },
   };
+  /* The public part of the settings: what the checkout page needs before anyone signs in. */
+  SHAPES.store = { publishableKey: (x) => x === '' || /^pk_(test|live)_\w{10,80}$/.test(x), methods: (x) => Array.isArray(x) && x.every((m) => ['creditcard', 'applepay', 'stcpay'].includes(m)), bank: bool, appleLogin: bool, label: str(60) };
   async function adminSave(admin, q) {
-    const shape = Object.hasOwn(SHAPES, q.type) ? SHAPES[q.type] : refuse('bad_request'); const key = q.type === 'config' ? 'commerce' : q.type === 'coupons' ? id(String(q.id).toUpperCase()) : id(q.id);
+    const shape = Object.hasOwn(SHAPES, q.type) ? SHAPES[q.type] : refuse('bad_request'); const key = q.type === 'config' ? 'commerce' : q.type === 'store' ? 'store' : q.type === 'coupons' ? id(String(q.id).toUpperCase()) : id(q.id);
     const data = q.data; if (!data || typeof data !== 'object') refuse('bad_request');
     for (const [k, v] of Object.entries(data)) if (!Object.hasOwn(shape, k) || !shape[k](v)) refuse('bad_field:' + k);
-    return db.runTransaction(async (tx) => { const ref = doc(`${q.type}/${key}`); const old = await tx.get(ref);
-      if (!old.exists && q.type !== 'config') { const need = { plans: ['name', 'rank', 'monthly', 'yearly', 'limits', 'active'], products: ['name', 'kind', 'price', 'access', 'minRank', 'status'], categories: ['name', 'order'], coupons: ['active'] }[q.type]; for (const k of need) if (!(k in data)) refuse('missing:' + k); }
+    return db.runTransaction(async (tx) => { const ref = doc(q.type === 'store' ? 'config/store' : `${q.type}/${key}`); const old = await tx.get(ref);
+      if (!old.exists && !['config', 'store'].includes(q.type)) { const need = { plans: ['name', 'rank', 'monthly', 'yearly', 'limits', 'active'], products: ['name', 'kind', 'price', 'access', 'minRank', 'status'], categories: ['name', 'order'], coupons: ['active'] }[q.type]; for (const k of need) if (!(k in data)) refuse('missing:' + k); }
       const extra = !old.exists && q.type === 'products' ? { downloads: 0, addedAt: now() } : {}; tx.set(ref, { ...data, ...extra, updatedAt: now() }, { merge: true });
       audit(tx, admin, 'admin.save', `${q.type}/${key}`, { fields: Object.keys(data) }); return { id: key }; });
   }
@@ -269,5 +272,38 @@ module.exports = function service({ db, provider, sign, now = Date.now }) {
     const [users, active, pastDue, expired, revenue, revenueMonth, purchases, pendingBank] = await Promise.all([n(db.collection('users')), n(S.where('status', '==', 'active')), n(S.where('status', '==', 'past_due')), n(S.where('status', '==', 'expired')), sum(P), sum(P.where('at', '>=', since)), n(db.collection('purchases').where('status', '==', 'owned')), n(db.collection('bankTransfers').where('status', 'in', ['proof_received', 'verifying']))]);
     return { users, active, pastDue, expired, revenue, revenueMonth, purchases, pendingBank };
   }
-  return { createOrder, confirmPayment, settle, submitProof, reviewTransfer, cancelRenewal, resumeRenewal, downgrade, extend, suspend, startTrial, renewOne, daily, refund, download, adminSave, attachFile, stats };
+  /* ---------- customers, messages, reports ---------- */
+  async function findUser(q) {
+    const s = text(q.query, 200); let u;
+    try { u = s.includes('@') ? await auth.getUserByEmail(s) : await auth.getUser(id(s)); } catch (e) { if (/user-not-found/.test(e.code || '')) refuse('user_not_found'); throw e; }
+    const dev = await db.collection(`users/${u.uid}/devices`).get(); const act = await db.collection(`users/${u.uid}/activity`).orderBy('at', 'desc').limit(20).get();
+    const ms = (x) => (x && x.toMillis ? x.toMillis() : x || null);
+    return { uid: u.uid, email: u.email || null, name: u.displayName || null, verified: u.emailVerified, disabled: u.disabled, createdAt: Date.parse(u.metadata.creationTime), lastSignIn: Date.parse(u.metadata.lastSignInTime) || null,
+      devices: dev.docs.map((d) => ({ model: d.get('model') || d.get('platform') || '', revoked: !!d.get('revoked'), lastSeen: ms(d.get('lastSeen')) })), activity: act.docs.map((d) => ({ type: d.get('type'), device: d.get('device') || '', at: ms(d.get('at')) })) };
+  }
+  async function setUser(admin, q) {
+    const uid = id(q.uid); if (!bool(q.disabled)) refuse('bad_request'); if (uid === admin) refuse('not_yourself');
+    await auth.updateUser(uid, { disabled: q.disabled }); if (q.disabled) await auth.revokeRefreshTokens(uid);
+    await db.runTransaction(async (tx) => audit(tx, admin, q.disabled ? 'user.disable' : 'user.enable', `users/${uid}`)); return { disabled: q.disabled };
+  }
+  async function notify(admin, q) {
+    if (!both(120)(q.title) || !both(500)(q.body) || !q.title.ar || !q.title.en) refuse('bad_request');
+    const base = q.audience === 'all' ? db.collection('users').select() : db.collection('entitlements').where('plan', '==', id(q.audience)).where('validUntil', '>', now()).select();
+    let last = null; let n = 0;
+    for (;;) { let x = base.limit(400); if (last) x = x.startAfter(last); const s = await x.get(); if (s.empty) break; const b = db.batch();
+      s.docs.forEach((d) => b.create(db.collection(`users/${d.id}/notifications`).doc(), { type: 'message', data: { title: q.title, body: q.body }, read: false, at: now() })); await b.commit(); n += s.size; last = s.docs[s.size - 1]; if (s.size < 400) break; }
+    await db.runTransaction(async (tx) => audit(tx, admin, 'message.send', q.audience, { count: n })); return { count: n };
+  }
+  /* Everything is counted from invoices, so the report always adds up to the money that came in. */
+  async function report(q) {
+    const { from, to } = q; if (!int(from) || !int(to) || to <= from || to - from > 400 * DAY) refuse('bad_request'); const MAX = 10000;
+    const s = await db.collection('invoices').where('at', '>=', from).where('at', '<', to).orderBy('at').limit(MAX).get(); const add = (o, k, v) => { const x = o[k] || (o[k] = { count: 0, amount: 0 }); x.count++; x.amount += v; };
+    const out = { gross: 0, refunded: 0, net: 0, count: 0, renewals: 0, truncated: s.size === MAX, days: {}, items: {}, methods: {}, coupons: {}, names: {} }; const payers = new Set();
+    s.docs.forEach((d) => { const i = d.data(); if (!i.amount) return; out.gross += i.amount; out.count++; payers.add(i.uid); if (i.renewal) out.renewals++; if (i.refundedAt) { out.refunded += i.amount; return; }
+      add(out.days, new Date(i.at + 3 * 3600000).toISOString().slice(0, 10), i.amount); const k = `${i.kind}:${i.itemId}`; add(out.items, k, i.amount); out.names[k] = i.item; add(out.methods, i.method, i.amount); if (i.coupon) add(out.coupons, i.coupon, i.amount); });
+    out.net = out.gross - out.refunded; out.payers = payers.size; out.average = out.count ? Math.round(out.gross / out.count) : 0;
+    out.ended = (await db.collection('auditLogs').where('action', '==', 'sub.expire').where('at', '>=', from).where('at', '<', to).count().get()).data().count;
+    out.top = (await db.collection('products').orderBy('downloads', 'desc').limit(10).get()).docs.map((d) => ({ id: d.id, name: d.get('name'), downloads: d.get('downloads') || 0 })).filter((x) => x.downloads); return out;
+  }
+  return { findUser, setUser, notify, report, createOrder, confirmPayment, settle, submitProof, reviewTransfer, cancelRenewal, resumeRenewal, downgrade, extend, suspend, startTrial, renewOne, daily, refund, download, adminSave, attachFile, stats };
 };

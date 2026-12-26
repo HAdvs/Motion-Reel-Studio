@@ -6482,7 +6482,10 @@ document.addEventListener('keydown',e=>{const t=e.target;if(t&&(t.tagName==='INP
   if(k==='z'&&!e.shiftKey){e.preventDefault();histGo(-1)}else if((k==='z'&&e.shiftKey)||k==='y'){e.preventDefault();histGo(1)}else if(k==='s'){e.preventDefault();projSave().then(()=>msg(T_('p_saved')))}});
 function proUI(){const u=$('undoB');if(u){u.setAttribute('aria-label',T_('undo'));u.title=T_('undo')+' (Ctrl+Z)';$('redoB').setAttribute('aria-label',T_('redo'));$('redoB').title=T_('redo')+' (Ctrl+Shift+Z)';$('projBl').textContent=T_('projects');const rs=$('resetB');if(rs){rs.setAttribute('aria-label',T_('rst'));rs.title=T_('rst')}}
   document.querySelectorAll('[data-bz]').forEach(b=>b.setAttribute('aria-pressed',(S.batch||[]).includes(b.dataset.bz)));histUI();if($('projDlg')&&!$('projDlg').hidden)projDlg(false)}
-async function proBoot(){setTimeout(()=>{HIST.st=[snapS()];HIST.i=0;histUI()},1500);let id=null;try{id=localStorage.getItem('atelier-cur')}catch(e){}
+/* index.html#tpl=<id>: the store opens a template here. A project already on this device stays saved; the template opens as a new one. */
+function tplFromLink(){const id=(/^#tpl=(\w+)$/.exec(location.hash)||[])[1];return id&&TPL[id]?id:''}
+async function proBoot(){const lk=tplFromLink();if(lk){history.replaceState(null,'',location.pathname+location.search);curPid=null;S.projName=T_('untitledP');pick(lk);HIST.st=[snapS()];HIST.i=0;histUI();return}
+  setTimeout(()=>{HIST.st=[snapS()];HIST.i=0;histUI()},1500);let id=null;try{id=localStorage.getItem('atelier-cur')}catch(e){}
   if(id){try{const r=await pGet(id);if(r){await projOpen(id,true);return}}catch(e){}}
   curPid=null;HIST.st=[snapS()];HIST.i=0;histUI()}
 

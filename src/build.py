@@ -14,6 +14,7 @@ import os,json
 # These are public client identifiers; data access is decided by firebase/firestore.rules.
 _fb=json.loads(os.environ.get('FIREBASE_WEB_CONFIG') or open('firebase.web.json').read())
 if os.environ.get('FIREBASE_EMULATOR'):_fb['emulator']={'host':'127.0.0.1','auth':'http://127.0.0.1:9099','firestore':8080,'storage':9199}
+if os.environ.get('MRS_PAY_FORM') and _fb.get('emulator'):_fb['emulator']['payForm']=os.environ['MRS_PAY_FORM']
 fbcfg="<script>window.MRS_FB="+json.dumps(_fb)+";</script>\n"
 page=head+fbcfg+"<script>/* mp4-muxer 5.2.2, MIT */\n"+lib+"\n</script>\n<script>/* gifenc 1.0.3, MIT (c) Matt DesLauriers */\nvar GIFENC=(function(){var exports={};\n"+gif+"\nreturn exports})();\n</script>\n<script>\n{\n"+js+"\n}\n</script>\n</body>\n</html>\n"
 open('../dist/index.html','w').write(page)
@@ -23,3 +24,6 @@ print(len(page))
 open('../dist/version.json','w').write(open('version.json').read())
 # test build only (emulator runs): the same page with an evaluation hook for the end-to-end tests
 if os.environ.get('FIREBASE_EMULATOR'):open('../dist/test.html','w').write(page.replace("requestAnimationFrame(t=>{last=t;tick(t)});","requestAnimationFrame(t=>{last=t;tick(t)});window.__ev=c=>eval(c);"))
+
+# the store and the dashboard
+import importlib.util as _u;_s=_u.spec_from_file_location('web_build',os.path.join(HERE,'../web/build.py'));_m=_u.module_from_spec(_s);_s.loader.exec_module(_m);_m.build(_fb)

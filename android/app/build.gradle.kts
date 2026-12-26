@@ -76,7 +76,7 @@ android {
 
 /* The editor runs the same engine as the web tool: dist/ is bundled into the app's assets/engine/. */
 val copyEngine by tasks.registering(Copy::class) {
-    from(rootProject.file("../dist")) { exclude(".nojekyll") }
+    from(rootProject.file("../dist")) { exclude(".nojekyll", "store.html", "admin.html", "store/**") }
     into(layout.buildDirectory.dir("generated/engineAssets/engine"))
 }
 tasks.named("preBuild") { dependsOn(copyEngine) }

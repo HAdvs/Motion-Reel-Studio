@@ -11,3 +11,7 @@ node_modules/
 *.key
 .vscode/
 .idea/
+dist/store/
+dist/store.html
+dist/admin.html
+dist/test.html

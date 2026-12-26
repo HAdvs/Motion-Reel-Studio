@@ -7,8 +7,10 @@ const admin = require('firebase-admin');
 const { moyasar } = require('./moyasar');
 const { Refused } = require('./core');
 const KEY = defineSecret('MOYASAR_SECRET_KEY'); const HOOK = defineSecret('MOYASAR_WEBHOOK_SECRET'); const OWNER = defineString('OWNER_EMAIL');
-let S; const svc = () => S || (S = require('./service')({ db: admin.firestore(), provider: moyasar(KEY.value()),
-  sign: async (p) => (await admin.storage().bucket().file(p).getSignedUrl({ version: 'v4', action: 'read', expires: Date.now() + 300000 }))[0] }));
+const LOCAL = process.env.FUNCTIONS_EMULATOR === 'true'; // links cannot be signed and Moyasar is not reachable in the emulator
+let S; const svc = () => S || (S = require('./service')({ db: admin.firestore(), provider: moyasar(KEY.value(), LOCAL && process.env.MOYASAR_BASE || undefined), auth: admin.auth(),
+  exists: async (p) => (await admin.storage().bucket().file(p).exists())[0],
+  sign: async (p) => LOCAL ? `http://127.0.0.1:9199/signed/${p}` : (await admin.storage().bucket().file(p).getSignedUrl({ version: 'v4', action: 'read', expires: Date.now() + 300000 }))[0] }));
 
 const wrap = (check, fn) => onCall({ secrets: [KEY] }, async (r) => {
   if (!r.auth) throw new HttpsError('unauthenticated', 'sign_in');
@@ -34,6 +36,10 @@ exports.adminRefund = boss((s, u, d) => s.refund(u, d));
 exports.adminExtend = boss((s, u, d) => s.extend(u, d));
 exports.adminSuspend = boss((s, u, d) => s.suspend(u, d));
 exports.adminStats = boss((s) => s.stats());
+exports.adminReport = boss((s, u, d) => s.report(d));
+exports.adminFindUser = boss((s, u, d) => s.findUser(d));
+exports.adminSetUser = boss((s, u, d) => s.setUser(u, d));
+exports.adminNotify = boss((s, u, d) => s.notify(u, d));
 
 /* The studio owner becomes the first administrator: only the verified address set at deployment. */
 exports.claimOwner = onCall(async (r) => {

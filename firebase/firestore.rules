@@ -20,6 +20,7 @@ service cloud.firestore {
         allow read, delete: if me(uid);
         allow create, update: if me(uid) && request.resource.data.keys().hasOnly(['platform','model','appVersion','createdAt','lastSeen','fcmToken','revoked']);
       }
+      match /favorites/{pid} { allow read, delete: if me(uid); allow create, update: if me(uid) && request.resource.data.keys().hasOnly(['at']); }
       match /notifications/{nid} {
         allow read, delete: if me(uid);
         allow update: if me(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
@@ -37,6 +38,7 @@ service cloud.firestore {
     match /products/{id} { allow read: if resource.data.status == 'published' || admin(); }
     match /subscriptions/{uid} { allow read: if me(uid) || admin(); }
     match /entitlements/{uid} { allow read: if me(uid) || admin(); }
+    match /config/store { allow read: if true; }
     match /{c}/{id} {
       allow read: if c in ['orders', 'payments', 'bankTransfers', 'purchases', 'licenses', 'invoices', 'downloads', 'usage']
         && request.auth != null && (admin() || resource.data.uid == request.auth.uid);
