@@ -20,11 +20,27 @@ service cloud.firestore {
         allow read, delete: if me(uid);
         allow create, update: if me(uid) && request.resource.data.keys().hasOnly(['platform','model','appVersion','createdAt','lastSeen','fcmToken','revoked']);
       }
+      match /notifications/{nid} {
+        allow read, delete: if me(uid);
+        allow update: if me(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+      }
       match /activity/{aid} {
         allow read: if me(uid);
         allow create: if me(uid) && request.resource.data.keys().hasOnly(['type','detail','device','at']) && request.resource.data.type is string;
         allow update, delete: if false;   // the log is append-only
       }
+    }
+    /* Store. Clients only read; every write is made by the server (functions/commerce). */
+    function admin() { return request.auth != null && request.auth.token.admin == true; }
+    match /plans/{id} { allow read: if resource.data.active == true || admin(); }
+    match /categories/{id} { allow read: if true; }
+    match /products/{id} { allow read: if resource.data.status == 'published' || admin(); }
+    match /subscriptions/{uid} { allow read: if me(uid) || admin(); }
+    match /entitlements/{uid} { allow read: if me(uid) || admin(); }
+    match /{c}/{id} {
+      allow read: if c in ['orders', 'payments', 'bankTransfers', 'purchases', 'licenses', 'invoices', 'downloads', 'usage']
+        && request.auth != null && (admin() || resource.data.uid == request.auth.uid);
+      allow read: if c in ['coupons', 'config', 'auditLogs', 'productFiles'] && admin();
     }
     match /{document=**} { allow read, write: if false; }
   }

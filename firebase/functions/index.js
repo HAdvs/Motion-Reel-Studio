@@ -36,3 +36,6 @@ exports.deviceRevoked = onDocumentWritten('users/{uid}/devices/{did}', async (ev
   const a = ev.data.after.exists ? ev.data.after.data() : null;
   if (a && a.revoked && a.fcmToken) await ev.data.after.ref.update({ fcmToken: admin.firestore.FieldValue.delete() });
 });
+
+/* Store, subscriptions, payments and paid files. */
+Object.assign(exports, require('./commerce'));
