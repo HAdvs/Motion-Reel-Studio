@@ -31,8 +31,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
-import sa.yourmark.motionreel.push.UpdateAlerts
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -191,7 +189,7 @@ fun DevicesScreen(st: AppState, pad: PaddingValues) {
 fun UpdatesScreen(st: AppState, pad: PaddingValues) {
     val tool by st.toolActive.collectAsState(); val remote by st.toolRemote.collectAsState()
     var busy by remember { mutableStateOf(false) }; var msg by remember { mutableStateOf<Int?>(null) }; val scope = rememberCoroutineScope()
-    var alerts by remember { mutableStateOf(st.prefs.updateAlerts) }; val web = LocalUriHandler.current
+    var alerts by remember { mutableStateOf(st.prefs.updateAlerts) }; var auto by remember { mutableStateOf(st.prefs.autoUpdate) }
     val ar = st.language == "ar"; val r = remote; val upd = r != null && st.toolUpdate; val notes = r?.notes ?: tool.notes
     val fresh by st.updater.release.collectAsState(); val step by st.updater.step.collectAsState(); val act = LocalContext.current as FragmentActivity
     SubPage(stringResource(R.string.updates), pad, st::back) {
@@ -203,12 +201,11 @@ fun UpdatesScreen(st: AppState, pad: PaddingValues) {
             if (upd) Tx(stringResource(if (r!!.notes.firstOrNull { it.version == r.version }?.mandatory == true) R.string.n_update_mandatory else R.string.n_update_optional), size = 13.sp, weight = FontWeight.Medium, color = tone.t2)
             if (needsApp) Tx(stringResource(R.string.needs_app_update), size = 13.sp, color = tone.warn)
             msg?.let { Tx(stringResource(it), size = 13.sp, color = tone.t2) }
-            if (needsApp) Btn(stringResource(R.string.download_app), Modifier.fillMaxWidth().padding(top = 8.dp), Kind.Primary) { runCatching { web.openUri(UpdateAlerts.DOWNLOAD_PAGE) } }
-            else Btn(stringResource(if (upd) R.string.install_update else R.string.check_updates), Modifier.fillMaxWidth().padding(top = 8.dp), if (upd) Kind.Primary else Kind.Soft, busy = busy) {
+            if (!needsApp) Btn(stringResource(if (upd) R.string.install_update else R.string.check_updates), Modifier.fillMaxWidth().padding(top = 8.dp), if (upd) Kind.Primary else Kind.Soft, busy = busy) {
                 busy = true; scope.launch { if (upd) msg = if (st.installTool()) R.string.update_done else R.string.update_failed else { st.checkTool(); msg = null }; busy = false }
             }
         } } }
-        item { Group { Line(stringResource(R.string.update_alerts), stringResource(R.string.update_alerts_sub)) { Toggle(alerts, stringResource(R.string.update_alerts)) { alerts = it; st.setUpdateAlerts(it) } } } }
+        item { Group { Line(stringResource(R.string.auto_update), stringResource(R.string.auto_update_sub)) { Toggle(auto, stringResource(R.string.auto_update)) { auto = it; st.setAutoUpdate(it) } }; Hair(); Line(stringResource(R.string.update_alerts), stringResource(R.string.update_alerts_sub)) { Toggle(alerts, stringResource(R.string.update_alerts)) { alerts = it; st.setUpdateAlerts(it) } } } }
         if (notes.isNotEmpty()) item { Caption(stringResource(R.string.changelog), Modifier.padding(top = 8.dp)) }
         items(notes) { n -> Panel(Modifier.fillMaxWidth()) { Column { Row { Tx(n.version, size = 13.sp, weight = FontWeight.SemiBold, num = true); Tx("   " + n.date, size = 12.sp, color = tone.t3, num = true) }; Tx(if (ar) n.ar.ifBlank { n.en } else n.en, Modifier.padding(top = 4.dp), 13.sp, color = tone.t2) } } }
     }
@@ -226,6 +223,7 @@ private fun AppUpdatePanel(st: AppState, fresh: AppRelease?, step: UpdateStep, a
                 Tx(stringResource(R.string.app_downloading, ltr("${step.percent}%")), Modifier.padding(top = 6.dp).testTag("update_progress"), 13.sp, FontWeight.Medium)
                 Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(tone.track)) { Box(Modifier.fillMaxWidth(step.percent / 100f).height(6.dp).clip(CircleShape).background(tone.accL)) }
             }
+            UpdateStep.Ready -> { Tx(stringResource(R.string.app_ready), Modifier.padding(top = 6.dp).testTag("update_ready"), 13.sp, FontWeight.Medium); Btn(stringResource(R.string.app_install_now), Modifier.fillMaxWidth().padding(top = 8.dp).testTag("update_app")) { st.updater.start() } }
             UpdateStep.Installing -> Tx(stringResource(R.string.app_installing), Modifier.padding(top = 6.dp), 13.sp, FontWeight.Medium)
             UpdateStep.NeedsPermission -> { Tx(stringResource(R.string.app_allow_why), Modifier.padding(top = 6.dp), 13.sp); Btn(stringResource(R.string.app_allow), Modifier.fillMaxWidth().padding(top = 8.dp).testTag("update_allow")) { st.updater.askPermission(act) } }
             else -> {

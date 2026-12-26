@@ -14,7 +14,7 @@ fun cfg(key: String): String = (System.getenv(key)?.takeIf { it.isNotBlank() } ?
 fun q(v: String) = "\"" + v.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
 val runNumber = cfg("MRS_VERSION_CODE").ifEmpty { System.getenv("GITHUB_RUN_NUMBER") ?: "1" }.toInt()
-/* the version people see; raising it is what announces a new app to every phone */
+/* what people see is this and the build number: 2.2.31 */
 val appVersion = Properties().apply { rootProject.file("version.properties").inputStream().use { load(it) } }.getProperty("APP_VERSION")!!
 /* Google Play updates its own installs, and does not allow an app to do it itself */
 val forPlay = cfg("MRS_PLAY") == "1"
@@ -28,7 +28,8 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = runNumber
-        versionName = appVersion
+        versionName = "$appVersion.$runNumber"
+        buildConfigField("long", "AWAY_SECONDS", "600L")
         buildConfigField("boolean", "SELF_UPDATE", "${!forPlay}")
         buildConfigField("String", "UPDATE_URL", q("https://github.com/HAdvs/Motion-Reel-Studio/releases/download/android-latest/app.json"))
         buildConfigField("String", "FB_API_KEY", q(cfg("FB_API_KEY")))
@@ -69,6 +70,7 @@ android {
         debug {
             versionNameSuffix = "-debug"
             /* tests only: another place to look for updates */
+            cfg("MRS_AWAY_SECONDS").takeIf { it.isNotEmpty() }?.let { buildConfigField("long", "AWAY_SECONDS", it + "L") }
             cfg("MRS_UPDATE_URL").takeIf { it.isNotEmpty() }?.let { buildConfigField("String", "UPDATE_URL", q(it)) }
         }
     }

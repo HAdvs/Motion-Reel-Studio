@@ -99,14 +99,15 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/download-artifact@v4
         with: { name: motion-reel-studio-android, path: out }
       - name: Put the build on the release page
         run: |
           gh release view android-latest >/dev/null 2>&1 || gh release create android-latest --prerelease --latest=false --title "Motion Reel Studio for Android (latest build)" --notes ""
-          gh release edit android-latest --notes "Install MotionReelStudio-release.apk on a phone. After that the app updates itself. The .aab is for Google Play once the upload key is set."
+          gh release edit android-latest --notes "Install MotionReelStudio-release.apk on a phone once. After that the app updates itself. The .aab is for Google Play once the upload key is set."
           gh release upload android-latest out/MotionReelStudio-release.apk out/MotionReelStudio-release.aab --clobber
-      - name: Announce it to installed apps when APP_VERSION was raised
+      - name: Send it to installed apps when the app changed
         env: { FCM_SERVICE_ACCOUNT: "${{ secrets.FCM_SERVICE_ACCOUNT }}" }
         run: |
           python3 android/tools/publish_app.py out/MotionReelStudio-release.apk "${{ github.run_number }}" && if [ -f announced ]; then pip install --quiet google-auth requests; python3 android/tools/notify_update.py app; fi

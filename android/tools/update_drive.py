@@ -1,8 +1,9 @@
 """Updates the app from inside the app on an emulator, as a person does: notification, download, permission, install.
-Usage: update_drive.py <old apk> <new apk> <new code> <out dir>. The old build looks for updates at http://10.0.2.2:8099/."""
+Then lets the next version arrive with nobody touching the phone.
+Usage: update_drive.py <old apk> <new apk> <newest apk> <new code> <out dir>. The builds look for updates at http://10.0.2.2:8099/."""
 import hashlib,http.server,json,os,re,subprocess,sys,threading,time
 import xml.etree.ElementTree as ET
-OLD,NEW,CODE,OUT=sys.argv[1],sys.argv[2],int(sys.argv[3]),sys.argv[4];PKG='com.hadvs.motionreelstudio';ACT=PKG+'/sa.yourmark.motionreel.MainActivity';os.makedirs(OUT,exist_ok=True);bad=[]
+OLD,NEW,NEWEST,CODE,OUT=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4]),sys.argv[5];PKG='com.hadvs.motionreelstudio';ACT=PKG+'/sa.yourmark.motionreel.MainActivity';os.makedirs(OUT,exist_ok=True);bad=[]
 DATA=open(NEW,'rb').read();INFO={'code':CODE,'name':'9.9.9','minSdk':26,'size':len(DATA),'sha256':hashlib.sha256(DATA).hexdigest(),'url':'http://10.0.2.2:8099/new.apk'};mode={'cut':False,'ranges':[]}
 class H(http.server.BaseHTTPRequestHandler):
     def log_message(self,*a):pass
@@ -48,7 +49,8 @@ def notes():return adb('shell','dumpsys','notification','--noredact')
 adb('shell','settings','put','global','hide_error_dialogs','1');time.sleep(20)
 for k in('window_animation_scale','transition_animation_scale','animator_duration_scale'):adb('shell','settings','put','global',k,'0')
 print(adb('install','-r','-g',OLD,t=240).strip());old=code();adb('logcat','-c');adb('shell','am','start','-W','-n',ACT);time.sleep(10)
-ok('the app says a new version is out',bool(seek('لاحقاً',sec=60)));shot('prompt');tap('لاحقاً')
+ok('the app asks once to update by itself',bool(seek('فعّل التحديث التلقائي',sec=60)));shot('setup');tap('لاحقاً')
+ok('without the permission it says a new version is out',bool(seek('نسخة جديدة من التطبيق*',sec=40)));shot('prompt');tap('لاحقاً')
 tap('tab_account');tap('داكن',wait=2);adb('shell','input','keyevent','3')
 t=time.time()
 while time.time()-t<120 and '9.9.9' not in notes():time.sleep(3)
@@ -78,6 +80,14 @@ t=time.time()
 while time.time()-t<120 and code()!=CODE:time.sleep(2)
 ok('the new version is installed',code()==CODE,code());time.sleep(4);ok('a notification leads back to the app','تم تحديث التطبيق' in notes());adb('shell','cmd','statusbar','expand-notifications');time.sleep(2);shot('done_notification');adb('shell','cmd','statusbar','collapse')
 adb('shell','am','start','-W','-n',ACT,'-f','0x24000000','--es','update','open');time.sleep(8);ok('it is the latest now, and settings were kept',bool(seek('لديك أحدث نسخة من التطبيق.',sec=60)));shot('updated')
+# from here on nobody touches the phone: a newer build appears on the server
+DATA=open(NEWEST,'rb').read();INFO.update(code=CODE+1,name='9.9.10',size=len(DATA),sha256=hashlib.sha256(DATA).hexdigest())
+adb('shell','am','force-stop',PKG);adb('shell','am','start','-W','-n',ACT);ok('the next version downloads by itself and no window asks',bool(seek('tab_library',sec=60)) and not find('لاحقاً'))
+time.sleep(20);ok('it does not replace the app while someone uses it',code()==CODE,code());adb('shell','am','start','-W','-n',ACT,'-f','0x24000000','--es','update','open');ok('it waits, downloaded',bool(seek('update_ready',sec=60)));shot('auto_ready')
+adb('shell','input','keyevent','3');t=time.time()
+while time.time()-t<240 and code()!=CODE+1:time.sleep(3)
+ok('after leaving the app it installs by itself, with no press',code()==CODE+1,code());time.sleep(4);ok('a notification says it was updated','تم تحديث التطبيق' in notes());adb('shell','cmd','statusbar','expand-notifications');time.sleep(2);shot('auto_done');adb('shell','cmd','statusbar','collapse')
+adb('shell','am','start','-W','-n',ACT);ok('it opens straight away and asks nothing',bool(seek('tab_library',sec=60)) and not find('لاحقاً'));shot('auto_open')
 log=adb('logcat','-d');ok('no crash',not('FATAL EXCEPTION' in log and PKG in log))
 open(OUT+'/logcat.txt','w').write('\n'.join(l for l in log.splitlines() if re.search(r'FATAL|AndroidRuntime|motionreel|hadvs|PackageInstaller',l))[-50000:])
 print('update:','failed '+str(bad) if bad else 'all passed');sys.exit(1 if bad else 0)

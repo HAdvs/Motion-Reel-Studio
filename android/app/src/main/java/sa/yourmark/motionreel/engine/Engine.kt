@@ -116,6 +116,10 @@ class Engine(val ctx: Context, private val tool: ToolRepository) {
         val s = request.toString()
         if (_ready.value) js("NAT.open($s)") else { pending = s; main.post { if (web == null) web = create() } }
     }
+    /** an export is being written */
+    val busy get() = _export.value is ExportState.Running
+    /** After new templates were stored: the next opening uses them. Nothing is started for it. */
+    fun refresh() { if (web != null) restart() }
     fun close() { js("NAT.close()"); _opened.value = false }
     fun setLang(l: String) { lang = l; js("NAT.lang(${q(l)})") }
 

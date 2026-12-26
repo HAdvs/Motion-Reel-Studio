@@ -146,9 +146,14 @@ fun AppRoot(st: AppState) {
         Toasts(st, Modifier.align(Alignment.TopCenter))
     }
     if (adding) NewSheet(st) { adding = false }
+    /* Android wants one yes before an app may install its own updates. Asked once, then never again. */
+    var setup by remember { mutableStateOf(sa.yourmark.motionreel.BuildConfig.SELF_UPDATE && st.prefs.autoUpdate && !st.prefs.askedInstall && !st.updater.allowed) }
+    val here = androidx.compose.ui.platform.LocalContext.current
+    if (setup && screen in AppState.TABS && !adding) { Ask(stringResource(R.string.auto_ask), stringResource(R.string.auto_ask_b), stringResource(R.string.auto_ask_yes), stringResource(R.string.app_later),
+        onNo = { setup = false; st.prefs.askedInstall = true }) { setup = false; st.prefs.askedInstall = true; (here as? android.app.Activity)?.let { st.updater.askPermission(it) } }; return }
     /* someone without notifications hears about a new app here, once per version */
     val fresh by st.updater.release.collectAsState(); var later by remember { mutableIntStateOf(st.prefs.laterApp) }
-    fresh?.let { r -> if (r.code > later && screen in AppState.TABS && !adding) Ask(stringResource(R.string.n_app_title, r.name), stringResource(R.string.app_keep), stringResource(R.string.app_update_now), stringResource(R.string.app_later),
+    fresh?.let { r -> if (r.code > later && !(st.prefs.autoUpdate && st.updater.allowed && st.updater.silent) && screen in AppState.TABS && !adding) Ask(stringResource(R.string.n_app_title, r.name), stringResource(R.string.app_keep), stringResource(R.string.app_update_now), stringResource(R.string.app_later),
         onNo = { st.prefs.laterApp = r.code; later = r.code }) { st.prefs.laterApp = r.code; later = r.code; st.openUpdates(true) } }
     if (ended) Sheet({ st.clearEnded() }, stringResource(R.string.ended_title)) { Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) { Tx(stringResource(R.string.ended_remote), color = tone.t2); Btn(stringResource(R.string.ok), Modifier.fillMaxWidth()) { st.clearEnded() } } }
 }

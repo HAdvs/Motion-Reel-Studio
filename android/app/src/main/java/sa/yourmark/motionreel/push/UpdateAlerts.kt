@@ -3,7 +3,6 @@ package sa.yourmark.motionreel.push
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.google.firebase.messaging.FirebaseMessaging
@@ -24,7 +23,6 @@ import java.util.Locale
 object UpdateAlerts {
     const val TOPIC = "updates"
     const val EXTRA = "update"
-    const val DOWNLOAD_PAGE = "https://github.com/HAdvs/Motion-Reel-Studio/releases/tag/android-latest"
     private const val ID = 7001
 
     /** Joins or leaves the server's update channel. Firebase keeps retrying until it gets through. */
@@ -47,20 +45,17 @@ object UpdateAlerts {
         val arabic = (ctx.resources.configuration.locales[0] ?: Locale.getDefault()).language == "ar"
         val summary = note?.let { if (arabic) it.ar.ifBlank { it.en } else it.en.ifBlank { it.ar } }.orEmpty()
         val kind = ctx.getString(if (note?.mandatory == true) R.string.n_update_mandatory else R.string.n_update_optional)
-        val needsApp = info.minApp > BuildConfig.VERSION_CODE
         val body = listOf((note?.date ?: info.date), summary).filter { it.isNotBlank() }.joinToString("\n")
 
         fun open(what: String, code: Int): PendingIntent = PendingIntent.getActivity(ctx, code,
             Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP).putExtra(EXTRA, what),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        val action = if (needsApp)
-            PendingIntent.getActivity(ctx, 2, Intent(Intent.ACTION_VIEW, Uri.parse(DOWNLOAD_PAGE)), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        else open("install", 3)
+        val action = open("install", 3)
 
         val n = NotificationCompat.Builder(ctx, App.CH_UPDATES).setSmallIcon(R.drawable.ic_mark_mono)
             .setContentTitle(ctx.getString(R.string.n_update_title, info.version, kind)).setContentText(summary.ifBlank { kind })
             .setStyle(NotificationCompat.BigTextStyle().bigText(body)).setAutoCancel(true).setContentIntent(open("open", 1))
-            .addAction(0, ctx.getString(if (needsApp) R.string.download_app else R.string.n_update_now), action)
+            .addAction(0, ctx.getString(R.string.n_update_now), action)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT).build()
         if (runCatching { manager.notify(ID, n) }.isSuccess) app.prefs.notifiedToolVersion = info.version
     }
@@ -77,6 +72,20 @@ object UpdateAlerts {
         if (!prefs.updateAlerts || r.code <= prefs.notifiedApp || !m.areNotificationsEnabled()) return
         val n = note(ctx, ctx.getString(R.string.n_app_title, r.name), ctx.getString(R.string.n_app_body)).setContentIntent(screen(ctx, "open", 4)).addAction(0, ctx.getString(R.string.n_update_now), screen(ctx, "install", 5)).build()
         if (runCatching { m.notify(ID, n) }.isSuccess) prefs.notifiedApp = r.code
+    }
+
+    /** Already downloaded, but this Android wants a yes: one press installs it. */
+    @Synchronized
+    fun readyApp(ctx: Context, r: AppRelease) {
+        val prefs = App.instance.prefs; val m = NotificationManagerCompat.from(ctx); if (r.code <= prefs.notifiedApp || !m.areNotificationsEnabled()) return
+        val n = note(ctx, ctx.getString(R.string.n_app_ready, r.name), ctx.getString(R.string.n_app_ready_b)).setContentIntent(screen(ctx, "install", 5)).build()
+        if (runCatching { m.notify(ID, n) }.isSuccess) prefs.notifiedApp = r.code
+    }
+
+    /** New templates arrived by themselves. */
+    fun templates(ctx: Context, version: String) {
+        val m = NotificationManagerCompat.from(ctx); if (!App.instance.prefs.updateAlerts || !m.areNotificationsEnabled()) return
+        runCatching { m.notify(ID, note(ctx, ctx.getString(R.string.n_tpl_done, version), ctx.getString(R.string.n_app_open)).setContentIntent(screen(ctx, null, 6)).build()) }
     }
 
     /** Android closes the app to replace it; this is the way back in. */
