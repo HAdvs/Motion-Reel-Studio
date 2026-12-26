@@ -25,6 +25,7 @@ import sa.yourmark.motionreel.data.ToolRepository
 import sa.yourmark.motionreel.engine.Engine
 import sa.yourmark.motionreel.push.UpdateAlerts
 import sa.yourmark.motionreel.sync.SyncWorker
+import sa.yourmark.motionreel.update.Updater
 import java.util.concurrent.TimeUnit
 
 class App : Application() {
@@ -39,6 +40,7 @@ class App : Application() {
     lateinit var library: Library; private set
     lateinit var local: LocalStore; private set
     lateinit var engine: Engine; private set
+    lateinit var updater: Updater; private set
 
     override fun onCreate() {
         super.onCreate()
@@ -54,6 +56,7 @@ class App : Application() {
         library = Library(this)
         local = LocalStore(this, scope)
         engine = Engine(this, tool)
+        updater = Updater(this, scope)
         engine.onCatalog = library::update
         engine.onExported = { cloud.log("export", it) }
         channels()

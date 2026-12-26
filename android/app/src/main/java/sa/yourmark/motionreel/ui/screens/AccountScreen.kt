@@ -63,6 +63,11 @@ import sa.yourmark.motionreel.ui.components.Title
 import sa.yourmark.motionreel.ui.components.Toggle
 import sa.yourmark.motionreel.ui.components.Tx
 import sa.yourmark.motionreel.ui.components.ago
+import sa.yourmark.motionreel.ui.components.bytes
+import sa.yourmark.motionreel.ui.components.ltr
+import sa.yourmark.motionreel.update.AppRelease
+import sa.yourmark.motionreel.update.UpdateStep
+import androidx.compose.ui.platform.testTag
 import sa.yourmark.motionreel.ui.components.press
 import sa.yourmark.motionreel.ui.theme.tone
 
@@ -188,7 +193,9 @@ fun UpdatesScreen(st: AppState, pad: PaddingValues) {
     var busy by remember { mutableStateOf(false) }; var msg by remember { mutableStateOf<Int?>(null) }; val scope = rememberCoroutineScope()
     var alerts by remember { mutableStateOf(st.prefs.updateAlerts) }; val web = LocalUriHandler.current
     val ar = st.language == "ar"; val r = remote; val upd = r != null && st.toolUpdate; val notes = r?.notes ?: tool.notes
+    val fresh by st.updater.release.collectAsState(); val step by st.updater.step.collectAsState(); val act = LocalContext.current as FragmentActivity
     SubPage(stringResource(R.string.updates), pad, st::back) {
+        if (BuildConfig.SELF_UPDATE) item { AppUpdatePanel(st, fresh, step, act) }
         item { Panel(Modifier.fillMaxWidth(), radius = 20.dp, pad = 18.dp) { Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Tx(stringResource(R.string.tool_version, tool.version), size = 17.sp, weight = FontWeight.SemiBold)
             Tx(stringResource(if (upd) R.string.update_available else R.string.up_to_date, r?.version ?: tool.version), size = 13.sp, color = tone.t2)
@@ -206,6 +213,28 @@ fun UpdatesScreen(st: AppState, pad: PaddingValues) {
         items(notes) { n -> Panel(Modifier.fillMaxWidth()) { Column { Row { Tx(n.version, size = 13.sp, weight = FontWeight.SemiBold, num = true); Tx("   " + n.date, size = 12.sp, color = tone.t3, num = true) }; Tx(if (ar) n.ar.ifBlank { n.en } else n.en, Modifier.padding(top = 4.dp), 13.sp, color = tone.t2) } } }
     }
 }
+
+/** The app itself: one press downloads the new build and hands it to Android to install. */
+@Composable
+private fun AppUpdatePanel(st: AppState, fresh: AppRelease?, step: UpdateStep, act: FragmentActivity) = Panel(Modifier.fillMaxWidth(), radius = 20.dp, pad = 18.dp) { Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Tx(stringResource(R.string.app_name_v, ltr(BuildConfig.VERSION_NAME)), size = 17.sp, weight = FontWeight.SemiBold)
+    if (fresh == null) Tx(stringResource(R.string.app_latest), size = 13.sp, color = tone.t2)
+    else {
+        Tx(stringResource(R.string.app_new, ltr(fresh.name), ltr(bytes(fresh.size))), size = 13.sp, color = tone.t2)
+        when (step) {
+            is UpdateStep.Downloading -> {
+                Tx(stringResource(R.string.app_downloading, ltr("${step.percent}%")), Modifier.padding(top = 6.dp).testTag("update_progress"), 13.sp, FontWeight.Medium)
+                Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(tone.track)) { Box(Modifier.fillMaxWidth(step.percent / 100f).height(6.dp).clip(CircleShape).background(tone.accL)) }
+            }
+            UpdateStep.Installing -> Tx(stringResource(R.string.app_installing), Modifier.padding(top = 6.dp), 13.sp, FontWeight.Medium)
+            UpdateStep.NeedsPermission -> { Tx(stringResource(R.string.app_allow_why), Modifier.padding(top = 6.dp), 13.sp); Btn(stringResource(R.string.app_allow), Modifier.fillMaxWidth().padding(top = 8.dp).testTag("update_allow")) { st.updater.askPermission(act) } }
+            else -> {
+                if (step is UpdateStep.Failed) Tx(stringResource(when (step.why) { "network" -> R.string.app_e_network; "damaged" -> R.string.app_e_damaged; "storage" -> R.string.app_e_storage; "cancelled" -> R.string.app_e_cancelled; else -> R.string.update_failed }), Modifier.testTag("update_error"), 13.sp, color = tone.warn)
+                Btn(stringResource(R.string.app_update_now), Modifier.fillMaxWidth().padding(top = 8.dp).testTag("update_app"), icon = Ico.Download) { st.updater.start() }
+            }
+        }
+    }
+} }
 
 @Composable
 fun ActivityScreen(st: AppState, pad: PaddingValues) {

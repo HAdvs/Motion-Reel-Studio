@@ -6,6 +6,9 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkManager
+import sa.yourmark.motionreel.sync.SyncWorker
 import sa.yourmark.motionreel.App
 import sa.yourmark.motionreel.MainActivity
 import sa.yourmark.motionreel.R
@@ -18,6 +21,8 @@ class PushService : FirebaseMessagingService() {
 
     override fun onMessageReceived(msg: RemoteMessage) {
         val kind = msg.data["kind"] ?: "sync"
+        /* the push only says "look": what is new, and where, comes from the release itself */
+        if (kind == "app") { WorkManager.getInstance(this).enqueue(OneTimeWorkRequestBuilder<SyncWorker>().build()); return }
         if (kind == "update") { announceUpdate(msg.data); return }
         val title = msg.notification?.title ?: msg.data["title"] ?: getString(R.string.app_name)
         val body = msg.notification?.body ?: msg.data["body"] ?: return
