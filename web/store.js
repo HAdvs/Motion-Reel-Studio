@@ -75,6 +75,8 @@ async function order(id, el) {
   const late = o.status === 'pending' && o.expiresAt < Date.now();
   if (o.status !== 'pending' || (late && o.method === 'card')) { const ok = o.status === 'paid'; el.innerHTML = String(h`<div class="box pay stack"><h1>${ok ? t('تم الدفع', 'Payment complete') : t('الطلب', 'Order')}</h1><div>${tag(late ? 'late' : o.status)}</div>${sums(o)}<a class="btn pri" href="${ok ? '#/account' : '#/'}">${ok ? t('اذهب إلى حسابك', 'Go to your account') : t('كل القوالب', 'All templates')}</a></div>`); return; }
   if (o.method === 'bank') return bank(o, el);
+  // The customer came back from paying but the answer is not here yet: never show the form again in that state.
+  if (D.checking && D.checking.order === id) { el.innerHTML = String(h`<div class="box pay stack"><h1>${t('نتحقق من دفعتك', 'Checking your payment')}</h1><p class="mut">${t('لا تدفع مرة أخرى. تظهر النتيجة هنا فور وصول الرد من مزود الدفع.', 'Do not pay again. The result appears here as soon as the payment provider answers.')}</p>${sums(o)}<p class="err" role="alert"></p><button type="button" class="btn pri" data-check>${t('تحقق الآن', 'Check now')}</button></div>`); return; }
   el.innerHTML = String(h`<div class="box pay stack"><h1>${t('الدفع', 'Payment')}</h1>${sums(o)}<div class="mysr" dir="ltr"></div><p class="err" role="alert"></p><p class="mut sm">${t('بيانات البطاقة تذهب مباشرة إلى مزود الدفع Moyasar ولا تُحفظ لدينا.', 'Card details go straight to the payment provider, Moyasar. We never store them.')}</p></div>`);
   try { await payForm(); } catch (e) { $('.err', el).textContent = t('تعذّر فتح نموذج الدفع. حدّث الصفحة وحاول مرة أخرى.', 'The payment form did not open. Reload and try again.'); return; }
   const me = $('.mysr', el); if (!me) return; const s = D.store; const plan = o.kind === 'plan'; const back = location.origin + location.pathname + '?order=' + o.id;
@@ -129,6 +131,7 @@ document.addEventListener('click', (e) => {
   if (d.dl) return FB.user ? busy(b, async () => { const r = await call('getDownload', { productId: d.dl }); const a = document.createElement('a'); a.href = r.url; a.rel = 'noopener'; a.click(); }) : signIn(D.store && D.store.appleLogin);
   if (d.trial) return FB.user ? busy(b, async () => { await call('startTrial', { plan: d.trial }); location.hash = '#/account'; }) : signIn(D.store && D.store.appleLogin);
   if (d.sub) return busy(b, async () => { await call(d.sub, d.plan ? { plan: d.plan, period: D.sub.period } : {}); toast(t('تم الحفظ.', 'Saved.')); });
+  if ('check' in d) return busy(b, async () => { await check(); if (!D.checking) paint(true); });
   if (d.copy) return navigator.clipboard.writeText(d.copy).then(() => toast(t('تم النسخ.', 'Copied.'))); if ('out' in d) return FB.U.signOut(FB.auth);
   if ('verify' in d) return busy(b, async () => { await FB.U.sendEmailVerification(FB.user); toast(t('أرسلنا الرابط إلى بريدك.', 'The link is on its way to your email.')); }); if ('reset' in d) return busy(b, async () => { await FB.U.sendPasswordResetEmail(FB.auth, FB.user.email); toast(t('أرسلنا رابط التغيير إلى بريدك.', 'The reset link is on its way to your email.')); });
 });
@@ -140,6 +143,7 @@ document.addEventListener('submit', (e) => { const f = e.target; const b = e.sub
 addEventListener('hashchange', () => paint());
 
 /* Coming back from the payment page: the id is only a pointer, the server asks the provider. */
-async function returned() { const q = new URLSearchParams(location.search); const id = q.get('id'); const o = q.get('order'); if (!o) return; history.replaceState(null, '', location.pathname + '#/order/' + encodeURIComponent(o)); if (!id) return; try { const r = await call('confirmPayment', { paymentId: id }); if (r.status === 'failed') toast(t('لم تنجح عملية الدفع. جرّب بطاقة أخرى.', 'The payment did not go through. Try another card.')); } catch (e) { toast(e.message); } }
+async function returned() { const q = new URLSearchParams(location.search); const id = q.get('id'); const o = q.get('order'); if (!o) return; history.replaceState(null, '', location.pathname + '#/order/' + encodeURIComponent(o)); if (!id) return; D.checking = { order: o, id }; await check().catch(() => {}); }
+async function check() { const r = await call('confirmPayment', { paymentId: D.checking.id }); if (['initiated', 'authorized'].includes(r.status)) return; D.checking = null; if (r.status === 'failed') toast(t('لم تنجح عملية الدفع. جرّب بطاقة أخرى.', 'The payment did not go through. Try another card.')); if (r.status === 'mismatch') toast(t('وصلت دفعة بمبلغ مختلف. ستراجعها الإدارة.', 'A payment with a different amount arrived. The administrators will review it.')); }
 let first = true; load().then(() => paint(true));
 boot(async (u) => { watch(u); if (first) { first = false; await loadShop(); if (u) await returned(); D.ready = true; } paint(true); });
