@@ -75,11 +75,10 @@ async function clBoot(){
   try{
     const [A,U,F,ST]=await Promise.all(['firebase-app.js','firebase-auth.js','firebase-firestore.js','firebase-storage.js'].map(f=>import(CL_SDK+f)));
     CL.fb={A,U,F,ST};const c=Object.assign({},cfg);delete c.emulator;
-    CL.app=A.initializeApp(c,'mrs');CL.auth=U.getAuth(CL.app);
+    CL.app=A.initializeApp(c,'mrs');CL.auth=U.initializeAuth(CL.app,{persistence:[U.browserLocalPersistence,U.indexedDBLocalPersistence,U.browserSessionPersistence],popupRedirectResolver:U.browserPopupRedirectResolver});
     try{CL.db=F.initializeFirestore(CL.app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){CL.db=F.getFirestore(CL.app)}
     try{CL.st=ST.getStorage(CL.app)}catch(e){CL.st=null}
     if(cfg.emulator){U.connectAuthEmulator(CL.auth,cfg.emulator.auth,{disableWarnings:true});F.connectFirestoreEmulator(CL.db,cfg.emulator.host,cfg.emulator.firestore);if(CL.st)ST.connectStorageEmulator(CL.st,cfg.emulator.host,cfg.emulator.storage)}
-    await U.setPersistence(CL.auth,U.browserLocalPersistence).catch(()=>{});
     CL.on=true;CL.dev=clDev();
     U.onAuthStateChanged(CL.auth,u=>clUser(u));
     U.getRedirectResult(CL.auth).catch(()=>{});

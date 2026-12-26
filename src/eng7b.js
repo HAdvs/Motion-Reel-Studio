@@ -69,6 +69,8 @@ async function getDL(){if(dl!==undefined)return dl;try{dl=window.claude?await wi
 async function deliver(blob,name){
   const d=await getDL();
   if(d){try{await d.save({filename:name,data:blob});msg(T_('m_saved')+' '+name);return}catch(e){if(e&&e.code==='declined'){msg(T_('m_declined'));return}if(e&&e.code==='host_unavailable'){msg(T_('m_host'));return}}}
+  /* on the studio's own site the browser saves the file; inside a frame it may not */
+  if(!window.claude&&window.top===window&&/\.(png|json|zip)$/.test(name)){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);msg(T_('m_saved')+' '+name);return}
   if(name.endsWith('.png')||name.endsWith('.json')||name.endsWith('.zip')){msg(T_('m_nosave'));return}
   const u=URL.createObjectURL(blob);
   if(name.endsWith('.gif')){const im=$('outi');im.src=u;im.style.display='block';msg(T_('m_below'));return}
