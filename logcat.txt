@@ -1,0 +1,313 @@
+interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{22fbaee com.android.systemui.auto_generated_rro_product__/10030} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{bdf2a40 com.google.android.apps.messaging/10130} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{67eee1c com.google.android.soundpicker/10136} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{6401a25 com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{ee097fa com.google.android.configupdater/10131} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{94b11ab com.android.internal.emulation.pixel_3a_xl/10045} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{99ad008 com.android.internal.emulation.pixel_6_pro/10021} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{7d33a1 com.android.internal.emulation.pixel_7_pro/10003} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{a9039c6 com.android.internal.emulation.pixel_8_pro/10057} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{6271d87 com.android.internal.emulation.pixel_3a/10058} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{710e4b4 com.android.internal.emulation.pixel_4a/10008} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{f1868dd com.android.internal.emulation.pixel_6a/10020} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{5462c52 com.android.internal.emulation.pixel_7a/10033} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{9ce0b23 com.google.android.overlay.googlewebview/10049} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{4319820 com.google.android.hotspot2.osulogin/10184} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{e37b5d9 com.android.simappdialog/10112} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{5f6bb9e com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{16c367f com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{8e8164c com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{c64d695 com.android.camera2/10147} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{c8ef3aa com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{697bb9b com.google.android.deskclock/10153} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{ea64b38 com.android.internal.systemui.navbar.twobutton/10017} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{a64ad79 com.google.android.as/10127} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{853746 com.google.android.gm/10141} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{c2c7677 com.android.internal.systemui.navbar.gestural_extra_wide_back/10044} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{210e2e4 com.android.systemui.emulation.pixel_3/10012} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{6aa434d com.android.systemui.emulation.pixel_4/10041} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{18e4e02 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{ce80313 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{36b4950 com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{8e4c749 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{997484e com.android.nfc.auto_generated_rro_product__/10024} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{7c5bd6f com.android.printspooler/10103} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{1c3aa7c com.android.emergency.auto_generated_rro_product__/10038} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{6298f05 com.google.android.connectivity.resources.goldfish.overlay/10081} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{c239b5a com.android.dreams.basic/10104} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{61ac18b com.google.android.networkstack.tethering.emulator/10019} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{cdef268 com.android.providers.settings.auto_generated_rro_product__/10004} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{d391681 com.google.android.as.oss/10120} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{ef01326 com.android.traceur.auto_generated_rro_product__/10002} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{771eb67 com.google.android.devicelockcontroller/10173} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{9e4cd14 com.google.android.dialer/10129} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{e5f99bd com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{4ba3bb2 com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{f27d703 com.android.internal.emulation.pixel_5/10009} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{6cba680 com.android.internal.emulation.pixel_6/10036} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{87114b9 com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{c8c60fe com.android.internal.emulation.pixel_8/10040} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{fc6e05f com.google.android.captiveportallogin/10113} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{884aaac com.android.musicfx/10088} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{9854375 com.google.android.apps.docs/10154} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{3798552 com.google.android.apps.maps/10152} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{9c98f0a com.google.android.modulemetadata/10146} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{23237b com.google.android.markup/10135} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{fe7c598 com.android.providers.settings.auto_generated_rro_vendor__/10078} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{f991d6 com.google.android.rkpdapp/10191} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{ca6c8a com.google.android.contacts/10155} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{15fa344 com.android.server.telecom.auto_generated_rro_product__/10035} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{40f6c2d com.google.android.overlay.googleconfig/10055} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{554f562 com.android.chrome/10150} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{3bc86f3 com.android.bips.auto_generated_rro_product__/10032} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{b55afb0 com.google.android.apps.customization.pixel/10143} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{1239e29 com.google.android.tag/10083} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{31105ae com.google.android.overlay.permissioncontroller/10005} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{8e9f4f com.google.android.partnersetup/10124} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{75e16dc com.google.android.apps.wallpaper.nexus/10142} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{82ef3e5 com.google.android.apps.nexuslauncher/10169} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{26bceba com.google.android.nearby.halfsheet/10188} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{ebfe16b com.android.theme.font.notoserifsource/10066} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{223c4c8 com.google.android.safetycenter.resources/10178} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{9dfe961 com.android.internal.display.cutout.emulation.waterfall/10039} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{f781c86 com.android.internal.systemui.navbar.transparent/10026} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{4792947 com.google.android.connectivity.resources/10187} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{6146574 com.android.providers.contacts.auto_generated_rro_product__/10016} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{950ba9d com.google.android.feedback/10162} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{2a97b12 com.google.android.printservice.recommendation/10110} BLOCKED
+12-26 18:41:14.927   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{79512e3 com.google.android.apps.photos/10140} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{61002c6 com.google.android.calendar/10145} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{4cc64e0 com.google.android.documentsui/10098} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{7036399 com.android.systemui.emulation.pixel_3a_xl/10018} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{620365e com.android.systemui.emulation.pixel_6_pro/10062} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{6fbfa3f com.android.systemui.emulation.pixel_7_pro/10056} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{b42ef0c com.android.systemui.emulation.pixel_8_pro/10000} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{f9da055 com.google.mainline.telemetry/10151} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{3b55a6a com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{dbffb5b com.android.providers.partnerbookmarks/10100} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{cb5eff8 com.android.wallpaper.livepicker/10091} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{a64ecd1 com.android.providers.telephony.auto_generated_rro_product__/10059} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{7c6b336 com.android.phone.auto_generated_rro_vendor__/10079} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{bf8f237 com.google.mainline.adservices/10137} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{5613a4 com.android.imsserviceentitlement/10117} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{37a850d com.google.android.healthconnect.controller/10180} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{4c2ccc2 com.android.internal.emulation.pixel_2_xl/10013} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{1607ad3 com.android.internal.emulation.pixel_3_xl/10053} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{db2c610 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{dd76509 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{374f30e com.android.bookmarkprovider/10114} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{5adf12f com.google.android.overlay.pixelconfigcommon/10011} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{3e6333c com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{90848c5 com.android.systemui.emulation.pixel_3a/10028} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{c11321a com.android.systemui.emulation.pixel_4a/10001} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{ab2714b com.android.systemui.emulation.pixel_6a/10043} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{7814728 com.android.systemui.emulation.pixel_7a/10027} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{25abb28 com.google.android.settings.intelligence/10118} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{bd0e381 com.google.android.projection.gearhead/10123} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{40055e6 com.google.android.uwb.resources/10182} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{4085c26 com.android.cts.ctsshim/10176} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{434d727 com.google.android.wifi.resources/10183} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{337add4 com.google.android.wifi.dialog/10185} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{ba3cb7d com.google.android.apps.wallpaper/10161} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{c6bea72 com.google.android.odad/10122} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{18dbec3 com.android.settings.auto_generated_rro_product__/10025} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{74bd340 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{926a279 com.google.android.apps.youtube.music/10156} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{d8a3bbe com.android.bluetoothmidiservice/10106} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{503841f com.android.storagemanager.auto_generated_rro_product__/10023} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{3bae36c com.google.android.cellbroadcastreceiver/10186} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{965ed35 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{aaa55ca android.auto_generated_rro_product__/10069} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{4e6433b com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{928ca58 com.google.android.inputmethod.latin/10144} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{c1527b1 android.auto_generated_rro_vendor__/10075} BLOCKED
+12-26 18:41:14.928   548   561 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{b000496 com.google.android.apps.restore/10119} BLOCKED
+12-26 18:41:14.937  7526  7588 W ProviderInstaller: Failed to report request stats: java.lang.NoSuchMethodException: com.google.android.gms.common.security.ProviderInstallerImpl.reportRequestStats2 [class android.content.Context, long, long]
+12-26 18:41:15.012   548   561 D ConnectivityService: requestNetwork for uid/pid:10192/7526 activeRequest: null callbackRequest: 169 [NetworkRequest [ REQUEST id=170, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.hadvs.motionreelstudio UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-26 18:41:15.014   548   835 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=170, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.hadvs.motionreelstudio UnderlyingNetworks: Null] ]
+12-26 18:41:15.014   548   835 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=170, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.hadvs.motionreelstudio UnderlyingNetworks: Null] ]
+12-26 18:41:15.014   548   835 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=170, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.hadvs.motionreelstudio UnderlyingNetworks: Null] ]
+12-26 18:41:15.014   548   835 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=170, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.hadvs.motionreelstudio UnderlyingNetworks: Null] ]
+12-26 18:41:15.186  7526  7569 E FirebaseInstanceId: java.util.concurrent.ExecutionException: com.google.firebase.installations.FirebaseInstallationsException
+12-26 18:41:15.186  7526  7569 E FirebaseInstanceId: Caused by: com.google.firebase.installations.FirebaseInstallationsException
+12-26 18:41:15.331   548   999 D CoreBackPreview: Window{53415da u0 com.hadvs.motionreelstudio/sa.yourmark.motionreel.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3983500, mPriority=0, mIsAnimationCallback=false}
+12-26 18:41:16.583   548   565 W ziparchive: Unable to open '/data/app/~~Z1znqhBGcwVEuk3rArWvSQ==/com.hadvs.motionreelstudio-x6Df7Sz0YocZcJ3hOEBYAA==/base.dm': No such file or directory
+12-26 18:41:16.584   548   565 I ActivityTaskManager: Displayed com.hadvs.motionreelstudio/sa.yourmark.motionreel.MainActivity for user 0: +3s397ms
+12-26 18:41:16.604   548   561 W InputManager-JNI: Input channel object '492181d Splash Screen com.hadvs.motionreelstudio (client)' was disposed without first being removed with the input manager!
+12-26 18:41:16.606   548  1000 D CoreBackPreview: Window{492181d u0 Splash Screen com.hadvs.motionreelstudio EXITING}: Setting back callback null
+12-26 18:41:17.898   548   561 I ImeTracker: com.hadvs.motionreelstudio:c88400a4: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-26 18:41:17.901   548   561 I ImeTracker: com.hadvs.motionreelstudio:c88400a4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-26 18:41:17.908  1686  1686 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.hadvs.motionreelstudio fieldId=0 fieldName=null extras=null}, false)
+12-26 18:41:18.493  7526  7563 E FirebaseMessaging: Failed to sync topics. Won't retry sync. java.util.concurrent.ExecutionException: java.io.IOException: FIS_AUTH_ERROR
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{fe639c0 com.android.cts.priv.ctsshim/10175} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{51f46f9 com.google.android.youtube/10138} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{387463e com.android.internal.display.cutout.emulation.corner/10022} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{9f3fc9f com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{50d12ff com.google.android.googlequicksearchbox/10132} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{98459b5 com.google.android.onetimeinitializer/10125} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{7ad884a com.google.android.ext.shared/10101} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{7a5c3bb com.android.internal.systemui.navbar.gestural_wide_back/10014} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{d980d8 com.android.virtualmachine.res/10177} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{eddc31 com.google.android.federatedcompute/10171} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{d43df16 com.android.managedprovisioning.auto_generated_rro_product__/10031} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{4e2e097 com.android.carrierconfig.auto_generated_rro_vendor__/10080} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{d1d284 com.android.systemui.emulation.pixel_3_xl/10034} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{d930a6d com.android.systemui.emulation.pixel_4_xl/10063} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{216d6a2 com.android.systemui.emulation.pixel_fold/10015} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{c6aef33 com.android.simappdialog.auto_generated_rro_product__/10029} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{2db92f0 com.android.htmlviewer/10115} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{3e2e069 com.google.android.health.connect.backuprestore/10181} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{22fbaee com.android.systemui.auto_generated_rro_product__/10030} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{bdf2a40 com.google.android.apps.messaging/10130} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{67eee1c com.google.android.soundpicker/10136} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{6401a25 com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{ee097fa com.google.android.configupdater/10131} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{94b11ab com.android.internal.emulation.pixel_3a_xl/10045} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{99ad008 com.android.internal.emulation.pixel_6_pro/10021} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{7d33a1 com.android.internal.emulation.pixel_7_pro/10003} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{a9039c6 com.android.internal.emulation.pixel_8_pro/10057} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{6271d87 com.android.internal.emulation.pixel_3a/10058} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{710e4b4 com.android.internal.emulation.pixel_4a/10008} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{f1868dd com.android.internal.emulation.pixel_6a/10020} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{5462c52 com.android.internal.emulation.pixel_7a/10033} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{9ce0b23 com.google.android.overlay.googlewebview/10049} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{4319820 com.google.android.hotspot2.osulogin/10184} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{e37b5d9 com.android.simappdialog/10112} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{5f6bb9e com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{16c367f com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{8e8164c com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{c64d695 com.android.camera2/10147} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{c8ef3aa com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{697bb9b com.google.android.deskclock/10153} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{ea64b38 com.android.internal.systemui.navbar.twobutton/10017} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{a64ad79 com.google.android.as/10127} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{853746 com.google.android.gm/10141} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{c2c7677 com.android.internal.systemui.navbar.gestural_extra_wide_back/10044} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{210e2e4 com.android.systemui.emulation.pixel_3/10012} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{6aa434d com.android.systemui.emulation.pixel_4/10041} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{18e4e02 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{ce80313 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{36b4950 com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{8e4c749 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{997484e com.android.nfc.auto_generated_rro_product__/10024} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{7c5bd6f com.android.printspooler/10103} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{1c3aa7c com.android.emergency.auto_generated_rro_product__/10038} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{6298f05 com.google.android.connectivity.resources.goldfish.overlay/10081} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{c239b5a com.android.dreams.basic/10104} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{61ac18b com.google.android.networkstack.tethering.emulator/10019} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{cdef268 com.android.providers.settings.auto_generated_rro_product__/10004} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{d391681 com.google.android.as.oss/10120} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{ef01326 com.android.traceur.auto_generated_rro_product__/10002} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{771eb67 com.google.android.devicelockcontroller/10173} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{9e4cd14 com.google.android.dialer/10129} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{e5f99bd com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{4ba3bb2 com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{f27d703 com.android.internal.emulation.pixel_5/10009} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{6cba680 com.android.internal.emulation.pixel_6/10036} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{87114b9 com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{c8c60fe com.android.internal.emulation.pixel_8/10040} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{fc6e05f com.google.android.captiveportallogin/10113} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{884aaac com.android.musicfx/10088} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{9854375 com.google.android.apps.docs/10154} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{3798552 com.google.android.apps.maps/10152} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{9c98f0a com.google.android.modulemetadata/10146} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{23237b com.google.android.markup/10135} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{fe7c598 com.android.providers.settings.auto_generated_rro_vendor__/10078} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{f991d6 com.google.android.rkpdapp/10191} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{ca6c8a com.google.android.contacts/10155} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{15fa344 com.android.server.telecom.auto_generated_rro_product__/10035} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{40f6c2d com.google.android.overlay.googleconfig/10055} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{554f562 com.android.chrome/10150} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{3bc86f3 com.android.bips.auto_generated_rro_product__/10032} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{b55afb0 com.google.android.apps.customization.pixel/10143} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{1239e29 com.google.android.tag/10083} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{31105ae com.google.android.overlay.permissioncontroller/10005} BLOCKED
+12-26 18:41:18.645   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{8e9f4f com.google.android.partnersetup/10124} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{75e16dc com.google.android.apps.wallpaper.nexus/10142} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{82ef3e5 com.google.android.apps.nexuslauncher/10169} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{26bceba com.google.android.nearby.halfsheet/10188} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{ebfe16b com.android.theme.font.notoserifsource/10066} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{223c4c8 com.google.android.safetycenter.resources/10178} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{9dfe961 com.android.internal.display.cutout.emulation.waterfall/10039} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{f781c86 com.android.internal.systemui.navbar.transparent/10026} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{4792947 com.google.android.connectivity.resources/10187} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{6146574 com.android.providers.contacts.auto_generated_rro_product__/10016} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{950ba9d com.google.android.feedback/10162} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{2a97b12 com.google.android.printservice.recommendation/10110} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{79512e3 com.google.android.apps.photos/10140} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{61002c6 com.google.android.calendar/10145} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{4cc64e0 com.google.android.documentsui/10098} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{7036399 com.android.systemui.emulation.pixel_3a_xl/10018} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{620365e com.android.systemui.emulation.pixel_6_pro/10062} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{6fbfa3f com.android.systemui.emulation.pixel_7_pro/10056} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{b42ef0c com.android.systemui.emulation.pixel_8_pro/10000} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{f9da055 com.google.mainline.telemetry/10151} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{3b55a6a com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{dbffb5b com.android.providers.partnerbookmarks/10100} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{cb5eff8 com.android.wallpaper.livepicker/10091} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{a64ecd1 com.android.providers.telephony.auto_generated_rro_product__/10059} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{7c6b336 com.android.phone.auto_generated_rro_vendor__/10079} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{bf8f237 com.google.mainline.adservices/10137} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{5613a4 com.android.imsserviceentitlement/10117} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{37a850d com.google.android.healthconnect.controller/10180} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{4c2ccc2 com.android.internal.emulation.pixel_2_xl/10013} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{1607ad3 com.android.internal.emulation.pixel_3_xl/10053} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{db2c610 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{dd76509 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{374f30e com.android.bookmarkprovider/10114} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{5adf12f com.google.android.overlay.pixelconfigcommon/10011} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{3e6333c com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{90848c5 com.android.systemui.emulation.pixel_3a/10028} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{c11321a com.android.systemui.emulation.pixel_4a/10001} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{ab2714b com.android.systemui.emulation.pixel_6a/10043} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{7814728 com.android.systemui.emulation.pixel_7a/10027} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{25abb28 com.google.android.settings.intelligence/10118} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{bd0e381 com.google.android.projection.gearhead/10123} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{40055e6 com.google.android.uwb.resources/10182} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{4085c26 com.android.cts.ctsshim/10176} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{434d727 com.google.android.wifi.resources/10183} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{337add4 com.google.android.wifi.dialog/10185} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{ba3cb7d com.google.android.apps.wallpaper/10161} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{c6bea72 com.google.android.odad/10122} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{18dbec3 com.android.settings.auto_generated_rro_product__/10025} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{74bd340 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{926a279 com.google.android.apps.youtube.music/10156} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{d8a3bbe com.android.bluetoothmidiservice/10106} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{503841f com.android.storagemanager.auto_generated_rro_product__/10023} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{3bae36c com.google.android.cellbroadcastreceiver/10186} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{965ed35 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{aaa55ca android.auto_generated_rro_product__/10069} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{4e6433b com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{928ca58 com.google.android.inputmethod.latin/10144} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{c1527b1 android.auto_generated_rro_vendor__/10075} BLOCKED
+12-26 18:41:18.646   548  2803 I AppsFilter: interaction: PackageSetting{2eae964 com.hadvs.motionreelstudio/10192} -> PackageSetting{b000496 com.google.android.apps.restore/10119} BLOCKED
+12-26 18:41:18.765   548   561 I ActivityManager: Start proc 7634:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.hadvs.motionreelstudio/org.chromium.content.app.SandboxedProcessService0:0}
+12-26 18:41:18.805  7526  7648 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.hadvs.motionreelstudio/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-26 18:41:18.809  7526  7650 E chromium: [ERROR:simple_backend_impl.cc(749)] Simple Cache Backend: cache directory inaccessible right after creation; path: /data/user/0/com.hadvs.motionreelstudio/cache/WebView/Default/HTTP Cache/Code Cache/js
+12-26 18:41:18.816   548   999 D ConnectivityService: requestNetwork for uid/pid:10192/7526 activeRequest: null callbackRequest: 171 [NetworkRequest [ REQUEST id=172, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.hadvs.motionreelstudio UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-26 18:41:18.818   548   835 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=172, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.hadvs.motionreelstudio UnderlyingNetworks: Null] ]
+12-26 18:41:18.819   548   835 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=172, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.hadvs.motionreelstudio UnderlyingNetworks: Null] ]
+12-26 18:41:18.819   548   835 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=172, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.hadvs.motionreelstudio UnderlyingNetworks: Null] ]
+12-26 18:41:18.819   548   835 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=172, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.hadvs.motionreelstudio UnderlyingNetworks: Null] ]
+12-26 18:41:18.884  5717  7687 W FontLog : java.lang.IllegalStateException: Cannot perform this operation because the connection pool has been closed.
+12-26 18:41:20.454  7526  7702 D ProfileInstaller: Installing profile for com.hadvs.motionreelstudio
+12-26 18:41:24.684  7705  7705 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 18:41:24.688  7705  7705 I AndroidRuntime: Using default boot image
+12-26 18:41:24.688  7705  7705 I AndroidRuntime: Leaving lock profiling enabled
+12-26 18:41:24.774  7705  7705 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 18:41:25.987  7705  7705 D AndroidRuntime: Shutting down VM
+12-26 18:41:28.939  7734  7734 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 18:41:28.942  7734  7734 I AndroidRuntime: Using default boot image
+12-26 18:41:28.942  7734  7734 I AndroidRuntime: Leaving lock profiling enabled
+12-26 18:41:29.020  7734  7734 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 18:41:30.112  7734  7734 D AndroidRuntime: Shutting down VM
+12-26 18:41:32.219  7762  7762 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 18:41:32.222  7762  7762 I AndroidRuntime: Using default boot image
+12-26 18:41:32.222  7762  7762 I AndroidRuntime: Leaving lock profiling enabled
+12-26 18:41:32.297  7762  7762 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 18:41:33.382  7762  7762 D AndroidRuntime: Shutting down VM
+12-26 18:41:36.332  7792  7792 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 18:41:36.335  7792  7792 I AndroidRuntime: Using default boot image
+12-26 18:41:36.335  7792  7792 I AndroidRuntime: Leaving lock profiling enabled
+12-26 18:41:36.410  7792  7792 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 18:41:37.462  7792  7792 D AndroidRuntime: Shutting down VM
