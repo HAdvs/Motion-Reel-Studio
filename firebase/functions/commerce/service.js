@@ -1,13 +1,14 @@
 /* Commerce service: every change of money or access goes through here, in transactions, on the server.
-   deps = { db, provider, sign(path) -> url, exists(path) -> bool, auth, now() }. Nothing here trusts a price, a status or a date sent by a client. */
+   deps = { db, provider, play, sign(path) -> url, exists(path) -> bool, auth, now() }. Nothing here trusts a price, a status or a date sent by a client. */
 const { randomBytes } = require('crypto');
 const C = require('./core');
 const { stableId } = require('./moyasar');
+const G = require('./play');
 const { refuse, DAY } = C;
 const FREE = { id: 'free', rank: 0, limits: { downloadsPerMonth: 0, exportsPerMonth: -1, maxExportHeight: 1920, storageBytes: 0 }, commercial: false };
 const CONFIG = { currency: 'SAR', graceDays: 3, bankDays: 7, bank: null, siteUrl: 'https://hadvs.github.io/Motion-Reel-Studio/' };
 
-module.exports = function service({ db, provider, sign, exists, auth, now = Date.now }) {
+module.exports = function service({ db, provider, play, sign, exists, auth, now = Date.now }) {
   const doc = (p) => db.doc(p);
   const val = (s) => (s.exists ? { id: s.id, ...s.data() } : null);
   const id = (x) => { if (typeof x !== 'string' || !/^[\w-]{1,80}$/.test(x)) refuse('bad_request'); return x; };
@@ -37,6 +38,7 @@ module.exports = function service({ db, provider, sign, exists, auth, now = Date
       let price; const item = val(await tx.get(doc(`${kind === 'plan' ? 'plans' : 'products'}/${itemId}`)));
       if (kind === 'plan') price = C.quotePlan({ plan: item, period: q.period, sub: a.sub, currentPlan: a.plan, coupon, now: t });
       else price = C.quoteProduct({ product: item, owned: a.purchases.some((p) => p.productId === itemId && p.status === 'owned'), coupon, now: t });
+      if (kind === 'plan' && a.sub && a.sub.source === 'play' && C.live(a.sub, t)) refuse('managed_by_play');
       if (method === 'bank' && price.amount > 0 && !(cfg.bank && cfg.bank.iban)) refuse('bank_unavailable');
       const order = { uid, kind, itemId, name: item.name || null, period: kind === 'plan' ? q.period : null, method, coupon: code, ...price, currency: cfg.currency,
         status: 'pending', reference: 'MRS-' + randomBytes(5).toString('hex').toUpperCase(), createdAt: t, expiresAt: t + (method === 'bank' ? cfg.bankDays : 1) * DAY };
@@ -61,6 +63,10 @@ module.exports = function service({ db, provider, sign, exists, auth, now = Date
       if (pay.amount !== o.amount || pay.currency !== o.currency) {
         tx.set(doc(`payments/${pay.id}`), { orderId, uid: o.uid, amount: pay.amount, currency: pay.currency, method: pay.method, status: 'mismatch', at: t });
         audit(tx, actor, 'payment.mismatch', `orders/${orderId}`, { paymentId: pay.id, got: pay.amount, want: o.amount }); return { status: 'mismatch' };
+      }
+      // A Play subscription started after this order was made: keep one subscription and flag the money for a refund.
+      if (o.kind === 'plan' && a.sub && a.sub.source === 'play' && C.live(a.sub, t)) {
+        tx.set(doc(`payments/${pay.id}`), { orderId, uid: o.uid, amount: pay.amount, currency: pay.currency, method: pay.method, status: 'duplicate', at: t }); audit(tx, actor, 'payment.duplicate', `orders/${orderId}`, { paymentId: pay.id }); return { status: 'duplicate' };
       }
       const useRef = o.coupon ? doc(`couponUses/${o.coupon}_${o.uid}`) : null; const cRef = o.coupon ? doc(`coupons/${o.coupon}`) : null;
       const used = useRef ? await tx.get(useRef) : null; const coupon = cRef ? val(await tx.get(cRef)) : null;
@@ -89,13 +95,13 @@ module.exports = function service({ db, provider, sign, exists, auth, now = Date
         a.purchases = a.purchases.filter((x) => x.productId !== o.itemId).concat(p);
       }
       tx.update(oRef, change);
-      tx.set(doc(`payments/${pay.id}`), { orderId, uid: o.uid, amount: pay.amount, currency: pay.currency, method: pay.method, status: 'paid', at: t });
-      tx.set(nRef, { n });
-      tx.set(doc(`invoices/${orderId}`), { uid: o.uid, orderId, number: 'INV-' + String(n).padStart(6, '0'), item: item.name || null, kind: o.kind, method: o.method, coupon: o.coupon, renewal: !!o.renewal, itemId: o.itemId, period: o.period, base: o.base, discount: o.discount, credit: o.credit, amount: o.amount, currency: o.currency, at: t });
+      tx.set(doc(`payments/${pay.id}`), { orderId, uid: o.uid, amount: pay.amount, currency: pay.currency, method: pay.method, status: o.test ? 'test' : 'paid', at: t });
+      if (!o.test) tx.set(nRef, { n });
+      if (!o.test) tx.set(doc(`invoices/${orderId}`), { uid: o.uid, orderId, number: 'INV-' + String(n).padStart(6, '0'), item: item.name || null, kind: o.kind, method: o.method, coupon: o.coupon, renewal: !!o.renewal, itemId: o.itemId, period: o.period, base: o.base, discount: o.discount, credit: o.credit, amount: o.amount, currency: o.currency, at: t });
       if (o.coupon && !used.exists) { tx.set(useRef, { uid: o.uid, code: o.coupon, orderId, at: t }); if (coupon) tx.update(cRef, { uses: (coupon.uses || 0) + 1 }); }
       if (pay.token) tx.set(mRef, { token: pay.token, updatedAt: t });
       if (o.method === 'bank' && o.amount > 0) tx.update(doc(`bankTransfers/${orderId}`), { status: 'accepted', reviewedAt: t, reviewedBy: actor });
-      writeEnt(tx, o.uid, a); tell(tx, o.uid, o.method === 'bank' && o.amount > 0 ? 'bank_accepted' : 'payment_paid', { orderId, amount: o.amount });
+      writeEnt(tx, o.uid, a); tell(tx, o.uid, o.method === 'bank' && o.amount > 0 ? 'bank_accepted' : 'payment_paid', { orderId, amount: o.amount, currency: o.currency });
       audit(tx, actor, 'order.paid', `orders/${orderId}`, { paymentId: pay.id, amount: pay.amount });
       return { status: 'paid' };
     });
@@ -144,21 +150,99 @@ module.exports = function service({ db, provider, sign, exists, auth, now = Date
     });
   }
 
+  /* ---------- Google Play ---------- */
+  const DEAD = 60 * 60000; // Google may renew a moment late; the hourly run settles the rest
+  /* The app sends a token; what it is worth is asked from Google. Nothing is acknowledged before access is
+     written, so a purchase that cannot be honoured is returned to the buyer by Google by itself. */
+  async function claimPlay(uid, q) {
+    const token = q.token; if (typeof token !== 'string' || token.length < 10 || token.length > 2000) refuse('bad_request');
+    if (!['plan', 'product'].includes(q.kind)) refuse('bad_request');
+    return q.kind === 'plan' ? syncPlaySub(uid, token, uid) : syncPlayProduct(uid, token, uid);
+  }
+  const ownToken = async (tx, uid, key, tag) => {
+    const k = val(await tx.get(doc(`playTokens/${key}`))); if (k ? k.uid !== uid : tag && tag !== G.accountTag(uid)) refuse('purchase_of_other_account'); return k;
+  };
+  const gone = (e) => { if ([400, 404, 410].includes(e.status)) refuse('purchase_not_found'); throw e; };
+
+  async function syncPlaySub(uid, token, actor) {
+    const s = await play.sub(token).catch(gone); const key = G.tokenKey(token); const st = String(s.subscriptionState || '').replace('SUBSCRIPTION_STATE_', '');
+    if (['PENDING', 'PENDING_PURCHASE_CANCELED'].includes(st)) refuse('payment_pending');
+    const line = (s.lineItems || []).filter((l) => l.expiryTime).sort((a, b) => Date.parse(b.expiryTime) - Date.parse(a.expiryTime))[0]; if (!line) refuse('purchase_not_found');
+    const end = Date.parse(line.expiryTime); const auto = !!(line.autoRenewingPlan && line.autoRenewingPlan.autoRenewEnabled); const period = line.offerDetails && line.offerDetails.basePlanId; const planId = id(line.productId);
+    const gp = line.latestSuccessfulOrderId || s.latestOrderId || null; const oId = gp && G.orderKey(gp); const test = !!s.testPurchase;
+    const known = oId && (await doc(`orders/${oId}`).get()).exists; const gOrder = oId && !known ? await play.order(gp) : null; const tag = s.externalAccountIdentifiers && s.externalAccountIdentifiers.obfuscatedExternalAccountId;
+    const out = await db.runTransaction(async (tx) => {
+      const t = now(); await ownToken(tx, uid, key, tag); const a = await account(tx, uid); const was = a.sub; const open = C.live(was, t);
+      const on = ['ACTIVE', 'CANCELED', 'IN_GRACE_PERIOD'].includes(st) && (end > t || (st !== 'CANCELED' && end + DEAD > t));
+      const plan = val(await tx.get(doc(`plans/${planId}`))); if (!plan) refuse('plan_unavailable');
+      const mineNow = was && was.source === 'play' && was.playKey === key;
+      if (!mineNow) {
+        if (!on) return { status: 'expired', skipped: true }; // an old, finished purchase says nothing about today
+        if (open && was.source !== 'play' && was.source !== 'trial') refuse('has_other_subscription');
+        if (open && was.source === 'play' && G.tokenKey(s.linkedPurchaseToken || '') !== was.playKey && was.periodEnd >= end) return { status: was.status, skipped: true };
+      } else if (was.status === 'suspended') return { status: 'suspended' };
+      const oRef = oId ? doc(`orders/${oId}`) : null; const have = oRef ? (await tx.get(oRef)).exists : true; const nRef = doc('counters/invoices'); const n = ((await tx.get(nRef)).get('n') || 0) + 1;
+      const start = gOrder && gOrder.createTime ? Date.parse(gOrder.createTime) : mineNow ? was.periodStart : Date.parse(s.startTime) || t;
+      const sub = { uid, plan: planId, period: ['monthly', 'yearly'].includes(period) ? period : null, status: !on ? 'expired' : st === 'IN_GRACE_PERIOD' ? 'past_due' : 'active', source: 'play', playKey: key, periodStart: start, periodEnd: end, paid: 0, autoRenew: on && auto, attempt: 0, pendingPlan: null, pendingPeriod: null,
+        validUntil: on ? (st === 'CANCELED' ? end : Math.max(end, t) + DEAD) : Math.min(end, t), nextActionAt: on ? Math.max(end, t + DEAD) : null, lastOrderId: oId || (mineNow ? was.lastOrderId : null), trialUsed: true, updatedAt: t };
+      tx.set(doc(`subscriptions/${uid}`), sub); tx.set(doc(`playTokens/${key}`), { uid, kind: 'plan', token, at: t }, { merge: true });
+      a.sub = { id: uid, ...sub }; a.plan = plan; writeEnt(tx, uid, a);
+      if (oRef && !have && gOrder) {
+        const amount = G.minor(gOrder.total); const currency = (gOrder.total && gOrder.total.currencyCode) || 'SAR'; const renewal = !!mineNow;
+        tx.create(oRef, { uid, kind: 'plan', itemId: planId, name: plan.name || null, period: sub.period, method: 'play', coupon: null, base: amount, discount: 0, credit: 0, amount, currency, status: 'paid', paymentId: oId, playOrderId: gp, playKey: key, reference: gp, renewal, test, createdAt: start, paidAt: t, periodStart: start, periodEnd: end, expiresAt: end });
+        tx.set(doc(`payments/${oId}`), { orderId: oId, uid, amount, currency, method: 'play', status: test ? 'test' : 'paid', at: t });
+        if (!test) { tx.set(nRef, { n }); tx.set(doc(`invoices/${oId}`), { uid, orderId: oId, number: 'INV-' + String(n).padStart(6, '0'), item: plan.name || null, kind: 'plan', method: 'play', coupon: null, renewal, itemId: planId, period: sub.period, base: amount, discount: 0, credit: 0, amount, currency, at: t }); }
+        tell(tx, uid, 'payment_paid', { orderId: oId, amount, currency }); audit(tx, actor, 'order.paid', `orders/${oId}`, { playOrderId: gp, amount, test });
+      }
+      if (mineNow && open && !on) { tell(tx, uid, 'subscription_ended', { plan: planId }); audit(tx, 'system', 'sub.expire', `subscriptions/${uid}`, { play: st }); }
+      if (mineNow && was.status === 'active' && sub.status === 'past_due') { tell(tx, uid, 'renewal_failed', { until: end }); audit(tx, 'system', 'sub.past_due', `subscriptions/${uid}`, { play: st }); }
+      return { status: sub.status, plan: planId, periodEnd: end, ack: on };
+    });
+    if (out.ack && s.acknowledgementState === 'ACKNOWLEDGEMENT_STATE_PENDING') await play.ackSub(planId, token);
+    return { status: out.status, plan: out.plan || null, periodEnd: out.periodEnd || null };
+  }
+
+  async function syncPlayProduct(uid, token, actor) {
+    const p = await play.product(token).catch(gone); const key = G.tokenKey(token); const st = p.purchaseStateContext && p.purchaseStateContext.purchaseState; const line = (p.productLineItem || [])[0]; if (!line || !p.orderId) refuse(st === 'PENDING' ? 'payment_pending' : 'purchase_not_found');
+    const pid = id(line.productId); const oId = G.orderKey(p.orderId);
+    if (st === 'CANCELLED') { await finishRefund(oId, 'provider'); return { status: 'refunded' }; }
+    if (st !== 'PURCHASED') refuse('payment_pending');
+    const exists_ = (await doc(`orders/${oId}`).get()).exists; const g = exists_ ? null : await play.order(p.orderId); const t = now();
+    await db.runTransaction(async (tx) => {
+      const tag = p.obfuscatedExternalAccountId; await ownToken(tx, uid, key, tag); const item = val(await tx.get(doc(`products/${pid}`))); if (!item) refuse('product_unavailable'); const oRef = doc(`orders/${oId}`); if ((await tx.get(oRef)).exists) return;
+      const amount = G.minor(g && g.total); tx.set(doc(`playTokens/${key}`), { uid, kind: 'product', token, at: t }, { merge: true });
+      tx.create(oRef, { uid, kind: 'product', itemId: pid, name: item.name || null, period: null, method: 'play', coupon: null, base: amount, discount: 0, credit: 0, amount, currency: (g && g.total && g.total.currencyCode) || 'SAR', status: 'pending', playOrderId: p.orderId, playKey: key, reference: p.orderId, test: !!p.testPurchaseContext, createdAt: t, expiresAt: t + DAY });
+    });
+    const o = (await doc(`orders/${oId}`).get()).data(); if (o.uid !== uid) refuse('purchase_of_other_account');
+    const r = await settle(oId, { id: oId, amount: o.amount, currency: o.currency, method: 'play' }, actor);
+    if (r.status === 'paid' && p.acknowledgementState === 'ACKNOWLEDGEMENT_STATE_PENDING') await play.ackProduct(pid, token);
+    return { status: r.status, productId: pid };
+  }
+
+  /* Google's own messages. They only say "look again"; a token nobody has claimed waits for the app to bring it. */
+  async function playNotice(n) {
+    const v = n.voidedPurchaseNotification; const x = n.subscriptionNotification || n.oneTimeProductNotification || v; if (!x || !x.purchaseToken) return 'ignored';
+    const k = val(await doc(`playTokens/${G.tokenKey(x.purchaseToken)}`).get()); if (!k) return 'unclaimed';
+    if (v && v.orderId && v.refundType !== 2) await finishRefund(G.orderKey(v.orderId), 'provider');
+    if (k.kind === 'plan') await syncPlaySub(k.uid, x.purchaseToken, 'provider'); else if (!v) await syncPlayProduct(k.uid, x.purchaseToken, 'provider'); return 'done';
+  }
+
   /* ---------- subscription life ---------- */
   const editSub = (uid, actor, action, fn) => db.runTransaction(async (tx) => {
     const a = await account(tx, uid); const patch = await fn(a, tx); const ref = doc(`subscriptions/${uid}`);
     tx.set(ref, { ...patch, uid, updatedAt: now() }, { merge: true }); a.sub = { ...(a.sub || {}), ...patch };
     writeEnt(tx, uid, a); audit(tx, actor, action, `subscriptions/${uid}`, {}); return { status: a.sub.status, autoRenew: a.sub.autoRenew, periodEnd: a.sub.periodEnd };
   });
-  const cancelRenewal = (uid, actor = uid) => editSub(uid, actor, 'sub.cancel', ({ sub }) => { if (!C.live(sub, now())) refuse('no_subscription');
+  const notPlay = (sub) => { if (sub && sub.source === 'play') refuse('managed_by_play'); }; // Google holds the renewal, so only Google can change it
+  const cancelRenewal = (uid, actor = uid) => editSub(uid, actor, 'sub.cancel', ({ sub }) => { if (!C.live(sub, now())) refuse('no_subscription'); notPlay(sub);
     return sub.status === 'past_due' ? { autoRenew: false, status: 'expired', validUntil: now(), nextActionAt: null } : { autoRenew: false, validUntil: sub.periodEnd, pendingPlan: null, pendingPeriod: null }; });
-  const resumeRenewal = (uid) => editSub(uid, uid, 'sub.resume', async ({ sub }, tx) => { if (!C.live(sub, now()) || sub.status !== 'active') refuse('no_subscription');
+  const resumeRenewal = (uid) => editSub(uid, uid, 'sub.resume', async ({ sub }, tx) => { notPlay(sub); if (!C.live(sub, now()) || sub.status !== 'active') refuse('no_subscription');
     if (!(await tx.get(doc(`paymentMethods/${uid}`))).exists) refuse('no_card'); const cfg = await config(tx); return { autoRenew: true, validUntil: sub.periodEnd + cfg.graceDays * DAY }; });
-  const downgrade = (uid, q) => editSub(uid, uid, 'sub.downgrade', async ({ sub, plan }, tx) => { if (!C.live(sub, now()) || !sub.autoRenew) refuse('no_subscription');
+  const downgrade = (uid, q) => editSub(uid, uid, 'sub.downgrade', async ({ sub, plan }, tx) => { notPlay(sub); if (!C.live(sub, now()) || !sub.autoRenew) refuse('no_subscription');
     const to = val(await tx.get(doc(`plans/${id(q.plan)}`))); if (!to || !to.active || !['monthly', 'yearly'].includes(q.period) || !to[q.period]) refuse('plan_unavailable'); if (to.rank > plan.rank) refuse('use_upgrade');
     return { pendingPlan: to.id, pendingPeriod: q.period }; });
   const extend = (admin, q) => { const days = q.days; if (!Number.isInteger(days) || days < 1 || days > 400) refuse('bad_request');
-    return editSub(id(q.uid), admin, 'sub.extend', ({ sub }) => { if (!C.live(sub, now())) refuse('no_subscription'); const end = sub.periodEnd + days * DAY; return { periodEnd: end, validUntil: sub.validUntil + days * DAY, nextActionAt: end }; }); };
+    return editSub(id(q.uid), admin, 'sub.extend', ({ sub }) => { notPlay(sub); if (!C.live(sub, now())) refuse('no_subscription'); const end = sub.periodEnd + days * DAY; return { periodEnd: end, validUntil: sub.validUntil + days * DAY, nextActionAt: end }; }); };
   const suspend = (admin, q) => editSub(id(q.uid), admin, 'sub.suspend', ({ sub }) => { if (!sub) refuse('no_subscription'); return { status: 'suspended', autoRenew: false, validUntil: now(), nextActionAt: null }; });
 
   const startTrial = (uid, q) => db.runTransaction(async (tx) => {
@@ -176,6 +260,11 @@ module.exports = function service({ db, provider, sign, exists, auth, now = Date
   async function renewOne(uid) {
     const cfg = await config(); const s = val(await doc(`subscriptions/${uid}`).get()); const t = now();
     if (!s || !['active', 'trial', 'past_due'].includes(s.status) || !(s.nextActionAt <= t)) return 'skip';
+    if (s.source === 'play') {
+      const k = val(await doc(`playTokens/${s.playKey}`).get());
+      try { return (await syncPlaySub(uid, k.token, 'system')).status; }
+      catch (e) { if (e.code === 'purchase_not_found') { await expire(uid); return 'expired'; } await doc(`subscriptions/${uid}`).update({ nextActionAt: t + DEAD }); return 'unknown'; }
+    }
     const card = val(await doc(`paymentMethods/${uid}`).get());
     if (!s.autoRenew || !card) { await expire(uid); return 'expired'; }
     const plan = val(await doc(`plans/${s.pendingPlan || s.plan}`).get()); const period = s.pendingPeriod || s.period;
@@ -211,19 +300,22 @@ module.exports = function service({ db, provider, sign, exists, auth, now = Date
     const o = await db.runTransaction(async (tx) => { const x = val(await tx.get(ref)); if (!x) refuse('order_not_found'); if (!['paid', 'refunding'].includes(x.status)) refuse('not_refundable');
       if (x.kind === 'plan') { const s = val(await tx.get(doc(`subscriptions/${x.uid}`))); if (!s || s.lastOrderId !== orderId) refuse('refund_latest_first'); }
       tx.update(ref, { status: 'refunding', refundReason: reason }); audit(tx, admin, 'refund.start', `orders/${orderId}`, { reason }); return x; });
-    if (o.method === 'card' && o.amount > 0) { const p = await provider.fetch(o.paymentId); if (p.status !== 'refunded') { const r = await provider.refund(o.paymentId); if (r.status !== 'refunded') refuse('refund_failed'); } }
+    if (o.method === 'play') { const g = await play.order(o.playOrderId); if (g.state !== 'REFUNDED') await play.refund(o.playOrderId); }
+    else if (o.method === 'card' && o.amount > 0) { const p = await provider.fetch(o.paymentId); if (p.status !== 'refunded') { const r = await provider.refund(o.paymentId); if (r.status !== 'refunded') refuse('refund_failed'); } }
     else if (o.amount > 0 && !q.transferred) refuse('confirm_bank_refund'); // money goes back from the bank by hand first
-    await finishRefund(orderId, admin); return { status: 'refunded' };
+    await finishRefund(orderId, admin); if (o.method === 'play' && o.kind === 'plan') await renewSoon(o.uid); return { status: 'refunded' };
   }
+  /* Google ended the subscription with the refund: look now, and again within the hour if its answer lags. */
+  const renewSoon = async (uid) => { await doc(`subscriptions/${uid}`).update({ nextActionAt: now() }); await renewOne(uid); };
   const finishRefund = (orderId, actor) => db.runTransaction(async (tx) => {
     const ref = doc(`orders/${orderId}`); const o = val(await tx.get(ref)); if (!o || !['paid', 'refunding'].includes(o.status)) return; const a = await account(tx, o.uid); const t = now();
-    if (o.kind === 'plan' && a.sub && a.sub.lastOrderId === orderId) { const end = Math.max(t, o.periodStart); const patch = { autoRenew: false, periodEnd: end, validUntil: end, nextActionAt: end > t ? end : null, paid: Math.max(0, a.sub.paid - o.amount - o.credit), status: end > t ? a.sub.status : 'expired', updatedAt: t };
+    if (o.kind === 'plan' && o.method !== 'play' && a.sub && a.sub.lastOrderId === orderId) { const end = Math.max(t, o.periodStart); const patch = { autoRenew: false, periodEnd: end, validUntil: end, nextActionAt: end > t ? end : null, paid: Math.max(0, a.sub.paid - o.amount - o.credit), status: end > t ? a.sub.status : 'expired', updatedAt: t };
       tx.update(doc(`subscriptions/${o.uid}`), patch); Object.assign(a.sub, patch); }
     if (o.kind === 'product') { tx.set(doc(`purchases/${o.uid}_${o.itemId}`), { status: 'refunded' }, { merge: true }); tx.set(doc(`licenses/${orderId}`), { status: 'revoked' }, { merge: true }); a.purchases = a.purchases.filter((p) => p.productId !== o.itemId); }
     tx.update(ref, { status: 'refunded', refundedAt: t }); if (o.paymentId) tx.set(doc(`payments/${o.paymentId}`), { status: 'refunded', refundedAt: t }, { merge: true });
     if (o.method === 'bank' && o.amount > 0) tx.set(doc(`bankTransfers/${orderId}`), { status: 'refunded' }, { merge: true });
-    tx.set(doc(`invoices/${orderId}`), { refundedAt: t }, { merge: true });
-    writeEnt(tx, o.uid, a); tell(tx, o.uid, 'refunded', { orderId, amount: o.amount }); audit(tx, actor, 'refund.done', `orders/${orderId}`, {});
+    if (!o.test) tx.set(doc(`invoices/${orderId}`), { refundedAt: t }, { merge: true });
+    writeEnt(tx, o.uid, a); tell(tx, o.uid, 'refunded', { orderId, amount: o.amount, currency: o.currency }); audit(tx, actor, 'refund.done', `orders/${orderId}`, {});
   });
 
   /* ---------- paid files ---------- */
@@ -268,7 +360,7 @@ module.exports = function service({ db, provider, sign, exists, auth, now = Date
     return db.runTransaction(async (tx) => { if (!(await tx.get(doc(`products/${pid}`))).exists) refuse('product_unavailable'); tx.set(doc(`productFiles/${pid}`), { path, updatedAt: now() }); audit(tx, admin, 'admin.file', `products/${pid}`, {}); return { ok: true }; }); }
   async function stats() {
     const t = now(); const since = Date.UTC(new Date(t + 3 * 3600000).getUTCFullYear(), new Date(t + 3 * 3600000).getUTCMonth(), 1) - 3 * 3600000; const n = async (q) => (await q.count().get()).data().count; const { AggregateField } = require('firebase-admin/firestore');
-    const sum = async (q) => (await q.aggregate({ s: AggregateField.sum('amount') }).get()).data().s || 0; const S = db.collection('subscriptions'); const P = db.collection('payments').where('status', '==', 'paid');
+    const sum = async (q) => (await q.aggregate({ s: AggregateField.sum('amount') }).get()).data().s || 0; const S = db.collection('subscriptions'); const P = db.collection('payments').where('status', '==', 'paid').where('currency', '==', (await config()).currency);
     const [users, active, pastDue, expired, revenue, revenueMonth, purchases, pendingBank] = await Promise.all([n(db.collection('users')), n(S.where('status', '==', 'active')), n(S.where('status', '==', 'past_due')), n(S.where('status', '==', 'expired')), sum(P), sum(P.where('at', '>=', since)), n(db.collection('purchases').where('status', '==', 'owned')), n(db.collection('bankTransfers').where('status', 'in', ['proof_received', 'verifying']))]);
     return { users, active, pastDue, expired, revenue, revenueMonth, purchases, pendingBank };
   }
@@ -298,12 +390,12 @@ module.exports = function service({ db, provider, sign, exists, auth, now = Date
   async function report(q) {
     const { from, to } = q; if (!int(from) || !int(to) || to <= from || to - from > 400 * DAY) refuse('bad_request'); const MAX = 10000;
     const s = await db.collection('invoices').where('at', '>=', from).where('at', '<', to).orderBy('at').limit(MAX).get(); const add = (o, k, v) => { const x = o[k] || (o[k] = { count: 0, amount: 0 }); x.count++; x.amount += v; };
-    const out = { gross: 0, refunded: 0, net: 0, count: 0, renewals: 0, truncated: s.size === MAX, days: {}, items: {}, methods: {}, coupons: {}, names: {} }; const payers = new Set();
-    s.docs.forEach((d) => { const i = d.data(); if (!i.amount) return; out.gross += i.amount; out.count++; payers.add(i.uid); if (i.renewal) out.renewals++; if (i.refundedAt) { out.refunded += i.amount; return; }
+    const out = { gross: 0, refunded: 0, net: 0, count: 0, renewals: 0, truncated: s.size === MAX, days: {}, items: {}, methods: {}, coupons: {}, names: {}, other: {} }; const payers = new Set(); const cur = (await config()).currency; // Play buyers abroad pay in their own money, which is never added to riyals
+    s.docs.forEach((d) => { const i = d.data(); if (!i.amount) return; if (i.currency !== cur) { if (!i.refundedAt) add(out.other, i.currency, i.amount); return; } out.gross += i.amount; out.count++; payers.add(i.uid); if (i.renewal) out.renewals++; if (i.refundedAt) { out.refunded += i.amount; return; }
       add(out.days, new Date(i.at + 3 * 3600000).toISOString().slice(0, 10), i.amount); const k = `${i.kind}:${i.itemId}`; add(out.items, k, i.amount); out.names[k] = i.item; add(out.methods, i.method, i.amount); if (i.coupon) add(out.coupons, i.coupon, i.amount); });
     out.net = out.gross - out.refunded; out.payers = payers.size; out.average = out.count ? Math.round(out.gross / out.count) : 0;
     out.ended = (await db.collection('auditLogs').where('action', '==', 'sub.expire').where('at', '>=', from).where('at', '<', to).count().get()).data().count;
     out.top = (await db.collection('products').orderBy('downloads', 'desc').limit(10).get()).docs.map((d) => ({ id: d.id, name: d.get('name'), downloads: d.get('downloads') || 0 })).filter((x) => x.downloads); return out;
   }
-  return { findUser, setUser, notify, report, createOrder, confirmPayment, settle, submitProof, reviewTransfer, cancelRenewal, resumeRenewal, downgrade, extend, suspend, startTrial, renewOne, daily, refund, download, adminSave, attachFile, stats };
+  return { claimPlay, playNotice, findUser, setUser, notify, report, createOrder, confirmPayment, settle, submitProof, reviewTransfer, cancelRenewal, resumeRenewal, downgrade, extend, suspend, startTrial, renewOne, daily, refund, download, adminSave, attachFile, stats };
 };
