@@ -55,12 +55,17 @@ android {
 
     buildTypes {
         release {
+            buildConfigField("String", "EMULATOR_HOST", "\"\"")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName("release")
         }
-        debug { versionNameSuffix = "-debug" }
+        debug {
+            versionNameSuffix = "-debug"
+            /* CI only: a debug build that talks to the Firebase emulators on the machine running the phone emulator */
+            buildConfigField("String", "EMULATOR_HOST", q(cfg("MRS_EMULATOR_HOST")))
+        }
     }
 
     compileOptions {
@@ -102,6 +107,8 @@ dependencies {
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.storage)
+    implementation(libs.firebase.functions)
+    implementation(libs.play.billing)
     implementation(libs.firebase.messaging)
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play)

@@ -1,0 +1,64 @@
+name: Android store tests
+
+on:
+  push:
+    branches: [main, commerce]
+    paths: ["android/**", "firebase/**", ".github/workflows/android-store-test.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  buy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env: # values for the emulators only
+      MRS_EMULATOR_HOST: 10.0.2.2
+      FB_API_KEY: AIzaSyEmulatorEmulatorEmulatorEmulator0
+      FB_APP_ID: "1:123456789012:android:0123456789abcdef"
+      FB_PROJECT_ID: demo-mrs-android
+      FB_SENDER_ID: "123456789012"
+      FB_BUCKET: demo-mrs-android.appspot.com
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 src/build.py
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+      - name: Unit tests, the test build, and the release build people get
+        working-directory: android
+        run: gradle --no-daemon testDebugUnitTest assembleDebug assembleRelease
+      - name: The test shop must not exist in the release build
+        run: |
+          unzip -q -o android/app/build/outputs/apk/release/*.apk 'classes*.dex' -d dex
+          ! grep -l "TEST PURCHASE" dex/*.dex && grep -q "com/android/billingclient\|com.android.vending" dex/*.dex
+      - name: Start the Firebase emulators
+        run: |
+          npm i -g firebase-tools@13 >/dev/null; (cd firebase/functions && npm i >/dev/null)
+          printf 'OWNER_EMAIL=owner@test.mrs\nPLAY_BASE=http://127.0.0.1:9556\n' > firebase/functions/.env.demo-mrs-android
+          printf 'MOYASAR_SECRET_KEY=sk_test_emulator\nMOYASAR_WEBHOOK_SECRET=emulator\n' > firebase/functions/.secret.local
+          nohup firebase emulators:start --config firebase/firebase.json --project demo-mrs-android --only auth,firestore,storage,functions > fb.log 2>&1 &
+          for i in $(seq 1 90); do grep -q "All emulators ready" fb.log && break; sleep 2; done; tail -5 fb.log
+          FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_STORAGE_EMULATOR_HOST=127.0.0.1:9199 nohup node android/tools/store_seed.js > seed.log 2>&1 &
+          for i in $(seq 1 30); do [ -f /tmp/seeded ] && break; sleep 1; done; cat seed.log; test -f /tmp/seeded
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          script: python3 android/tools/store_drive.py android/app/build/outputs/apk/debug/app-debug.apk screens
+      - name: Hand the screens over for review
+        if: always() && github.ref == 'refs/heads/commerce'
+        run: |
+          mkdir -p screens && cp fb.log seed.log screens/ 2>/dev/null; cd screens && git init -q && git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm "android store screens" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:ci-android-store

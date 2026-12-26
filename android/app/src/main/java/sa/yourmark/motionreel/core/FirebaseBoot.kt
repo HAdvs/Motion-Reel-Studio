@@ -31,6 +31,10 @@ object FirebaseBoot {
                     .build()
                 FirebaseApp.initializeApp(ctx, o)
             }
+            if (BuildConfig.DEBUG && BuildConfig.EMULATOR_HOST.isNotBlank()) BuildConfig.EMULATOR_HOST.let { h ->
+                com.google.firebase.auth.FirebaseAuth.getInstance().useEmulator(h, 9099); com.google.firebase.firestore.FirebaseFirestore.getInstance().useEmulator(h, 8080)
+                com.google.firebase.functions.FirebaseFunctions.getInstance().useEmulator(h, 5001); com.google.firebase.storage.FirebaseStorage.getInstance().useEmulator(h, 9199)
+            }
             ready = true
             runCatching { FirebaseMessaging.getInstance().isAutoInitEnabled = true }
         } catch (t: Throwable) {

@@ -77,6 +77,7 @@ class MainActivity : AppCompatActivity() {
     /* with the app lock on, projects and the PIN pad stay out of screenshots and the recent-apps preview */
     override fun onResume() {
         super.onResume()
+        App.instance.shop.check()
         if (App.instance.secure.lockEnabled) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
     }
 

@@ -96,6 +96,11 @@ import sa.yourmark.motionreel.ui.screens.ProjectsScreen
 import sa.yourmark.motionreel.ui.screens.SecurityScreen
 import sa.yourmark.motionreel.ui.screens.TemplateScreen
 import sa.yourmark.motionreel.ui.screens.UpdatesScreen
+import sa.yourmark.motionreel.ui.store.PlansScreen
+import sa.yourmark.motionreel.ui.store.ProductScreen
+import sa.yourmark.motionreel.ui.store.PurchasesScreen
+import sa.yourmark.motionreel.ui.store.StoreScreen
+import sa.yourmark.motionreel.ui.store.shopWords
 import sa.yourmark.motionreel.ui.theme.tone
 import kotlin.math.roundToInt
 
@@ -110,9 +115,13 @@ fun AppRoot(st: AppState) {
     var depth by remember { mutableIntStateOf(st.stack.size) }
     val forward = st.stack.size >= depth
     LaunchedEffect(st.stack.size) { depth = st.stack.size }
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    LaunchedEffect(ctx) { st.shop.said.collect { st.toast(ctx.getString(shopWords(it))) } }
+    /* the store has a tab once there is something in it */
+    val shelf by st.shop.products.collectAsState(); val plans by st.shop.plans.collectAsState(); val store = shelf.isNotEmpty() || plans.any { it.id != "free" }
     LaunchedEffect(Unit) { delay(700); st.engine.warm(st.language) }
     BackHandler(st.stack.size > 1 && screen != "editor") { st.back() }
-    BackHandler(st.stack.size == 1 && screen in listOf("projects", "account")) { st.go("library") }
+    BackHandler(st.stack.size == 1 && screen in listOf("store", "projects", "account")) { st.go("library") }
 
     Box(Modifier.fillMaxSize().ambient(tone).semantics { testTagsAsResourceId = true }) {
         AnimatedContent(screen, transitionSpec = {
@@ -129,8 +138,9 @@ fun AppRoot(st: AppState) {
                 s == "editor" -> EditorScreen(st)
                 s == "auth" -> AuthScreen(st)
                 s.startsWith("template:") -> TemplateScreen(st, s.substringAfter(':'), st::back)
-                s in AppState.TABS -> Shell(s, st::go) { pad ->
+                s in AppState.TABS -> Shell(s, store, st::go) { pad ->
                     when (s) {
+                        "store" -> StoreScreen(st, pad)
                         "projects" -> ProjectsScreen(st, pad, st::openProject) { adding = true }
                         "account" -> AccountScreen(st, pad)
                         else -> LibraryScreen(st, pad, { st.go("template:$it") }, st::openProject) { adding = true }
@@ -138,7 +148,8 @@ fun AppRoot(st: AppState) {
                 }
                 else -> {
                     val pad = PaddingValues(top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding(), bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding())
-                    when (s) { "security" -> SecurityScreen(st, pad); "devices" -> DevicesScreen(st, pad); "activity" -> ActivityScreen(st, pad); else -> UpdatesScreen(st, pad) }
+                    if (s.startsWith("product:")) ProductScreen(st, pad, s.substringAfter(':'))
+                    else when (s) { "plans" -> PlansScreen(st, pad); "purchases" -> PurchasesScreen(st, pad); "security" -> SecurityScreen(st, pad); "devices" -> DevicesScreen(st, pad); "activity" -> ActivityScreen(st, pad); else -> UpdatesScreen(st, pad) }
                 }
             }
         }
@@ -149,7 +160,7 @@ fun AppRoot(st: AppState) {
 }
 
 @Composable
-private fun Shell(route: String, go: (String) -> Unit, content: @Composable (PaddingValues) -> Unit) {
+private fun Shell(route: String, store: Boolean, go: (String) -> Unit, content: @Composable (PaddingValues) -> Unit) {
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding(); val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val haze = remember { HazeState() }
     Box(Modifier.fillMaxSize()) {
@@ -161,6 +172,7 @@ private fun Shell(route: String, go: (String) -> Unit, content: @Composable (Pad
         val sh = RoundedCornerShape(32.dp)
         Row(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 10.dp, start = 18.dp, end = 18.dp).widthIn(max = 420.dp).fillMaxWidth().glassShadow(sh, true, 18.dp).clip(sh).hazeChild(haze, glassy).sheen(sh).padding(5.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             Tab(Ico.Templates, stringResource(R.string.nav_templates), route == "library", "tab_library", Modifier.weight(1f)) { go("library") }
+            if (store) Tab(Ico.Bag, stringResource(R.string.nav_store), route == "store", "tab_store", Modifier.weight(1f)) { go("store") }
             Tab(Ico.Folder, stringResource(R.string.nav_projects), route == "projects", "tab_projects", Modifier.weight(1f)) { go("projects") }
             Tab(Ico.User, stringResource(R.string.nav_account), route == "account", "tab_account", Modifier.weight(1f)) { go("account") }
         }

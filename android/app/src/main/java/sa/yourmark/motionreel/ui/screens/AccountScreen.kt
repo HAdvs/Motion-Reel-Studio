@@ -75,6 +75,7 @@ fun AccountScreen(st: AppState, pad: PaddingValues) {
     val theme by st.theme.collectAsState(); val tool by st.toolActive.collectAsState(); val devices by st.devices.collectAsState()
     val act = LocalContext.current as FragmentActivity
     var out by remember { mutableStateOf(false) }
+    val shelf by st.shop.products.collectAsState(); val plans by st.shop.plans.collectAsState(); val sub by st.shop.sub.collectAsState(); val news by st.shop.news.collectAsState(); val owned by st.shop.owned.collectAsState()
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pads(pad), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item { Row(Modifier.fillMaxWidth().height(52.dp).padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) { Title(stringResource(R.string.account_title), Modifier.weight(1f)); if (user != null) SyncPill(sync, online) } }
         item {
@@ -94,6 +95,7 @@ fun AccountScreen(st: AppState, pad: PaddingValues) {
                 }
             }
         }
+        if (user != null && (shelf.isNotEmpty() || plans.any { it.id != "free" } || sub != null || owned.isNotEmpty())) item { Group { Line(stringResource(R.string.my_store), icon = Ico.Bag, value = news.count { !it.read }.takeIf { it > 0 }?.toString(), arrow = true, onClick = { st.go("purchases") }) } }
         item { Panel(Modifier.fillMaxWidth()) { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Tx(stringResource(R.string.appearance), size = 13.sp, weight = FontWeight.Medium, color = tone.t2)
             Seg(listOf("light" to stringResource(R.string.theme_light), "dark" to stringResource(R.string.theme_dark), "system" to stringResource(R.string.theme_system)), theme) { st.setTheme(it) }

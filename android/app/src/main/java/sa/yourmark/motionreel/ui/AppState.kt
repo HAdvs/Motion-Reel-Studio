@@ -41,6 +41,7 @@ class AppState : ViewModel() {
     val devices = app.cloud.devices
     val activity = app.cloud.activity
     val online = app.net.online
+    val shop = app.shop
 
     /** the phone's copies and the account's projects, as one list */
     val projects: StateFlow<List<CloudProject>> = combine(user, app.cloud.projects, app.local.all) { u, cloud, local ->
@@ -67,6 +68,7 @@ class AppState : ViewModel() {
         engine.onSave = { saveFromEditor(it) }
         viewModelScope.launch {
             user.map { it?.uid }.distinctUntilChanged().collect { uid ->
+                shop.account(uid)
                 if (uid == null) { app.cloud.stop(); return@collect }
                 if (secure.signedInAt == 0L) secure.signedInAt = System.currentTimeMillis()
                 app.cloud.start(uid, secure.signedInAt, online.value)
@@ -159,5 +161,5 @@ class AppState : ViewModel() {
         viewModelScope.launch { checkTool(); if (install && !editing && toolUpdate) installTool() }
     }
 
-    companion object { val TABS = listOf("library", "projects", "account") }
+    companion object { val TABS = listOf("library", "store", "projects", "account") }
 }
