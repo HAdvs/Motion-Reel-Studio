@@ -43,7 +43,7 @@ def scale(v):
 adb('shell','settings','put','global','hide_error_dialogs','1');time.sleep(25);adb('shell','am','broadcast','-a','android.intent.action.CLOSE_SYSTEM_DIALOGS')
 for i in(1,3,5):adb('push',os.path.join(os.path.dirname(os.path.abspath(__file__)),f'../../dist/ph/p{i:02d}.jpg'),f'/sdcard/Pictures/demo{i}.jpg')
 adb('shell','content','call','--method','scan_volume','--uri','content://media','--arg','external_primary')
-say(adb('install','-r','-g',APK,t=240).strip());adb('logcat','-c')
+say(adb('install','-r','-g',APK,t=240).strip());adb('shell','appops','set',PKG,'REQUEST_INSTALL_PACKAGES','allow');adb('logcat','-c')
 scale('1');adb('shell','am','start','-W','-n',ACT);time.sleep(3);shot('first');time.sleep(5);shot('library_moving')
 scale('0')
 for _ in range(3):

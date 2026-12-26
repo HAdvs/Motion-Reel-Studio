@@ -232,7 +232,6 @@
     <string name="n_update_mandatory">تحديث إلزامي</string>
     <string name="n_update_optional">تحديث اختياري</string>
     <string name="n_update_now">تحديث الآن</string>
-    <string name="download_app">تنزيل التطبيق</string>
     <string name="update_alerts">إشعارات التحديثات</string>
     <string name="update_alerts_sub">إشعار واحد عند صدور كل نسخة</string>
     <string name="nav_store">المتجر</string>
@@ -338,4 +337,14 @@
     <string name="app_e_damaged">الملف لم يكتمل بشكل صحيح ولم يُثبَّت. حاول مرة أخرى.</string>
     <string name="app_e_storage">المساحة لا تكفي. احذف بعض الملفات ثم حاول.</string>
     <string name="app_e_cancelled">لم يكتمل التثبيت.</string>
+    <string name="n_app_ready">النسخة %1$s جاهزة للتثبيت</string>
+    <string name="n_app_ready_b">نُزّلت بالفعل. اضغط لتثبيتها من داخل التطبيق.</string>
+    <string name="n_tpl_done">وصلت القوالب الجديدة %1$s</string>
+    <string name="auto_update">تحديث تلقائي</string>
+    <string name="auto_update_sub">يُنزَّل على Wi-Fi ويُثبَّت حين لا تستخدم التطبيق</string>
+    <string name="app_ready">نُزّلت النسخة وتُثبَّت تلقائياً بعد خروجك من التطبيق.</string>
+    <string name="app_install_now">تثبيت الآن</string>
+    <string name="auto_ask">فعّل التحديث التلقائي</string>
+    <string name="auto_ask_b">يطلب أندرويد إذنك مرة واحدة فقط: فعّل «السماح من هذا المصدر» ثم ارجع. بعدها تصل النسخ الجديدة وتُثبَّت داخل التطبيق دون أن تفعل شيئاً.</string>
+    <string name="auto_ask_yes">تفعيل</string>
 </resources>

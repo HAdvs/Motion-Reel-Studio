@@ -34,6 +34,8 @@ sealed interface UpdateStep {
     data object Idle : UpdateStep
     data class Downloading(val percent: Int) : UpdateStep
     data object NeedsPermission : UpdateStep
+    /** downloaded and checked; installs by itself once the app has been left for a while */
+    data object Ready : UpdateStep
     data object Installing : UpdateStep
     /** "network", "damaged", "storage", "cancelled" or "failed" */
     data class Failed(val why: String) : UpdateStep
@@ -43,8 +45,9 @@ sealed interface UpdateStep {
  * Updates the app from inside the app: finds the newest build, downloads it, checks it, and hands it to
  * Android's installer. The file must match the published SHA-256, and Android itself refuses anything not
  * signed with the key of the installed app. Projects and settings stay, because it installs over the app.
+ * With automatic updates on, all of it happens without a press, and never while someone is using the app.
  */
-class Updater(private val ctx: Context, private val scope: CoroutineScope) {
+class Updater(private val ctx: Context, private val scope: CoroutineScope, private val wanted: () -> Boolean) {
     private val _release = MutableStateFlow<AppRelease?>(null)
     /** the newest build, only when it is newer than this one */
     val release: StateFlow<AppRelease?> = _release
@@ -64,20 +67,47 @@ class Updater(private val ctx: Context, private val scope: CoroutineScope) {
 
     /** Downloads and installs. Pressing again after a failure carries on where the download stopped. */
     fun start() {
-        val r = _release.value ?: return
-        if (job?.isActive == true || _step.value == UpdateStep.Installing) return
+        if (_step.value == UpdateStep.Installing) return
+        val before = job; asked = true
         job = scope.launch {
-            _step.value = UpdateStep.Downloading(0)
-            val apk = try { download(r) } catch (e: Refused) { _step.value = UpdateStep.Failed(e.why); return@launch } catch (e: java.io.IOException) { _step.value = UpdateStep.Failed(if (dir.usableSpace < r.size + (20L shl 20)) "storage" else "network"); return@launch }
-            if (!ctx.packageManager.canRequestPackageInstalls()) { _step.value = UpdateStep.NeedsPermission; return@launch }
+            before?.join(); if (_step.value == UpdateStep.Installing) return@launch
+            /* only the newest build stays on the server, so look again before fetching */
+            check(); val apk = fetch() ?: return@launch
+            if (!allowed) { _step.value = UpdateStep.NeedsPermission; return@launch }
             install(apk)
         }
+    }
+    @Volatile private var asked = false
+
+    /** Android has given its one-time permission for this app to install its own updates. */
+    val allowed get() = ctx.packageManager.canRequestPackageInstalls()
+    /** Android 12 and newer replace an app without a window when the app updates itself. */
+    val silent get() = Build.VERSION.SDK_INT >= 31
+    private val wifi get() = ctx.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered == false
+
+    /** Fetches a new build without being asked, on Wi-Fi only. True when it is on the phone and ready to go in. */
+    suspend fun fetchQuietly(): Boolean {
+        if (!BuildConfig.SELF_UPDATE || !wanted() || !allowed || _release.value == null) return false
+        if (_step.value == UpdateStep.Ready) return true
+        if (job?.isActive == true || !wifi && !File(dir, "${_release.value?.code}.apk").exists()) return false
+        val j = scope.launch { if (fetch() != null) _step.value = UpdateStep.Ready }; job = j; j.join()
+        return _step.value == UpdateStep.Ready
+    }
+    /** Puts a fetched build in place. Only called while nobody is looking at the app. */
+    suspend fun installQuietly() { if (_step.value == UpdateStep.Ready) { asked = false; fetch()?.let { install(it) } } }
+
+    private suspend fun fetch(): File? {
+        val r = _release.value ?: return null
+        _step.value = UpdateStep.Downloading(0)
+        return try { download(r) } catch (e: Refused) { _step.value = UpdateStep.Failed(e.why); null } catch (e: java.io.IOException) { _step.value = UpdateStep.Failed(if (dir.usableSpace < r.size + (20L shl 20)) "storage" else "network"); null }
     }
 
     /** Android asks once whether this app may install updates. */
     fun askPermission(a: Activity) { runCatching { a.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + ctx.packageName))) } }
     /** Back from that question, or from Android's own install window. */
-    fun resumed() { if (_step.value == UpdateStep.NeedsPermission && ctx.packageManager.canRequestPackageInstalls()) start() }
+    fun resumed() { if (_step.value == UpdateStep.NeedsPermission && allowed) { if (asked) start() else _step.value = UpdateStep.Idle } }
+    /** Android wants a yes for this one, and nobody is there to give it. */
+    internal fun waiting() { _step.value = UpdateStep.Ready }
     internal fun failed(why: String) { _step.value = UpdateStep.Failed(why) }
 
     private class Refused(val why: String) : Exception()

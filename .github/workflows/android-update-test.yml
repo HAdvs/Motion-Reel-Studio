@@ -23,9 +23,10 @@ jobs:
       - name: An old build, a new build, and the two builds people get
         working-directory: android
         run: |
-          export MRS_UPDATE_URL=http://10.0.2.2:8099/app.json
+          export MRS_UPDATE_URL=http://10.0.2.2:8099/app.json MRS_AWAY_SECONDS=20
           MRS_VERSION_CODE=9001 gradle --no-daemon testDebugUnitTest assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../old.apk
           MRS_VERSION_CODE=9002 gradle --no-daemon assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../new.apk
+          MRS_VERSION_CODE=9003 gradle --no-daemon assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../newest.apk
           gradle --no-daemon assembleRelease && MRS_PLAY=1 gradle --no-daemon bundleRelease
           B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); $B/aapt2 dump permissions app/build/outputs/apk/release/*.apk | tee perms; grep -q REQUEST_INSTALL_PACKAGES perms
           unzip -p app/build/outputs/bundle/release/*.aab base/manifest/AndroidManifest.xml > aab.xml; ! grep -aq "REQUEST_INSTALL_PACKAGES" aab.xml && echo "the Play build cannot install packages"
@@ -47,7 +48,7 @@ jobs:
           profile: pixel_6
           cores: 4
           ram-size: 4096M
-          script: python3 android/tools/update_drive.py old.apk new.apk 9002 screens
+          script: python3 android/tools/update_drive.py old.apk new.apk newest.apk 9002 screens
       - name: Hand the screens over for review
         if: always()
         run: |

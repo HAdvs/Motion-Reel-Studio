@@ -43,7 +43,7 @@ def until(f,sec=40):
 W,H=map(int,re.search(r'(\d+)x(\d+)',adb('shell','wm','size')).groups())
 adb('shell','settings','put','global','hide_error_dialogs','1');time.sleep(20)
 for k in('window_animation_scale','transition_animation_scale','animator_duration_scale'):adb('shell','settings','put','global',k,'0')
-print(adb('install','-r','-g',APK,t=240).strip());adb('logcat','-c');adb('shell','am','start','-W','-n',ACT);time.sleep(12)
+print(adb('install','-r','-g',APK,t=240).strip());adb('shell','appops','set',PKG,'REQUEST_INSTALL_PACKAGES','allow');adb('logcat','-c');adb('shell','am','start','-W','-n',ACT);time.sleep(12)
 ok('the store tab appears once there are products',bool(seek('tab_store',60)))
 tap('tab_store',wait=3);shot('store');ok('drafts stay hidden',find('منتج مفرد') is not None and find('مسودة') is None)
 tap('product_one',wait=3);shot('product');ok('the price comes from Google Play',bool(find('buy')));ok('its picture loads',len(adb('exec-out','screencap','-p',b=True))>900000)
