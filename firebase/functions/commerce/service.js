@@ -34,11 +34,11 @@ module.exports = function service({ db, provider, sign, exists, auth, now = Date
       const cfg = await config(tx); const t = now(); const a = await account(tx, uid);
       const coupon = code ? val(await tx.get(doc(`coupons/${code}`))) : null; if (code && !coupon) refuse('coupon_invalid');
       if (code && (await tx.get(doc(`couponUses/${code}_${uid}`))).exists) refuse('coupon_used');
-      let price;
-      if (kind === 'plan') price = C.quotePlan({ plan: val(await tx.get(doc(`plans/${itemId}`))), period: q.period, sub: a.sub, currentPlan: a.plan, coupon, now: t });
-      else price = C.quoteProduct({ product: val(await tx.get(doc(`products/${itemId}`))), owned: a.purchases.some((p) => p.productId === itemId && p.status === 'owned'), coupon, now: t });
+      let price; const item = val(await tx.get(doc(`${kind === 'plan' ? 'plans' : 'products'}/${itemId}`)));
+      if (kind === 'plan') price = C.quotePlan({ plan: item, period: q.period, sub: a.sub, currentPlan: a.plan, coupon, now: t });
+      else price = C.quoteProduct({ product: item, owned: a.purchases.some((p) => p.productId === itemId && p.status === 'owned'), coupon, now: t });
       if (method === 'bank' && price.amount > 0 && !(cfg.bank && cfg.bank.iban)) refuse('bank_unavailable');
-      const order = { uid, kind, itemId, period: kind === 'plan' ? q.period : null, method, coupon: code, ...price, currency: cfg.currency,
+      const order = { uid, kind, itemId, name: item.name || null, period: kind === 'plan' ? q.period : null, method, coupon: code, ...price, currency: cfg.currency,
         status: 'pending', reference: 'MRS-' + randomBytes(5).toString('hex').toUpperCase(), createdAt: t, expiresAt: t + (method === 'bank' ? cfg.bankDays : 1) * DAY };
       tx.create(ref, order);
       if (method === 'bank' && order.amount > 0) tx.create(doc(`bankTransfers/${ref.id}`), { uid, orderId: ref.id, reference: order.reference, amount: order.amount, currency: order.currency, bank: cfg.bank, status: 'awaiting_transfer', createdAt: t });
@@ -182,7 +182,7 @@ module.exports = function service({ db, provider, sign, exists, auth, now = Date
     if (!plan || !plan.active || !plan[period]) { await expire(uid); return 'expired'; }
     const orderId = `rn_${uid}_${s.periodEnd}_${s.attempt || 0}`; const oRef = doc(`orders/${orderId}`); const payId = stableId(orderId);
     await db.runTransaction(async (tx) => { if ((await tx.get(oRef)).exists) return;
-      tx.create(oRef, { uid, kind: 'plan', itemId: plan.id, period, method: 'card', coupon: null, base: plan[period], discount: 0, credit: 0, amount: plan[period], currency: cfg.currency, status: 'pending', renewal: true, from: s.periodEnd, reference: 'MRS-' + randomBytes(5).toString('hex').toUpperCase(), createdAt: t, expiresAt: t + 30 * DAY }); });
+      tx.create(oRef, { uid, kind: 'plan', itemId: plan.id, name: plan.name || null, period, method: 'card', coupon: null, base: plan[period], discount: 0, credit: 0, amount: plan[period], currency: cfg.currency, status: 'pending', renewal: true, from: s.periodEnd, reference: 'MRS-' + randomBytes(5).toString('hex').toUpperCase(), createdAt: t, expiresAt: t + 30 * DAY }); });
     const o = (await oRef.get()).data(); let p;
     try { p = await provider.find(payId) || await provider.charge({ id: payId, amount: o.amount, currency: o.currency, token: card.token, orderId, description: `${plan.id} ${period}`, callback: cfg.siteUrl }); }
     catch (e) { if (!(e.status >= 400 && e.status < 500 && e.status !== 429 && e.status !== 401 && e.status !== 403)) { await doc(`subscriptions/${uid}`).update({ nextActionAt: t + 3600000 }); return 'unknown'; } p = { status: 'failed' }; } // no answer: ask again later about the same payment

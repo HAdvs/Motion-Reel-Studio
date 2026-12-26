@@ -11,8 +11,9 @@ const h = (s, ...v) => new Html(s.reduce((a, x, i) => a + x + (i < v.length ? pu
 const link = (u) => (/^https:\/\//.test(u || '') || /^http:\/\/127\.0\.0\.1/.test(u || '') || /^store\//.test(u || '') ? u : '');
 const $ = (q, r = document) => r.querySelector(q); const $$ = (q, r = document) => [...r.querySelectorAll(q)];
 const loc = () => (UI.lang === 'ar' ? 'ar-SA-u-nu-latn-ca-gregory' : 'en-GB');
-const money = (n, cur = 'SAR') => new Intl.NumberFormat(loc(), { style: 'currency', currency: cur, minimumFractionDigits: n % 100 ? 2 : 0 }).format(n / 100);
+const money = (n, cur = 'SAR') => cur === 'SAR' && UI.lang === 'ar' ? new Intl.NumberFormat(loc(), { minimumFractionDigits: n % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(n / 100) + ' ريال' : new Intl.NumberFormat(loc(), { style: 'currency', currency: cur, minimumFractionDigits: n % 100 ? 2 : 0 }).format(n / 100);
 const num = (n) => new Intl.NumberFormat(loc()).format(n || 0);
+const days = (n) => t(`${num(n)} ${n >= 3 && n <= 10 ? 'أيام' : 'يوماً'}`, `${num(n)} days`);
 const day = (ms) => (ms ? new Date(ms).toLocaleDateString(loc(), { dateStyle: 'medium' }) : '—');
 const when = (ms) => (ms ? new Date(ms).toLocaleString(loc(), { dateStyle: 'medium', timeStyle: 'short' }) : '—');
 const bytes = (n) => (n >= 1e9 ? num(+(n / 1e9).toFixed(1)) + ' GB' : n >= 1e6 ? num(+(n / 1e6).toFixed(1)) + ' MB' : num(Math.ceil((n || 0) / 1e3)) + ' KB');
@@ -72,7 +73,7 @@ function signIn(apple, up = false) {
 }
 function frame() { const r = document.documentElement; r.lang = UI.lang; r.dir = UI.lang === 'ar' ? 'rtl' : 'ltr'; r.dataset.theme = UI.theme; }
 function setUI(k, v) { UI[k] = v; try { localStorage.setItem('mrs-ui', JSON.stringify(UI)); } catch (e) {} frame(); if (FB.auth) FB.auth.languageCode = UI.lang; }
-const uiButtons = () => h`<button type="button" class="icb" data-ui="theme" aria-label="${UI.theme === 'day' ? t('الوضع الليلي', 'Night mode') : t('الوضع النهاري', 'Day mode')}">${UI.theme === 'day' ? '☾' : '☀'}</button><button type="button" class="icb" data-ui="lang">${UI.lang === 'ar' ? 'English' : 'العربية'}</button>`;
+const uiButtons = () => h`<button type="button" class="icb" data-ui="theme" aria-label="${UI.theme === 'day' ? t('الوضع الليلي', 'Night mode') : t('الوضع النهاري', 'Day mode')}">${UI.theme === 'day' ? '☾' : '☀'}</button><button type="button" class="icb" data-ui="lang" aria-label="${UI.lang === 'ar' ? 'English' : 'العربية'}">${UI.lang === 'ar' ? 'EN' : 'ع'}</button>`;
 const uiClick = (b, repaint) => { const k = b.dataset.ui; setUI(k, k === 'lang' ? t('en', 'ar') : UI.theme === 'day' ? 'night' : 'day'); repaint(); };
 const STATE = { pending: ['بانتظار الدفع', 'Awaiting payment', 'warn'], paid: ['مدفوع', 'Paid', 'ok'], failed: ['لم ينجح', 'Failed', 'bad'], refunding: ['قيد الاسترداد', 'Refunding', 'warn'], refunded: ['مسترد', 'Refunded', ''], mismatch: ['مبلغ غير مطابق', 'Amount mismatch', 'bad'], duplicate: ['دفعة مكررة', 'Duplicate payment', 'bad'], awaiting_transfer: ['بانتظار التحويل', 'Awaiting transfer', 'warn'], proof_received: ['تم استلام الإثبات', 'Receipt received', 'warn'], verifying: ['قيد التحقق', 'Being checked', 'warn'], accepted: ['مقبول', 'Accepted', 'ok'], rejected: ['مرفوض', 'Rejected', 'bad'], active: ['فعّال', 'Active', 'ok'], trial: ['تجريبي', 'Trial', 'ok'], past_due: ['تعذّر التجديد', 'Renewal failed', 'bad'], expired: ['منتهي', 'Ended', ''], suspended: ['موقوف', 'Suspended', 'bad'], draft: ['مسودة', 'Draft', ''], scheduled: ['مجدول', 'Scheduled', 'warn'], published: ['منشور', 'Published', 'ok'], archived: ['مسحوب من البيع', 'Withdrawn', ''], on: ['مفعّل', 'On', 'ok'], off: ['متوقف', 'Off', ''], late: ['انتهت مهلة الدفع', 'Payment window closed', ''] };
 const tag = (s) => { const x = STATE[s] || [s, s, '']; return h`<span class="tag ${x[2]}">${t(x[0], x[1])}</span>`; };
