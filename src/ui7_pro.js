@@ -134,7 +134,7 @@ function resetAll(){
   HIST.lock=true;
   const keep={};['lang','theme','muted','projName','v','custom'].forEach(k=>{if(k in S)keep[k]=S[k]});
   Object.keys(S).forEach(k=>delete S[k]);
-  Object.assign(S,JSON.parse(JSON.stringify(DEF)),keep);S.ls=JSON.parse(JSON.stringify(LSD));
+  Object.assign(S,JSON.parse(JSON.stringify(DEF)),keep);
   Object.keys(MKS).forEach(k=>delete MKS[k]);
   try{pauseVids()}catch(e){}
   sizeCanvas();loadFonts();blurKeyBump();chapters();refresh();galDraw();autoSound(true);

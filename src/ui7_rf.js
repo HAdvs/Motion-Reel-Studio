@@ -2,47 +2,36 @@
 Object.assign(TN,{
   rfMono:{en:['Mono Match Cut','Your logo holds still in the centre while a black & white world cuts around it on the beat — cards, bags, buildings, posters, brand sheets — ending on your name.'],ar:['قطع مطابق أبيض وأسود','شعارك ثابت في المنتصف والعالم حوله يتبدّل بالأبيض والأسود مع الإيقاع — بطاقات، حقائب، مبانٍ، ملصقات وصفحات هوية — وينتهي باسمك.']},
   rfGrid:{en:['Grid Reveal','A 3×3 wall of your photos fills in black & white, turns to colour tile by tile, then breaks into full-screen cuts on the beat.'],ar:['كشف الشبكة','جدار 3×3 من صورك يمتلئ بالأبيض والأسود، ثم يتلوّن مربعاً مربعاً، ثم ينطلق بلقطات كاملة الشاشة مع الإيقاع.']},
-  rfBuild:{en:['Logo Build','Your mark is constructed on a grid card — guides, columns, pen, reflect — then shown across brand applications, flying cards and an end card.'],ar:['بناء الشعار','يُبنى شعارك على بطاقة شبكية — خطوط إرشاد، أعمدة، قلم، انعكاس — ثم يظهر في تطبيقات الهوية وبطاقات طائرة وخاتمة.']},
   rfWall:{en:['Wall Calendar','A clipped wall calendar flips month by month over the street — your photo on top, the month below, in pop colours.'],ar:['تقويم جداري','تقويم مثبّت بمشبك يقلب شهراً بعد شهر فوق مشهد الشارع — صورتك في الأعلى والشهر في الأسفل بألوان بوب.']},
   rfPad:{en:['Slice Your Year','A poster calendar on black — the giant year is sliced away and filled back month by month.'],ar:['اقطع سنتك','ملصق تقويم على خلفية سوداء — رقم السنة الكبير يُقطع ويعود ليمتلئ شهراً بعد شهر.']},
-  rfCards:{en:['Name Cards','Portrait name cards — name and what they love, in handwriting — stack up and peel away.'],ar:['بطاقات الأسماء','بطاقات بصورة واسم وما يحبه الشخص بخط اليد — تتراكم ثم تُسحب واحدة تلو الأخرى.']},
   rfColor:{en:['Colour of the Year','Colour chips count up the years, the new colour fills in like liquid, then takes over your photos.'],ar:['لون السنة','بطاقات الألوان تعدّ السنوات، ثم يمتلئ اللون الجديد كالسائل ويغمر صورك.']}});
-['rfMono','rfGrid','rfBuild','rfWall','rfPad','rfCards','rfColor'].forEach(k=>{TN[k.toLowerCase()]={en:[TN[k].en[0],''],ar:[TN[k].ar[0],'']}});
-LIB.push({k:'rfmono',n:'Mono Cut'},{k:'rfgrid',n:'City Rush'},{k:'rfbuild',n:'Build House'},{k:'rfwall',n:'Street Pop'},{k:'rfpad',n:'Lo-fi Pages'},{k:'rfcards',n:'Music Box'},{k:'rfcolor',n:'Aqua House'});
+['rfMono','rfGrid','rfWall','rfPad','rfColor'].forEach(k=>{TN[k.toLowerCase()]={en:[TN[k].en[0],''],ar:[TN[k].ar[0],'']}});
+LIB.push({k:'rfmono',n:'Mono Cut'},{k:'rfgrid',n:'City Rush'},{k:'rfwall',n:'Street Pop'},{k:'rfpad',n:'Lo-fi Pages'},{k:'rfcolor',n:'Aqua House'});
 FS.push(
  ['brand','editorial','rmTag','text','rfMono'],['brand','editorial','rmWord','text','rfMono'],['brand','editorial','rmInfo','text','rfMono'],['brand','editorial','rmUrl','text','rfMono'],['brand','colour','rmCol','color','rfMono'],['brand','colour','rmBg','color','rfMono'],
  ['brand','colour','rgMono','check','rfGrid'],
- ['brand','editorial','rbTag','text','rfBuild'],['brand','editorial','rbTag2','text','rfBuild'],['brand','editorial','rbAbout','text','rfBuild'],['brand','editorial','rbUrl','text','rfBuild'],['brand','editorial','rbHandle','text','rfBuild'],
- ['brand','colour','rbC1','color','rfBuild'],['brand','colour','rbC2','color','rfBuild'],['brand','colour','rbC3','color','rfBuild'],['brand','colour','rbC4','color','rfBuild'],['brand','colour','rbC5','color','rfBuild'],
  ['brand','editorial','rwYear','text','rfWall'],['brand','editorial','rwMonths','text','rfWall'],['brand','editorial','rwDays','text','rfWall'],['brand','editorial','rwBrand','text','rfWall'],['brand','colour','rwPop','check','rfWall'],['brand','slots','rwS1','slot','rfWall'],['brand','slots','rwS2','slot','rfWall'],['brand','slots','rwS3','slot','rfWall'],
  ['brand','editorial','rpYear','text','rfPad'],['brand','editorial','rpW1','text','rfPad'],['brand','editorial','rpW2','text','rfPad'],['brand','editorial','rpMonths','text','rfPad'],['brand','editorial','rpDays','text','rfPad'],['brand','editorial','rpF1','text','rfPad'],['brand','editorial','rpF2','text','rfPad'],
  ['brand','colour','rpPaper','color','rfPad'],['brand','colour','rpInk','color','rfPad'],['brand','colour','rpBg','color','rfPad'],
- ['brand','editorial','rcList','text','rfCards'],['brand','editorial','rcL1','text','rfCards'],['brand','editorial','rcL2','text','rfCards'],['brand','editorial','rcBrand','text','rfCards'],['brand','colour','rcCard','color','rfCards'],['brand','colour','rcInk','color','rfCards'],['brand','colour','rcBg','color','rfCards'],
  ['brand','editorial','rcoHead','text','rfColor'],['brand','editorial','rcoYears','text','rfColor'],['brand','editorial','rcoChip','text','rfColor'],['brand','editorial','rcoNew','text','rfColor'],['brand','editorial','rcoName','text','rfColor'],['brand','editorial','rcoSoon','text','rfColor'],['brand','editorial','rcoCaps','text','rfColor'],['brand','editorial','rcoMarq','text','rfColor'],['brand','editorial','rcoEnd','text','rfColor'],['brand','editorial','rcoSub','text','rfColor'],['brand','editorial','rcoUrl','text','rfColor'],
  ['brand','colour','rcoHex','color','rfColor'],['brand','colour','rcoBg','color','rfColor']);
 Object.assign(L.en,{
  f_rmTag:'Here: tagline under the name (end card)',f_rmWord:'Here: big word on the black book',f_rmInfo:'Here: small info line ( · between items)',f_rmUrl:'Here: website (browser bar & sheets)',f_rmCol:'Logo colour',f_rmBg:'Dark scenes background',
  f_rgMono:'Start in black & white, then colour',
- f_rbTag:'Here: big line under the logo',f_rbTag2:'Here: second line (accent colour)',f_rbAbout:'Here: text on the browser card',f_rbUrl:'Here: website (browser bar & end card)',f_rbHandle:'Here: handle under the website',
- f_rbC1:'Primary (logo)',f_rbC2:'Paper / cream',f_rbC3:'Light tint',f_rbC4:'Deep shade',f_rbC5:'Accent',
  f_rwYear:'Here: calendar year',f_rwMonths:'Here: month names ( / between months)',f_rwDays:'Here: weekday letters (space between)',f_rwBrand:'Here: small brand at the bottom of each page',f_rwPop:'Pop-art print on the photos',f_rwS1:'Street background 1',f_rwS2:'Street background 2',f_rwS3:'Street background 3',
  f_rpYear:'Here: the giant year',f_rpW1:'Here: cover word on the left',f_rpW2:'Here: cover word on the right',f_rpMonths:'Here: month names ( / between months)',f_rpDays:'Here: weekday letters (space between)',f_rpF1:'Here: credit on the left (under the poster)',f_rpF2:'Here: credit on the right',
  f_rpPaper:'Poster paper',f_rpInk:'Poster ink',f_rpBg:'Background',
- f_rcList:'Here: name — what they love ( / between cards)',f_rcL1:'Here: first label on the card',f_rcL2:'Here: second label on the card',f_rcBrand:'Here: vertical brand on the card edge',f_rcCard:'Card paper',f_rcInk:'Card ink',f_rcBg:'Background',
  f_rcoHead:'Here: small title above the year',f_rcoYears:'Here: years list — year · name · #hex ( / between)',f_rcoChip:'Here: brand on every chip',f_rcoNew:'Here: the new year',f_rcoName:'Here: the new colour name',f_rcoSoon:'Here: text on the “?” chip',f_rcoCaps:'Here: captions under the chip ( / between)',f_rcoMarq:'Here: scrolling big text',f_rcoEnd:'Here: end title',f_rcoSub:'Here: end question',f_rcoUrl:'Here: website at the bottom',
  f_rcoHex:'The new colour',f_rcoBg:'Paper background'});
 Object.assign(L.ar,{
  f_rmTag:'هنا الشعار اللفظي تحت الاسم (الخاتمة)',f_rmWord:'هنا الكلمة الكبيرة على الكتاب الأسود',f_rmInfo:'هنا سطر المعلومات الصغير ( · بين العناصر)',f_rmUrl:'هنا الموقع (شريط المتصفح والصفحات)',f_rmCol:'لون الشعار',f_rmBg:'خلفية اللقطات الداكنة',
  f_rgMono:'ابدأ بالأبيض والأسود ثم لوّن',
- f_rbTag:'هنا السطر الكبير تحت الشعار',f_rbTag2:'هنا السطر الثاني (بلون مميز)',f_rbAbout:'هنا نص بطاقة المتصفح',f_rbUrl:'هنا الموقع (المتصفح والخاتمة)',f_rbHandle:'هنا الحساب تحت الموقع',
- f_rbC1:'اللون الأساسي (الشعار)',f_rbC2:'لون الورق / الكريمي',f_rbC3:'لون فاتح',f_rbC4:'لون داكن',f_rbC5:'لون مميز',
  f_rwYear:'هنا سنة التقويم',f_rwMonths:'هنا أسماء الأشهر ( / بين الأشهر)',f_rwDays:'هنا حروف أيام الأسبوع (مسافة بينها)',f_rwBrand:'هنا اسم العلامة الصغير أسفل كل صفحة',f_rwPop:'طباعة بوب آرت على الصور',f_rwS1:'خلفية الشارع 1',f_rwS2:'خلفية الشارع 2',f_rwS3:'خلفية الشارع 3',
  f_rpYear:'هنا رقم السنة الكبير',f_rpW1:'هنا كلمة الغلاف يساراً',f_rpW2:'هنا كلمة الغلاف يميناً',f_rpMonths:'هنا أسماء الأشهر ( / بين الأشهر)',f_rpDays:'هنا حروف أيام الأسبوع (مسافة بينها)',f_rpF1:'هنا التوقيع يساراً (تحت الملصق)',f_rpF2:'هنا التوقيع يميناً',
  f_rpPaper:'ورق الملصق',f_rpInk:'حبر الملصق',f_rpBg:'الخلفية',
- f_rcList:'هنا الاسم — ما يحبه ( / بين البطاقات)',f_rcL1:'هنا العنوان الأول على البطاقة',f_rcL2:'هنا العنوان الثاني على البطاقة',f_rcBrand:'هنا اسم العلامة العمودي على حافة البطاقة',f_rcCard:'ورق البطاقة',f_rcInk:'حبر البطاقة',f_rcBg:'الخلفية',
  f_rcoHead:'هنا العنوان الصغير فوق السنة',f_rcoYears:'هنا قائمة السنوات — السنة · الاسم · ‎#اللون ( / بينها)',f_rcoChip:'هنا اسم العلامة على كل بطاقة لون',f_rcoNew:'هنا السنة الجديدة',f_rcoName:'هنا اسم اللون الجديد',f_rcoSoon:'هنا النص على بطاقة «؟»',f_rcoCaps:'هنا العبارات تحت البطاقة ( / بينها)',f_rcoMarq:'هنا النص الكبير المتحرك',f_rcoEnd:'هنا عنوان الخاتمة',f_rcoSub:'هنا سؤال الخاتمة',f_rcoUrl:'هنا الموقع في الأسفل',
  f_rcoHex:'اللون الجديد',f_rcoBg:'خلفية الورق'});
-BKMAP.bkA.push('rmCol','rbC5');BKMAP.bkP.push('rbC1');BKMAP.bkL.push('rbC2');BKMAP.bkD.push('rbC4');
+BKMAP.bkA.push('rmCol');
 rfLoad();
 /* ================= rfShield — Brand Flash ================= */
 TN.rfShield={en:['Brand Flash','Sixty hard cuts in seven seconds: posters, stage screen, stats, boxes, cards, phone, app icon and the logo grid — your logo, name, copy and photos in the same type and the same layout.'],ar:['فلاش الهوية','ستون قطعاً سريعاً في سبع ثوانٍ: ملصقات، شاشة مسرح، أرقام، علب، بطاقات، جوال، أيقونة تطبيق وشبكة الشعار — بشعارك واسمك ونصوصك وصورك بنفس الخط ونفس التوزيع.']};
