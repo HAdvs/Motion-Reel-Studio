@@ -43,14 +43,16 @@ def tap(*qs,sec=40,wait=1.5):
 def ok(x,p,i=''):
     print(('PASS ' if p else 'FAIL ')+x+('' if p else ' — '+str(i)),flush=True)
     if not p:bad.append(x);shot('fail')
+    if x.startswith('without') or not p:print(adb('shell','dumpsys','activity','exit-info',PKG)[:700],flush=True)
 def code():
     m=re.search(r'versionCode=(\d+)',adb('shell','dumpsys','package',PKG));return int(m.group(1)) if m else 0
 def notes():return adb('shell','dumpsys','notification','--noredact')
-adb('shell','settings','put','global','hide_error_dialogs','1');time.sleep(20)
+adb('shell','settings','put','global','hide_error_dialogs','1');time.sleep(80) # Google services on a fresh emulator settle first, and take apps down while they do
 for k in('window_animation_scale','transition_animation_scale','animator_duration_scale'):adb('shell','settings','put','global',k,'0')
 print(adb('install','-r','-g',OLD,t=240).strip());old=code();adb('logcat','-c');adb('shell','am','start','-W','-n',ACT);time.sleep(10)
 ok('the app asks once to update by itself',bool(seek('فعّل التحديث التلقائي',sec=60)));shot('setup');tap('لاحقاً')
 ok('without the permission it says a new version is out',bool(seek('نسخة جديدة من التطبيق*',sec=40)));shot('prompt');tap('لاحقاً')
+if not adb('shell','pidof',PKG).strip():print('the app was closed:',adb('shell','dumpsys','activity','exit-info',PKG)[:900],flush=True)
 tap('tab_account');tap('داكن',wait=2);adb('shell','input','keyevent','3')
 t=time.time()
 while time.time()-t<120 and '9.9.9' not in notes():time.sleep(3)
