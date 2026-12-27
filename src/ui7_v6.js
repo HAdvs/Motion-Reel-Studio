@@ -198,24 +198,11 @@ const MKSP=v6P([300,400,400,400,500,400,300,400,300,700,300,300,300,300,300,300,
   draw(g,W,H,fr){const k=v6at(P,fr.t),X=W/720,Y=H/900,s=X;g.fillStyle=bgc('#d3d0cc');g.fillRect(0,0,W,H);
    for(let d=OFF.length-1;d>=0;d--){const o=OFF[d],b=BASE[(k-d+70)%7],ix=(k-d+70)%7;poster(g,mi(ix),(b[0]+o[0])*X,(b[1]+o[1])*Y,b[2]*X,b[3]*Y,b[4]+o[2],X,Y,s,20+ix)}}});
  mk('mkStack',v6rep([372,465,539,736,0],7),[[0,0,0],[-14,-22,-.6],[10,-30,.5],[-24,-12,1]],.3);}
-/* ---------- 17 Paper Wall: sixteen crumpled sheets on a concrete wall turn into one photo ---------- */
-{const P=v6P([350,...v6rep(80,15),1500]);
- function concrete(W,H){const k='cc'+W+'x'+H+ub()+(S.paperFx?'':'n');if(V6[k])return V6[k];const c=v6cv(W,H),g=c.getContext('2d'),r=rng(66);g.fillStyle=bgc('#8b8a7a');g.fillRect(0,0,W,H);
-  for(let i=0;i<260;i++){g.fillStyle=`rgba(${r()<.5?'40,40,30':'200,200,185'},${r()*.08})`;g.beginPath();g.arc(r()*W,r()*H,(10+r()*80)*W/506,0,7);g.fill()}
-  for(let i=0;i<70;i++){const x=r()*W;g.fillStyle=`rgba(40,40,30,${.04+r()*.08})`;g.fillRect(x,0,(1+r()*6)*W/506,H)}
-  g.globalCompositeOperation='overlay';g.globalAlpha=.5;g.drawImage(v6grain(W,H),0,0,W,H);return V6[k]=c}
- v6reg('mkWall',{pv:1,sz:'916',build:v6build(P,k=>[0]),
-  draw(g,W,H,fr){const k=v6at(P,fr.t),X=W/506,Y=H/900,s=X;g.drawImage(concrete(W,H),0,0);
-   const gx=51*X,gy=168*Y,cw=99.25*X,ch=139.75*Y;g.save();g.shadowColor='rgba(0,0,0,.3)';g.shadowBlur=10*s;g.fillStyle='#e9e9e6';g.fillRect(gx,gy,cw*4,ch*4);g.restore();
-   for(let n=0;n<16;n++){const i=n%4,j=(n/4)|0,x=gx+i*cw+.8*s,y=gy+j*ch+.8*s,w=cw-1.6*s,h=ch-1.6*s;
-    if(k>=n+1)v6clip(g,x,y,w,h,()=>coverZ(g,mi(0),gx,gy,cw*4,ch*4,1,0,0));else{g.fillStyle='#f6f6f4';g.fillRect(x,y,w,h)}
-    {const t=v6crumple(w,h,100+n);v6over(g,t,x,y,w,h,'multiply',k>=n+1?.38:.6);v6over(g,t,x,y,w,h,k>=n+1?'soft-light':'screen',k>=n+1?.8:.4)}}}})}
-
 BGP.mkGlassine='glBg';BGK.mkGlassine={glBg:['c']};['slFlap','slDoor','slRing','slSlats','slTorn','slWeave','slPaper','mkJigsaw'].forEach(k=>{MAT[k]=1});MAT.mkString=f=>v6at(MKSP,f.t)>=11;
-const V6IDS=['slFlap','slDoor','slRing','slSlats','slSpiral','slTorn','slWeave','slPaper','slStamp','mkFolder','mkGlassine','mkString','mkJigsaw','mkPins','mkStack','mkWall'];
+const V6IDS=['slFlap','slDoor','slRing','slSlats','slSpiral','slTorn','slWeave','slPaper','slStamp','mkFolder','mkGlassine','mkString','mkJigsaw','mkPins','mkStack'];
 {let at=ORDER.indexOf('scCollage');for(const id of V6IDS){if(at>=0)ORDER.splice(++at,0,id);else ORDER.push(id)}}
 for(const id of V6IDS){SUG[id]={lib:'',sfx:'tap'};BGD[id]='#d6d3cf'}
-Object.assign(NEED,{flash:6,slFlap:6,slDoor:6,slRing:10,slSlats:8,slSpiral:3,slTorn:8,slWeave:4,slPaper:4,slStamp:4,mkFolder:10,mkGlassine:4,mkString:6,mkJigsaw:1,mkPins:9,mkStack:7,mkWall:1});
+Object.assign(NEED,{flash:6,slFlap:6,slDoor:6,slRing:10,slSlats:8,slSpiral:3,slTorn:8,slWeave:4,slPaper:4,slStamp:4,mkFolder:10,mkGlassine:4,mkString:6,mkJigsaw:1,mkPins:9,mkStack:7});
 const V6TN={slFlap:[['Split Flap','One horizontal cut: the bottom half turns to the next photo first, then the top follows.'],['قلّاب أفقي','قطع أفقي واحد: النصف السفلي يتحول للصورة التالية أولاً ثم يلحقه العلوي.']],
  slDoor:[['Split Door','One vertical cut: the right half opens on the next photo, then the left follows.'],['باب منقسم','قطع عمودي واحد: النصف الأيمن يفتح على الصورة التالية ثم يلحقه الأيسر.']],
  slRing:[['Ring Binder','Pages turn on four binder rings, one photo per page.'],['ملف الحلقات','صفحات تُقلب على أربع حلقات، صورة لكل صفحة.']],
@@ -230,8 +217,7 @@ const V6TN={slFlap:[['Split Flap','One horizontal cut: the bottom half turns to 
  mkString:[['String Envelope','The string unwinds, the flap opens, a photo card comes out and the photos follow.'],['ظرف الخيط','الخيط ينفك والغطاء ينفتح وتخرج بطاقة الصورة ثم تتوالى الصور.']],
  mkJigsaw:[['Jigsaw','Puzzle pieces drop into place until your photo is whole.'],['أحجية','قطع الأحجية تنزل في أماكنها حتى تكتمل صورتك.']],
  mkPins:[['Pinned Grid','Nine pinned photos swing up one by one in a 3×3 grid, then come down.'],['شبكة الدبابيس','تسع صور مثبتة بدبابيس تظهر واحدة تلو الأخرى في شبكة ٣×٣ ثم تختفي.']],
- mkStack:[['Poster Stack','A new folded poster lands neatly on top of the stack every beat.'],['رزمة بوسترات','بوستر مطوي جديد يستقر فوق الرزمة مع كل نبضة.']],
- mkWall:[['Paper Wall','Sixteen crumpled sheets on a concrete wall turn, one by one, into your photo.'],['جدار الورق','ست عشرة ورقة مجعدة على جدار خرساني تتحول واحدة تلو الأخرى إلى صورتك.']]};
+ mkStack:[['Poster Stack','A new folded poster lands neatly on top of the stack every beat.'],['رزمة بوسترات','بوستر مطوي جديد يستقر فوق الرزمة مع كل نبضة.']]};
 for(const id in V6TN)TN[id]={en:V6TN[id][0],ar:V6TN[id][1]};
 FS.push(['brand','editorial','fdText','text','mkFolder'],['brand','colour','fdKraft','color','mkFolder'],['brand','colour','ssPink','color','mkString'],['brand','colour','glBg','color','mkGlassine'],['brand','colour','glEnv','color','mkGlassine']);
 Object.assign(L.en,{f_fdText:'Here: folder title',f_fdKraft:'Folder',f_ssPink:'Envelope',f_glBg:'Background',f_glEnv:'Envelope'});
