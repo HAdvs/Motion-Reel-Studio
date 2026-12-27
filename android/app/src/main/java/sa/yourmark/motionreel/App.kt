@@ -4,7 +4,12 @@ import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.os.Build
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.work.Constraints
+import androidx.work.ExistingWorkPolicy
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequestBuilder
@@ -25,6 +30,7 @@ import sa.yourmark.motionreel.data.ToolRepository
 import sa.yourmark.motionreel.engine.Engine
 import sa.yourmark.motionreel.push.UpdateAlerts
 import sa.yourmark.motionreel.sync.SyncWorker
+import sa.yourmark.motionreel.update.Updater
 import java.util.concurrent.TimeUnit
 
 class App : Application() {
@@ -39,6 +45,7 @@ class App : Application() {
     lateinit var library: Library; private set
     lateinit var local: LocalStore; private set
     lateinit var engine: Engine; private set
+    lateinit var updater: Updater; private set
 
     override fun onCreate() {
         super.onCreate()
@@ -54,6 +61,8 @@ class App : Application() {
         library = Library(this)
         local = LocalStore(this, scope)
         engine = Engine(this, tool)
+        updater = Updater(this, scope) { prefs.autoUpdate }
+        watch()
         engine.onCatalog = library::update
         engine.onExported = { cloud.log("export", it) }
         channels()
@@ -62,6 +71,16 @@ class App : Application() {
             PeriodicWorkRequestBuilder<SyncWorker>(1, TimeUnit.HOURS).setConstraints(online).build())
         UpdateAlerts.subscribe(prefs.updateAlerts)
     }
+
+    /** someone is looking at the app right now */
+    @Volatile var inFront = false; private set
+
+    /** Updates go in while the app is not in use: ten minutes after it was left, or in the hourly check. */
+    private fun watch() = ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
+        override fun onStart(owner: LifecycleOwner) { inFront = true; WorkManager.getInstance(this@App).cancelUniqueWork("mrs-away") }
+        override fun onStop(owner: LifecycleOwner) { inFront = false
+            if (prefs.autoUpdate) WorkManager.getInstance(this@App).enqueueUniqueWork("mrs-away", ExistingWorkPolicy.REPLACE, OneTimeWorkRequestBuilder<SyncWorker>().setInitialDelay(BuildConfig.AWAY_SECONDS, TimeUnit.SECONDS).build()) }
+    })
 
     private fun channels() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return

@@ -13,7 +13,11 @@ val localProps = Properties().apply {
 fun cfg(key: String): String = (System.getenv(key)?.takeIf { it.isNotBlank() } ?: localProps.getProperty(key) ?: "").trim()
 fun q(v: String) = "\"" + v.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
-val runNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+val runNumber = cfg("MRS_VERSION_CODE").ifEmpty { System.getenv("GITHUB_RUN_NUMBER") ?: "1" }.toInt()
+/* what people see is this and the build number: 2.2.31 */
+val appVersion = Properties().apply { rootProject.file("version.properties").inputStream().use { load(it) } }.getProperty("APP_VERSION")!!
+/* Google Play updates its own installs, and does not allow an app to do it itself */
+val forPlay = cfg("MRS_PLAY") == "1"
 
 android {
     namespace = "sa.yourmark.motionreel"
@@ -24,7 +28,10 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = runNumber
-        versionName = "2.0.$runNumber"
+        versionName = "$appVersion.$runNumber"
+        buildConfigField("long", "AWAY_SECONDS", "600L")
+        buildConfigField("boolean", "SELF_UPDATE", "${!forPlay}")
+        buildConfigField("String", "UPDATE_URL", q("https://github.com/HAdvs/Motion-Reel-Studio/releases/download/android-latest/app.json"))
         buildConfigField("String", "FB_API_KEY", q(cfg("FB_API_KEY")))
         buildConfigField("String", "FB_APP_ID", q(cfg("FB_APP_ID")))
         buildConfigField("String", "FB_PROJECT_ID", q(cfg("FB_PROJECT_ID")))
@@ -60,7 +67,12 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName("release")
         }
-        debug { versionNameSuffix = "-debug" }
+        debug {
+            versionNameSuffix = "-debug"
+            /* tests only: another place to look for updates */
+            cfg("MRS_AWAY_SECONDS").takeIf { it.isNotEmpty() }?.let { buildConfigField("long", "AWAY_SECONDS", it + "L") }
+            cfg("MRS_UPDATE_URL").takeIf { it.isNotEmpty() }?.let { buildConfigField("String", "UPDATE_URL", q(it)) }
+        }
     }
 
     compileOptions {
@@ -71,6 +83,7 @@ android {
     buildFeatures { compose = true; buildConfig = true }
     packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
 
+    if (!forPlay) for (t in listOf("debug", "release")) sourceSets[t].manifest.srcFile("src/selfupdate/AndroidManifest.xml")
     sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/engineAssets"))
 }
 

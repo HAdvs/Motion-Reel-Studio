@@ -41,6 +41,7 @@ class AppState : ViewModel() {
     val devices = app.cloud.devices
     val activity = app.cloud.activity
     val online = app.net.online
+    val updater = app.updater
 
     /** the phone's copies and the account's projects, as one list */
     val projects: StateFlow<List<CloudProject>> = combine(user, app.cloud.projects, app.local.all) { u, cloud, local ->
@@ -83,7 +84,7 @@ class AppState : ViewModel() {
             app.cloud.revoked.collect { if (it && user.value != null) { app.auth.signOut(); secure.signedInAt = 0; _endedRemotely.value = true } }
         }
         viewModelScope.launch { while (true) { lock.checkIdle(); delay(10_000) } }
-        viewModelScope.launch { checkTool() }
+        viewModelScope.launch { checkTool(); bringNew() }
     }
 
     /** Projects made before signing in move into the account. */
@@ -139,7 +140,17 @@ class AppState : ViewModel() {
     }
 
     /* ---------- the engine's own updates ---------- */
-    suspend fun checkTool() { _toolRemote.value = app.tool.fetchRemote(); _toolActive.value = app.tool.active() }
+    /** With automatic updates on, what is new arrives by itself: the app in the background, templates while no project is open. */
+    private suspend fun bringNew() {
+        if (!prefs.autoUpdate) return
+        if (updater.release.value != null) { updater.fetchQuietly(); return }
+        if (toolUpdate && "editor" !in stack && !engine.opened.value && (_toolRemote.value?.minApp ?: 0) <= sa.yourmark.motionreel.BuildConfig.VERSION_CODE) installTool()
+    }
+    /** back in the app, perhaps from granting the permission */
+    fun returned() { if (updater.release.value != null) viewModelScope.launch { bringNew() } }
+    fun setAutoUpdate(on: Boolean) { prefs.autoUpdate = on; if (on) viewModelScope.launch { bringNew() } }
+
+    suspend fun checkTool() { updater.check(); _toolRemote.value = app.tool.fetchRemote(); _toolActive.value = app.tool.active() }
     val toolUpdate: Boolean get() = _toolRemote.value?.let { ToolRepository.newer(it.version, _toolActive.value.version) } == true
     suspend fun installTool(): Boolean {
         val r = _toolRemote.value ?: return false
@@ -156,7 +167,7 @@ class AppState : ViewModel() {
         val editing = "editor" in stack
         if (editing) { engine.close(); stack.remove("editor") }
         go("updates")
-        viewModelScope.launch { checkTool(); if (install && !editing && toolUpdate) installTool() }
+        viewModelScope.launch { checkTool(); if (install && updater.release.value != null) { if (editing) delay(1500); updater.start() } else if (install && !editing && toolUpdate) installTool() }
     }
 
     companion object { val TABS = listOf("library", "projects", "account") }
