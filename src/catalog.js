@@ -28,6 +28,10 @@ const CATALOG={
  svBar:['edit','Word Bar','شريط الكلمات','Photos and flashes behind a fixed bar of words.','صور وومضات خلف شريط كلمات ثابت.'],
  svWave:['cuts','Word Wave','موجة الكلمة','A rolling word column, then rapid cuts.','كلمة تتموّج ثم قطع سريع.'],
  sfFolder:['brand','Glass Folder','المجلد الزجاجي','A glass folder opens and its photos jump out one by one.','مجلد زجاجي ينفتح وتقفز صوره واحدة تلو الأخرى.'],
+ gxLens:['trans','Glass Lens','العدسة الزجاجية','A glass lens glides over the photo and opens the next.','عدسة زجاجية تعبر الصورة وتفتح التالية.'],
+ gxFlute:['trans','Fluted Glass','الزجاج المضلّع','A ribbed glass slab slides across and changes the photo.','لوح زجاج مضلّع ينزلق فيبدّل الصورة.'],
+ gxCaps:['wall','Glass Capsules','كبسولات زجاجية','Four glass capsules open one after the other.','أربع كبسولات زجاجية تنفتح بالتتابع.'],
+ gxStack:['wall','Glass Plates','ألواح زجاجية','Thick frosted plates, one photo in each, lift off in turn.','ألواح زجاج سميكة ترتفع واحدة بعد الأخرى.'],
  vgGrid:['paper','Vellum Grid','شبكة الورق الشفاف','Vellum lifts and photos build a square grid.','ينطوي الورق الشفاف وتبني الصور شبكة مربعة.'],
  stack:['paper','Card Stack','كروت متراكبة','Cards land on each other in a quick rhythm.','كروت تنزل فوق بعضها بإيقاع سريع.'],
  mkStack:['paper','Poster Stack','رزمة بوسترات','A folded poster lands on the pile every beat.','بوستر مطوي يستقر فوق الرزمة مع كل نبضة.'],
@@ -43,7 +47,6 @@ const CATALOG={
  slRing:['paper','Ring Binder','ملف الحلقات','Pages turn on four rings, one photo per page.','صفحات تُقلب على أربع حلقات، صورة لكل صفحة.'],
  slSpiral:['paper','Spiral Pad','دفتر سلك','A spiral-bound poster flips in two halves.','بوستر بسلك حلزوني يتقلّب نصفاه.'],
  mkJigsaw:['paper','Jigsaw','أحجية','Puzzle pieces complete a single photo.','قطع أحجية تكتمل لتصبح صورة واحدة.'],
- mkWall:['paper','Paper Wall','جدار الورق','Sixteen crumpled sheets turn into one photo.','ست عشرة ورقة مجعدة تتحول إلى صورتك.'],
 
  mkPins:['wall','Pinned Grid','شبكة الدبابيس','Nine pinned photos build a 3×3 grid.','تسع صور بدبابيس تبني شبكة ٣×٣.'],
  gdFlick:['wall','Grid Flicker','شبكة الوميض','The squares of a 3×3 grid keep changing.','مربعات شبكة ٣×٣ تتبدّل ثم تختفي.'],

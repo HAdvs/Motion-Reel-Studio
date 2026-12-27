@@ -42,8 +42,13 @@ function sfScene(f){const back=[],fan=[],top=[];
 function sfCard(g,U,V,k,p,plain){const w=558*p[2]*U,h=752*p[2]*V;g.save();g.translate(p[0]*U,(p[1]+2.5*p[2])*V);g.rotate(p[3]*Math.PI/180);
   if(!plain){g.save();g.shadowColor='rgba(30,14,34,.24)';g.shadowBlur=26*U;g.shadowOffsetY=9*U;g.fillStyle='#8c8790';rr(g,-w/2+1,-h/2+1,w-2,h-2,25*U);g.fill();g.restore()}
   rr(g,-w/2,-h/2,w,h,25*U);g.clip();coverZ(g,mi(k),-w/2,-h/2,w,h,1,0,0);g.restore()}
+/* one colour drives the whole folder: every shade keeps its distance from the reference's purple */
+Object.assign(DEF,{sfCol:'#582c60',sfBack:'#421c49',sfIcon:'#cdb868'});for(const k of['sfCol','sfBack','sfIcon'])if(S[k]===undefined)S[k]=DEF[k];
+const SF_C0=[88,44,96];let SF_C=SF_C0,SF_BK='#421c49';
+const sfT=(r,g,b,a)=>{let c=[r,g,b];if(SF_C!==SF_C0){const l=lumA(c)/lumA(SF_C0);c=l<1?SF_C.map(v=>v*(l>.5?1-(1-l)*(1-.55*lumA(SF_C)):l)):SF_C.map(v=>v+(255-v)*Math.min(1,(lumA([r,g,b])-lumA(SF_C0))/(1-lumA(SF_C0))))}return`rgba(${c.map(v=>Math.round(v))},${a==null?1:a})`};
+function sfPaint(){const k=String(rfS('sfCol')).toLowerCase();SF_C=k===DEF.sfCol?SF_C0:rgbA(k).slice(0,3);SF_BK=rfS('sfBack')===DEF.sfBack?sfT(66,28,73):rfS('sfBack')}
 function sfFront(g){g.beginPath();g.moveTo(148,521);g.bezierCurveTo(148,500,164,485,184,485);g.lineTo(312,485);g.bezierCurveTo(328,485,336,494,343,507);g.lineTo(355,529);g.bezierCurveTo(364,547,375,562,396,562);g.lineTo(536,562);g.bezierCurveTo(557,562,573,578,573,598);g.lineTo(573,762);g.bezierCurveTo(573,783,557,799,536,799);g.lineTo(184,799);g.bezierCurveTo(164,799,148,783,148,762);g.closePath()}
-function sfPlate(g,bk){const y=485-bk;g.fillStyle='#421c49';rr(g,162,y,396,799-y-20,34);g.fill()}
+function sfPlate(g,bk){const y=485-bk;g.fillStyle=SF_BK;rr(g,162,y,396,799-y-20,34);g.fill()}
 /* frosted glass without canvas filters, so every phone draws the same thing */
 function sfGlass(g,sc,f,bk,sw){const q=4,X=130,Y=440,w=460,h=380,[a,ag]=tmp(41,w/q,h/q);ag.setTransform(1,0,0,1,0,0);ag.globalAlpha=1;ag.fillStyle='#f0ebe2';ag.fillRect(0,0,w/q,h/q);ag.setTransform(1/q,0,0,1/q,-X/q,-Y/q);sfPlate(ag,bk);
   ag.translate(360,642);ag.scale(1/sw,1/sw);ag.translate(-360,-642);sc.forEach(([k,p])=>sfCard(ag,1,1,k,p,1));ag.setTransform(1,0,0,1,0,0);
@@ -52,20 +57,20 @@ function sfGlass(g,sc,f,bk,sw){const q=4,X=130,Y=440,w=460,h=380,[a,ag]=tmp(41,w
   step(42,8);step(43,10);step(44,8);step(45,4);step(46,2);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(src,X,Y,w,h)}
 TPL.sfFolder={fps:30,pv:.19,exact:1,clean:1,pure:1,sz:'916',
   build(){const b=Bld();for(let f=0;f<360;f++){const s=sfScene(f),ids=new Set();s.back.concat(s.top).forEach(x=>ids.add(mi(x[0])));const j=(f-74)%18===0&&f>=74&&f<74+18*SF_N;b.push({ph:'sf',t:f,sx:f===4||f===35||j?'whoosh':null},[...ids])}return b.T},
-  draw(g,W,H,fr){const f=fr.t,U=W/720,V=H/1280;const bgr=bgc('#f2eee4'),dk=lumA(rgbA(bgr))<.45;g.fillStyle=bgr;g.fillRect(0,0,W,H);
+  draw(g,W,H,fr){sfPaint();const f=fr.t,U=W/720,V=H/1280;const bgr=bgc('#f2eee4'),dk=lumA(rgbA(bgr))<.45;g.fillStyle=bgr;g.fillRect(0,0,W,H);
     /* the two pairs of rings draw themselves outwards */
     const rg=SF_K(SF_RING,f)[0];if(rg>0){g.save();g.scale(U,V);g.lineWidth=1.2;g.strokeStyle=dk?'rgba(255,255,255,.16)':'rgba(60,48,66,.17)';
       for(const[y,R,s]of[[313,426,-1],[451,517,-1],[974,512,1],[1113,430,1]]){const h=Math.asin(Math.min(1,rg*1.02/R)),c=y+s*R,m=s<0?Math.PI/2:-Math.PI/2;g.beginPath();g.arc(360,c,R,m-h,m+h);g.stroke()}g.restore()}
     const dy=(f<SF_TOP.length?SF_TOP[Math.floor(f)]:485)-485,bk=SF_K(SF_BACK,f)[0],sw=SF_K(SF_SWELL,f)[0],sc=sfScene(f);
     const hid=sc.top.some(([k])=>{const r=f-SF_T(k);return r>=4&&r<=15});
     const folder=fn=>{g.save();g.scale(U,V);g.translate(360,642+dy);g.scale(sw,sw);g.translate(-360,-642);fn();g.restore()};
-    if(!hid)folder(()=>{const a=Math.max(0,Math.min(1,(f-21)/8));if(a>0){const c=dk?'255,255,255':'92,48,100',k=dk?.05:.08,q=g.createLinearGradient(0,442-bk,0,830);q.addColorStop(0,`rgba(${c},${k*a})`);q.addColorStop(.72,`rgba(${c},${k*a})`);q.addColorStop(1,`rgba(${c},0)`);g.fillStyle=q;rr(g,131,442-bk,457,388+bk,50);g.fill()}
-      g.save();g.shadowColor='rgba(66,22,72,.5)';g.shadowBlur=34*U;g.shadowOffsetY=17*U;g.fillStyle='#3b1541';rr(g,156,600,409,196,36);g.fill();g.restore();sfPlate(g,bk)});
+    if(!hid)folder(()=>{const a=Math.max(0,Math.min(1,(f-21)/8));if(a>0){const c=a=>dk?`rgba(255,255,255,${a})`:sfT(92,48,100,a),k=dk?.05:.08,q=g.createLinearGradient(0,442-bk,0,830);q.addColorStop(0,c(k*a));q.addColorStop(.72,c(k*a));q.addColorStop(1,c(0));g.fillStyle=q;rr(g,131,442-bk,457,388+bk,50);g.fill()}
+      g.save();g.shadowColor=sfT(66,22,72,.5);g.shadowBlur=34*U;g.shadowOffsetY=17*U;g.fillStyle=sfT(59,21,65);rr(g,156,600,409,196,36);g.fill();g.restore();sfPlate(g,bk)});
     sc.back.forEach(([k,p])=>sfCard(g,U,V,k,p));
     if(!hid)folder(()=>{
       g.save();sfFront(g);g.clip();sfGlass(g,sc.back,f,bk,sw);
-      let q=g.createLinearGradient(0,485,0,800);q.addColorStop(0,'rgba(178,134,190,.22)');q.addColorStop(.62,'rgba(150,96,160,.2)');q.addColorStop(1,'rgba(120,70,130,0)');g.fillStyle=q;g.fillRect(140,480,440,325);
-      q=g.createLinearGradient(0,485,0,800);[[0,'94,50,102',.1],[.2,'92,48,100',.24],[.38,'89,45,97',.52],[.5,'86,42,94',.74],[.58,'90,46,98',.95],[.64,'82,41,91',1],[.7,'78,37,85',1],[.81,'67,29,74',1],[1,'56,19,62',1]].forEach(([s,c,a])=>q.addColorStop(s,`rgba(${c},${a})`));g.fillStyle=q;g.fillRect(140,480,440,325);
+      let q=g.createLinearGradient(0,485,0,800);q.addColorStop(0,sfT(178,134,190,.22));q.addColorStop(.62,sfT(150,96,160,.2));q.addColorStop(1,sfT(120,70,130,0));g.fillStyle=q;g.fillRect(140,480,440,325);
+      q=g.createLinearGradient(0,485,0,800);[[0,'94,50,102',.1],[.2,'92,48,100',.24],[.38,'89,45,97',.52],[.5,'86,42,94',.74],[.58,'90,46,98',.95],[.64,'82,41,91',1],[.7,'78,37,85',1],[.81,'67,29,74',1],[1,'56,19,62',1]].forEach(([s,c,a])=>q.addColorStop(s,sfT(...c.split(',').map(Number),a)));g.fillStyle=q;g.fillRect(140,480,440,325);
       /* light caught by the two sides */
       {const[c,cg]=tmp(47,42,200);for(const s of[0,1]){cg.globalCompositeOperation='source-over';cg.clearRect(0,0,42,200);let t=cg.createLinearGradient(s?42:0,0,s?0:42,0);[[0,.36],[.2,.27],[.45,.13],[.7,.04],[1,0]].forEach(([p,a])=>t.addColorStop(p,`rgba(255,226,250,${a})`));cg.fillStyle=t;cg.fillRect(0,0,42,200);
         cg.globalCompositeOperation='destination-in';t=cg.createLinearGradient(0,0,0,200);t.addColorStop(0,'rgba(0,0,0,.8)');t.addColorStop(.55,'#000');t.addColorStop(.8,'rgba(0,0,0,.55)');t.addColorStop(1,'rgba(0,0,0,0)');cg.fillStyle=t;cg.fillRect(0,0,42,200);g.drawImage(c,s?531:148,s?562:485,42,s?122:199)}}
@@ -73,11 +78,13 @@ TPL.sfFolder={fps:30,pv:.19,exact:1,clean:1,pure:1,sz:'916',
       const gx=(((f-57+62.75)%125.5+125.5)%125.5-62.75)*29+360;if(f>44&&gx>60&&gx<680){g.save();g.transform(1,0,-.32,1,0,0);const x=gx+.32*690;q=g.createLinearGradient(x-55,0,x+55,0);q.addColorStop(0,'rgba(255,224,196,0)');q.addColorStop(.5,'rgba(255,224,196,.17)');q.addColorStop(1,'rgba(255,224,196,0)');g.fillStyle=q;g.fillRect(x-55,480,110,330);g.restore()}
       sfFront(g);g.lineWidth=10;g.strokeStyle='rgba(255,214,250,.085)';g.stroke();g.restore();
       sfFront(g);g.lineWidth=1.5;q=g.createLinearGradient(148,485,573,799);q.addColorStop(0,'rgba(240,222,238,.8)');q.addColorStop(.3,'rgba(186,142,150,.7)');q.addColorStop(1,'rgba(176,130,92,.75)');g.strokeStyle=q;g.stroke();
-      const s=SF_K(SF_PILL,f)[0];if(s>0){g.save();g.translate(487.5,746.5);g.scale(s,s);g.fillStyle='#1b0722';rr(g,-54.5,-17.5,109,35,17.5);g.fill();g.fillStyle='#cdb868';
+      const s=SF_K(SF_PILL,f)[0];if(s>0){g.save();g.translate(487.5,746.5);g.scale(s,s);g.fillStyle=sfT(27,7,34);rr(g,-54.5,-17.5,109,35,17.5);g.fill();g.fillStyle=rfS('sfIcon');
         g.beginPath();g.moveTo(-39.5,-7.5);g.lineTo(-28.5,-7.5);g.lineTo(-28.5,8);g.lineTo(-34,3.6);g.lineTo(-39.5,8);g.closePath();g.fill();
         g.beginPath();g.arc(-11.5,-.4,7.6,0,Math.PI*2);g.fill();g.beginPath();g.moveTo(-18.8,-1);g.lineTo(-19.4,8);g.lineTo(-10,7);g.closePath();g.fill();
         g.beginPath();g.moveTo(11.8,8.2);g.bezierCurveTo(1,1,1.5,-7,7.5,-7);g.bezierCurveTo(10,-7,11.8,-5,11.8,-3.6);g.bezierCurveTo(11.8,-5,13.6,-7,16.1,-7);g.bezierCurveTo(22.1,-7,22.6,1,11.8,8.2);g.closePath();g.fill();
         g.beginPath();g.moveTo(43.5,-7.5);g.lineTo(28.5,-1);g.lineTo(35,1.2);g.lineTo(37.4,8);g.closePath();g.fill();g.restore()}});
     sc.top.forEach(([k,p])=>sfCard(g,U,V,k,p))}};
 TN.sfFolder={en:['Glass Folder','A glass folder opens into a fan of photos, then each one jumps out to fill the page and drops back in.'],ar:['المجلد الزجاجي','مجلد زجاجي ينفتح على مروحة صور، ثم تقفز كل صورة لتملأ الشاشة وتعود إلى داخله.']};
-BGD.sfFolder='#f2eee4';NEED.sfFolder=12;SUG.sfFolder={lib:'',sfx:'whoosh'};ORDER.push('sfFolder');FS.push(['finish','tex','lkTex','check','sfFolder']);
+BGD.sfFolder='#f2eee4';NEED.sfFolder=12;SUG.sfFolder={lib:'',sfx:'whoosh'};ORDER.push('sfFolder');{const e=FS.find(x=>x[2]==='lkTex');if(e)e[4]+=' sfFolder gxLens gxFlute gxCaps gxStack'}
+['sfCol','sfBack','sfIcon'].forEach(k=>FS.push(['brand','colour',k,'color','sfFolder']));
+Object.assign(L.en,{f_sfCol:'Folder',f_sfBack:'Inside of the folder',f_sfIcon:'Icons'});Object.assign(L.ar,{f_sfCol:'لون المجلد',f_sfBack:'داخل المجلد',f_sfIcon:'لون الأيقونات'});
