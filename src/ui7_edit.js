@@ -71,19 +71,11 @@ const lgMark=(c,M)=>{if(c&&!c.__lg){c.__lg=1;if(M&&M.bb){c.__lgw=M.bb[2]-M.bb[0]
 {const _bm=logoMask;logoMask=function(){const M=_bm.apply(this,arguments);lgMark(M.c,M);if(M.o)lgMark(M.o,M);if(M.ol)lgMark(M.ol,M);return M};
  const _bt=logoTinted;logoTinted=function(M,src,col){if(lgColOn()&&typeof col==='string')arguments[2]=S.lgCol;return lgMark(_bt.apply(this,arguments),M)};
  const _mm=markMask;markMask=function(){const r=_mm.apply(this,arguments);if(r&&r.c)lgMark(r.c,r);return r};
- const _rd0=render;let LGBUSY=false;var LGOV=false;
- render=function(g,W,H,fi,tl,id){const T0=TPL[id||S.tpl];
-  if(!LGBUSY&&T0&&(T0.ls||/^lm/.test(id||S.tpl)||T0.logo)&&!lgDef()){LGBUSY=true;try{const fbMove=!!(T0.ls||/^lm/.test(id||S.tpl));const[c,q]=tmp(27,W,H);q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;const saved={sz:S.lgSize,x:S.lgX,y:S.lgY,pos:S.lgPos,ah:S.lgAH,av:S.lgAV,r:S.lgRot,o:S.lgOp,sh:S.lgShow};
-    if(fbMove){S.lgSize=100;S.lgX=0;S.lgY=0;S.lgPos='auto';S.lgAH='auto';S.lgAV='auto'}S.lgRot=0;S.lgOp=100;S.lgShow=true;
-    try{render.apply(this,[q,W,H,fi,tl,id])}finally{S.lgSize=saved.sz;S.lgX=saved.x;S.lgY=saved.y;S.lgPos=saved.pos;S.lgAH=saved.ah;S.lgAV=saved.av;S.lgRot=saved.r;S.lgOp=saved.o;S.lgShow=saved.sh}
-    /* the margin takes the frame's corner colour. Stretching that pixel stays on the GPU; reading it back stalled every frame on phones. A logo motion is the logo itself, so it is always drawn. */g.drawImage(c,2,2,1,1,0,0,W,H);
-    const sc=fbMove?(+S.lgSize||100)/100:1,ah=S.lgAH||'auto',av=S.lgAV||'auto';let ox=fbMove?(+S.lgX||0)/100*W:0,oy=fbMove?(+S.lgY||0)/100*H:0;if(fbMove){ox+=ah==='l'?-W*.22:ah==='r'?W*.22:0;oy+=av==='t'?-H*.22:av==='b'?H*.22:0;const p=S.lgPos||'auto';if(p!=='auto'){ox+=p.includes('l')?-W*.22:p.includes('r')?W*.22:0;oy+=p.startsWith('t')?-H*.22:p.startsWith('b')?H*.22:0}}
-    g.save();g.globalAlpha=S.lgOp==null?1:+S.lgOp/100;g.translate(W/2+ox,H/2+oy);g.rotate((+S.lgRot||0)*Math.PI/180);g.scale(sc,sc);g.drawImage(c,-W/2,-H/2);g.restore();return}finally{LGBUSY=false}}
-  return _rd0.apply(this,arguments)};
+ var LGOV=false;
  const _rd=render;render=function(g,W,H,fi,tl,id){defLogo();lgSync();const TT=TPL[id||S.tpl];LGF=g.canvas;if(g.canvas===cv)LGHIT=null;try{return _rd.apply(this,arguments)}finally{LGF=null}};
  /* templates that draw no logo of their own get one shared overlay, driven by the same controls */
- const LGNAT=new Set(['scCollage','vgGrid','llLock','kcMint','kcEdit','stack','tiles','cut','envelope','slik','gallery','cover','blinds','iris','contact','window','diptych','cinema','mosaic','brandbook','rfMono','rfBuild','rfShield','lkLens','lkHoney','lkDune','lkSound','lkChrome','lkFlow','lkOrb','lkPack','lkDigi']);
- const lgNative=k=>{const T=TPL[k];return LGNAT.has(k)||!T||T.logo||T.ls||/^(lm|lg|ls)/.test(k)};
+ const LGNAT=new Set(['scCollage','vgGrid','llLock','kcMint','kcEdit','stack','tiles','cut','envelope','slik','gallery','cover','blinds','iris','contact','window','diptych','cinema','mosaic','brandbook','rfMono','rfShield','lkLens','lkHoney','lkDune','lkSound','lkChrome','lkFlow','lkOrb','lkPack','lkDigi']);
+ const lgNative=k=>{const T=TPL[k];return LGNAT.has(k)||!T};
  {const _rd1=render;render=function(g,W,H,fi,tl,id){const n0=LGCNT.n;LGCNT.n=0;let r;try{r=_rd1.apply(this,arguments)}finally{var drawn=LGCNT.n;LGCNT.n+=n0}
   if(!lgNative(id||S.tpl)&&LGF===null&&S.lgOver!==false&&S.lgShow!==false&&logoImg&&g.canvas&&!LGOV){const asp=logoImg.height/Math.max(1,logoImg.width||1),vw=Math.min(W*.2,H*.14/Math.max(.2,asp)),vh=vw*asp;
    const t=lgXfWH(W,H,W/2,H-H*.07-vh/2,vw,vh,true),w=vw*t.s,h=vh*t.s,op=S.lgOp==null?1:+S.lgOp/100;
@@ -113,7 +105,6 @@ function lgPrim(self,fn,args,ci,asp){const g=args[0];
  const _lf=lkLogoFill;lkLogoFill=function(){return lgPrim(this,_lf,arguments,1,rfLogoAsp())};
  const _lm=lkMatLogo;lkMatLogo=function(){return lgPrim(this,_lm,arguments,1,rfLogoAsp())}}
 /* logo-studio templates draw the logo through their own engines: size, move, rotate and fade act on the whole logo scene */
-const LGFB=()=>{const T=TPL[S.tpl];return !!(T&&(T.ls||/^lm/.test(S.tpl)))};
 
 
 /* ---- icon only: split the logo at its widest empty gap and keep the squarer part ---- */
@@ -183,6 +174,3 @@ document.addEventListener('click',e=>{const im=e.target.closest('#thumbs img[dat
 L.en.thumbHelp=(L.en.thumbHelp||'')+' Click a photo or clip to edit it — zoom, focus, colour, flip, and start point & speed for clips.';
 L.ar.thumbHelp=(L.ar.thumbHelp||'')+' اضغط على أي صورة أو مقطع لتحريره — تكبير، تركيز، ألوان، قلب، وبداية المقطع وسرعته.';
 
-/* logo-motion templates: the whole logo stage moves and scales as one */
-Object.keys(TPL).filter(k=>TPL[k].logo&&!TPL[k].ls).forEach(k=>{const T=TPL[k],d0=T.draw;T.draw=function(g,W,H,f){if(lgDef())return d0.apply(this,arguments);let b=null;try{const a=logoArt(lgInk());if(a)b=(TPL[k].ls&&typeof lsBox==='function')?lsBox(W,H,a):lgBox(W,H,a)}catch(e){}
-  if(!b)b={w:W*.6,h:H*.12};const t=lgXfWH(W,H,W/2,H*.47,b.w,b.h,true);try{lgBg(g,W,H,false)}catch(e){}g.save();g.translate(t.cx,t.cy);g.scale(t.s,t.s);g.translate(-W/2,-H*.47);try{return d0.apply(this,arguments)}finally{g.restore()}}});

@@ -3,7 +3,7 @@
    grouped, named and described in the library.
    id: [category, English name, Arabic name, English line, Arabic line]
    ====================================================================== */
-const CATS=[['cuts','Fast cuts','قطع سريع'],['trans','Transitions','انتقالات'],['paper','Paper & collage','ورق وكولاج'],['wall','Grids & galleries','شبكات ومعارض'],['edit','Editorial & film','تحريري وسينمائي'],['brand','Brand stories','قصص الهوية'],['date','Calendars & cards','تقاويم وبطاقات'],['logo','Logo motion','حركة الشعار']];
+const CATS=[['cuts','Fast cuts','قطع سريع'],['trans','Transitions','انتقالات'],['paper','Paper & collage','ورق وكولاج'],['wall','Grids & galleries','شبكات ومعارض'],['edit','Editorial & film','تحريري وسينمائي'],['brand','Brand stories','قصص الهوية'],['date','Calendars & cards','تقاويم وبطاقات']];
 const CATALOG={
  ctCut:['cuts','Centre Cuts','قطع المركز','Photos flash in the centre, then slow down on each one.','صورك تومض في المنتصف ثم تتمهّل عند كل صورة.'],
  flash:['cuts','Flash Cuts','لقطات خاطفة','Eight quick shots in 3:4 with a headline and brand cards.','ثمان لقطات سريعة 3:4 مع عنوان وبطاقات الهوية.'],
@@ -66,7 +66,6 @@ const CATALOG={
  brandfolio:['edit','Portfolio','ملف الأعمال','A title, then each project with its name and photos.','عنوان ثم كل مشروع باسمه وصوره.'],
 
  brandbook:['brand','Brand Book','دليل الهوية','Construction, app icon, screens, type, colours and card.','بناء الشعار والأيقونة والشاشات والخط والألوان.'],
- rfBuild:['brand','Logo Build','بناء الشعار','Your logo is drawn on a grid, then applied.','شعارك يُبنى على شبكة ثم يظهر في التطبيقات.'],
  rfMono:['brand','Mono Match Cut','قطع مطابق','A still logo while a black and white world cuts behind.','شعار ثابت والعالم خلفه يتبدّل بالأبيض والأسود.'],
  llLock:['brand','Logo Lock','قفل الشعار','The logo holds while photos, posters and screens change.','الشعار ثابت والصور والبوسترات والشاشات تتبدّل.'],
  rfShield:['brand','Brand Flash','فلاش الهوية','Sixty cuts in seven seconds across the whole identity.','ستون قطعاً في سبع ثوانٍ تغطي الهوية كاملة.'],
@@ -83,20 +82,18 @@ const CATALOG={
  rfWall:['date','Wall Calendar','تقويم جداري','A clipped calendar flips month after month.','تقويم بمشبك يقلب شهراً بعد شهر.'],
  rfPad:['date','Sliced Year','سنة مقطّعة','A giant year is sliced and fills month by month.','رقم السنة يُقطع ثم يمتلئ شهراً بعد شهر.'],
  caYear:['date','Year in Projects','سنة المشاريع','Six calendar slots filled with project cards.','ست خانات تقويم تمتلئ ببطاقات المشاريع.'],
- rfCards:['date','Name Cards','بطاقات الأسماء','Team cards with a photo, a name and handwriting.','بطاقات فريق بصورة واسم وخط يد.'],
  rfColor:['date','Colour of the Year','لون السنة','Colour chips count the years, then the new one floods in.','بطاقات ألوان تعدّ السنوات ثم يغمر اللون الجديد.']};
 /* the moment shown on a card when the template's own preview frame says little */
 const CARDPV={brandbook:.75,rfMono:.75,slik:.75,cover:.62,mkJigsaw:.45,mood:.62,lkPack:.9,lkDigi:.47};
 /* templates merged into a near-identical one: old projects open in it */
 const MERGED={split:'slFlap',pins:'mkPins',mkPile:'mkStack'};
-{const D=TN.lsBA;for(const id in CATALOG){const c=CATALOG[id];TN[id]={en:[c[1],c[3]],ar:[c[2],c[4]]}}}
-const LOGOT=[...LGEO,...LCRE,...LORDER,...LSEC];
-const catOf=id=>CATALOG[id]?CATALOG[id][0]:LOGOT.includes(id)?'logo':'mine';
-const inCat=k=>k==='logo'?LOGOT:Object.keys(CATALOG).filter(id=>CATALOG[id][0]===k&&TPL[id]);
+{for(const id in CATALOG){const c=CATALOG[id];TN[id]={en:[c[1],c[3]],ar:[c[2],c[4]]}}}
+const catOf=id=>CATALOG[id]?CATALOG[id][0]:'mine';
+const inCat=k=>Object.keys(CATALOG).filter(id=>CATALOG[id][0]===k&&TPL[id]);
 const tplAlias=id=>TPL[id]?id:(MERGED[id]||'stack');
-Object.assign(L.en,{tSearch:'Search templates',cAll:'All',cMine:'Mine',tNone:'No template matches your search.',tPhotos:'{n} photos',tPhoto1:'1 photo',tScene:'Own scenes',tLogoOnly:'Logo',t_comp:'Layout',f_sheets:'Sheets',
+Object.assign(L.en,{tSearch:'Search templates',cAll:'All',cMine:'Mine',tNone:'No template matches your search.',tPhotos:'{n} photos',tPhoto1:'1 photo',tScene:'Own scenes',t_comp:'Layout',
   medHelp:'Tap a photo to crop, zoom and adjust it. ↻ replaces it and keeps the frame, the ratio and the motion.',g_wordmark:'Brand name',g_format:'Video',g_mb:'Motion blur',f_batch:'Sizes',
   g_batch:'Several sizes at once',tedX:'Move left / right',tedY:'Move up / down',f_ratioT:'Frame ratio'});
-Object.assign(L.ar,{tSearch:'ابحث في القوالب',cAll:'الكل',cMine:'قوالبي',tNone:'لا يوجد قالب يطابق بحثك.',tPhotos:'{n} صور',tPhoto1:'صورة واحدة',tScene:'مشاهد جاهزة',tLogoOnly:'شعار',f_sheets:'لوحات',
+Object.assign(L.ar,{tSearch:'ابحث في القوالب',cAll:'الكل',cMine:'قوالبي',tNone:'لا يوجد قالب يطابق بحثك.',tPhotos:'{n} صور',tPhoto1:'صورة واحدة',tScene:'مشاهد جاهزة',
   medHelp:'اضغط على أي صورة لقصّها وتكبيرها وضبطها. زر ↻ يستبدلها مع بقاء الإطار والنسبة والحركة كما هي.',g_wordmark:'اسم العلامة',g_format:'إعدادات الفيديو',g_mb:'تمويه الحركة',f_batch:'المقاسات',
   g_batch:'عدة مقاسات دفعة واحدة',tedX:'تحريك يمين / يسار',tedY:'تحريك أعلى / أسفل',f_ratioT:'مقاس الإطار'});

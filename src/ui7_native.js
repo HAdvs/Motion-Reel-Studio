@@ -11,7 +11,7 @@ function natCatalog(){const it=[...CUST().map(id=>[id,'mine']),...CATS.flatMap(c
   return{cats:CATS.map(c=>({k:c[0],en:c[1],ar:c[2]})),sizes:SIZES.filter(z=>z.k!=='149').map(z=>({k:z.k,n:z.n,w:z.w,h:z.h})),
     dirs:Object.keys(ND).map(k=>({k,en:L.en['nd_'+k],ar:L.ar['nd_'+k]})),
     items:it.map(([id,k])=>{const T=TPL[id],z=SIZES.find(x=>x.k===(T.sec?'149':T.sz||'916'))||SIZES[0],n=tplNeed(id);
-      return{id,c:k,en:TN[id].en,ar:TN[id].ar,r:z.n,w:z.w,h:z.h,need:n,scene:!!IMGMAP[id]&&n===0,logo:!!(T.logo||T.ls)}})}}
+      return{id,c:k,en:TN[id].en,ar:TN[id].ar,r:z.n,w:z.w,h:z.h,need:n,scene:!!IMGMAP[id]&&n===0,logo:false}})}}
 if(NATIVE){
   const H=document.documentElement;H.classList.add('nat');
   {const st=document.createElement('style');st.textContent=`html.nat,html.nat body{background:transparent!important;overflow:hidden!important;height:100%;margin:0;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -114,7 +114,7 @@ html.nat #cv{position:absolute;inset:0;margin:auto;max-width:none;max-height:non
     if((d&4)&&N.tool)once('panel',panel(N.tool));if((d&16)&&N.sheet)once('sheet',sheetOut())}catch(e){console.warn('native',e)}}
   const after=(f,b)=>function(){const r=f.apply(this,arguments);mark(b);return r};
   sync=after(sync,13);thumbs=after(thumbs,11);slotUI=after(slotUI,13);chapters=after(chapters,5);updMeta=after(updMeta,1);syncSound=after(syncSound,5);histUI=after(histUI,1);setPlay=after(setPlay,1);
-  ufUI=after(ufUI,4);edPrev=after(edPrev,16);tedPrev=after(tedPrev,16);lsLogoUI=after(lsLogoUI,4);lsChanged=after(lsChanged,4);custChanged=after(custChanged,5);
+  ufUI=after(ufUI,4);edPrev=after(edPrev,16);tedPrev=after(tedPrev,16);lsLogoUI=after(lsLogoUI,4);custChanged=after(custChanged,5);
   msg=function(t){const el=$('msg');if(el)el.textContent=t;if(t)emit('msg',{t:String(t)})};
   {let lt0=0;const _o=onDraw;onDraw=function(){_o();const t=performance.now();if(playing&&t-lt0<70)return;lt0=t;emit('f',frame+'/'+TL.length)}}
 
@@ -168,7 +168,7 @@ html.nat #cv{position:absolute;inset:0;margin:auto;max-width:none;max-height:non
   {const _ps=projSave;projSave=async function(){if(!N.opened||N.fresh&&!userMade())return;N.fresh=false;return _ps.apply(this,arguments)}}
   const flushSave=async()=>{if(!curPid)return;clearTimeout(projT);if(!N.fresh||userMade()){await projSave();clearTimeout(MRS_T);try{MRSN.saveProject(mrsRecord());if(MRS_REV>=0)MRS_REV++}catch(e){}}};
   function blank(o){projBusy=true;try{const keep={};['lang','theme','muted','v','custom','sfxOffV'].forEach(k=>{if(k in S)keep[k]=S[k]});pauseVids();stopAudio();
-      Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,JSON.parse(JSON.stringify(DEF)),keep);S.ls=JSON.parse(JSON.stringify(LSD));S.projName=o.name||(TN[o.tpl]?TN[o.tpl][S.lang][0]:'');
+      Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,JSON.parse(JSON.stringify(DEF)),keep);S.projName=o.name||(TN[o.tpl]?TN[o.tpl][S.lang][0]:'');
       Object.keys(MKS).forEach(k=>delete MKS[k]);Object.keys(SLOT).forEach(k=>delete SLOT[k]);Object.keys(SLOT_F).forEach(k=>delete SLOT_F[k]);Object.keys(PHO).forEach(k=>delete PHO[k]);
       SELK=null;isSample=true;aud=null;audFile=null;audName='';logoImg=null;logoName='';logoFile=null;curPid=newPid();MRS_REV=0;MRS_CREATED=Date.now();
       const id=TPL[o.tpl]?o.tpl:S.tpl;if(S.tpl===id)S.tpl=Object.keys(TPL).find(k=>k!==id);loadSamples();sizeCanvas();blurKeyBump();pick(id);chapters();refresh();lsLogoUI();frame=0;

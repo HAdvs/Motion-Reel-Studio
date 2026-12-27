@@ -6,8 +6,6 @@ from playwright.async_api import async_playwright
 from PIL import Image
 HERE=os.path.dirname(os.path.abspath(__file__));DIST=os.path.join(HERE,'../../dist');AS=os.path.join(HERE,'../app/src/main/assets');OUT=os.path.join(AS,'library')
 W=240;FPS=10;SEC=4
-# logo motions whose middle frame is nearly empty: the poster shows the finished logo
-END={'lmDraw','lmCounters','lmParticles','lmSlices','lmAssemble','lmGlitch','lmExtrude','lmKern'}
 MOCK="window.MRSNative={platform(){return'android'},appVersion(){return''},lang(){return'ar'},openProject(){return''},saveProject(){},emit(t,j){(window.__e=window.__e||{})[t]=j}}"
 HOOK="requestAnimationFrame(t=>{last=t;tick(t)});"
 class H(http.server.SimpleHTTPRequestHandler):
@@ -33,14 +31,14 @@ async def main(only):
             if only and i not in only:continue
             m=await pg.evaluate("""async ([id,w,fps,sec])=>{const E=__ev;await NAT.open({tpl:id});NAT.play(false);await new Promise(r=>setTimeout(r,220));await E('loadFonts()');E('SELK=null');
               const z=E('size()'),TL=E('TL'),f=E('S.fps'),h=Math.round(w*z.h/z.w/2)*2,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),T=E('TPL')[id];
-              window.__c=c;window.__g=g;window.__h=h;const beh=id==='lsBeh',n=beh?7:Math.max(1,Math.round(Math.min(sec,TL.length/f)*fps));
+              window.__c=c;window.__g=g;window.__h=h;const n=Math.max(1,Math.round(Math.min(sec,TL.length/f)*fps));
               let pv=Math.min(TL.length-1,Math.floor(TL.length*(E('CARDPV')[id]||T.pv||.5)));while(pv<TL.length-1&&TL[pv]&&(TL[pv].ph==='black'||TL[pv].logo))pv++;
-              return{n,step:beh?75:f/fps,h,len:TL.length,pv,beh}}""",[i,W,FPS,SEC])
+              return{n,step:f/fps,h,len:TL.length,pv}}""",[i,W,FPS,SEC])
             async def shot(f,w,q):
                 d=await pg.evaluate("([f,w])=>{const z=__ev('size()'),h=Math.round(w*z.h/z.w/2)*2;if(__c.width!==w||__c.height!==h){__c.width=w;__c.height=h}__ev('render')(__g,w,h,f);return __c.toDataURL('image/png').slice(22)}",[f,w])
                 return Image.open(io.BytesIO(base64.b64decode(d))).convert('RGB')
             fr=[await shot(min(m['len']-1,round(k*m['step'])),W,0) for k in range(m['n'])]
-            ps=await shot(round(m['len']*.86) if i in END else m['pv'],400,0);ps.save(f'{OUT}/{i}.jpg',quality=82,progressive=True)
-            fn=f'{OUT}/{i}.webp';fr[0].save(fn,save_all=True,append_images=fr[1:],duration=900 if m['beh'] else round(1000/FPS),loop=0,quality=36,method=4);tot+=os.path.getsize(fn);print(i,m['n'],m['h'],os.path.getsize(fn)//1024,'KB',flush=True)
+            ps=await shot(m['pv'],400,0);ps.save(f'{OUT}/{i}.jpg',quality=82,progressive=True)
+            fn=f'{OUT}/{i}.webp';fr[0].save(fn,save_all=True,append_images=fr[1:],duration=round(1000/FPS),loop=0,quality=36,method=4);tot+=os.path.getsize(fn);print(i,m['n'],m['h'],os.path.getsize(fn)//1024,'KB',flush=True)
         print('total',tot//1024,'KB');await b.close()
 asyncio.run(main(set(sys.argv[1:])))
