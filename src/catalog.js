@@ -27,6 +27,7 @@ const CATALOG={
  svDeck:['wall','Card Wheel','عجلة البطاقات','Seven cards turn on an upright wheel.','سبع بطاقات تدور على عجلة رأسية.'],
  svBar:['edit','Word Bar','شريط الكلمات','Photos and flashes behind a fixed bar of words.','صور وومضات خلف شريط كلمات ثابت.'],
  svWave:['cuts','Word Wave','موجة الكلمة','A rolling word column, then rapid cuts.','كلمة تتموّج ثم قطع سريع.'],
+ sfFolder:['brand','Glass Folder','المجلد الزجاجي','A glass folder opens and its photos jump out one by one.','مجلد زجاجي ينفتح وتقفز صوره واحدة تلو الأخرى.'],
  vgGrid:['paper','Vellum Grid','شبكة الورق الشفاف','Vellum lifts and photos build a square grid.','ينطوي الورق الشفاف وتبني الصور شبكة مربعة.'],
  stack:['paper','Card Stack','كروت متراكبة','Cards land on each other in a quick rhythm.','كروت تنزل فوق بعضها بإيقاع سريع.'],
  mkStack:['paper','Poster Stack','رزمة بوسترات','A folded poster lands on the pile every beat.','بوستر مطوي يستقر فوق الرزمة مع كل نبضة.'],
