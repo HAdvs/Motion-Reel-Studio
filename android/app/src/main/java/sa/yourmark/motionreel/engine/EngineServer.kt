@@ -4,16 +4,14 @@ import android.content.Context
 import android.net.Uri
 import android.webkit.WebResourceResponse
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 
 /**
- * Serves the template engine from inside the app: the page itself (a downloaded newer one if
- * there is one), its pictures and sounds, the template fonts, and the files the person picked.
- * Only a file the bundle lacks (added to the tool after this build) is fetched, once, and kept.
+ * Serves the template engine from inside the app: the page itself, its pictures and sounds, the
+ * template fonts, and the files the person picked. New templates come with a new version of the app.
  */
-class EngineServer(private val ctx: Context, private val override: () -> File?, private val remoteBase: String) {
-    private val cache = File(ctx.filesDir, "engine/cache").apply { mkdirs() }
+class EngineServer(private val ctx: Context) {
+    /* before 1.0 templates were downloaded apart from the app */
+    init { File(ctx.filesDir, "engine").deleteRecursively() }
     private val cors = mapOf("Access-Control-Allow-Origin" to "*")
 
     /** null = not ours, let the WebView decide (it is told to load nothing else). */
@@ -36,18 +34,8 @@ class EngineServer(private val ctx: Context, private val override: () -> File?, 
 
     private fun engine(p: String): WebResourceResponse? {
         val mime = mime(p)
-        if (p == "index.html") override()?.let { return WebResourceResponse(mime, "utf-8", it.inputStream()) }
         runCatching { return WebResourceResponse(mime, if (mime.startsWith("text")) "utf-8" else null, ctx.assets.open("engine/$p")) }
-        val c = File(cache, p)
-        if (c.exists()) return WebResourceResponse(mime, null, c.inputStream())
-        return runCatching {
-            val con = URL(remoteBase + p).openConnection() as HttpURLConnection
-            con.connectTimeout = 6000; con.readTimeout = 15000
-            if (con.responseCode != 200) null else {
-                c.parentFile?.mkdirs(); con.inputStream.use { i -> c.outputStream().use { i.copyTo(it) } }
-                WebResourceResponse(mime, null, c.inputStream())
-            }
-        }.getOrNull()
+        return null
     }
 
     private fun mime(p: String) = when (p.substringAfterLast('.').lowercase()) {

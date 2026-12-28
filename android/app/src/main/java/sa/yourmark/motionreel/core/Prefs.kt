@@ -9,9 +9,6 @@ class Prefs(ctx: Context) {
     var theme: String
         get() = p.getString("theme", "light") ?: "light"
         set(v) = p.edit().putString("theme", v).apply()
-    var notifiedToolVersion: String
-        get() = p.getString("notified_tool", "") ?: ""
-        set(v) = p.edit().putString("notified_tool", v).apply()
     /** newest build of the app that was announced, and the one the person put off */
     var notifiedApp: Int
         get() = p.getInt("notified_app", 0)

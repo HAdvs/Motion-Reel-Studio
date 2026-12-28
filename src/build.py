@@ -20,6 +20,10 @@ open('../dist/index.html','w').write(page)
 print(len(page))
 
 
-open('../dist/version.json','w').write(open('version.json').read())
+# one version for the site and both apps: 1.0, 1.1 … 2.0. Its build number is 100 for 1.0, 101 for 1.1, 200 for 2.0.
+# minApp keeps apps from before 1.0, which fetched templates on their own, to the one update there is now.
+import json
+v=json.load(open('version.json'));a,b=map(int,v['version'].split('.'));assert b<100
+json.dump({**v,'minApp':a*100+b,'notes':[]},open('../dist/version.json','w'))
 # test build only (emulator runs): the same page with an evaluation hook for the end-to-end tests
 if os.environ.get('FIREBASE_EMULATOR'):open('../dist/test.html','w').write(page.replace("requestAnimationFrame(t=>{last=t;tick(t)});","requestAnimationFrame(t=>{last=t;tick(t)});window.__ev=c=>eval(c);"))
