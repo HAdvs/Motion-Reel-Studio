@@ -11,7 +11,7 @@ permissions:
 jobs:
   build:
     runs-on: macos-15-intel
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,7 +23,7 @@ jobs:
           pip install cairosvg pillow
       - name: Engine and resources
         env:
-          DYLD_FALLBACK_LIBRARY_PATH: /opt/homebrew/lib
+          DYLD_FALLBACK_LIBRARY_PATH: /opt/homebrew/lib:/usr/local/lib
         run: |
           mkdir -p dist
           python3 src/build.py
