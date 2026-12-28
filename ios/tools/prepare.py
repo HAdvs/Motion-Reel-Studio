@@ -1,6 +1,5 @@
 """Collects what the iPhone app bundles: the built engine page, fonts, template posters and the icon."""
 import json, os, re, shutil, xml.etree.ElementTree as ET
-import cairosvg
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RES = os.path.join(ROOT, 'ios', 'Resources')
@@ -48,7 +47,13 @@ svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 12 84 84"><defs>%s</
        '<g transform="translate(%s %s) scale(%s)">%s</g></svg>') % (''.join(defs), grp.get(A + 'translateX'), grp.get(A + 'translateY'), grp.get(A + 'scaleX'), ''.join(paths))
 icon = os.path.join(RES, 'Assets.xcassets', 'AppIcon.appiconset')
 os.makedirs(icon)
-cairosvg.svg2png(bytestring=svg.encode(), write_to=os.path.join(icon, 'icon.png'), output_width=1024, output_height=1024)
+# drawn once and kept beside this script, so the build machine needs no drawing library; redrawn when the mark changes
+import hashlib
+KEEP = os.path.join(ROOT, 'ios', 'tools', 'icon-%s.png' % hashlib.sha1(svg.encode()).hexdigest()[:8])
+if not os.path.exists(KEEP):
+    import cairosvg
+    cairosvg.svg2png(bytestring=svg.encode(), write_to=KEEP, output_width=1024, output_height=1024)
+shutil.copy(KEEP, os.path.join(icon, 'icon.png'))
 from PIL import Image
 Image.open(os.path.join(icon, 'icon.png')).convert('RGB').save(os.path.join(icon, 'icon.png'))
 json.dump({'images': [{'filename': 'icon.png', 'idiom': 'universal', 'platform': 'ios', 'size': '1024x1024'}], 'info': {'author': 'xcode', 'version': 1}},

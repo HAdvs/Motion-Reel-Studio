@@ -19,11 +19,10 @@ jobs:
           python-version: '3.12'
       - name: Tools
         run: |
-          brew install xcodegen cairo
-          pip install cairosvg pillow
+          pip install pillow
+          curl -fsSL -o /tmp/xg.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.42.0/xcodegen.zip
+          unzip -q /tmp/xg.zip -d /tmp/xg && echo /tmp/xg/xcodegen/bin >> "$GITHUB_PATH"
       - name: Engine and resources
-        env:
-          DYLD_FALLBACK_LIBRARY_PATH: /opt/homebrew/lib:/usr/local/lib
         run: |
           mkdir -p dist
           python3 src/build.py
