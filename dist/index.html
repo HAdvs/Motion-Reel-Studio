@@ -3254,7 +3254,7 @@ const save=()=>{try{localStorage.setItem('atelier-reel-4',JSON.stringify(S))}cat
 let media=[],isSample=true,logoImg=null,logoFile=null,SLOT_F={},layout=[],TL=[],frame=0,playing=true,busy=false,fontsV=0,curT=0;
 
 /* ---------- photographed paper props shipped with the page ---------- */
-const FX={};const FXN=['vellum.jpg','paper.jpg','envelope.jpg','ledge.jpg','sky.jpg','wall.jpg','tape.png','label.png','spiral.png','pin.png','concrete.jpg','clip.png','mk_tee.jpg'];
+const FX={};const FXN=['vellum.jpg','paper.jpg','envelope.jpg','ledge.jpg','sky.jpg','wall.jpg','tape.png','label.png','spiral.png','pin.png','concrete.jpg','clip.png'];
 const fx=n=>FX[n]||null;
 function loadFX(){return Promise.all(FXN.map(n=>fetch('fx/'+n).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap?createImageBitmap(b):Promise.reject()).catch(()=>new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='fx/'+n})).then(im=>{if(im)FX[n.split('.')[0]]=im}))).then(()=>{fontsV++;tintC={}})}
 /* cover-fit an image into a rect; returns the rect the image would occupy (for placing things on a photo) */
