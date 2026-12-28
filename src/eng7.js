@@ -92,9 +92,9 @@ const eOut=p=>1-Math.pow(1-p,3);
 const IMGREC={on:false,k:[],m:0,ix:new Set()};let CAPOFF=false;
 /* images a template draws from the user's media (measured by a draw sweep, see imgmap.js NEED) vs images it owns (rf/lk scenes) */
 const tplOwn=id=>{try{const m=IMGMAP[id];if(m&&m.length)return m.length}catch(e){}return 0};
-const tplNeed=id=>{if(CAPOFF)return -1;try{if(typeof NEED!=='undefined'&&NEED[id]!=null)return NEED[id]}catch(e){}return -1};
+const tplNeed=id=>{if(CAPOFF)return -1;if(id==='rfPad'&&S.tplWords)return 0;try{if(typeof NEED!=='undefined'&&NEED[id]!=null)return NEED[id]}catch(e){}return -1};
 const medCap=()=>{if(CAPOFF)return media.length;const n=tplNeed(S.tpl);return n>0?Math.min(n,media.length):media.length};
-const capBuild=T=>{const full=media,c=medCap();if(c<full.length)media=full.slice(0,c);try{const t=T.build();return T.skip&&!S.tplText?skipScenes(T,t):t}finally{media=full}};
+const capBuild=T=>{const full=media,c=medCap();if(c<full.length)media=full.slice(0,c);try{const t=T.build();return T.skip&&!S.tplWords?skipScenes(T,t):t}finally{media=full}};
 const mi=k=>{if(IMGREC.on)IMGREC.m=1;const L=medCap(),r=L?((k%L)+L)%L:-1;if(IMGREC.on&&r>=0)IMGREC.ix.add(r);return r};
 const F=s=>Math.max(1,Math.round(s*S.fps));
 const fr=n=>Math.max(1,Math.round(n*S.fps/30));
@@ -571,7 +571,7 @@ function buildTL(){TL=capBuild(TPL[S.tpl]);if(!TL.length)TL=[{ph:'none',uses:[]}
 function render(g,W,H,fi,tl,id,noFinish){
   curT=fi/S.fps;
   g.save();g.globalCompositeOperation='source-over';g.globalAlpha=1;
-  RT=id||S.tpl;const f=(tl||TL)[fi];if(!f||f.ph==='none'){g.fillStyle=bgOf();g.fillRect(0,0,W,H)}else{const wo=TXOFF;TXOFF=!S.tplText&&!(typeof custDef==='function'&&custDef(RT));try{/* no hairline of an older frame can show between pieces */g.fillStyle=bgOf();g.fillRect(0,0,W,H);stageTpl(g,W,H,f,fi,tl,RT===S.tpl&&!tl)}catch(e){console.error(e)}finally{TXOFF=wo}}
+  RT=id||S.tpl;const f=(tl||TL)[fi];if(!f||f.ph==='none'){g.fillStyle=bgOf();g.fillRect(0,0,W,H)}else{const wo=TXOFF;TXOFF=!S.tplWords&&!(typeof custDef==='function'&&custDef(RT));try{/* no hairline of an older frame can show between pieces */g.fillStyle=bgOf();g.fillRect(0,0,W,H);stageTpl(g,W,H,f,fi,tl,RT===S.tpl&&!tl)}catch(e){console.error(e)}finally{TXOFF=wo}}
   g.restore();
   if(!noFinish){g.save();try{finish(g,W,H,fi)}catch(e){console.error(e)}g.restore();if(typeof drawSub==='function'){g.save();try{drawSub(g,W,H,fi,(tl||TL).length)}catch(e){}g.restore()}}
 }

@@ -10,8 +10,8 @@
                  each a full composition with its own photos.
    3  words off  templates draw no texts and no logos unless they are asked to.
    ====================================================================== */
-Object.assign(DEF,{fit:'smart',tplText:false});
-for(const k of['fit','tplText'])if(S[k]===undefined)S[k]=DEF[k];
+Object.assign(DEF,{fit:'smart',tplWords:true});
+for(const k of['fit','tplWords'])if(S[k]===undefined)S[k]=DEF[k];
 
 /* ---------- 1 · photos ---------- */
 const FOC=new WeakMap(),FOC0=[.18,.14,.82,.88];
@@ -54,10 +54,12 @@ function smartDraw(g,el,mw,mh,x,y,w,h,q){g.save();g.beginPath();g.rect(x,y,w,h);
 
 /* ---------- 2 · the stage ---------- */
 /* filled by one photo at a time: the number of stages follows the shape of the photos, so a wide photo keeps the whole frame */
+/* one title for the whole frame: with their words on, these stay a single scene */
+const STGT=new Set('window svWave svBar brandfolio kcMint slik brandbook rfMono rfShield rfColor llLock lkPack lkDigi mkFolder'.split(' '));
 const STG1=new Set('tiles vgGrid ctCut psFrame slFlap slDoor slRing slSlats slTorn slWeave slPaper blinds cover slik cut pieces cinema mosaic flash svBar svWave kcMint mkJigsaw mkString diptych svSplit'.split(' '));
 let STGROT=0;const STGC=[];
 const medAsp=()=>{const a=media.slice(0,Math.max(1,medCap())).filter(m=>m&&m.w).map(m=>m.w/m.h).sort((x,y)=>x-y);return a.length?a[a.length>>1]:.75};
-function stgN(id,W,H){const T=TPL[id];if(!T||T.resp||(typeof custDef==='function'&&custDef(id)))return 1;const a=W/H;if(a<1.1)return 1;if(!STG1.has(id)){let n=1;while(a/n>.82&&n<4)n++;return n}
+function stgN(id,W,H){const T=TPL[id];if(!T||T.resp||(typeof custDef==='function'&&custDef(id)))return 1;const a=W/H;if(a<1.1)return 1;if(S.tplWords&&STGT.has(id))return 1;if(!STG1.has(id)){let n=1;while(a/n>.82&&n<4)n++;return n}
   const p=medAsp();let n=1,d=9;for(let k=1;k<=4;k++){const e=Math.abs(Math.log(a/k/p));if(e<d-.02){d=e;n=k}}return n}
 /* one photo set, started at another photo */
 function rotMedia(k,fn){const full=media,L=medCap();if(!k||L<2)return fn();media=full.slice(0,L).map((_,i)=>full[(i+k)%L]).concat(full.slice(L));STGROT=k;try{return fn()}finally{media=full;STGROT=0}}
