@@ -3,8 +3,8 @@
    measured beat length of every track (seconds); cuts, drops and sound
    events sit on that grid, so picture and music land together.
    ====================================================================== */
-const NWID=['gallery','polaroid','cover','blinds','iris','contact','window','diptych','cinema'];
-const BEAT={gallery:.7139,polaroid:.6246,cover:.5128,blinds:.5085,iris:.5998,contact:.6518,window:.6316,diptych:.5444,cinema:.8335};
+const NWID=['gallery','polaroid','cover','blinds','contact','window','diptych','cinema'];
+const BEAT={gallery:.7139,polaroid:.6246,cover:.5128,blinds:.5085,contact:.6518,window:.6316,diptych:.5444,cinema:.8335};
 const SER='"Cormorant Garamond",Georgia,serif';
 const c01=x=>Math.max(0,Math.min(1,x)),E3=x=>1-Math.pow(1-c01(x),3),EIO=x=>{x=c01(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
 const BK=x=>{x=c01(x);const a=1.6;return 1+(a+1)*Math.pow(x-1,3)+a*Math.pow(x-1,2)};
@@ -82,20 +82,6 @@ nwTpl('blinds',{beats:24,bg:'#111111',sfx:'whoosh',pv:.2,cool:1,hits:[1,2,3,4,5]
       wmFit(g,W*.82,H*.06,U*.24,'#fff');g.restore()}
     const e=c01((bt-22.2)/1);if(e>0){g.save();g.globalAlpha=e;wmFit(g,W/2,H*.47,U*.55,inkOn(bg));tx(g,(nwT()).toUpperCase(),W/2,H*.55,U*.024,inkOn(bg),'center',500,undefined,U*.01);g.restore()}}});
 
-/* 6 — Iris: a round window breathes on the beat, opens to full frame, then closes on the mark */
-nwTpl('iris',{beats:16,bg:'#0e0e0e',sfx:'tick',pv:.3,cool:1,hits:[[0,'whoosh'],[2,'tick'],[4,'tick'],[6,'tick'],[8,'whoosh'],[10,'whoosh'],[12,'tick'],[14,'whoosh']],
-  ids:bt=>[Math.floor(bt/2)],
-  draw(g,W,H,bt){const bg=bgOf(),ink=inkOn(bg),U=Math.min(W,H*.62),cx=W/2,cy=H*.46,r0=U*.36,k=Math.floor(bt/2),t=bt-2*k;g.fillStyle=bg;g.fillRect(0,0,W,H);
-    const full=Math.hypot(W,H)/2+4,op=E3(bt/1),ex=EIO((bt-8)/1)-EIO((bt-10.2)/1),sh=EIO((bt-14)/1),pulse=bt>1.2?Math.exp(-t*5)*.05:0;
-    let r=r0*op*(1-pulse)*(1-sh);r=r+(full-r)*ex;
-    if(r>1){g.save();g.beginPath();g.arc(cx,cy,r,0,7);g.clip();coverZ(g,mi(k),0,0,W,H,1.16-.06*c01(t/2)+(1-op)*.1,0,0);g.restore();matEdge(g,W,H,ex)}
-    const ra=(1-ex)*(1-sh)*op;if(ra>0){g.save();g.globalAlpha=ra;g.strokeStyle=ink;g.globalAlpha=ra*.35;g.lineWidth=Math.max(1,U*.002);g.beginPath();g.arc(cx,cy,r0*1.07,0,7);g.stroke();g.globalAlpha=ra;
-      const txt=(nwT()+'  ·  '+nwL(0)+'  ·  '+nwL(1)+'  ·  ').toUpperCase(),R=r0*1.17,fs=U*.026,rot=bt*.09;g.font=`600 ${fs}px "Inter",${UI}`;g.fillStyle=ink;g.textAlign='center';g.textBaseline='middle';
-      const cw=[...txt].map(c=>g.measureText(c).width+fs*.28),tot=cw.reduce((a,b)=>a+b,0),sc=Math.PI*2*R/tot;let a=rot-Math.PI/2;
-      [...txt].forEach((c,i)=>{const aw=cw[i]*sc/R;a+=aw/2;g.save();g.translate(cx+Math.cos(a)*R,cy+Math.sin(a)*R);g.rotate(a+Math.PI/2);g.fillText(c,0,0);g.restore();a+=aw/2});
-      tx(g,String(k+1).padStart(2,'0'),cx,cy+r0*1.42,U*.03,ink,'center',600);g.restore()}
-    const e=c01((bt-14.5)/1);if(e>0){g.save();g.globalAlpha=e;wmFit(g,cx,cy,U*.5,ink);tx(g,(nwL(2)||String(yr())).toUpperCase(),cx,cy+U*.12,U*.024,ink,'center',500,undefined,U*.01);g.restore()}}});
-
 /* 7 — Contact sheet: a grease pencil picks a frame, the loupe dives in */
 const CSEL=[4,9,1];
 nwTpl('contact',{beats:16,bg:'#efebe4',sfx:'shutter',pv:.08,hits:[[.5,'paper'],[1.5,'shutter'],[4.5,'paper'],[5.5,'paper'],[6.5,'shutter'],[9.5,'paper'],[10.5,'paper'],[11.5,'shutter'],[14.2,'tick']],
@@ -134,22 +120,23 @@ nwTpl('window',{beats:16,bg:'#ebe8e1',sfx:'tap',pv:.25,hits:[[0,'thump']].concat
     const lab2=z<.05?1-solid*0:0;if(lab2>0){tx(g,(nwL(0)||'').toUpperCase(),W*.06,H*.06,U*.024,ink,'left',600,undefined,U*.006);tx(g,String(Math.floor(bt)%10+1).padStart(2,'0')+' / 10',W*.94,H*.06,U*.024,ink,'right',600)}
     const e=c01((bt-14.4)/1);if(e>0){g.save();g.globalAlpha=e;wmFit(g,W/2,H*.9,U*.3,ink);g.restore()}}});
 
-/* 9 — Diptych: two panels glide in opposite directions, then join into one frame */
-nwTpl('diptych',{beats:24,bg:'#f2eee7',sfx:'whoosh',pv:.3,hits:[2,4,6,8,10,12,14].map(b=>[b,'whoosh']).concat([[16,'whoosh'],[21,'chime']]),
-  ids:bt=>{const k=Math.floor(bt/2);return[2*k-2,2*k-1,2*k,2*k+1,16]},
-  draw(g,W,H,bt){const bg=bgOf(),ink=inkOn(bg),U=Math.min(W,H*.62);g.fillStyle=bg;g.fillRect(0,0,W,H);
-    const mg=EIO((bt-16)/1.2),out=c01((bt-21)/1.2),m=W*.07*(1-mg),gap=W*.024*(1-mg),pw=(W-2*m-gap)/2,ph0=Math.min(H*.64,pw*2.3),ph=ph0+(H-ph0)*mg,y0=(H-ph0)/2-H*.02,y=y0*(1-mg);
-    const intro=E3(bt/1);
-    const panel=(side,x)=>{const k=Math.floor(bt/2),t=bt-2*k,p=k>=1&&k<8?EIO(t/.6):1,cur=side?2*k+1:2*k,prev=side?2*k-1:2*k-2,dir=side?1:-1;
-      g.save();g.beginPath();g.rect(x,y,pw,ph);g.clip();
-      if(p<1&&k>=1){coverZ(g,mi(prev),x,y+dir*ph*p,pw,ph,1.06,0,0);coverZ(g,mi(cur),x,y-dir*ph*(1-p),pw,ph,1.06,0,0)}else coverZ(g,mi(cur),x,y,pw,ph,1.06-.03*c01(t/2),0,0);g.restore()};
-    if(bt<16){g.save();g.globalAlpha=intro;g.translate(0,(1-intro)*H*.03);panel(0,m);panel(1,m+pw+gap);g.restore()}
-    else{g.save();g.globalAlpha=1-out;const X=m,Wd=W-2*m;g.beginPath();g.rect(X,y,Wd,ph);g.clip();coverZ(g,mi(16),X,y,Wd,ph,1.12-.07*c01((bt-16)/5),0,0);g.fillStyle=bg;g.fillRect(W/2-gap/2,y,gap,ph);g.restore();matEdge(g,W,H,mg)}
-    const ta=(1-mg)*intro;if(ta>0){g.save();g.globalAlpha=ta;tx(g,(nwL(0)||'COLLECTION').toUpperCase(),W*.07,y0-H*.03,U*.022,ink,'left',600,undefined,U*.008);
-      tx(g,'Nº '+String(Math.floor(bt/2)+1).padStart(2,'0'),W*.93,y0-H*.03,U*.022,ink,'right',600);g.fillStyle=ink;g.globalAlpha=ta*.5;g.fillRect(W*.07,y0+ph0+H*.03,W*.86,Math.max(1,U*.0015));g.globalAlpha=ta;
-      tx(g,nwT(),W/2,y0+ph0+H*.075,U*.07,ink,'center','italic 500',SER);g.restore()}
-    if(out>0){g.save();g.globalAlpha=out;g.fillStyle=bg;g.fillRect(0,0,W,H);wmFit(g,W/2,H*.46,U*.52,ink);g.globalAlpha=out*.5;g.fillStyle=ink;g.fillRect(W*.3,H*.52,W*.4,Math.max(1,U*.0015));g.globalAlpha=out;
-      tx(g,nwT(),W/2,H*.56,U*.05,ink,'center','italic 500',SER);g.restore()}}});
+/* 9 — Diptych: two photos fill the whole frame, edge to edge: no page behind them, no margin, no words.
+   They change by gliding in opposite directions; the two halves of one photo then lock into a single picture,
+   and part again into the first pair, so the reel loops. The cut follows the frame and the photos. */
+const DPT={on:[0,2,4,6,8,10,12,14,16,21],beats:22};
+function dpGrid(W,H){const p=Math.max(.6,Math.min(1.7,medAsp()));return W<H?[2,p>1.05?1:0]:[W/2/H>p*1.75?4:2,0]}
+nwTpl('diptych',{beats:DPT.beats,bg:'#f2eee7',sfx:'whoosh',pv:.09,hits:DPT.on.slice(1).map(b=>[b,'whoosh']),
+  ids:bt=>{let k=0;DPT.on.forEach((b,i)=>{if(bt>=b)k=i});return k>=8?[16,14,15,0,1,2,3]:[0,1,2,3,-2,-1].map(d=>2*k+d).filter(x=>x>=0)},
+  draw(g,W,H,bt){/* a photo always reaches all four edges of its panel, whatever the fit setting */const f0=S.fit;S.fit='fill';try{this.fill(g,W,H,bt)}finally{S.fit=f0}},
+  fill(g,W,H,bt){const[n,hz]=dpGrid(W,H);let k=0;DPT.on.forEach((b,i)=>{if(bt>=b)k=i});const t=bt-DPT.on[k],p=k?EIO(t/.85):1,U=Math.min(W,H);
+    /* scene k as it shows inside panel s; z keeps moving gently so nothing ever stands still */
+    const paint=(j,s,x,y,w,h,age)=>{const z=1.075-.045*c01(age/(j===8?6:3));if(j===8)rvScene(g,16,0,0,W,H,z,0,0);else{const q=j===9?0:j;coverZ(g,mi(n===2?2*q+s:q+s),x,y,w,h,z,0,0)}};
+    const age=j=>j===9?t:j===0&&k===0?t+1:bt-DPT.on[j]; /* the first pair is already a beat old where the loop closes */
+    for(let s=0;s<n;s++){const w=hz?W:W/n,h=hz?H/2:H,x=hz?0:s*w,y=hz?s*h:0,d=s%2?1:-1;g.save();g.beginPath();g.rect(x-.5,y-.5,w+1,h+1);g.clip();
+      if(p<1){const L=hz?W:H,o=(1-p)*L*d,q=-p*L*d;g.save();g.translate(hz?q:0,hz?0:q);g.beginPath();g.rect(x-.5,y-.5,w+1,h+1);g.clip();paint(k-1,s,x,y,w,h,age(k-1));g.restore();
+        g.save();g.translate(hz?o:0,hz?0:o);g.beginPath();g.rect(x-.5,y-.5,w+1,h+1);g.clip();paint(k,s,x,y,w,h,age(k));g.restore()}
+      else paint(k,s,x,y,w,h,age(k));g.restore()}}});
+TPL.diptych.resp=1;
 
 /* 10 — Cinema: a title card, letterboxed shots that dissolve on the beat, subtitles, end title */
 nwTpl('cinema',{beats:12,bg:'#000000',sfx:'tap',pv:.45,cool:1,hits:[[0,'thump'],[2,'tap'],[4,'tap'],[6,'tap'],[8,'tap'],[10,'chime']],
@@ -165,5 +152,5 @@ nwTpl('cinema',{beats:12,bg:'#000000',sfx:'tap',pv:.45,cool:1,hits:[[0,'thump'],
     if(ti>0){g.save();g.globalAlpha=ti;tx(g,nwT().toUpperCase(),W/2,H*.48,U*.04,bgi('#f2efe9','#000000'),'center',300,undefined,U*.03);tx(g,'A FILM BY '+WMt().toUpperCase(),W/2,H*.53,U*.018,bgi('rgba(242,239,233,.6)','#000000'),'center',500,undefined,U*.01);g.restore()}
     if(en>0){g.save();g.globalAlpha=en;wmFit(g,W/2,H*.47,U*.46,bgi('#f2efe9','#000000'));tx(g,String(yr()),W/2,H*.54,U*.02,bgi('rgba(242,239,233,.6)','#000000'),'center',500,undefined,U*.01);g.restore()}}});
 
-MAT.cover=1;MAT.blinds=1;['iris','contact','window','diptych'].forEach(k=>{MAT[k]='own'});
+MAT.cover=1;MAT.blinds=1;['contact','window'].forEach(k=>{MAT[k]='own'});
 ORDER.push(...NWID);

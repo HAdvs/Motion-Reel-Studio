@@ -19,8 +19,7 @@ const CATALOG={
  slTorn:['trans','Torn Edge','حافة ممزقة','The next photo enters along a torn paper edge.','الصورة التالية تدخل بحافة ورق ممزق.'],
  slPaper:['trans','Paper Slide','انزلاق ورقي','Photos slide in on a soft paper texture.','الصور تنزلق على ملمس ورقي ناعم.'],
  slStamp:['trans','Stamp Slide','انزلاق الطابع','Photos slide inside a postage stamp.','الصور تنزلق داخل طابع بريد.'],
- iris:['trans','Iris','عدسة دائرية','A round window pulses, then opens to full screen.','نافذة دائرية تنبض ثم تنفتح على كامل الشاشة.'],
- diptych:['trans','Diptych','لوحتان','Two panels slide apart, then join into one.','لوحتان تنزلقان ثم تلتقيان في إطار واحد.'],
+ diptych:['trans','Diptych','لوحتان','Two photos fill the frame edge to edge, then lock into one picture.','صورتان تملآن الإطار بلا هوامش ثم تلتحمان في صورة واحدة.'],
 
  tiles:['paper','Vellum Print','طبعة الورق الشفاف','A print hides under vellum; the sheets curl away.','طبعة تحت ورق شفاف ينطوي ليكشف صورك.'],
  svSplit:['trans','Glass Split','اللوحة الزجاجية','One picture across two panels and a glass strip.','صورة على لوحتين وشريط زجاجي.'],
@@ -96,7 +95,7 @@ const CATALOG={
 /* the moment shown on a card when the template's own preview frame says little */
 const CARDPV={brandbook:.75,rfMono:.75,slik:.75,cover:.62,mkJigsaw:.45,mood:.62,lkPack:.9,lkDigi:.47};
 /* templates merged into a near-identical one: old projects open in it */
-const MERGED={rfColor:'gxFlow',split:'slFlap',pins:'mkPins',mkPile:'mkStack'};
+const MERGED={iris:'gxLens',rfColor:'gxFlow',split:'slFlap',pins:'mkPins',mkPile:'mkStack'};
 {for(const id in CATALOG){const c=CATALOG[id];TN[id]={en:[c[1],c[3]],ar:[c[2],c[4]]}}}
 const catOf=id=>CATALOG[id]?CATALOG[id][0]:'mine';
 const inCat=k=>Object.keys(CATALOG).filter(id=>CATALOG[id][0]===k&&TPL[id]);

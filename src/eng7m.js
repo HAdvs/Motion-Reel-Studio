@@ -29,7 +29,7 @@ function boxShare(g,w,h){const m=g.getTransform();return Math.abs(m.a*m.d-m.b*m.
 function smartBox(g,el,mw,mh,x,y,w,h){const s0=Math.max(w/mw,h/mh);if(S.fit==='cover')return{s:s0,x:x+w/2,y:y+h/2};
   const wide=w/mw>h/mh,v=wide?h/(mh*s0):w/(mw*s0); /* share of the photo that would show, along the cut side */
   if(v>.985)return{s:s0,x:x+w/2,y:y+h/2};
-  const F_=focusOf(el,mw,mh),a=wide?F_[1]:F_[0],b=wide?F_[3]:F_[2],len=b-a,sh=boxShare(g,w,h),big=S.fit==='whole'||v<.64&&(sh>.5||sh>.13&&v<len*.5);
+  const F_=focusOf(el,mw,mh),a=wide?F_[1]:F_[0],b=wide?F_[3]:F_[2],len=b-a,sh=boxShare(g,w,h),big=S.fit==='whole'||S.fit!=='fill'&&v<.64&&(sh>.5||sh>.13&&v<len*.5);
   let s=s0,vis=v;if(big&&(S.fit==='whole'||len>v)){vis=S.fit==='whole'?1:Math.min(1,len);s=s0*v/vis}
   /* the least shift that brings the subject in */
   let c=.5;const half=vis/2;if(len<=vis){if(c-half>a)c=a+half;if(c+half<b)c=b-half}else c=(a+b)/2;c=Math.max(half,Math.min(1-half,c));
@@ -56,7 +56,7 @@ function smartDraw(g,el,mw,mh,x,y,w,h,q){g.save();g.beginPath();g.rect(x,y,w,h);
 /* filled by one photo at a time: the number of stages follows the shape of the photos, so a wide photo keeps the whole frame */
 /* one title for the whole frame: with their words on, these stay a single scene */
 const STGT=new Set('window svWave svBar brandfolio kcMint slik brandbook rfMono rfShield llLock lkPack lkDigi mkFolder'.split(' '));
-const STG1=new Set('tiles vgGrid ctCut psFrame slFlap slDoor slRing slSlats slTorn slWeave slPaper blinds cover slik cut pieces cinema mosaic flash svBar svWave kcMint mkJigsaw mkString diptych svSplit'.split(' '));
+const STG1=new Set('tiles vgGrid ctCut psFrame slFlap slDoor slRing slSlats slTorn slWeave slPaper blinds cover slik cut pieces cinema mosaic flash svBar svWave kcMint mkJigsaw mkString svSplit'.split(' '));
 let STGROT=0;const STGC=[];
 const medAsp=()=>{const a=media.slice(0,Math.max(1,medCap())).filter(m=>m&&m.w).map(m=>m.w/m.h).sort((x,y)=>x-y);return a.length?a[a.length>>1]:.75};
 function stgN(id,W,H){const T=TPL[id];if(!T||T.resp||(typeof custDef==='function'&&custDef(id)))return 1;const a=W/H;if(a<1.1)return 1;if(S.tplWords&&STGT.has(id))return 1;if(!STG1.has(id)){let n=1;while(a/n>.82&&n<4)n++;return n}
