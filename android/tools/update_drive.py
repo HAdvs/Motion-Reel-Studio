@@ -57,7 +57,10 @@ tap('tab_account');tap('داكن',wait=2);adb('shell','input','keyevent','3')
 t=time.time()
 while time.time()-t<120 and '9.9.9' not in notes():time.sleep(3)
 ok('a notification announces it','النسخة 9.9.9 متوفرة' in notes())
-adb('shell','cmd','statusbar','expand-notifications');time.sleep(2);shot('notification')
+for _ in range(5): # a busy emulator can miss the request
+    adb('shell','cmd','statusbar','expand-notifications');time.sleep(3)
+    if find('النسخة 9.9.9 متوفرة*'):break
+shot('notification')
 real=INFO['sha256'];INFO['sha256']='0'*64
 if not find('تحديث الآن'):
     b=find('النسخة 9.9.9 متوفرة*')
