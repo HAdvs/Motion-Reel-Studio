@@ -20,7 +20,7 @@
     <string name="add_n">Add selected (%1$s)</string>
     <string name="all">All</string>
     <string name="app_name" translatable="false">Motion Reel Studio</string>
-    <string name="app_version">App %1$s</string>
+    <string name="app_version">Version %1$s</string>
     <string name="appearance">Appearance</string>
     <string name="auth_optional">The app works without an account. Signing in adds sync between your devices.</string>
     <string name="auth_sub">Your reels, on every screen.</string>
@@ -34,8 +34,7 @@
     <string name="ch_security">Security</string>
     <string name="ch_sync">Sync</string>
     <string name="ch_updates">Updates</string>
-    <string name="changelog">What\'s new</string>
-    <string name="check_updates">Check</string>
+    <string name="check_updates">Check for updates</string>
     <string name="choose">Choose</string>
     <string name="clear_media">Remove all media</string>
     <string name="cloud_card_b">Sign in to open your projects on the web tool and your other devices. Without an account they stay on this phone.</string>
@@ -74,7 +73,6 @@
     <string name="forgot">Forgot password?</string>
     <string name="hide">Hide from the template</string>
     <string name="immediately">Immediately</string>
-    <string name="install_update">Update</string>
     <string name="language">Language</string>
     <string name="last_seen">Active %1$s</string>
     <string name="lib_refs">References</string>
@@ -104,13 +102,11 @@
     <string name="move_later">Move later</string>
     <string name="mute">Mute</string>
     <string name="my_template">My template</string>
-    <string name="n_update_title">New update %1$s · %2$s</string>
     <string name="name">Name</string>
     <string name="nav_account">Account</string>
     <string name="nav_create">New reel</string>
     <string name="nav_projects">Projects</string>
     <string name="nav_templates">Templates</string>
-    <string name="needs_app_update">This update needs a newer version of the app.</string>
     <string name="never">Never</string>
     <string name="new_from_tpl">From a template</string>
     <string name="new_from_tpl_s">89 moving templates</string>
@@ -194,15 +190,11 @@
     <string name="theme_system">System</string>
     <string name="this_device">this device</string>
     <string name="timeline">Timeline</string>
-    <string name="tool_version">Template engine %1$s</string>
     <string name="tpl_image_n">Template photo %1$s</string>
     <string name="tpl_images">Template photos</string>
     <string name="undo">Undo</string>
     <string name="unlock">Unlock</string>
     <string name="unmute">Turn sound on</string>
-    <string name="up_to_date">Up to date (%1$s)</string>
-    <string name="update_available">Version %1$s is available</string>
-    <string name="update_done">Updated and ready.</string>
     <string name="update_failed">The update could not be installed. Try again later.</string>
     <string name="updates">Updates</string>
     <string name="use_samples">Use sample photos</string>
@@ -230,8 +222,6 @@
     <string name="x_working">Preparing…</string>
     <string name="your_media">Your media</string>
     <plurals name="tag_photos"><item quantity="one">%s photo</item><item quantity="other">%s photos</item></plurals>
-    <string name="n_update_mandatory">Required update</string>
-    <string name="n_update_optional">Optional update</string>
     <string name="n_update_now">Update now</string>
     <string name="update_alerts">Update notifications</string>
     <string name="update_alerts_sub">One notification for each new version</string>
@@ -320,11 +310,11 @@
     <string name="k_sfx">Sound effects</string>
     <string name="k_music">Music</string>
     <string name="k_pack">Creative packs</string>
-    <string name="n_app_title">New app version %1$s</string>
+    <string name="n_app_title">Version %1$s is out</string>
     <string name="n_app_body">Tap to download and install. Your projects stay as they are.</string>
-    <string name="n_app_done">The app is updated to %1$s</string>
+    <string name="n_app_done">Updated to version %1$s</string>
     <string name="n_app_open">Tap to open the app.</string>
-    <string name="app_name_v">App %1$s</string>
+    <string name="app_name_v">Version %1$s</string>
     <string name="app_latest">You have the latest app.</string>
     <string name="app_new">Version %1$s is available, %2$s</string>
     <string name="app_downloading">Downloading %1$s</string>
@@ -340,7 +330,6 @@
     <string name="app_e_cancelled">The installation was not completed.</string>
     <string name="n_app_ready">Version %1$s is ready to install</string>
     <string name="n_app_ready_b">Already downloaded. Tap to install it from inside the app.</string>
-    <string name="n_tpl_done">New templates have arrived %1$s</string>
     <string name="auto_update">Automatic updates</string>
     <string name="auto_update_sub">Downloads on Wi-Fi and installs while you are not using the app</string>
     <string name="app_ready">Downloaded. It installs by itself after you leave the app.</string>
@@ -362,4 +351,5 @@
         <item quantity="one">Try free for %1$s day</item>
         <item quantity="other">Try free for %1$s days</item>
     </plurals>
+    <string name="app_e_check">No answer from the update server. Check the connection and try again.</string>
 </resources>

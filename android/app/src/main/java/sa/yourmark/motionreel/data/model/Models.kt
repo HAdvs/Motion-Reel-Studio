@@ -39,15 +39,6 @@ data class ActivityItem(
     val at: Long = 0L,
 )
 
-data class ToolRelease(val version: String, val date: String, val en: String, val ar: String, val important: Boolean, val mandatory: Boolean = false)
-
-data class ToolInfo(
-    val version: String = "",
-    val date: String = "",
-    val minApp: Int = 0,
-    val notes: List<ToolRelease> = emptyList(),
-)
-
 enum class SyncPhase { OFF, OFFLINE, SYNCING, SYNCED, ERROR }
 
 data class SyncInfo(val phase: SyncPhase = SyncPhase.OFF, val lastSynced: Long = 0L, val pendingCount: Int = 0)

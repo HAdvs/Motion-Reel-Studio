@@ -26,7 +26,6 @@ import sa.yourmark.motionreel.data.CloudRepository
 import sa.yourmark.motionreel.data.Library
 import sa.yourmark.motionreel.data.LocalStore
 import sa.yourmark.motionreel.data.Net
-import sa.yourmark.motionreel.data.ToolRepository
 import sa.yourmark.motionreel.engine.Engine
 import sa.yourmark.motionreel.push.UpdateAlerts
 import sa.yourmark.motionreel.store.Shop
@@ -43,7 +42,6 @@ class App : Application() {
     lateinit var net: Net; private set
     lateinit var auth: AuthRepository; private set
     lateinit var cloud: CloudRepository; private set
-    lateinit var tool: ToolRepository; private set
     lateinit var library: Library; private set
     lateinit var local: LocalStore; private set
     lateinit var engine: Engine; private set
@@ -60,10 +58,9 @@ class App : Application() {
         net = Net(this)
         auth = AuthRepository()
         cloud = CloudRepository(scope, secure.installId, "${Build.MANUFACTURER.replaceFirstChar { it.uppercase() }} ${Build.MODEL}", BuildConfig.VERSION_NAME)
-        tool = ToolRepository(this)
         library = Library(this)
         local = LocalStore(this, scope)
-        engine = Engine(this, tool)
+        engine = Engine(this)
         shop = Shop(this, scope, billing(this, scope)).also { it.start() }
         updater = Updater(this, scope) { prefs.autoUpdate }
         watch()

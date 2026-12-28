@@ -19,7 +19,7 @@
     <string name="add_media">إضافة صور</string>
     <string name="add_n">إضافة المحدد (%1$s)</string>
     <string name="all">الكل</string>
-    <string name="app_version">التطبيق %1$s</string>
+    <string name="app_version">النسخة %1$s</string>
     <string name="appearance">المظهر</string>
     <string name="auth_optional">التطبيق يعمل بدون حساب. تسجيل الدخول يضيف المزامنة بين أجهزتك.</string>
     <string name="auth_sub">أعمالك على كل الشاشات.</string>
@@ -33,8 +33,7 @@
     <string name="ch_security">الأمان</string>
     <string name="ch_sync">المزامنة</string>
     <string name="ch_updates">التحديثات</string>
-    <string name="changelog">سجل التحديثات</string>
-    <string name="check_updates">تحقق</string>
+    <string name="check_updates">تحقق من التحديثات</string>
     <string name="choose">اختيار</string>
     <string name="clear_media">حذف كل الوسائط</string>
     <string name="cloud_card_b">سجّل الدخول لتفتح مشاريعك من الأداة على الويب ومن أجهزتك الأخرى. بدون حساب تبقى محفوظة على هذا الهاتف.</string>
@@ -73,7 +72,6 @@
     <string name="forgot">نسيت كلمة المرور؟</string>
     <string name="hide">إخفاء من القالب</string>
     <string name="immediately">فوراً</string>
-    <string name="install_update">تحديث</string>
     <string name="language">اللغة</string>
     <string name="last_seen">نشط %1$s</string>
     <string name="lib_refs">مراجع</string>
@@ -103,13 +101,11 @@
     <string name="move_later">تأخير</string>
     <string name="mute">كتم الصوت</string>
     <string name="my_template">قالبي</string>
-    <string name="n_update_title">تحديث جديد %1$s · %2$s</string>
     <string name="name">الاسم</string>
     <string name="nav_account">الحساب</string>
     <string name="nav_create">ريل جديد</string>
     <string name="nav_projects">المشاريع</string>
     <string name="nav_templates">القوالب</string>
-    <string name="needs_app_update">هذا التحديث يحتاج نسخة أحدث من التطبيق.</string>
     <string name="never">أبداً</string>
     <string name="new_from_tpl">من قالب جاهز</string>
     <string name="new_from_tpl_s">89 قالباً متحركاً</string>
@@ -193,15 +189,11 @@
     <string name="theme_system">حسب الجهاز</string>
     <string name="this_device">هذا الجهاز</string>
     <string name="timeline">الخط الزمني</string>
-    <string name="tool_version">محرك القوالب %1$s</string>
     <string name="tpl_image_n">صورة القالب %1$s</string>
     <string name="tpl_images">صور القالب</string>
     <string name="undo">تراجع</string>
     <string name="unlock">فتح القفل</string>
     <string name="unmute">تشغيل الصوت</string>
-    <string name="up_to_date">محدّث (%1$s)</string>
-    <string name="update_available">الإصدار %1$s متوفر</string>
-    <string name="update_done">تم التحديث وهو جاهز.</string>
     <string name="update_failed">تعذّر تثبيت التحديث. حاول لاحقاً.</string>
     <string name="updates">التحديثات</string>
     <string name="use_samples">استخدام الصور التجريبية</string>
@@ -229,8 +221,6 @@
     <string name="x_working">جارٍ التجهيز…</string>
     <string name="your_media">وسائطك</string>
     <plurals name="tag_photos"><item quantity="one">صورة واحدة</item><item quantity="two">صورتان</item><item quantity="few">%s صور</item><item quantity="many">%s صورة</item><item quantity="other">%s صورة</item></plurals>
-    <string name="n_update_mandatory">تحديث إلزامي</string>
-    <string name="n_update_optional">تحديث اختياري</string>
     <string name="n_update_now">تحديث الآن</string>
     <string name="update_alerts">إشعارات التحديثات</string>
     <string name="update_alerts_sub">إشعار واحد عند صدور كل نسخة</string>
@@ -319,12 +309,12 @@
     <string name="k_sfx">مؤثرات صوتية</string>
     <string name="k_music">موسيقى</string>
     <string name="k_pack">حزم</string>
-    <string name="n_app_title">نسخة جديدة من التطبيق %1$s</string>
+    <string name="n_app_title">النسخة %1$s متوفرة</string>
     <string name="n_app_body">اضغط للتنزيل والتثبيت. مشاريعك تبقى كما هي.</string>
-    <string name="n_app_done">تم تحديث التطبيق إلى %1$s</string>
+    <string name="n_app_done">تم التحديث إلى النسخة %1$s</string>
     <string name="n_app_open">اضغط لفتح التطبيق.</string>
-    <string name="app_name_v">التطبيق %1$s</string>
-    <string name="app_latest">لديك أحدث نسخة من التطبيق.</string>
+    <string name="app_name_v">النسخة %1$s</string>
+    <string name="app_latest">لديك أحدث نسخة.</string>
     <string name="app_new">النسخة %1$s متوفرة، حجمها %2$s</string>
     <string name="app_downloading">جارٍ التنزيل %1$s</string>
     <string name="app_installing">جارٍ التثبيت. يُغلق التطبيق لحظات ثم افتحه من جديد.</string>
@@ -339,7 +329,6 @@
     <string name="app_e_cancelled">لم يكتمل التثبيت.</string>
     <string name="n_app_ready">النسخة %1$s جاهزة للتثبيت</string>
     <string name="n_app_ready_b">نُزّلت بالفعل. اضغط لتثبيتها من داخل التطبيق.</string>
-    <string name="n_tpl_done">وصلت القوالب الجديدة %1$s</string>
     <string name="auto_update">تحديث تلقائي</string>
     <string name="auto_update_sub">يُنزَّل على Wi-Fi ويُثبَّت حين لا تستخدم التطبيق</string>
     <string name="app_ready">نُزّلت النسخة وتُثبَّت تلقائياً بعد خروجك من التطبيق.</string>
@@ -365,4 +354,5 @@
         <item quantity="many">جرّب مجاناً %1$s يوماً</item>
         <item quantity="other">جرّب مجاناً %1$s يوم</item>
     </plurals>
+    <string name="app_e_check">لا يوجد رد من خادم التحديث. تأكد من الاتصال وحاول مرة أخرى.</string>
 </resources>

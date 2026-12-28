@@ -25,7 +25,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.json.JSONObject
-import sa.yourmark.motionreel.data.ToolRepository
 import java.io.File
 
 /**
@@ -33,10 +32,10 @@ import java.io.File
  * artboard; every button, list and panel around it is the app's own. The app sends commands
  * (NAT.*) and receives the engine's state through [EngineBridge].
  */
-class Engine(val ctx: Context, private val tool: ToolRepository) {
+class Engine(val ctx: Context) {
     private val main = Handler(Looper.getMainLooper())
     private val host = MutableContextWrapper(ctx)
-    private val server = EngineServer(ctx, { tool.overrideIndex() }, tool.remoteAssetUrl(""))
+    private val server = EngineServer(ctx)
     private var web: WebView? = null
     private var pending: String? = null
     @Volatile var lang: String = "ar"; private set
@@ -97,7 +96,7 @@ class Engine(val ctx: Context, private val tool: ToolRepository) {
     fun pause() { js("NAT.play(false)"); }
     fun keepAwake(on: Boolean) { web?.keepScreenOn = on }
 
-    /** Loads the page again, after an engine update or if the system closed it. */
+    /** Loads the page again if the system closed it. */
     fun restart() {
         web?.let { (it.parent as? ViewGroup)?.removeView(it); it.destroy() }
         web = null; _ready.value = false; _opened.value = false
@@ -118,8 +117,6 @@ class Engine(val ctx: Context, private val tool: ToolRepository) {
     }
     /** an export is being written */
     val busy get() = _export.value is ExportState.Running
-    /** After new templates were stored: the next opening uses them. Nothing is started for it. */
-    fun refresh() { if (web != null) restart() }
     fun close() { js("NAT.close()"); _opened.value = false }
     fun setLang(l: String) { lang = l; js("NAT.lang(${q(l)})") }
 

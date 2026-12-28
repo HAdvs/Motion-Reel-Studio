@@ -23,6 +23,13 @@ python3 src/build.py      # regenerates dist/index.html from src/*.js, src/head7
 - Works without an account and without a connection; signing in adds sync.
 - After changing or adding templates run `python3 android/tools/library.py [ids]` to redraw the moving previews, and `android/tools/engine_fonts.py` if the font list in `src/head7.html` changed.
 - `android/tools/drive.py` walks through the app on an emulator and takes a screenshot of every screen; the Android workflow runs it on each build.
-- Latest APK: [android-latest](https://github.com/HAdvs/Motion-Reel-Studio/releases/tag/android-latest)
+- Latest APK: on the [release page](https://github.com/HAdvs/Motion-Reel-Studio/releases/tag/android-latest)
+
+## Versions
+One number for the site, the Android app and the iPhone app, in `src/version.json`: 1.0, 1.1, 1.2 … 2.0.
+1. Raise `version` (and `date`) when a change should reach people. The build number follows from it: 1.0 is 100, 1.1 is 101, 2.0 is 200.
+2. Push to `main`. After the tests pass, that version goes out once and replaces the one before on the release page; phones download it, or show one notification. A push that keeps the number is tested but not sent.
+
+New templates are part of a version; the app does not fetch them on its own.
 
 Third-party: template fonts and app fonts under SIL OFL 1.1; mp4-muxer 5.2.2 (MIT), gifenc 1.0.3 (MIT).
