@@ -24,8 +24,8 @@ function drawSub(g,W,H,fi,n){if(!S.subOn||!String(S.subTx||'').trim())return;con
     else{g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=px*.35;g.shadowOffsetY=px*.06;g.fillStyle='#fff';g.fillText(s,W/2,y);g.shadowColor='transparent'}});g.restore()}
 
 /* ---------- brand kit ---------- */
-const BKMAP={bkP:['elInk','bbC1'],bkD:['bbC2','elDark','bfInk'],bkL:['bbC3','elCard1','bfLight'],bkA:['bbC4','elCard2']};
-function applyKit(){Object.entries(BKMAP).forEach(([k,ts])=>ts.forEach(t=>{S[t]=S[k]}));S.bbAuto=false;S.lgInk=S.bkP;Object.keys(MKS).forEach(k=>delete MKS[k]);blurKeyBump();chapters();refresh();galDraw();msg(T_('m_kit'))}
+const BKMAP={bkP:['elInk',],bkD:['elDark','bfInk'],bkL:['elCard1','bfLight'],bkA:['elCard2']};
+function applyKit(){Object.entries(BKMAP).forEach(([k,ts])=>ts.forEach(t=>{S[t]=S[k]}));S.lgInk=S.bkP;Object.keys(MKS).forEach(k=>delete MKS[k]);blurKeyBump();chapters();refresh();galDraw();msg(T_('m_kit'))}
 function kitFromLogo(){if(!logoImg){msg(T_('m_kitNo'));return}const c=document.createElement('canvas'),z=Math.min(1,160/Math.max(logoImg.width,logoImg.height));c.width=Math.max(1,logoImg.width*z|0);c.height=Math.max(1,logoImg.height*z|0);const g=c.getContext('2d');g.drawImage(logoImg,0,0,c.width,c.height);
   const d=g.getImageData(0,0,c.width,c.height).data,cnt={};for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const L=(d[i]*.3+d[i+1]*.59+d[i+2]*.11);if(L>235||L<18)continue;const k=(d[i]>>4)+','+(d[i+1]>>4)+','+(d[i+2]>>4);cnt[k]=(cnt[k]||0)+1}
   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);if(!top.length){msg(T_('m_kitNo'));return}const hex=k=>'#'+k.split(',').map(v=>Math.min(255,v*16+8).toString(16).padStart(2,'0')).join('');
