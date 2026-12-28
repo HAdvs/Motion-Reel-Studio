@@ -4,10 +4,10 @@
 const PLIB=[...Array(LIBF.ph)].map((_,i)=>{const n=String(i+1).padStart(2,'0');return{k:'ph:'+(i+1),g:'ph',u:'ph/p'+n+'.jpg',n:'lib_ph_p'+n+'.jpg'}})
   .concat(LIBF.rf.map(n=>({k:'rf:'+n,g:'rf',u:'fx/rf_'+n+'.jpg',n:'lib_rf_'+n+'.jpg'})),LIBF.lk.map(n=>({k:'lk:'+n,g:'lk',u:'fx/lk_'+n+'.jpg',n:'lib_lk_'+n+'.jpg'})));
 const libSel=new Set();let libFilter='all',libLast=-1,libEl=null;
-Object.assign(L.en,{bbUpload:'Upload your logo (a sample is shown)',noPhotos:'This template draws no photos',ownOnly:'This template uses its own {n} images — your photos are not needed',needN:'needs {n}',usesN:'this template uses the first {n}',libBtn:'Photo library',libTitle:'Photo library',libAll:'All',libPh:'Samples',libRf:'Reference scenes',libLk:'Template scenes',libThis:'This template',
+Object.assign(L.en,{noPhotos:'This template draws no photos',ownOnly:'This template uses its own {n} images — your photos are not needed',needN:'needs {n}',usesN:'this template uses the first {n}',libBtn:'Photo library',libTitle:'Photo library',libAll:'All',libPh:'Samples',libRf:'Reference scenes',libLk:'Template scenes',libThis:'This template',
   libSel:'{n} selected',libSelAll:'Select all',libClear:'Clear',libAddSel:'Add selected ({n})',libAddAll:'Add all ({n})',libAdded:'In media',libHint:'Tap to select several photos. Photos already in Media are skipped — no duplicates.',libClose:'Close',libNone:'Nothing here yet.',
   m_dup:'{n} duplicate(s) skipped.',libDone:'Added from the library:'});
-Object.assign(L.ar,{bbUpload:'ارفع شعارك (المعروض شعار تجريبي)',noPhotos:'هذا القالب لا يستخدم صوراً',ownOnly:'هذا القالب يستخدم صوره الخاصة ({n}) — لا يحتاج صورك',needN:'يحتاج {n}',usesN:'القالب يستخدم أول {n} فقط',libBtn:'مكتبة الصور',libTitle:'مكتبة الصور',libAll:'الكل',libPh:'تجريبية',libRf:'مشاهد مرجعية',libLk:'مشاهد القوالب',libThis:'هذا القالب',
+Object.assign(L.ar,{noPhotos:'هذا القالب لا يستخدم صوراً',ownOnly:'هذا القالب يستخدم صوره الخاصة ({n}) — لا يحتاج صورك',needN:'يحتاج {n}',usesN:'القالب يستخدم أول {n} فقط',libBtn:'مكتبة الصور',libTitle:'مكتبة الصور',libAll:'الكل',libPh:'تجريبية',libRf:'مشاهد مرجعية',libLk:'مشاهد القوالب',libThis:'هذا القالب',
   libSel:'{n} محددة',libSelAll:'تحديد الكل',libClear:'مسح',libAddSel:'إضافة المحدد ({n})',libAddAll:'إضافة الكل ({n})',libAdded:'مضافة',libHint:'اضغط لتحديد عدة صور. الصور الموجودة في الوسائط تُتجاهل — بدون تكرار.',libClose:'إغلاق',libNone:'لا شيء هنا بعد.',
   m_dup:'تم تجاهل {n} صورة مكررة.',libDone:'تمت الإضافة من المكتبة:'});
 const libHave=it=>media.some(m=>m.file&&m.file.name===it.n);

@@ -100,7 +100,7 @@ const pkFlat0=pkFlat,pkInk0=pkInk;
 pkFlat=function(){return lgPrim(this,pkFlat0,arguments,1,pkArt().asp)};
 pkInk=function(){return lgPrim(this,pkInk0,arguments,1,pkArt().asp)};
 /* the logo is the subject of these reels, so it is drawn even while "Show logo" is off for the other templates */
-{const r0=render;render=function(g,W,H,fi,tl,id){const T=TPL[id||S.tpl];if(!T||!(T.brand||T.lock&&S.tplWords)||S.lgShow!==false)return r0.apply(this,arguments);S.lgShow=true;try{return r0.apply(this,arguments)}finally{S.lgShow=false}}}
+{const r0=render;render=function(g,W,H,fi,tl,id){const T=TPL[id||S.tpl];if(!T||!T.lock||!S.tplWords||S.lgShow!==false)return r0.apply(this,arguments);S.lgShow=true;try{return r0.apply(this,arguments)}finally{S.lgShow=false}}}
 
 /* ================= lkPack ================= */
 const PK_CUT=[[0,'dieL'],[3,'card'],[5,'emb'],[8,'cons'],[11,'big'],[13,'fade'],[16,'grain'],[19,'info'],[21,'dash'],[24,'half'],[27,'box'],[29,'coll'],[32,'fig'],[35,'tv'],[37,'tote'],[40,'dieD'],[43,'spec'],[45,'pat'],[48,'word'],[50,'back'],[52,'pile'],[54,'sign'],[56,'nut'],[58,'neck'],[60,'float'],
