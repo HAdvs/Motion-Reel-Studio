@@ -29,7 +29,6 @@ const CATALOG={
  svWave:['cuts','Word Wave','موجة الكلمة','A rolling word column, then rapid cuts.','كلمة تتموّج ثم قطع سريع.'],
  rvCurve:['wall','Curved Row','الصف المنحني','A row of photos opens like a lens towards both edges and glides one photo at a time.','صف صور ينفتح كالعدسة نحو الحافتين وينزلق صورة بعد صورة.'],
  rvHall:['wall','Photo Corridor','ممر الصور','The camera walks between two walls of photos over a glossy floor.','الكاميرا تمشي بين جدارين من الصور فوق أرضية لامعة.'],
- rvNest:['trans','Screen in Screen','شاشة داخل شاشة','An endless dive: the photo on the tablet becomes the scene, with a new tablet inside it.','غوص لا ينتهي: صورة الجهاز اللوحي تصبح المشهد، وبداخلها جهاز جديد.'],
  rvArc:['wall','Card Arc','قوس البطاقات','Photo cards ride the rim of a large wheel, one crisp step at a time.','بطاقات صور على حافة عجلة كبيرة تتقدم خطوة حادة في كل مرة.'],
  rvNews:['cuts','Bulletin','النشرة','Sliding rows, growing discs and stepped bars in one strong colour, at news pace.','صفوف منزلقة ودوائر تتسع وأشرطة متدرجة بلون واحد قوي وإيقاع إخباري.'],
  rvPlates:['paper','Diagonal Deck','الرزمة المائلة','Cards rise from the lower corner to the front, then fall in line behind on the other side.','بطاقات تصعد من الزاوية السفلى إلى المقدمة ثم تصطف خلفها في الجهة الأخرى.'],
