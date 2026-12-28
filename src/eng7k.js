@@ -4,10 +4,9 @@
    rfGrid   Grid Reveal      — 3×3 wall fills in black & white, turns to colour, then full-screen cuts
    rfWall   Wall Calendar    — a clipped wall calendar flips month by month over the street
    rfPad    Slice Your Year  — a poster calendar whose giant year is sliced away month by month
-   rfColor  Colour of the Year — chips count up the years, the new colour fills in, then takes over
    All text, colours and photos are editable; samples ship in fx/rf_*.jpg.
    ====================================================================== */
-const RFN=['card','tote','bldg','board','stone','poster','helmet','blur','black','st1','st2','st3','pool','ink','swirl','wave'];
+const RFN=['card','tote','bldg','board','stone','poster','helmet','blur','black','st1','st2','st3'];
 const RFI={};let rfLd=null;
 function rfLoad(){if(rfLd)return rfLd;rfLd=Promise.all(RFN.map(n=>new Promise(res=>{const im=new Image();im.decoding='async';im.onload=()=>{RFI[n]=im;res()};im.onerror=()=>res();im.src='fx/rf_'+n+'.jpg'}))).then(()=>{if(typeof draw==='function'){draw();if(typeof galDraw==='function')galDraw()}});return rfLd}
 const rfi=n=>{if(IMGREC.on)IMGREC.k.push('rf:'+n);if(imgHid('rf:'+n))return null;const o=SLOT['rf:'+n];if(o)return o;if(!rfLd)rfLoad();return RFI[n]||null};
@@ -214,44 +213,5 @@ TPL.rfPad={fps:30,pv:.2,exact:1,clean:1,sz:'916',
     g.restore()}};
 BGP.rfPad='rpBg';BGK.rfPad={rpBg:['c']};BGD.rfPad='#000000';SUG.rfPad={lib:'rfpad',sfx:'paper'};
 
-/* ====================== 7 · rfColor — Colour of the Year ====================== */
-const rcoParse=()=>rfList('rcoYears').map(l=>{const a=l.split('·').map(s=>s.trim());const hex=(a[2]||'#cccccc').split('+').map(s=>s.trim());return{y:a[0]||'',n:a[1]||'',c:hex}});
-const rcoMix=(a,b,t)=>{const h=x=>[parseInt(x.slice(1,3),16),parseInt(x.slice(3,5),16),parseInt(x.slice(5,7),16)],A=h(a),B=h(b);return`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')})`};
-const rcoLum=c=>{const v=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return(v[0]*.3+v[1]*.59+v[2]*.11)/255};
-TPL.rfColor={fps:30,pv:.65,exact:1,clean:1,sz:'916',
-  build(){const b=Bld(),Y=rcoParse(),n=Y.length,T=[];let f=10;for(let i=0;i<n;i++){T.push(f);const p=i/Math.max(1,n-1);f+=Math.round(3+p*p*9)}
-    const tQ=f+14,tFill=tQ+42,tWipe=tFill+26,bgs=5,bgL=46,tEnd=tWipe+8+bgs*bgL,N=tEnd+52;
-    for(let t=0;t<N;t++){let o;if(t<tQ){let k=0;for(let i=0;i<n;i++)if(t>=T[i])k=i;o={a:'years',k,t,since:t-T[k],sx:T.includes(t)?'tick':null}}
-      else if(t<tWipe+8){o={a:'new',t,q:t-tQ,fill:rfC((t-tFill)/24),wipe:t>=tWipe?rfEio((t-tWipe)/8):0,sx:t===tQ?'thump':t===tFill?'whoosh':null}}
-      else if(t<tEnd){const k=Math.floor((t-tWipe-8)/bgL);o={a:'bg',t,k,j:(t-tWipe-8)%bgL,sx:(t-tWipe-8)%bgL===0?'whoosh':null}}
-      else o={a:'end',t,j:t-tEnd,sx:t===tEnd?'thump':null};
-      o.ph='rco';b.push(o,o.a==='bg'&&rfOwn()?[mi(o.k)]:[])}
-    return b.T},
-  draw(g,W,H,fr){const U=rfU(W,H),cx=W/2,Y=rcoParse(),base=rfS('rcoBg'),nc=rfS('rcoHex'),chip=rfS('rcoChip'),cw=U*.44,ch=cw*1.25,ccx=cx,ccy=H*.44,K=c=>bgi(c,'#ebe5d6'),W2=bgi('#ffffff','#1a1a1a');
-    const head=(yr,col)=>{rfTxt(g,rfS('rcoHead').toUpperCase(),cx,H*.12,U*.017,col||K('#222'),'center',800,'"Inter",'+UI,U*.002);rfTxt(g,yr,cx,H*.165,U*.075,col||K('#111'),'center',800,'"Inter",'+UI,-U*.002)};
-    const drawChip=(x,y,rot,cols,name,code,sc,a,fillP,q)=>{g.save();g.translate(x,y);g.rotate(rot);g.scale(sc||1,sc||1);if(a!=null)g.globalAlpha*=a;g.shadowColor='rgba(0,0,0,.22)';g.shadowBlur=U*.03;g.shadowOffsetY=U*.012;g.fillStyle='#ffffff';g.fillRect(-cw/2,-ch/2,cw,ch);g.shadowColor='transparent';
-      const sh=ch*.74,sw=cw-U*.0;if(cols.length>1){g.fillStyle=cols[0];g.fillRect(-cw/2,-ch/2,cw/2,sh);g.fillStyle=cols[1];g.fillRect(0,-ch/2,cw/2,sh)}else{g.fillStyle=cols[0];g.fillRect(-cw/2,-ch/2,cw,sh)}
-      if(q!=null){g.fillStyle='#f1efe9';g.fillRect(-cw/2,-ch/2,cw,sh);rfTxt(g,'?',0,-ch/2+sh*.48,sh*.5,'#cfcac0','center',800,'"Inter",'+UI);
-        if(fillP>0){const lvl=-ch/2+sh*(1-fillP),tt=fr.t*.25;g.save();g.beginPath();g.rect(-cw/2,-ch/2,cw,sh);g.clip();g.fillStyle=nc;g.beginPath();g.moveTo(-cw/2,lvl);for(let i=0;i<=20;i++){const xx=-cw/2+cw*i/20;g.lineTo(xx,lvl+Math.sin(i*.9+tt)*U*.008*(1-fillP*.6))}g.lineTo(cw/2,ch/2);g.lineTo(-cw/2,ch/2);g.closePath();g.fill();g.restore()}}
-      rfTxt(g,chip,-cw/2+U*.02,-ch/2+sh+U*.032,U*.022,'#111','left',800,'"Inter",'+UI);rfTxt(g,code,-cw/2+U*.02,-ch/2+sh+U*.06,U*.014,'#555','left',500,'"Inter",'+UI);rfTxt(g,name,-cw/2+U*.02,-ch/2+sh+U*.083,U*.015,'#222','left',600,'"Inter",'+UI);g.restore()};
-    const timeline=(k,n)=>{const y=H*.88,x0=W*.2,x1=W*.8;g.setLineDash([U*.004,U*.004]);g.strokeStyle=K('rgba(0,0,0,.35)');g.lineWidth=U*.002;g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();g.setLineDash([]);
-      Y.forEach((o,i)=>{const x=x0+(x1-x0)*i/Math.max(1,Y.length);g.fillStyle=o.c[0];g.fillRect(x-U*.003,y-U*.006,U*.006,U*.012)});if(k!=null){const x=x0+(x1-x0)*k/Math.max(1,Y.length);g.fillStyle=K('#111');g.beginPath();g.arc(x,y,U*.006,0,7);g.fill()}
-      rfTxt(g,(Y[0]||{}).y||'',x0,y+U*.025,U*.012,K('#666'),'left',600,'"Inter",'+UI);rfTxt(g,rfS('rcoNew'),x1,y+U*.025,U*.012,K('#666'),'right',600,'"Inter",'+UI)};
-    const pile=(k)=>{for(let i=Math.max(0,k-3);i<k;i++){const o=Y[i],d=k-i;drawChip(ccx+Math.sin(i*2.3)*U*.012*d,ccy+d*U*.006,Math.sin(i*1.7)*.05*d,o.c,o.n,o.c.join(' + ').toUpperCase(),1,1)}};
-    if(fr.a==='years'){const o=Y[fr.k]||{c:['#ccc'],y:'',n:''};g.fillStyle=rcoMix(base,o.c[0],.22);g.fillRect(0,0,W,H);head(o.y);pile(fr.k);const p=rfEo(fr.since/5);
-      drawChip(ccx+(1-p)*-U*.18,ccy+(1-p)*H*.32,(1-p)*-.35,o.c,o.n,o.c.join(' + ').toUpperCase(),1,1);timeline(fr.k);return}
-    if(fr.a==='new'){g.fillStyle=base;g.fillRect(0,0,W,H);const q=fr.q;let yr=rfS('rcoNew');if(q<8){const a=String((Y[Y.length-1]||{}).y||''),bb=yr;yr=q<4?a:bb}head(yr);pile(Y.length);
-      const p=rfEo(q/7);drawChip(ccx,ccy+(1-p)*H*.3,(1-p)*.2,['#f1efe9'],fr.fill>.6?rfS('rcoName'):rfS('rcoSoon'),fr.fill>.6?nc.toUpperCase():'??-????',1,1,rfEio(fr.fill),1);timeline(Y.length);
-      if(fr.wipe>0){const r=Math.hypot(W,H)*fr.wipe;g.save();g.beginPath();g.arc(ccx,ccy,r,0,7);g.clip();rcoBg(g,W,H,0,0);head(rfS('rcoNew'),W2);drawChip(ccx,ccy,0,[nc],rfS('rcoName'),nc.toUpperCase(),1,1);g.restore()}return}
-    if(fr.a==='bg'){rcoBg(g,W,H,fr.k,fr.j/46);head(rfS('rcoNew'),W2);drawChip(ccx,ccy,0,[nc],rfS('rcoName'),nc.toUpperCase(),1,1);
-      const caps=rfList('rcoCaps');rfTxt(g,caps[fr.k%Math.max(1,caps.length)]||'',cx,ccy+ch/2+U*.05,U*.016,W2,'center',600,'"Inter",'+UI,U*.003);
-      const mq=(rfS('rcoMarq')+'  •  ').toUpperCase();g.save();g.font=`800 ${U*.11}px "Inter",${UI}`;const mw=g.measureText(mq).width,off=-((fr.t*U*.012)%mw);g.globalAlpha=.35;g.fillStyle=W2;g.textBaseline='middle';for(let x=off;x<W;x+=mw)g.fillText(mq,x,H*.84);g.restore();return}
-    if(fr.a==='end'){const j=fr.j,w=rfEio(j/10);g.fillStyle=base;g.fillRect(0,0,W,H);if(w<1){g.save();g.beginPath();g.arc(ccx,ccy,Math.hypot(W,H)*(1-w),0,7);g.clip();rcoBg(g,W,H,4,1);g.restore()}
-      head(rfS('rcoNew'),w<.5?(ub()?W2:'#fff'):K('#111'));drawChip(ccx,ccy,0,[nc],rfS('rcoName'),nc.toUpperCase(),1,1);const a=rfC((j-8)/10);g.globalAlpha=a;rfTxt(g,rfS('rcoEnd').toUpperCase(),cx,ccy+ch/2+U*.06,U*.022,K('#111'),'center',800,'"Inter",'+UI,U*.004);
-      rfTxt(g,rfS('rcoSub'),cx,ccy+ch/2+U*.095,U*.016,K('#666'),'center',500,'"Inter",'+UI);rfTxt(g,rfS('rcoUrl'),cx,H*.93,U*.012,K('#888'),'center',500,'"Inter",'+UI,U*.002);g.globalAlpha=1}}};
-function rcoBg(g,W,H,k,p){const nc=bgc(rfS('rcoHex')),src=rfOwn()?mi(k):rfi(['pool','ink','wave','swirl','pool'][k%5]),z=1.08+p*.06;rfImg(g,src,0,0,W,H,z,0,(k%2?-1:1)*p*.02);
-  g.save();g.globalCompositeOperation='saturation';g.fillStyle='#808080';g.fillRect(0,0,W,H);g.globalCompositeOperation='color';g.fillStyle=nc;g.fillRect(0,0,W,H);g.globalCompositeOperation='multiply';g.globalAlpha=.25;g.fillStyle=rcoMix(nc,'#000000',.5);g.fillRect(0,0,W,H);if(ub()){/* keep the photo's texture but sit at the picked colour */g.globalCompositeOperation='source-over';g.globalAlpha=.6;g.fillStyle=nc;g.fillRect(0,0,W,H)}g.restore()}
-BGP.rfColor='rcoBg';BGK.rfColor={rcoBg:['c']};BGD.rfColor='#ebe5d6';SUG.rfColor={lib:'rfcolor',sfx:'tick'};
-
-const RFORD=['rfMono','rfGrid','rfWall','rfPad','rfColor'];
+const RFORD=['rfMono','rfGrid','rfWall','rfPad'];
 ORDER.push(...RFORD);

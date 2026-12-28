@@ -55,7 +55,7 @@ function smartDraw(g,el,mw,mh,x,y,w,h,q){g.save();g.beginPath();g.rect(x,y,w,h);
 /* ---------- 2 · the stage ---------- */
 /* filled by one photo at a time: the number of stages follows the shape of the photos, so a wide photo keeps the whole frame */
 /* one title for the whole frame: with their words on, these stay a single scene */
-const STGT=new Set('window svWave svBar brandfolio kcMint slik brandbook rfMono rfShield rfColor llLock lkPack lkDigi mkFolder'.split(' '));
+const STGT=new Set('window svWave svBar brandfolio kcMint slik brandbook rfMono rfShield llLock lkPack lkDigi mkFolder'.split(' '));
 const STG1=new Set('tiles vgGrid ctCut psFrame slFlap slDoor slRing slSlats slTorn slWeave slPaper blinds cover slik cut pieces cinema mosaic flash svBar svWave kcMint mkJigsaw mkString diptych svSplit'.split(' '));
 let STGROT=0;const STGC=[];
 const medAsp=()=>{const a=media.slice(0,Math.max(1,medCap())).filter(m=>m&&m.w).map(m=>m.w/m.h).sort((x,y)=>x-y);return a.length?a[a.length>>1]:.75};
