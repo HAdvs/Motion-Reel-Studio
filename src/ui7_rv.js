@@ -179,6 +179,6 @@ rvTpl('rvIssue',{n:264,pv:.13,bg:'#070707',need:12,snd:'shutter',sfx:t=>t<62&&t%
     for(let k=0;k<7;k++){const p=rvO((f-k*5)/7),an=k===6?-.05:(R()-.5)*1.1,z=1.02-.075*k;if(f<k*5)break;g.save();g.rotate(an+(1-p)*.5);const q=z*(1.5-.5*p);g.globalAlpha=Math.min(1,p*2);g.scale(q,q);rvShadow(g,-cw/2,-ch/2,cw,ch,0,cw*.08,cw*.03,.45);rvPrint(g,k+1,-cw/2,-ch/2,cw,ch,cw*.035,k===2);g.restore()}g.restore()}});
 {const e=FS.find(x=>x[2]==='lkTex');if(e)e[4]+=' rvCurve rvHall rvNest rvArc rvNews rvPlates rvTrip rvEscape rvRecap rvStory rvIssue'}
 /* two switches for every template: the words it can carry, and how photos meet their frames */
-FS.unshift(['brand','words','tplText','check']);FS.push(['finish','fit','fit','sel','','smart,cover,whole']);
-Object.assign(L.en,{g_words:'Words',f_tplText:'Show the template’s words',g_fit:'Photo fit',f_fit:'Fit photos',o_fit_smart:'Smart',o_fit_cover:'Fill',o_fit_whole:'Whole photo'});
-Object.assign(L.ar,{g_words:'النصوص',f_tplText:'إظهار نصوص القالب',g_fit:'ملاءمة الصور',f_fit:'طريقة الملاءمة',o_fit_smart:'ذكية',o_fit_cover:'ملء الإطار',o_fit_whole:'الصورة كاملة'});
+FS.unshift(['brand','words','tplWords','check']);FS.push(['finish','fit','fit','sel','','smart,cover,whole']);
+Object.assign(L.en,{g_words:'Words',f_tplWords:'Show the template’s words',g_fit:'Photo fit',f_fit:'Fit photos',o_fit_smart:'Smart',o_fit_cover:'Fill',o_fit_whole:'Whole photo'});
+Object.assign(L.ar,{g_words:'النصوص',f_tplWords:'إظهار نصوص القالب',g_fit:'ملاءمة الصور',f_fit:'طريقة الملاءمة',o_fit_smart:'ذكية',o_fit_cover:'ملء الإطار',o_fit_whole:'الصورة كاملة'});
