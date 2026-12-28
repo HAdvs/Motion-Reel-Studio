@@ -83,7 +83,7 @@ TPL.rfMono={fps:30,pv:.86,exact:1,clean:1,sz:'916',
   draw(g,W,H,fr){const U=rfU(W,H),s=fr.s,cx=W/2,cy=H*.5,lw=rfLW(U*.26),red=rfS('rmCol'),nm=rfName(),bgD=rfS('rmBg');
     const lp=fr.j/Math.max(1,fr.n),push=1+lp*.03,lh=lw*rfLogoAsp();
     const small=(t,x,y,px,col,al,ls)=>rfTxt(g,t,x,y,px,col,al||'center',600,'"Inter",'+UI,ls==null?px*.18:ls);
-    const icons=(x,y,r,col)=>{g.save();g.strokeStyle=col;g.lineWidth=r*.18;g.beginPath();g.arc(x,y,r,0,7);g.moveTo(x-r,y);g.lineTo(x+r,y);g.ellipse(x,y,r*.45,r,0,0,7);g.stroke();
+    const icons=(x,y,r,col)=>{if(TXOFF)return;g.save();g.strokeStyle=col;g.lineWidth=r*.18;g.beginPath();g.arc(x,y,r,0,7);g.moveTo(x-r,y);g.lineTo(x+r,y);g.ellipse(x,y,r*.45,r,0,0,7);g.stroke();
       g.strokeRect(x+r*2,y-r,r*2,r*2);g.beginPath();g.moveTo(x+r*2.5,y+r*.5);g.lineTo(x+r*3.5,y-r*.5);g.stroke();
       for(let i=0;i<4;i++)g.strokeRect(x+r*5+(i%2)*r*1.05,y-r+(i>>1)*r*1.05,r*.8,r*.8);g.restore()};
     const darkBg=(c1,c2)=>{const gr=g.createRadialGradient(cx,cy,0,cx,cy,H*.75);gr.addColorStop(0,bgt(c1));gr.addColorStop(1,ub()?bgt(c1,-.45):c2);g.fillStyle=gr;g.fillRect(0,0,W,H)};
@@ -179,6 +179,7 @@ TPL.rfWall={fps:30,pv:.1,exact:1,clean:1,sz:'916',
     const nmTxt=names[m]||'';const june=m===5;rfTxt(g,nmTxt,x0+U*.03,gy+U*.07,june?U*.085:U*.066,col,'left',june?400:800,june?'"Pinyon Script",cursive':'"Inter",'+UI,-U*.002);
     const cl=cw-U*.06,cs=cl/7,dy0=gy+U*.155;for(let i=0;i<7;i++){const x=x0+U*.03+cs*(i+.5);g.strokeStyle=col;g.lineWidth=U*.0025;g.beginPath();g.arc(x,dy0,cs*.32,0,7);g.stroke();rfTxt(g,days[i]||'',x,dy0,U*.021,col,'center',600,'"Inter",'+UI)}
     const first=new Date(yr,m,1).getDay(),nd=new Date(yr,m+1,0).getDate();for(let d=1;d<=nd;d++){const k=first+d-1,r=Math.floor(k/7),c=k%7;const x=x0+U*.03+cs*(c+.5),y=dy0+U*.07+r*U*.047;rfTxt(g,String(d).padStart(2,'0'),x,y,U*.03,col,'center',600,'"Inter",'+UI)}
+    if(TXOFF){/* no words: the lower sheet carries the photo in full colour */rfImg(g,mi(m),x0+U*.02,gy+U*.02,cw-U*.04,gh-U*.04,1.02,0,0)}
     rfTxt(g,'● '+rfS('rwBrand'),x0+cw-U*.02,gy+gh-U*.022,U*.013,col,'right',600,'"Inter",'+UI);
     g.restore()}};
 BGD.rfWall='#3a3a3a';SUG.rfWall={lib:'rfwall',sfx:'paper'};
@@ -187,12 +188,13 @@ BGD.rfWall='#3a3a3a';SUG.rfWall={lib:'rfwall',sfx:'paper'};
 const RP_H=30*.6249/2;
 TPL.rfPad={fps:30,pv:.2,exact:1,clean:1,sz:'916',
   build(){const b=Bld(),seq=[];const cyc=()=>{seq.push(['cover',2]);for(let m=0;m<12;m++)seq.push(['m'+m,1])};cyc();cyc();seq.push(['cover',2],['end',8]);let f=0,acc=0;
-    seq.forEach(([s,n],i)=>{acc+=n*RP_H;const end=Math.round(acc),f0=f;for(;f<end;f++)b.push({ph:'rp',s,t:f,j:f-f0,len:end-f0,sx:f===f0?(s==='end'?null:s==='cover'?'thump':'paper'):null})});return b.T},
+    seq.forEach(([s,n],i)=>{acc+=n*RP_H;const end=Math.round(acc),f0=f;for(;f<end;f++)b.push({ph:'rp',s,i,t:f,j:f-f0,len:end-f0,sx:f===f0?(s==='end'?null:s==='cover'?'thump':'paper'):null},[mi(i)])});return b.T},
   draw(g,W,H,fr){const U=rfU(W,H),bg=rfS('rpBg'),paper=rfS('rpPaper'),ink=rfS('rpInk'),yr=String(rfS('rpYear')),s=fr.s;g.fillStyle=bg;g.fillRect(0,0,W,H);
     rfTxt(g,rfS('rpF1'),W/2-U*.04,H*.915,U*.016,bgi('#f2f2f2','#000000'),'right',700,'"Inter",'+UI);rfTxt(g,rfS('rpF2'),W/2+U*.04,H*.915,U*.016,bgi('#f2f2f2','#000000'),'left',700,'"Inter",'+UI);
     if(s==='end'){return}
     const m=s==='cover'?-1:+s.slice(1),wv=m<0?0:Math.sin(Math.PI*(m+.5)/12),pw=U*(.48+.06*wv),bottom=H*.775,nh=pw*.82,calH=m<0?pw*.13:pw*(.55+.62*wv),top=bottom-nh-calH,x0=W/2-pw/2,wob=Math.sin(fr.t*.7)*U*.002;
     g.save();g.translate(0,wob);g.fillStyle=paper;g.fillRect(x0,top,pw,calH+nh);
+    if(TXOFF){/* no words: a pad of photos, torn off one by one */const p=pw*.035;rfImg(g,mi(fr.i),x0+p,top+p*2.2,pw-2*p,calH+nh-3.2*p,1.02,0,0);g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=U*.003;for(let i=0;i<2;i++){g.beginPath();g.arc(x0+pw*(.3+.4*i),top+p*1.1,p*.42,0,7);g.stroke()}g.restore();return}
     // paper curl shading on new page
     if(fr.j<3&&m>=0){g.fillStyle=`rgba(0,0,0,${.18*(1-fr.j/3)})`;g.fillRect(x0,top,pw,calH*.4)}
     if(m<0){g.fillStyle='#111';g.fillRect(x0,top,pw,calH);rfTxt(g,rfS('rpW1'),x0+pw*.04,top+calH*.55,calH*.55,'#fff','left',700,'"Inter",'+UI,-calH*.02);rfTxt(g,rfS('rpW2'),x0+pw*.96,top+calH*.55,calH*.55,'#fff','right',700,'"Inter",'+UI,-calH*.02);

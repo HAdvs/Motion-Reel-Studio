@@ -5,7 +5,7 @@ FS.push(['brand','els','elEdit','check']);
 let ELH=[],RDW=0,ELMAIN=false,ELON=false,SELK=null;
 const elKey=t=>S.tpl+'|'+String(t).trim();
 {const FT=CanvasRenderingContext2D.prototype.fillText,ST=CanvasRenderingContext2D.prototype.strokeText;
- const wrap=(orig,rec)=>function(text,x,y,mw){
+ const wrap=(orig,rec)=>function(text,x,y,mw){if(TXOFF)return;
   if(!ELON||!RDW||this.canvas.width!==RDW||typeof text!=='string'||!text.trim())return orig.apply(this,arguments);
   const key=elKey(text),o=S.elo&&S.elo[key],edit=ELMAIN&&S.elEdit!==false,rep=S.elt&&S.elt[key],T2=rep||text,AR=rep?[rep,x,y,mw]:arguments;
   if(!o&&!edit&&!rep)return orig.apply(this,AR);
