@@ -1,7 +1,7 @@
 /* the user's logo, or the typed wordmark, prepared once per size and colour */
 const lum=hex=>{const m=/^#?([0-9a-f]{6})$/i.exec(hex||'');if(!m)return 0;const v=parseInt(m[1],16);return(.299*(v>>16)+.587*(v>>8&255)+.114*(v&255))/255};
 let lgArtC={k:'',v:null};const lgArtM=new Map();const lgPut=(k,v)=>{if(lgArtM.size>8)lgArtM.delete(lgArtM.keys().next().value);lgArtM.set(k,v);lgArtC={k,v};return v};
-function logoArt(ink){
+function logoArt(ink){if(TXOFF&&S.lgShow===false)return null;
   const key=[S.t1,S.t2,S.f1,S.f2,ink,logoImg?(logoImg.width+'x'+logoImg.height+logoName+(logoImg.__id||'')):0,(S.lgTint||S.lgColOn)?1:0,fontsV].join('|');
   if(lgArtM.has(key)){lgArtC.k=key;return lgArtM.get(key)}
   const CW=1800,CH=700,c=document.createElement('canvas');c.width=CW;c.height=CH;const g=c.getContext('2d');

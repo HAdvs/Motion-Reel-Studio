@@ -8,9 +8,9 @@
 const NATIVE=!!(MRSN&&typeof MRSN.emit==='function');
 /* the template catalogue, also used at build time for the app's library */
 function natCatalog(){const it=[...CUST().map(id=>[id,'mine']),...CATS.flatMap(c=>inCat(c[0]).filter(id=>TPL[id]).map(id=>[id,c[0]]))];
-  return{cats:CATS.map(c=>({k:c[0],en:c[1],ar:c[2]})),sizes:SIZES.filter(z=>z.k!=='149').map(z=>({k:z.k,n:z.n,w:z.w,h:z.h})),
+  return{cats:CATS.map(c=>({k:c[0],en:c[1],ar:c[2]})),sizes:SIZES.map(z=>({k:z.k,n:z.n,w:z.w,h:z.h})),
     dirs:Object.keys(ND).map(k=>({k,en:L.en['nd_'+k],ar:L.ar['nd_'+k]})),
-    items:it.map(([id,k])=>{const T=TPL[id],z=SIZES.find(x=>x.k===(T.sec?'149':T.sz||'916'))||SIZES[0],n=tplNeed(id);
+    items:it.map(([id,k])=>{const T=TPL[id],z=SIZES.find(x=>x.k===(T.sz||'916'))||SIZES[0],n=tplNeed(id);
       return{id,c:k,en:TN[id].en,ar:TN[id].ar,r:z.n,w:z.w,h:z.h,need:n,scene:!!IMGMAP[id]&&n===0,logo:false}})}}
 if(NATIVE){
   const H=document.documentElement;H.classList.add('nat');

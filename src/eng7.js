@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 const cv=$('cv'),cx=cv.getContext('2d');
 let TLraw=0;const aOff=()=>S.aStart+(S.trimIn||0)/100*TLraw/S.fps;
-const SIZES=[{k:'916',n:'9:16',w:1080,h:1920},{k:'45',n:'4:5',w:1080,h:1350},{k:'11',n:'1:1',w:1080,h:1080}];
+const SIZES=[{k:'916',n:'9:16',w:1080,h:1920},{k:'45',n:'4:5',w:1080,h:1350},{k:'34',n:'3:4',w:1080,h:1440},{k:'23',n:'2:3',w:1080,h:1620},{k:'11',n:'1:1',w:1080,h:1080},{k:'43',n:'4:3',w:1440,h:1080},{k:'32',n:'3:2',w:1620,h:1080},{k:'169',n:'16:9',w:1920,h:1080},{k:'219',n:'21:9',w:2560,h:1080}];
 const F1=[['Instrument Serif','400','normal','Instrument Serif'],['Cormorant Garamond','500','normal','Cormorant'],['Bodoni Moda','400','normal','Bodoni'],['Playfair Display','400','normal','Playfair'],['Pinyon Script','400','normal','Pinyon Script'],['Amiri','400','normal','Amiri (عربي)'],['Reem Kufi','600','normal','Reem Kufi (عربي)'],['Aref Ruqaa','400','normal','Aref Ruqaa (عربي)']];
 const F2=[['Pinyon Script','400','normal','Pinyon Script'],['Instrument Serif','400','italic','Instrument Italic'],['Bodoni Moda','400','italic','Bodoni Italic'],['Playfair Display','400','italic','Playfair Italic'],['Great Vibes','400','normal','Great Vibes'],['Italianno','400','normal','Italianno'],['Aref Ruqaa','400','normal','Aref Ruqaa (عربي)'],['Amiri','400','italic','Amiri Italic (عربي)']];
 const DEF={lgShAng:55,imgOff:{},elo:{},elt:{},elEdit:true,lgColOn:false,lgCol:'#ffffff',lgSh:false,lgShCol:'#000000',lgShBlur:40,lgShDist:30,lgShOp:50,mbOn:false,fxClean:true,lgShow:false,lgOver:true,lgRot:0,lgOp:100,lgAH:'auto',lgAV:'auto',lgMode:'logo',lkMat:'flat',tpl:'stack',t1:'Motion Reel ',t2:'Studio',f1:0,f2:0,lines:7,lw:84,lpos:'mid',lf:24,diff:true,hold:4,depth:3,scale:100,fps:24,boom:true,border:false,bg:'#000000',size:'916',seed:7,
@@ -94,7 +94,7 @@ const IMGREC={on:false,k:[],m:0,ix:new Set()};let CAPOFF=false;
 const tplOwn=id=>{try{const m=IMGMAP[id];if(m&&m.length)return m.length}catch(e){}return 0};
 const tplNeed=id=>{if(CAPOFF)return -1;try{if(typeof NEED!=='undefined'&&NEED[id]!=null)return NEED[id]}catch(e){}return -1};
 const medCap=()=>{if(CAPOFF)return media.length;const n=tplNeed(S.tpl);return n>0?Math.min(n,media.length):media.length};
-const capBuild=T=>{const full=media,c=medCap();if(c<full.length)media=full.slice(0,c);try{return T.build()}finally{media=full}};
+const capBuild=T=>{const full=media,c=medCap();if(c<full.length)media=full.slice(0,c);try{const t=T.build();return T.skip&&!S.tplText?skipScenes(T,t):t}finally{media=full}};
 const mi=k=>{if(IMGREC.on)IMGREC.m=1;const L=medCap(),r=L?((k%L)+L)%L:-1;if(IMGREC.on&&r>=0)IMGREC.ix.add(r);return r};
 const F=s=>Math.max(1,Math.round(s*S.fps));
 const fr=n=>Math.max(1,Math.round(n*S.fps/30));
@@ -121,9 +121,10 @@ const edOn=m=>{const e=m&&m.ed;return !!e&&((e.z||1)!==1||!!e.x||!!e.y||!!e.f||(
 function cover(g,m,x,y,w,h){
   if(!m||!m.w||!m.h)return;
   if(edOn(m)){const e=m.ed;g.save();g.beginPath();g.rect(x,y,w,h);g.clip();const fl=[(e.b??100)!==100?`brightness(${e.b}%)`:'',(e.c??100)!==100?`contrast(${e.c}%)`:'',(e.s??100)!==100?`saturate(${e.s}%)`:'',e.h?`hue-rotate(${e.h}deg)`:'',e.g?`grayscale(${e.g}%)`:'',e.se?`sepia(${e.se}%)`:'',e.bl?`blur(${(e.bl/100*Math.min(w,h)*.03).toFixed(2)}px)`:''].filter(Boolean).join(' ');if(fl)g.filter=fl;
-    const th=(e.r||0)*Math.PI/180,ca=Math.abs(Math.cos(th)),sa=Math.abs(Math.sin(th)),ar=Math.max(w/h,h/w),rk=e.r?(ca+ar*sa)*(e.bl?1.04:1):(e.bl?1.04:1),sc=Math.max(w/m.w,h/m.h)*(e.z||1)*rk,dw=m.w*sc,dh=m.h*sc,cx0=x+w/2-(e.x||0)*(dw-w)/2,cy0=y+h/2-(e.y||0)*(dh-h)/2;g.translate(cx0,cy0);if(e.r)g.rotate(th);if(e.f)g.scale(-1,1);if(e.fv)g.scale(1,-1);try{g.drawImage(m.el,-dw/2,-dh/2,dw,dh)}catch(_){}
+    const th=(e.r||0)*Math.PI/180,ca=Math.abs(Math.cos(th)),sa=Math.abs(Math.sin(th)),ar=Math.max(w/h,h/w),rk=e.r?(ca+ar*sa)*(e.bl?1.04:1):(e.bl?1.04:1),Q=smartBox(g,m.el,m.w,m.h,x,y,w,h),sc=Q.s*(e.z||1)*rk,dw=m.w*sc,dh=m.h*sc,cx0=(e.x?x+w/2:Q.x)-(e.x||0)*Math.abs(dw-w)/2,cy0=(e.y?y+h/2:Q.y)-(e.y||0)*Math.abs(dh-h)/2;if(dw<w-.5||dh<h-.5)softFill(g,m.el,m.w,m.h,{s:sc,x:cx0,y:cy0},x,y,w,h);g.translate(cx0,cy0);if(e.r)g.rotate(th);if(e.f)g.scale(-1,1);if(e.fv)g.scale(1,-1);try{g.drawImage(m.el,-dw/2,-dh/2,dw,dh)}catch(_){}
     g.restore();if(e.vg){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();const r0=Math.min(w,h)*.3,r1=Math.hypot(w,h)/2,gr=g.createRadialGradient(x+w/2,y+h/2,r0,x+w/2,y+h/2,r1);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,`rgba(0,0,0,${e.vg/100*.85})`);g.fillStyle=gr;g.fillRect(x,y,w,h);g.restore()}return}
-  if(!m.mb){blit(g,m.el,m.w,m.h,x,y,w,h);return}
+  const Q=smartBox(g,m.el,m.w,m.h,x,y,w,h);if(!m.mb){smartDraw(g,m.el,m.w,m.h,x,y,w,h,Q);return}
+  if(Q.ext){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();softFill(g,m.el,m.w,m.h,Q,x,y,w,h);const dw=m.w*Q.s,dh=m.h*Q.s;cover(g,m,Q.x-dw/2,Q.y-dh/2,dw,dh);g.restore();return}
   const a=S.mbAng*Math.PI/180,drift=Math.sin(curT*Math.PI*1.3)*w*S.mbLen/100*.18;
   if(m.kind==='img'){buildMB(m);const bw=m.mbB.width,bh=m.mbB.height;
     g.save();g.beginPath();g.rect(x,y,w,h);g.clip();
@@ -169,7 +170,7 @@ function seams(g,W,H,cols,rows){
 /* ================= paper props ================= */
 const blurC={};function blurKeyBump(){for(const k in blurC)delete blurC[k]}
 function blurred(key,W,H,paint){
-  const k=key+'|'+W+'x'+H+'|'+fontsV;if(blurC[k])return blurC[k];
+  key+=STGROT?'~'+STGROT:'';const k=key+'|'+W+'x'+H+'|'+fontsV;if(blurC[k])return blurC[k];
   const a=document.createElement('canvas');a.width=W;a.height=H;paint(a.getContext('2d'));
   let cur=a;for(const d of [3,3]){const b=document.createElement('canvas');b.width=Math.max(4,Math.round(cur.width/d));b.height=Math.max(4,Math.round(cur.height/d));const bg=b.getContext('2d');bg.imageSmoothingQuality='high';bg.drawImage(cur,0,0,b.width,b.height);cur=b}
   for(const kk in blurC)if(kk.split('|')[0]===key.split('|')[0])delete blurC[kk];
@@ -566,11 +567,11 @@ function finish(g,W,H,fi){
 }
 
 /* ================= engine ================= */
-function buildTL(){TL=capBuild(TPL[S.tpl]);if(!TL.length)TL=[{ph:'none',uses:[]}];TLraw=TL.length;if(typeof retime==='function')TL=retime(TL);$('scrub').max=Math.max(0,TL.length-1);if(frame>=TL.length)frame=0}
+function buildTL(){TL=capBuild(TPL[S.tpl]);if(!TL.length)TL=[{ph:'none',uses:[]}];TLraw=TL.length;if(typeof retime==='function')TL=retime(TL);stgUses();$('scrub').max=Math.max(0,TL.length-1);if(frame>=TL.length)frame=0}
 function render(g,W,H,fi,tl,id,noFinish){
   curT=fi/S.fps;
   g.save();g.globalCompositeOperation='source-over';g.globalAlpha=1;
-  RT=id||S.tpl;const f=(tl||TL)[fi];if(!f||f.ph==='none'){g.fillStyle=bgOf();g.fillRect(0,0,W,H)}else{try{drawTpl(g,W,H,f)}catch(e){console.error(e)}}
+  RT=id||S.tpl;const f=(tl||TL)[fi];if(!f||f.ph==='none'){g.fillStyle=bgOf();g.fillRect(0,0,W,H)}else{const wo=TXOFF;TXOFF=!S.tplText&&!(typeof custDef==='function'&&custDef(RT));try{/* no hairline of an older frame can show between pieces */g.fillStyle=bgOf();g.fillRect(0,0,W,H);stageTpl(g,W,H,f,fi,tl,RT===S.tpl&&!tl)}catch(e){console.error(e)}finally{TXOFF=wo}}
   g.restore();
   if(!noFinish){g.save();try{finish(g,W,H,fi)}catch(e){console.error(e)}g.restore();if(typeof drawSub==='function'){g.save();try{drawSub(g,W,H,fi,(tl||TL).length)}catch(e){}g.restore()}}
 }

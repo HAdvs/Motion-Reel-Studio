@@ -72,8 +72,8 @@ TPL.svBar={fps:30,pv:.09,exact:1,clean:1,sz:'916',
     if(e[1]==='K')svFill(g,W,H,'#000000');else coverZ(g,mi(e[1]),0,0,W,H,1,0,0);
     (e[2]||[]).forEach(([i,a,r])=>{const q=SVR[r];g.save();g.globalAlpha*=a;coverZ(g,mi(i),q[0]*W,q[1]*H,(q[2]-q[0])*W,(q[3]-q[1])*H,1,0,0);g.restore()});
     if(e[3]){g.save();g.globalCompositeOperation='difference';g.fillStyle=e[3];g.fillRect(0,0,W,H);g.restore()}
-    g.fillStyle='rgba(0,0,0,.33)';g.fillRect(0,0,W,H);
-    const y0=H*.479,y1=H*.5203,lw=Math.max(1,1.3*U);g.fillStyle='rgba(255,255,255,.72)';g.fillRect(13*U,y0,694*U,lw);g.fillRect(13*U,y1,694*U,lw);
+    if(!TXOFF){g.fillStyle='rgba(0,0,0,.33)';g.fillRect(0,0,W,H)}
+    const y0=H*.479,y1=H*.5203,lw=Math.max(1,1.3*U);if(TXOFF)return;g.fillStyle='rgba(255,255,255,.72)';g.fillRect(13*U,y0,694*U,lw);g.fillRect(13*U,y1,694*U,lw);
     const w=svParts('svWords'),px=26*U,col='#ffffff',fam='"Inter",'+UI;
     tx(g,w[0]||'',12*U,H*.5,px,col,'left',400,fam);tx(g,w[1]||'',213*U,H*.5,px,col,'left',400,fam);tx(g,w[2]||'',414*U,H*.5,px,col,'left',400,fam);
     tx(g,w[3]||WMt()+'™',708*U,H*.5,w[3]?px:Math.min(px,px*11/Math.max(11,WMt().length+1)),col,'right',400,fam)}};
@@ -92,9 +92,10 @@ const svwCut=f=>{let e=null;for(const x of SVW_C){if(f<x[0])break;e=x}return e};
 function svRows(g,W,H,f,al){const U=W/720,V=H/1280,word=svS('svWord')||' ',base=100;g.save();g.globalAlpha*=al;g.fillStyle='#c8c8c8';g.textAlign='left';g.textBaseline='alphabetic';g.direction='ltr';
   g.font=`400 ${base}px "Inter",${UI}`;try{g.letterSpacing='-2px'}catch(e){}
   const m=g.measureText(word),cap=g.measureText('H').actualBoundingBoxAscent||72;
+  if(TXOFF){/* no word: every row is a strip of a photo, on the same wave */svWaveAt(f).forEach(([y,h,a],i)=>{const w=(170+h*3.6)*U,x=16*U+a*(688*U-w);g.save();rr(g,x,y*V,w,h*V,7*U);g.clip();coverZ(g,mi(i%9),x,y*V,w,h*V,1,0,0);g.restore()});g.restore();return}
   svWaveAt(f).forEach(([y,h,a])=>{const sy=h/cap,sx=Math.min(sy,686/m.width),w=m.width*sx*U,x=16*U+a*(686*U-w);g.save();g.translate(x,(y+h)*V);g.scale(sx*U,sy*V);g.fillText(word,0,0);g.restore()});g.restore()}
 TPL.svWave={fps:30,pv:.02,exact:1,clean:1,sz:'916',
-  build(){const b=Bld();for(let f=0;f<302;f++){const c=svwCut(f);b.push({ph:'sv',t:f,sx:c?(c[0]===f&&c[1]>=0?'shutter':null):(SVW_T.includes(f)?'whoosh':null)},c&&c[1]>=0?[mi(c[1])]:[])}return b.T},
+  build(){const b=Bld();for(let f=0;f<302;f++){const c=svwCut(f);b.push({ph:'sv',t:f,sx:c?(c[0]===f&&c[1]>=0?'shutter':null):(SVW_T.includes(f)?'whoosh':null)},c?c[1]>=0?[mi(c[1])]:[]:[0,1,2,3,4,5,6,7,8].map(mi))}return b.T},
   draw(g,W,H,fr){const f=fr.t,c=svwCut(f),U=W/720;
     if(c){if(c[1]<0)svFill(g,W,H,'#030303');else coverZ(g,mi(c[1]),0,0,W,H,1,0,0)}
     else{svFill(g,W,H,'#030303');const moving=SVW_T.some(t=>Math.abs(f-t)<4);if(moving){svRows(g,W,H,f,1);svRows(g,W,H,f-.35,.3);svRows(g,W,H,f+.35,.3)}else svRows(g,W,H,f,1)}

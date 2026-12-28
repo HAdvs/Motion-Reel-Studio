@@ -38,7 +38,7 @@ function ntExtra(c){const s=sc(c.scenes[selScene]||c.scenes[0]||{}),its=s.items|
     (it.k==='photo'?rowI(T_('ntW'),rg(i,'w',.15,1,.01,it.w||.5))+rowI(T_('ntH'),rg(i,'h',.1,1,.01,it.h||.4)):
       rowI(T_('ntText'),`<input class="pill" type="text" data-it="${i}" data-if="t" value="${String(it.t||'').replace(/"/g,'&quot;')}" autocomplete="off">`)+rowI(T_('ntSz'),rg(i,'sz',.02,.2,.005,it.sz||.07))+rowI(T_('ntCol'),`<span class="sw"><input type="color" data-it="${i}" data-if="col" value="${it.col||'#ffffff'}"></span>`))+
     rowI(T_('ntX'),rg(i,'x',0,1,.01,it.x==null?.5:it.x))+rowI(T_('ntY'),rg(i,'y',0,1,.01,it.y==null?.5:it.y))+`</div>`).join('');
-  const sz=`<select class="pill" id="ntSizeSel">${SIZES.filter(z=>z.k!=='149').map(z=>opt(z.k,c.size||S.size,z.n)).join('')}</select>`;
+  const sz=`<select class="pill" id="ntSizeSel">${SIZES.map(z=>opt(z.k,c.size||S.size,z.n)).join('')}</select>`;
   return section('ntx',T_('ntItems'),rowI(T_('ntSizeRow'),sz)+`<div class="lab2">${T_('ntSlideN')} ${selScene+1}</div>`+(list||`<p class="note">${T_('ntNoItems')}</p>`)+
     `<div class="two"><button type="button" class="pbtn acc" id="ntAddT">${T_('ntAddText')}</button><button type="button" class="pbtn acc" id="ntAddP">${T_('ntAddPhoto')}</button></div>`+
     `<div class="two"><button type="button" class="pbtn" id="ntPrev">▷ ${T_('ntPrev')}</button><button type="button" class="pbtn acc" id="ntSave">${T_('ntSave')}</button></div>`)}
@@ -63,7 +63,7 @@ function ntScene(type,dir,i){const dark=dir==='bold',bg=NDBG[dir];
 function ntBuild(name,size,n,dir){const pat=ND[dir]||ND.editorial,scenes=[];for(let i=0;i<n;i++)scenes.push(ntScene(pat[i%pat.length],dir,i));
   return{id:Date.now().toString(36),name,fps:25,bg:dir==='bold'?'#111111':NDBG[dir],music:'',size,scenes}}
 function ntOpen(){let d=$('ntDlg');if(!d){d=document.createElement('div');d.id='ntDlg';d.className='ntdlg';d.hidden=true;document.body.appendChild(d)}
-  const sizes=SIZES.filter(z=>z.k!=='149');
+  const sizes=SIZES;
   d.innerHTML=`<div class="ntbox" role="dialog" aria-modal="true"><h3>${T_('ntT')}</h3>
    <div class="tedr"><label>${T_('ntName')}</label><input class="pill" type="text" id="ntN" value="${T_('untitled')} ${S.custom.length+1}" autocomplete="off" style="flex:1"></div>
    <div class="tedr"><label>${T_('ntSize')}</label><div class="seg" id="ntSz" style="flex:1">${sizes.map(z=>`<button type="button" data-ntz="${z.k}" aria-pressed="${z.k===S.size}">${z.n}</button>`).join('')}</div></div>
@@ -88,7 +88,7 @@ function rstClose(){const d=$('rstDlg');if(d)d.hidden=true}
 function rstDo(){const c=custDef(S.tpl);let base=null;if(c&&c.base){try{base=JSON.parse(c.base)}catch(_){}}
   const tid=c?S.tpl:null;resetAll();
   if(c&&base){Object.assign(c,base);if(!c.size)delete c.size;regCustom(c);selScene=0;S.tpl='';pick(tid);custChanged(true)}
-  selScene=Math.min(selScene,Math.max(0,(c?c.scenes.length:1)-1));S.elo={};S.elt={};try{elSelClear&&elSelClear()}catch(_){ }draw();ntMark();msg(T_('rstDone2'))}
+  selScene=Math.min(selScene,Math.max(0,(c?c.scenes.length:1)-1));S.elo={};S.elt={};SELK=null;elBarShow(false);draw();ntMark();msg(T_('rstDone2'))}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#resetB');if(!b){const d=$('rstDlg');if(d&&!d.hidden){const t=e.target;if(t===d||t.id==='rstNo')rstClose();else if(t.id==='rstGo'){rstClose();rstDo()}}return}
   e.stopImmediatePropagation();e.preventDefault();
   if(!ntDirty()){rstDo();return}
