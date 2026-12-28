@@ -8094,7 +8094,7 @@ const GXI={gxLens:['#e4e0d9',6,['Glass Lens','A glass lens glides over the photo
 for(const id in GXI){const c=GXI[id];TN[id]={en:c[2],ar:c[3]};BGD[id]=c[0];NEED[id]=c[1];SUG[id]={lib:'',sfx:'whoosh'};ORDER.push(id)}
 FS.push(['brand','colour','gxTint','color',Object.keys(GXI).join(' ')]);Object.assign(L.en,{f_gxTint:'Glass colour'});Object.assign(L.ar,{f_gxTint:'لون الزجاج'});
 /* ======================================================================
-   Eleven templates from Haitham's reference reels, without words or logos.
+   Ten templates from Haitham's reference reels, without words or logos.
    Every one lays itself out for the frame (tall, square, wide, very wide)
    and for the shape of the photos: nothing is stretched and no layout is a
    crop of another. Frame numbers follow the references' own rhythm.
@@ -8152,17 +8152,6 @@ rvTpl('rvHall',{n:420,pv:.3,bg:'#8f0a22',need:8,sfx:t=>t%105===40?'whoosh':null,
         if(dim>.02){g.fillStyle=col(.8,dim*.75);g.fillRect(l,cy-h/2,w,h)}}}g.restore()}
     q=g.createLinearGradient(0,cy+H*.1,0,H);q.addColorStop(0,col(.42,0));q.addColorStop(1,col(.36,.9));g.fillStyle=q;g.fillRect(0,cy+H*.1,W,H);
     q=g.createRadialGradient(cx,cy,0,cx,cy,W*.12);q.addColorStop(0,col(1.18,.95));q.addColorStop(.35,col(1.1,.8));q.addColorStop(1,col(1,0));g.fillStyle=q;g.fillRect(cx-W*.12,cy-W*.12,W*.24,W*.24)}});
-
-/* ---------- 3 · nest: a screen inside the photo, and the next photo inside the screen ---------- */
-rvTpl('rvNest',{n:312,pv:.04,bg:'#050506',need:6,sfx:t=>t%52===32?'whoosh':null,
-  en:['Screen in Screen','An endless dive: the photo on the tablet becomes the scene, with a new tablet inside it.'],ar:['شاشة داخل شاشة','غوص لا ينتهي: صورة الجهاز اللوحي تصبح المشهد، وبداخلها جهاز جديد.'],
-  draw(g,W,H,t){const k=Math.floor(t/52),f=t%52,wide=W>H*1.1,ta=wide?1.36:.76,th=Math.min(H*(wide?.8:.6),W*(wide?.7:.78)/ta),tw=th*ta,bz=Math.min(tw,th)*.036,R=Math.min(tw,th)*.07,fr=W/H;
-    let iw=(tw-2*bz)*.8,ih=iw/fr;const mh=(th-2*bz)*.8;if(ih>mh){ih=mh;iw=ih*fr}const Z=W/iw,e=.1*rvSm(f/34)+.9*rvIO((f-26)/26),s=Math.exp(Math.log(Z)*e);
-    const level=(i,d,pop)=>{i%=6;g.save();g.beginPath();g.rect(0,0,W,H);g.clip();rvFull(g,W,H,i,1.02);g.fillStyle='rgba(0,0,0,.16)';g.fillRect(0,0,W,H);g.restore();if(d<=0)return;
-      g.save();g.globalAlpha*=pop;const x=W/2-tw/2,y=H/2-th/2,L=Math.max(1,bz*.09);rvShadow(g,x,y,tw,th,R,tw*.12,tw*.05,.5);g.fillStyle='#0b0b0d';rr(g,x,y,tw,th,R);g.fill();let q=g.createLinearGradient(x,y,x+tw,y+th);q.addColorStop(0,'#77777d');q.addColorStop(.3,'#2b2b30');q.addColorStop(.7,'#222226');q.addColorStop(1,'#6a6a70');g.strokeStyle=q;g.lineWidth=L*2;rr(g,x+L,y+L,tw-2*L,th-2*L,R-L);g.stroke();
-      g.fillStyle=bgc('#050506');rr(g,x+bz,y+bz,tw-2*bz,th-2*bz,R-bz*.8);g.fill();g.fillStyle='#24242a';g.beginPath();g.arc(W/2,y+bz*.52,bz*.13,0,7);g.fill();g.restore();
-      g.save();g.translate(W/2-iw/2,H/2-ih/2);g.scale(1/Z,1/Z);level(i+1,d-1,1);g.restore()};
-    g.save();g.translate(W/2,H/2);g.scale(s,s);g.translate(-W/2,-H/2);level(k,2,1);g.restore()}});
 
 /* ---------- 4 · arc: cards on the rim of a big wheel ---------- */
 rvTpl('rvArc',{n:320,pv:.02,bg:'#dfe0e2',need:8,snd:'slap',sfx:t=>t%40===12?'slap':null,
@@ -8272,7 +8261,7 @@ rvTpl('rvIssue',{n:264,pv:.13,bg:'#070707',need:12,snd:'shutter',sfx:t=>t<62&&t%
     const f=t-214,s=1.16-.2*rvO(f/44),ch=Math.min(H*.7,W*.74/a),cw=ch*a,R=rng(9);g.save();g.translate(W/2,H/2);g.scale(s,s);
     if(wide)for(const d of[-1,1])for(let k=0;k<3;k++){const p=rvO((f-6-k*5)/8),an=(R()-.5)*.5;if(p<=0)continue;g.save();g.globalAlpha=Math.min(1,p*1.5);g.translate(d*(cw*.72+k*cw*.5+(1-p)*W*.3),(R()-.5)*H*.2);g.rotate(an);rvShadow(g,-cw*.42,-ch*.42,cw*.84,ch*.84,0,cw*.08,cw*.03,.45);rvPrint(g,k*2+(d>0?1:0)+30,-cw*.42,-ch*.42,cw*.84,ch*.84,cw*.03,k===1);g.restore()}
     for(let k=0;k<7;k++){const p=rvO((f-k*5)/7),an=k===6?-.05:(R()-.5)*1.1,z=1.02-.075*k;if(f<k*5)break;g.save();g.rotate(an+(1-p)*.5);const q=z*(1.5-.5*p);g.globalAlpha=Math.min(1,p*2);g.scale(q,q);rvShadow(g,-cw/2,-ch/2,cw,ch,0,cw*.08,cw*.03,.45);rvPrint(g,k+1,-cw/2,-ch/2,cw,ch,cw*.035,k===2);g.restore()}g.restore()}});
-{const e=FS.find(x=>x[2]==='lkTex');if(e)e[4]+=' rvCurve rvHall rvNest rvArc rvNews rvPlates rvTrip rvEscape rvRecap rvStory rvIssue'}
+{const e=FS.find(x=>x[2]==='lkTex');if(e)e[4]+=' rvCurve rvHall rvArc rvNews rvPlates rvTrip rvEscape rvRecap rvStory rvIssue'}
 /* two switches for every template: the words it can carry, and how photos meet their frames */
 FS.unshift(['brand','words','tplWords','check']);FS.push(['finish','fit','fit','sel','','smart,cover,whole']);
 Object.assign(L.en,{g_words:'Words',f_tplWords:'Show the template’s words',g_fit:'Photo fit',f_fit:'Fit photos',o_fit_smart:'Smart',o_fit_cover:'Fill',o_fit_whole:'Whole photo'});
@@ -8308,7 +8297,6 @@ const CATALOG={
  svWave:['cuts','Word Wave','موجة الكلمة','A rolling word column, then rapid cuts.','كلمة تتموّج ثم قطع سريع.'],
  rvCurve:['wall','Curved Row','الصف المنحني','A row of photos opens like a lens towards both edges and glides one photo at a time.','صف صور ينفتح كالعدسة نحو الحافتين وينزلق صورة بعد صورة.'],
  rvHall:['wall','Photo Corridor','ممر الصور','The camera walks between two walls of photos over a glossy floor.','الكاميرا تمشي بين جدارين من الصور فوق أرضية لامعة.'],
- rvNest:['trans','Screen in Screen','شاشة داخل شاشة','An endless dive: the photo on the tablet becomes the scene, with a new tablet inside it.','غوص لا ينتهي: صورة الجهاز اللوحي تصبح المشهد، وبداخلها جهاز جديد.'],
  rvArc:['wall','Card Arc','قوس البطاقات','Photo cards ride the rim of a large wheel, one crisp step at a time.','بطاقات صور على حافة عجلة كبيرة تتقدم خطوة حادة في كل مرة.'],
  rvNews:['cuts','Bulletin','النشرة','Sliding rows, growing discs and stepped bars in one strong colour, at news pace.','صفوف منزلقة ودوائر تتسع وأشرطة متدرجة بلون واحد قوي وإيقاع إخباري.'],
  rvPlates:['paper','Diagonal Deck','الرزمة المائلة','Cards rise from the lower corner to the front, then fall in line behind on the other side.','بطاقات تصعد من الزاوية السفلى إلى المقدمة ثم تصطف خلفها في الجهة الأخرى.'],

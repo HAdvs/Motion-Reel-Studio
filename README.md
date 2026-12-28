@@ -1,7 +1,7 @@
 # Motion Studio
 
-أداة ويب لصناعة ريلز متحركة من صورك وفيديوهاتك: 83 قالبًا في سبع مجموعات، تحرير مباشر للنصوص والصور والشعار، تأثيرات (ورق، حبيبات، ضبابية حركة)، وتصدير MP4 وGIF.
-A single-page tool that turns photos and videos into motion reels: 83 templates in seven groups, direct editing of texts, photos and the logo, paper/film/motion-blur effects, MP4 and GIF export.
+أداة ويب لصناعة ريلز متحركة من صورك وفيديوهاتك: 82 قالبًا في سبع مجموعات، تحرير مباشر للنصوص والصور والشعار، تأثيرات (ورق، حبيبات، ضبابية حركة)، وتصدير MP4 وGIF.
+A single-page tool that turns photos and videos into motion reels: 82 templates in seven groups, direct editing of texts, photos and the logo, paper/film/motion-blur effects, MP4 and GIF export.
 
 ## Run
 Open `dist/index.html` through any static server (e.g. `cd dist && python3 -m http.server 8000`) — or host `dist/` on GitHub Pages.
