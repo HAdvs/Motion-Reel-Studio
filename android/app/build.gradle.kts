@@ -13,9 +13,9 @@ val localProps = Properties().apply {
 fun cfg(key: String): String = (System.getenv(key)?.takeIf { it.isNotBlank() } ?: localProps.getProperty(key) ?: "").trim()
 fun q(v: String) = "\"" + v.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 
-val runNumber = cfg("MRS_VERSION_CODE").ifEmpty { System.getenv("GITHUB_RUN_NUMBER") ?: "1" }.toInt()
-/* what people see is this and the build number: 2.2.31 */
-val appVersion = Properties().apply { rootProject.file("version.properties").inputStream().use { load(it) } }.getProperty("APP_VERSION")!!
+/* The one version of the site and the apps, from src/version.json. 1.0 is build 100, 1.1 is 101, 2.0 is 200. */
+val appVersion = Regex("\"version\":\\s*\"(\\d+\\.\\d+)\"").find(rootProject.file("../src/version.json").readText())!!.groupValues[1]
+val appCode = cfg("MRS_VERSION_CODE").ifEmpty { appVersion.split(".").let { (a, b) -> require(b.toInt() < 100); "${a.toInt() * 100 + b.toInt()}" } }.toInt()
 /* Google Play updates its own installs, and does not allow an app to do it itself */
 val forPlay = cfg("MRS_PLAY") == "1"
 
@@ -27,8 +27,8 @@ android {
         applicationId = "com.hadvs.motionreelstudio"
         minSdk = 26
         targetSdk = 35
-        versionCode = runNumber
-        versionName = "$appVersion.$runNumber"
+        versionCode = appCode
+        versionName = appVersion
         buildConfigField("long", "AWAY_SECONDS", "600L")
         buildConfigField("boolean", "SELF_UPDATE", "${!forPlay}")
         buildConfigField("String", "UPDATE_URL", q("https://github.com/HAdvs/Motion-Reel-Studio/releases/download/android-latest/app.json"))
@@ -38,7 +38,6 @@ android {
         buildConfigField("String", "FB_SENDER_ID", q(cfg("FB_SENDER_ID")))
         buildConfigField("String", "FB_BUCKET", q(cfg("FB_BUCKET")))
         buildConfigField("String", "FB_WEB_CLIENT_ID", q(cfg("FB_WEB_CLIENT_ID")))
-        buildConfigField("String", "WEB_TOOL_URL", q("https://hadvs.github.io/Motion-Reel-Studio/"))
     }
 
     signingConfigs {

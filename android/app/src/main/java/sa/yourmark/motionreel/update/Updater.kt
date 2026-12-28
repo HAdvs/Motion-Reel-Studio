@@ -85,11 +85,15 @@ class Updater(private val ctx: Context, private val scope: CoroutineScope, priva
     val silent get() = Build.VERSION.SDK_INT >= 31
     private val wifi get() = ctx.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered == false
 
+    /** A new build that will not come in by itself now, so the person should hear about it. */
+    val needsYou get() = _release.value != null && (!wanted() || !allowed || !wifi && !have)
+    private val have get() = _release.value?.let { File(dir, "${it.code}.apk").exists() } == true
+
     /** Fetches a new build without being asked, on Wi-Fi only. True when it is on the phone and ready to go in. */
     suspend fun fetchQuietly(): Boolean {
         if (!BuildConfig.SELF_UPDATE || !wanted() || !allowed || _release.value == null) return false
         if (_step.value == UpdateStep.Ready) return true
-        if (job?.isActive == true || !wifi && !File(dir, "${_release.value?.code}.apk").exists()) return false
+        if (job?.isActive == true || !wifi && !have) return false
         val j = scope.launch { if (fetch() != null) _step.value = UpdateStep.Ready }; job = j; j.join()
         return _step.value == UpdateStep.Ready
     }

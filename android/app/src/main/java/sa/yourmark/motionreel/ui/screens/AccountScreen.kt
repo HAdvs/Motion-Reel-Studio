@@ -75,7 +75,7 @@ private fun pads(pad: PaddingValues) = PaddingValues(start = 14.dp, end = 14.dp,
 @Composable
 fun AccountScreen(st: AppState, pad: PaddingValues) {
     val user by st.user.collectAsState(); val sync by st.sync.collectAsState(); val online by st.online.collectAsState()
-    val theme by st.theme.collectAsState(); val tool by st.toolActive.collectAsState(); val devices by st.devices.collectAsState()
+    val theme by st.theme.collectAsState(); val devices by st.devices.collectAsState()
     val act = LocalContext.current as FragmentActivity
     var out by remember { mutableStateOf(false) }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pads(pad), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -109,7 +109,7 @@ fun AccountScreen(st: AppState, pad: PaddingValues) {
                 Line(stringResource(R.string.devices), icon = Ico.Phone, value = devices.count { !it.revoked }.takeIf { it > 0 }?.toString(), arrow = true, onClick = { st.go("devices") }); Hair()
                 Line(stringResource(R.string.activity), icon = Ico.Clock, arrow = true, onClick = { st.go("activity") }); Hair()
             }
-            Line(stringResource(R.string.updates), icon = Ico.Swap, value = tool.version, arrow = true, onClick = { st.go("updates") }); Hair()
+            Line(stringResource(R.string.updates), icon = Ico.Swap, value = BuildConfig.VERSION_NAME, arrow = true, onClick = { st.go("updates") }); Hair()
             Line(stringResource(R.string.contact), icon = Ico.Globe, arrow = true, onClick = { runCatching { act.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://bio.site/H_Advs"))) } })
         } }
         if (user != null) item { Group { Line(stringResource(R.string.signout), icon = Ico.Out, tint = tone.bad, onClick = { out = true }) } }
@@ -187,27 +187,11 @@ fun DevicesScreen(st: AppState, pad: PaddingValues) {
 
 @Composable
 fun UpdatesScreen(st: AppState, pad: PaddingValues) {
-    val tool by st.toolActive.collectAsState(); val remote by st.toolRemote.collectAsState()
-    var busy by remember { mutableStateOf(false) }; var msg by remember { mutableStateOf<Int?>(null) }; val scope = rememberCoroutineScope()
     var alerts by remember { mutableStateOf(st.prefs.updateAlerts) }; var auto by remember { mutableStateOf(st.prefs.autoUpdate) }
-    val ar = st.language == "ar"; val r = remote; val upd = r != null && st.toolUpdate; val notes = r?.notes ?: tool.notes
     val fresh by st.updater.release.collectAsState(); val step by st.updater.step.collectAsState(); val act = LocalContext.current as FragmentActivity
     SubPage(stringResource(R.string.updates), pad, st::back) {
-        if (BuildConfig.SELF_UPDATE) item { AppUpdatePanel(st, fresh, step, act) }
-        item { Panel(Modifier.fillMaxWidth(), radius = 20.dp, pad = 18.dp) { Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Tx(stringResource(R.string.tool_version, tool.version), size = 17.sp, weight = FontWeight.SemiBold)
-            Tx(stringResource(if (upd) R.string.update_available else R.string.up_to_date, r?.version ?: tool.version), size = 13.sp, color = tone.t2)
-            val needsApp = upd && r!!.minApp > BuildConfig.VERSION_CODE
-            if (upd) Tx(stringResource(if (r!!.notes.firstOrNull { it.version == r.version }?.mandatory == true) R.string.n_update_mandatory else R.string.n_update_optional), size = 13.sp, weight = FontWeight.Medium, color = tone.t2)
-            if (needsApp) Tx(stringResource(R.string.needs_app_update), size = 13.sp, color = tone.warn)
-            msg?.let { Tx(stringResource(it), size = 13.sp, color = tone.t2) }
-            if (!needsApp) Btn(stringResource(if (upd) R.string.install_update else R.string.check_updates), Modifier.fillMaxWidth().padding(top = 8.dp), if (upd) Kind.Primary else Kind.Soft, busy = busy) {
-                busy = true; scope.launch { if (upd) msg = if (st.installTool()) R.string.update_done else R.string.update_failed else { st.checkTool(); msg = null }; busy = false }
-            }
-        } } }
-        item { Group { Line(stringResource(R.string.auto_update), stringResource(R.string.auto_update_sub)) { Toggle(auto, stringResource(R.string.auto_update)) { auto = it; st.setAutoUpdate(it) } }; Hair(); Line(stringResource(R.string.update_alerts), stringResource(R.string.update_alerts_sub)) { Toggle(alerts, stringResource(R.string.update_alerts)) { alerts = it; st.setUpdateAlerts(it) } } } }
-        if (notes.isNotEmpty()) item { Caption(stringResource(R.string.changelog), Modifier.padding(top = 8.dp)) }
-        items(notes) { n -> Panel(Modifier.fillMaxWidth()) { Column { Row { Tx(n.version, size = 13.sp, weight = FontWeight.SemiBold, num = true); Tx("   " + n.date, size = 12.sp, color = tone.t3, num = true) }; Tx(if (ar) n.ar.ifBlank { n.en } else n.en, Modifier.padding(top = 4.dp), 13.sp, color = tone.t2) } } }
+        item { AppUpdatePanel(st, fresh, step, act) }
+        if (BuildConfig.SELF_UPDATE) item { Group { Line(stringResource(R.string.auto_update), stringResource(R.string.auto_update_sub)) { Toggle(auto, stringResource(R.string.auto_update)) { auto = it; st.setAutoUpdate(it) } }; Hair(); Line(stringResource(R.string.update_alerts), stringResource(R.string.update_alerts_sub)) { Toggle(alerts, stringResource(R.string.update_alerts)) { alerts = it; st.setUpdateAlerts(it) } } } }
     }
 }
 
@@ -215,7 +199,12 @@ fun UpdatesScreen(st: AppState, pad: PaddingValues) {
 @Composable
 private fun AppUpdatePanel(st: AppState, fresh: AppRelease?, step: UpdateStep, act: FragmentActivity) = Panel(Modifier.fillMaxWidth(), radius = 20.dp, pad = 18.dp) { Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
     Tx(stringResource(R.string.app_name_v, ltr(BuildConfig.VERSION_NAME)), size = 17.sp, weight = FontWeight.SemiBold)
-    if (fresh == null) Tx(stringResource(R.string.app_latest), size = 13.sp, color = tone.t2)
+    if (!BuildConfig.SELF_UPDATE) Unit
+    else if (fresh == null) {
+        val scope = rememberCoroutineScope(); var busy by remember { mutableStateOf(false) }; var silent by remember { mutableStateOf(false) }
+        Tx(stringResource(if (silent) R.string.app_e_check else R.string.app_latest), size = 13.sp, color = if (silent) tone.warn else tone.t2)
+        Btn(stringResource(R.string.check_updates), Modifier.fillMaxWidth().padding(top = 8.dp).testTag("update_check"), Kind.Soft, busy = busy) { busy = true; scope.launch { silent = !st.updater.check(); busy = false } }
+    }
     else {
         Tx(stringResource(R.string.app_new, ltr(fresh.name), ltr(bytes(fresh.size))), size = 13.sp, color = tone.t2)
         when (step) {

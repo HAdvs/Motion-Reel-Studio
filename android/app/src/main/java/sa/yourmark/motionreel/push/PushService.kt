@@ -12,10 +12,8 @@ import sa.yourmark.motionreel.sync.SyncWorker
 import sa.yourmark.motionreel.App
 import sa.yourmark.motionreel.MainActivity
 import sa.yourmark.motionreel.R
-import sa.yourmark.motionreel.data.model.ToolInfo
-import sa.yourmark.motionreel.data.model.ToolRelease
 
-/** Push from the server: new-device sign-ins, sync notices and tool updates. */
+/** Push from the server: new-device sign-ins, sync notices and "a new version is out". */
 class PushService : FirebaseMessagingService() {
     override fun onNewToken(token: String) { App.instance.cloud.updateToken(token) }
 
@@ -23,17 +21,9 @@ class PushService : FirebaseMessagingService() {
         val kind = msg.data["kind"] ?: "sync"
         /* the push only says "look": what is new, and where, comes from the release itself */
         if (kind == "app") { WorkManager.getInstance(this).enqueue(OneTimeWorkRequestBuilder<SyncWorker>().build()); return }
-        if (kind == "update") { announceUpdate(msg.data); return }
         val title = msg.notification?.title ?: msg.data["title"] ?: getString(R.string.app_name)
         val body = msg.notification?.body ?: msg.data["body"] ?: return
         notify(this, kind, title, body)
-    }
-
-    private fun announceUpdate(d: Map<String, String>) {
-        val version = d["version"] ?: return
-        val date = d["date"].orEmpty()
-        UpdateAlerts.announce(this, ToolInfo(version, date, d["minApp"]?.toIntOrNull() ?: 1,
-            listOf(ToolRelease(version, date, d["en"].orEmpty(), d["ar"].orEmpty(), d["important"] == "true", d["mandatory"] == "true"))))
     }
 
     companion object {

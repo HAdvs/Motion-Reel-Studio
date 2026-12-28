@@ -22,9 +22,7 @@ import org.json.JSONObject
 import sa.yourmark.motionreel.App
 import sa.yourmark.motionreel.push.UpdateAlerts
 import sa.yourmark.motionreel.core.FirebaseBoot
-import sa.yourmark.motionreel.data.ToolRepository
 import sa.yourmark.motionreel.data.model.CloudProject
-import sa.yourmark.motionreel.data.model.ToolInfo
 import sa.yourmark.motionreel.engine.Inbox
 import java.util.Locale
 
@@ -57,8 +55,6 @@ class AppState : ViewModel() {
     fun back() { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
 
     private val _theme = MutableStateFlow(prefs.theme); val theme: StateFlow<String> = _theme
-    private val _toolActive = MutableStateFlow(app.tool.active()); val toolActive: StateFlow<ToolInfo> = _toolActive
-    private val _toolRemote = MutableStateFlow<ToolInfo?>(null); val toolRemote: StateFlow<ToolInfo?> = _toolRemote
     private val _toast = MutableStateFlow<String?>(null); val toast: StateFlow<String?> = _toast
     private val _endedRemotely = MutableStateFlow(false); val endedRemotely: StateFlow<Boolean> = _endedRemotely
     /** the template whose poster stands in while the engine opens the project */
@@ -84,7 +80,7 @@ class AppState : ViewModel() {
             app.cloud.revoked.collect { if (it && user.value != null) { app.auth.signOut(); secure.signedInAt = 0; _endedRemotely.value = true } }
         }
         viewModelScope.launch { while (true) { lock.checkIdle(); delay(10_000) } }
-        viewModelScope.launch { checkTool(); bringNew() }
+        viewModelScope.launch { updater.check(); bringNew() }
     }
 
     /** Projects made before signing in move into the account. */
@@ -139,35 +135,22 @@ class AppState : ViewModel() {
         app.cloud.put(c); app.local.put(c, user.value?.uid ?: ""); engine.js("NAT.projDup(${engine.q(p.id)},${engine.q(c.id)},${engine.q(c.name)})")
     }
 
-    /* ---------- the engine's own updates ---------- */
-    /** With automatic updates on, what is new arrives by itself: the app in the background, templates while no project is open. */
-    private suspend fun bringNew() {
-        if (!prefs.autoUpdate) return
-        if (updater.release.value != null) { updater.fetchQuietly(); return }
-        if (toolUpdate && "editor" !in stack && !engine.opened.value && (_toolRemote.value?.minApp ?: 0) <= sa.yourmark.motionreel.BuildConfig.VERSION_CODE) installTool()
-    }
+    /* ---------- updates ---------- */
+    /** With automatic updates on, a new version is fetched now and goes in once the app is left. */
+    private suspend fun bringNew() { if (prefs.autoUpdate && updater.release.value != null) updater.fetchQuietly() }
     /** back in the app, perhaps from granting the permission */
-    fun returned() { if (updater.release.value != null) viewModelScope.launch { bringNew() } }
+    fun returned() { viewModelScope.launch { bringNew() } }
     fun setAutoUpdate(on: Boolean) { prefs.autoUpdate = on; if (on) viewModelScope.launch { bringNew() } }
-
-    suspend fun checkTool() { updater.check(); _toolRemote.value = app.tool.fetchRemote(); _toolActive.value = app.tool.active() }
-    val toolUpdate: Boolean get() = _toolRemote.value?.let { ToolRepository.newer(it.version, _toolActive.value.version) } == true
-    suspend fun installTool(): Boolean {
-        val r = _toolRemote.value ?: return false
-        val ok = app.tool.install(r)
-        if (ok) { UpdateAlerts.dismiss(app); _toolActive.value = app.tool.active(); app.cloud.log("tool_updated", r.version); engine.restart() }
-        return ok
-    }
 
     fun setUpdateAlerts(on: Boolean) { prefs.updateAlerts = on; UpdateAlerts.subscribe(on) }
 
     /** Opened from an update notification. An open project is closed (and saved) first, and then
-     *  the person starts the update, so that nothing is lost by restarting the engine under it. */
+     *  the update starts, so that nothing is lost by replacing the app under it. */
     fun openUpdates(install: Boolean) {
         val editing = "editor" in stack
         if (editing) { engine.close(); stack.remove("editor") }
         go("updates")
-        viewModelScope.launch { checkTool(); if (install && updater.release.value != null) { if (editing) delay(1500); updater.start() } else if (install && !editing && toolUpdate) installTool() }
+        viewModelScope.launch { updater.check(); if (install && updater.release.value != null) { if (editing) delay(1500); updater.start() } }
     }
 
     companion object { val TABS = listOf("library", "projects", "account") }

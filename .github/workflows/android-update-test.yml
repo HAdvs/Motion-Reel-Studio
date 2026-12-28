@@ -3,7 +3,7 @@ name: Android in-app update test
 on:
   push:
     branches: [app-update]
-    paths: ["android/**", ".github/workflows/android-update-test.yml"]
+    paths: ["android/**", "src/version.json", ".github/workflows/android-update-test.yml"]
   workflow_dispatch:
 
 permissions:
@@ -38,8 +38,9 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: The published app accepts the new one over it
         run: |
-          curl -sfL -o published.apk https://github.com/${{ github.repository }}/releases/download/android-latest/MotionReelStudio-release.apk
+          curl -sfL -o published.json https://github.com/${{ github.repository }}/releases/download/android-latest/app.json; curl -sfL -o published.apk "$(jq -r .url published.json)"
           B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); a=$($B/apksigner verify --print-certs published.apk | grep "SHA-256" | head -1); b=$($B/apksigner verify --print-certs release.apk | grep "SHA-256" | head -1); echo "$a"; test -n "$a" -a "$a" = "$b"
+          new=$($B/aapt2 dump badging release.apk | sed -nE "s/.*versionCode='([0-9]+)'.*/\1/p" | head -1); old=$(jq .code published.json); echo "published $old, this one $new"; test "$new" -ge "$old"
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -48,7 +49,7 @@ jobs:
           profile: pixel_6
           cores: 4
           ram-size: 4096M
-          script: python3 android/tools/update_drive.py old.apk new.apk newest.apk 9002 screens
+          script: python3 android/tools/update_drive.py old.apk new.apk newest.apk 9002 screens published.apk release.apk
       - name: Hand the screens over for review
         if: always()
         run: |
