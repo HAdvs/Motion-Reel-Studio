@@ -127,10 +127,10 @@ const LKD={
    lkTx(g,rfName()+' '+rfS('lkTag'),360,420,12,dk?'#aaa':'#666','center',500);lkInfo(g,300,880,dk?'#888':'#888','left',3)}
 };
 /* the ring mark (Dune): letters of the brand around a centre logo */
-function lkRing(g,cx,cy,r,ink,bg){g.save();g.fillStyle=ink;g.beginPath();g.arc(cx,cy,r,0,7);g.fill();const L=(rfS('lkLtr')||rfName()).replace(/\s/g,'').toUpperCase().slice(0,8)||'BRAND',n=Math.max(5,L.length);
+function lkRing(g,cx,cy,r,ink,bg){if(TXOFF)return;g.save();g.fillStyle=ink;g.beginPath();g.arc(cx,cy,r,0,7);g.fill();const L=(rfS('lkLtr')||rfName()).replace(/\s/g,'').toUpperCase().slice(0,8)||'BRAND',n=Math.max(5,L.length);
   for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,x=cx+Math.cos(a)*r*.68,y=cy+Math.sin(a)*r*.68;g.fillStyle=bg;g.beginPath();g.arc(x,y,r*.2,0,7);g.fill();if(r>14)rfTxt(g,L[i%L.length],x,y,r*.2,ink,'center',600,LKF,0,'middle')}
   g.restore();lkLogo(g,cx,cy,r*.62,r*.5,bg)}
-function lkRingGhost(g,cx,cy,r,inv){g.save();const c=inv?'0,0,0':'255,255,255';g.strokeStyle=`rgba(${c},.78)`;g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();
+function lkRingGhost(g,cx,cy,r,inv){if(TXOFF)return;g.save();const c=inv?'0,0,0':'255,255,255';g.strokeStyle=`rgba(${c},.78)`;g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();
   const L=(rfS('lkLtr')||rfName()).replace(/\s/g,'').toUpperCase().slice(0,8)||'BRAND',n=Math.max(5,L.length);
   for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,x=cx+Math.cos(a)*r*.68,y=cy+Math.sin(a)*r*.68;g.beginPath();g.arc(x,y,r*.2,0,7);g.stroke();rfTxt(g,L[i%L.length],x,y,r*.22,`rgba(${c},.9)`,'center',600,LKF,0,'middle')}
   g.restore();lkLogo(g,cx,cy,r*.6,r*.5,inv?'k':'w')}

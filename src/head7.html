@@ -121,7 +121,7 @@ input[type=range]::-moz-range-thumb{width:8px;height:8px;border-radius:2px;backg
 .sw input[type=color]::-webkit-color-swatch-wrapper{padding:0}
 .sw input[type=color]::-webkit-color-swatch{border:0;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .sw code{font:500 11px "Inter";color:var(--t1);text-transform:uppercase}
-.ratios{display:flex;gap:4px;width:100%}
+.ratios{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
 .ratios button{flex:1;height:30px;border:0;border-radius:8px;background:var(--canvas);display:grid;place-items:center}
 .ratios button[aria-pressed=true]{background:var(--track)}
 .ratios button[aria-pressed=true] .rglyph{border-color:var(--t1);background:var(--t1)}

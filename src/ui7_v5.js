@@ -83,7 +83,7 @@ TPL.imStack={fps:30,pv:.02,exact:1,clean:1,sz:'916',
     const SF='"Inter",'+UI;
     rfTxt(g,String(S.imHead||''),344*X,152*Y,22*X,K('#7c7c80'),'center',600,SF);
     rfTxt(g,String(S.imTime||''),343*X,182*Y,22*X,K('#7c7c80'),'center',500,SF);
-    const ct=String(S.imCount||'');if(ct){g.save();g.font='600 '+20*X+'px '+SF;const tw=g.measureText(ct).width;g.restore();const rx=666*X,ix=rx-tw-21*X,iy=229*Y,q=6.6*X;
+    const ct=TXOFF?'':String(S.imCount||'');if(ct){g.save();g.font='600 '+20*X+'px '+SF;const tw=g.measureText(ct).width;g.restore();const rx=666*X,ix=rx-tw-21*X,iy=229*Y,q=6.6*X;
       g.fillStyle=K('#4d7fd1');[[0,0],[1,0],[0,1],[1,1]].forEach(([a,b])=>{v5rr(g,ix+a*(q+1.6*X),iy-q-.8*X+b*(q+1.6*X),q,q,1.4*X);g.fill()});
       rfTxt(g,ct,rx,iy,20*X,K('#4d7fd1'),'right',600,SF)}}};
 

@@ -26,7 +26,7 @@ Object.assign(L.ar,{a_add:'إضافة صوت',a_none:'ما فيه صوت مضا�
   f_res:'دقة الفيديو',f_gifW:'عرض GIF',f_gifFps:'إطارات GIF',exportG:'تصدير GIF',m_gif:'جاري تجهيز GIF…',m_gifFail:'تعذّر تصدير GIF في هذا المتصفح.',
   lgSilent:'حركات الشعار صامتة دائماً — بدون موسيقى أو مؤثرات، في المعاينة والتصدير.',contact:'تواصل بنا',copy:'حقوق البرمجة © {y} Haitham Studio. جميع الحقوق محفوظة'});
 const SW=['#000000','#ffffff','#f3efe7','#e8e4dc','#d8c3a5','#1c2b4a','#2f4a3a','#5b1f2a','#e9c9c4','#c8e0ff'];
-const GL={'916':[9,16],'45':[12,15],'11':[13,13],'34':[11,14],'169':[16,9],'149':[15,10]};
+const GL={'916':[9,16],'45':[12,15],'11':[13,13],'34':[11,14],'23':[10,15],'43':[15,11],'32':[15,10],'169':[16,9],'219':[19,8]};
 const glyph=k=>{const g=GL[k]||[10,10];return `<span class="rglyph" style="width:${g[0]}px;height:${g[1]}px"></span>`};
 function row(id,lab,ctl,tp){return `<div class="row"${tp?` data-tpl="${tp}"`:''}><label${id?` for="${id}"`:''}>${lab}</label><div class="ctl">${ctl}</div></div>`}
 function field(f){
@@ -41,7 +41,7 @@ function field(f){
   if(ty==='ang')return row('mbAng',lab,`<select class="pill" id="mbAng"><option value="0">${T_('ang_0')}</option><option value="35">${T_('ang_35')}</option><option value="90">${T_('ang_90')}</option></select>`);
   if(ty==='fps')return row('fps',lab,`<select class="pill" id="fps"><option value="24">24 fps</option><option value="25">25 fps</option><option value="30">30 fps</option></select>`);
   if(ty==='sel'){const opts=String(mn).split(',');return row(id,lab,`<select class="pill" id="${id}">${opts.map(v=>`<option value="${v}">${T_('o_'+id+'_'+v)}</option>`).join('')}</select>`,tp)}
-  if(ty==='batch')return row('',lab,`<div class="bzs">${SIZES.filter(z=>z.k!=='149').map(z=>`<button type="button" data-bz="${z.k}" aria-pressed="${(S.batch||[]).includes(z.k)}">${glyph(z.k)}<span>${z.n}</span></button>`).join('')}</div>`,tp)+`<button type="button" class="pbtn" id="bexp">${T_('batchBtn')}</button>`;
+  if(ty==='batch')return row('',lab,`<div class="bzs">${SIZES.map(z=>`<button type="button" data-bz="${z.k}" aria-pressed="${(S.batch||[]).includes(z.k)}">${glyph(z.k)}<span>${z.n}</span></button>`).join('')}</div>`,tp)+`<button type="button" class="pbtn" id="bexp">${T_('batchBtn')}</button>`;
   if(ty==='lkimgs')return `<div class="row" data-tpl="${tp}" style="display:block"><label style="display:block;margin-bottom:8px">${lab}</label><div class="lkimgs" id="lkImgs"></div></div>`+`<p class="note" id="lkImgsNote" data-tpl="${tp}" style="display:flex;justify-content:space-between;gap:8px"><span>${T_('lkImgsHint')}</span><button type="button" class="lnk" id="lkImgsReset" style="padding:0">${T_('lkImgsReset')}</button></p>`;
   if(ty==='slot')return row('',lab,`<span class="slotw"><span class="slth" id="th_${id}"></span><span class="pbtn">${T_('upload')}<input type="file" data-slot="${id}" accept="image/*,.svg" aria-label="${lab}"></span><button type="button" class="lsx" data-slotx="${id}" hidden aria-label="${T_('remove')}">×</button></span>`,tp);
   if(ty==='logo')return row('',lab,`<span class="pbtn">${T_('upload')}<input type="file" id="logoFile" accept="image/*" aria-label="${T_('f_logo')}"></span>`,tp)+`<p class="note" style="display:flex;justify-content:space-between;gap:8px"><span id="logoName"></span><button type="button" class="lnk" id="logoClear" style="padding:0">${T_('remove')}</button></p>`;
@@ -56,7 +56,7 @@ const GTAB={els:'scene',slots:'media',lgplace:'media',lgfx:'media',colour:'color
 const tabOf=(p,g)=>p==='output'?'out':p==='timing'||p==='motion'||p==='sound'?'motion':p==='finish'?(g==='mb'?'motion':'scene'):GTAB[g]||'text';
 function chapters(){
   const by={};FS.forEach(f=>{const p=(by[f[0]]=by[f[0]]||{});(p[f[1]]=p[f[1]]||[]).push(f)});
-  const GO=['wordmark','editorial','caption','card','book','els','slots','lgplace','lgfx','colour','kit','subs'],gord=e=>{const i=GO.indexOf(e[0]);return i<0?50:i};
+  const GO=['words','wordmark','editorial','caption','card','book','els','slots','lgplace','lgfx','colour','kit','subs'],gord=e=>{const i=GO.indexOf(e[0]);return i<0?50:i};
   const XT={els:`<p class="note">${T_('elHint')}</p><button type="button" class="lnk" id="elResetAll" style="justify-self:start">${T_('elResetAll')}</button>`,
     lgplace:`<button type="button" class="lnk" id="lgReset" style="justify-self:start">${T_('lgReset')}</button><p class="note">${T_('lgNote')}</p>`,card:`<p class="note">${T_('hint_e')}</p>`,
     kit:`<div class="two"><button type="button" class="pbtn acc" id="kitApply">${T_('kitApply')}</button><button type="button" class="pbtn" id="kitLogo">${T_('kitLogo')}</button></div><p class="note">${T_('kitNote')}</p>`,subs:`<p class="note">${T_('subNote')}</p>`,
@@ -282,7 +282,8 @@ document.addEventListener('click',e=>{if(e.target.id==='lkImgsReset'){S.imgOff={
     if(e.target.closest('[data-lkdel]')){imgSetOff(k,true);delete SLOT[k];delete SLOT_F[k];if(typeof blurKeyBump==='function')blurKeyBump();slotUI();refresh();galDraw();return}
     if(e.target.closest('[data-lkres]')){if(imgHid(k))imgSetOff(k,false);else{delete SLOT[k];delete SLOT_F[k]}if(typeof blurKeyBump==='function')blurKeyBump();slotUI();refresh();galDraw();return}}
   const mx=e.target.closest&&e.target.closest('[data-mx]');if(mx){const di=ordOf(S.tpl)[+mx.dataset.mx];delete PHO[di];delete SLOT_F['ph:'+di];loadSamples();refresh();galDraw();return}const b=e.target.closest&&e.target.closest('[data-slotx]');if(b){delete SLOT[b.dataset.slotx];delete SLOT_F[b.dataset.slotx];slotUI();refresh()}});
-function setK(k,v){S[k]=v;
+const TXKEYS=new Set(FS.filter(f=>f[3]==='text'&&f[2]!=='subTx').map(f=>f[2]));
+function setK(k,v){S[k]=v;if(TXKEYS.has(k)&&!S.tplText){S.tplText=true;buildTL();sync()}
   /* the template's own background field takes over from the colour picked above it */
   if(hasBg(S.tpl)&&(BGP[S.tpl]===k||(BGK[S.tpl]&&BGK[S.tpl][k]&&BGK[S.tpl][k][0]!=='i')))delete S.bgs[S.tpl];
   if(['f1','f2','t1','t2'].includes(k))loadFonts();
@@ -322,8 +323,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#bgReset')){setBg('');return}
   const ck=e.target.closest('[data-ck]');if(ck){setK(ck.dataset.ck,ck.dataset.v==='1');return}
   const p=e.target.closest('[data-pick]');if(p){pick(p.dataset.pick);return}
-  const k=e.target.closest('[data-k]');if(k){S.size=k.dataset.k;sizeCanvas();save();sync();draw();updMeta();return}
-  if(e.target.closest('#ratioBtn')){const i=SIZES.findIndex(z=>z.k===S.size);S.size=SIZES[(i+1)%SIZES.length].k;sizeCanvas();save();sync();draw();updMeta();return}
+  const k=e.target.closest('[data-k]');if(k){S.size=k.dataset.k;sizeCanvas();buildTL();save();sync();draw();updMeta();return}
+  if(e.target.closest('#ratioBtn')){const i=SIZES.findIndex(z=>z.k===S.size);S.size=SIZES[(i+1)%SIZES.length].k;sizeCanvas();buildTL();save();sync();draw();updMeta();return}
   const th=e.target.closest('[data-theme-set]');if(th){S.theme=S.theme===th.dataset.themeSet?'':th.dataset.themeSet;save();applyTheme();return}
   const lg=e.target.closest('[data-lang]');if(lg){S.lang=lg.dataset.lang;save();applyLang();return}
   if(e.target.closest('#outx')){const v=$('outv');v.pause();v.style.display='none';return}
