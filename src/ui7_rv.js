@@ -166,7 +166,52 @@ rvTpl('rvIssue',{n:264,pv:.13,bg:'#070707',need:12,snd:'shutter',sfx:t=>t<62&&t%
     const f=t-214,s=1.16-.2*rvO(f/44),ch=Math.min(H*.7,W*.74/a),cw=ch*a,R=rng(9);g.save();g.translate(W/2,H/2);g.scale(s,s);
     if(wide)for(const d of[-1,1])for(let k=0;k<3;k++){const p=rvO((f-6-k*5)/8),an=(R()-.5)*.5;if(p<=0)continue;g.save();g.globalAlpha=Math.min(1,p*1.5);g.translate(d*(cw*.72+k*cw*.5+(1-p)*W*.3),(R()-.5)*H*.2);g.rotate(an);rvShadow(g,-cw*.42,-ch*.42,cw*.84,ch*.84,0,cw*.08,cw*.03,.45);rvPrint(g,k*2+(d>0?1:0)+30,-cw*.42,-ch*.42,cw*.84,ch*.84,cw*.03,k===1);g.restore()}
     for(let k=0;k<7;k++){const p=rvO((f-k*5)/7),an=k===6?-.05:(R()-.5)*1.1,z=1.02-.075*k;if(f<k*5)break;g.save();g.rotate(an+(1-p)*.5);const q=z*(1.5-.5*p);g.globalAlpha=Math.min(1,p*2);g.scale(q,q);rvShadow(g,-cw/2,-ch/2,cw,ch,0,cw*.08,cw*.03,.45);rvPrint(g,k+1,-cw/2,-ch/2,cw,ch,cw*.035,k===2);g.restore()}g.restore()}});
-{const e=FS.find(x=>x[2]==='lkTex');if(e)e[4]+=' rvCurve rvHall rvArc rvNews rvPlates rvTrip rvEscape rvRecap rvStory rvIssue'}
+{const e=FS.find(x=>x[2]==='lkTex');if(e)e[4]+=' rvCurve rvHall rvArc rvNews rvPlates rvTrip rvEscape rvRecap rvStory rvIssue gxFlow'}
+/* ---------- glass flow: a pile of photo cards on living glass ---------- */
+/* The frame behind is the photo itself, melted into frosted glass. It changes on the same frame, along the same
+   wave and with the same drift as the card, so colour and movement always belong to the photo. No words at all. */
+const GFT=[0,5,10,16,23,31,41,54],GFA=76,GFS=48,GFK=5,GFE=26,GFN=GFA+GFS*GFK+GFE;
+/* prepared pictures, kept while a photo stays the same: the frosted sheet at a quarter size, and the framed card */
+const GFC=new Map();
+function gfKept(kind,i,w,h,paint){const k0=mi(i),m=media[k0];w=Math.max(4,Math.round(w));h=Math.max(4,Math.round(h));if(!m)return tmp(71,w,h)[0];const live=m.kind==='vid'||m.mb;if(!m.el.__rk)m.el.__rk=Math.random().toString(36).slice(2);const key=[kind,live?'v'+k0:m.el.__rk,w,h,S.fit,JSON.stringify(m.ed||0)].join();
+  let c=GFC.get(key);if(c&&!live)return c;if(!c){c=document.createElement('canvas');c.width=w;c.height=h;GFC.set(key,c);if(GFC.size>34)GFC.delete(GFC.keys().next().value)}const q=c.getContext('2d');q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.clearRect(0,0,w,h);paint(q,w,h);return c}
+function gfGlass(g,W,H,i,dx,dy,z){const w=W*1.34*z,h=H*1.34*z,c=gfKept('g',i,W*1.34/4,H*1.34/4,(q,a,b)=>gxSoft(q,mi(i),0,0,a,b,1,Math.max(2,Math.min(a,b)/30)));g.drawImage(c,W/2-w/2+dx,H/2-h/2+dy,w,h)}
+/* everything below a wave that rises over the whole frame, q 0..1; a card passes its own place and scale, so the
+   line runs straight through the card and the glass behind it */
+function gfWave(g,W,H,q,t,x0,y0,k){const amp=H*.045,y=H+amp-(H+2*amp)*q;x0=x0||0;y0=y0||0;k=k||1;const X=v=>(v-x0)/k,Y=v=>(v-y0)/k;g.beginPath();g.moveTo(X(-2),Y(H*1.5));g.lineTo(X(-2),Y(y));for(let i=0;i<=48;i++){const x=W*i/48;g.lineTo(X(x),Y(y+Math.sin(i*.21+t*.12)*amp*.62+Math.sin(i*.09-t*.07+1)*amp*.38))}g.lineTo(X(W+2),Y(H*1.5));g.closePath()}
+rvTpl('gxFlow',{n:GFN,pv:.47,bg:'#cfd9dc',need:12,snd:'whoosh',sfx:t=>GFT.includes(t)?'paper':t>=GFA&&t<GFN-GFE&&(t-GFA)%GFS===6?'whoosh':t===GFN-GFE+2?'whoosh':null,
+  en:['Glass Flow','Photo cards land on a pile, then each photo pours into the next while the glass behind takes its colour.'],ar:['انسياب زجاجي','بطاقات صور تتراكم، ثم تنساب كل صورة في التالية ويأخذ الزجاج خلفها لونها.'],
+  draw(g,W,H,t){const U=Math.min(W,H),wide=W>H*1.1,a=rvAsp(.72,1.5),ch=Math.min(H*(wide?.62:.6),W*(wide?.5:.7)/a),cw=ch*a,r=Math.min(cw,ch)*.055,n=W*.97>=cw*3.36?3:1,cy=H*.5,last=8+GFK-1,L=GFT.length;
+    /* what is on show: photo A, photo B pouring in by q, and the drift both layers share */
+    let A,B=-1,q=0,k=0,s=0,drift=0;
+    if(t<GFA){for(let i=0;i<L;i++)if(t>=GFT[i])k=i;const e=rvO((t-GFT[k]+1)/9);A=k?k-1:last;B=k;q=e;drift=1-e}
+    else if(t<GFN-GFE){k=Math.floor((t-GFA)/GFS);s=(t-GFA)%GFS;A=k?8+k-1:L-1;B=8+k;q=rvIO((s-6)/26)}
+    else A=last;
+    const pour=t>=GFA&&q>0&&q<1,out=t>=GFN-GFE?rvIn((t-(GFN-GFE))/(GFE-4)):0,ph=t/GFN*Math.PI*2,ox=Math.sin(ph*2)*W*.045,oy=Math.cos(ph*2)*H*.03+drift*H*.13-out*H*.13,bz=1+.07*(t<GFA?0:Math.sin(Math.PI*rvC(s/GFS)));
+    /* glass behind */
+    gfGlass(g,W,H,A,ox,oy,bz);if(B>=0&&q>0){g.save();if(pour){gfWave(g,W,H,q,t);g.clip()}else if(t<GFA)g.globalAlpha=q;gfGlass(g,W,H,B,ox,oy,bz);g.restore();if(pour){gfWave(g,W,H,q,t);g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=Math.max(1,U*.0035);g.stroke()}}
+    const own=S.bgs&&S.bgs[RT];if(own){g.save();g.globalAlpha=.5;g.fillStyle=own;g.fillRect(0,0,W,H);g.restore()}
+    g.fillStyle=gxT(.1);g.fillRect(0,0,W,H);
+    let l=g.createRadialGradient(W*.18+ox,H*.06+oy,0,W*.18+ox,H*.06+oy,Math.hypot(W,H)*.62);l.addColorStop(0,'rgba(255,255,255,.34)');l.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=l;g.fillRect(0,0,W,H);
+    l=g.createLinearGradient(0,H*.6,0,H);l.addColorStop(0,'rgba(10,14,22,0)');l.addColorStop(1,'rgba(10,14,22,.2)');g.fillStyle=l;g.fillRect(0,0,W,H);
+    /* a band of light crosses the glass with every new photo */
+    const sw=t<GFA?-1:t<GFN-GFE?(s-4)/36:-1;if(sw>0&&sw<1){const x=-W*.5+W*2*rvSm(sw);l=g.createLinearGradient(x-W*.3,0,x+W*.3,H*.22);l.addColorStop(0,'rgba(255,255,255,0)');l.addColorStop(.5,'rgba(255,255,255,.2)');l.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=l;g.fillRect(0,0,W,H)}
+    /* cards */
+    const b=cw*.032;
+    /* the card as one picture: frosted frame, photo, lit edge */
+    const fw=cw+2*b,fh=ch+2*b,sheet=i=>gfKept('c',i,fw,fh,(c,cwx,chx)=>{const p=gxRR(c,0,0,cwx,chx,r+b);c.save();p();c.clip();gxSoft(c,mi(i),0,0,cwx,chx,1.1,Math.max(3,U/40));c.fillStyle='rgba(255,255,255,.42)';c.fillRect(0,0,cwx,chx);c.restore();
+      c.save();rr(c,b,b,cwx-2*b,chx-2*b,r);c.clip();coverZ(c,mi(i),b,b,cwx-2*b,chx-2*b,1,0,0);c.restore();gxRim(c,p,0,0,cwx,chx,Math.max(1.2,U*.0042),1)});
+    const card=(i,x,y,rot,sc,j,qq)=>{if(j!=null&&qq>=1){i=j;j=null}g.save();g.translate(x,y);g.rotate(rot);g.scale(sc,sc);rvShadow(g,-fw/2,-fh/2,fw,fh,r+b,U*.055,U*.022,.36);g.drawImage(sheet(i),-fw/2,-fh/2,fw,fh);
+      if(j!=null&&qq>0){g.save();rr(g,-fw/2,-fh/2,fw,fh,r+b);g.clip();gfWave(g,W,H,qq,t,x,y,sc);g.save();g.clip();g.drawImage(sheet(j),-fw/2,-fh/2,fw,fh);g.restore();
+        g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=Math.max(1,U*.0035);g.stroke();g.strokeStyle='rgba(255,255,255,.16)';g.lineWidth=U*.022;g.stroke();g.restore()}
+      g.restore()};
+    const rest=i=>[Math.sin(i*2.3)*U*.016,Math.cos(i*1.9)*U*.01,Math.sin(i*1.7+.4)*.075];
+    for(const c of n>1?[-1,1,0]:[0]){const of=c?(c<0?4:8):0,x0=W/2+c*cw*1.24,ix=i=>rvM(i+of,12+0),sc0=c?.86:1,dl=c?2:0,tt=t-dl,up=out*(H*.5+ch);
+      if(t<GFA){let kk=-1;for(let i=0;i<L;i++)if(tt>=GFT[i])kk=i;for(let i=Math.max(0,kk-3);i<=kk;i++){const e=rvO((tt-GFT[i]+1)/9),[dx,dy,ro]=rest(i),m=i%2?1:-1;card(ix(i),x0+dx*sc0+(1-e)*m*W*.16,cy+dy*sc0+(1-e)*(H*.5+ch*.6),ro*(i===L-1?.0:1)+(1-e)*m*.42,sc0*(1+.06*(1-e)))}}
+      else{for(let i=L-4;i<L-1;i++){const[dx,dy,ro]=rest(i),d=L-1-i,u=rvIn((t-(GFN-GFE)-d*1.6)/(GFE-6));card(ix(i),x0+dx*sc0,cy+dy*sc0-u*(H*.5+ch),ro*(1+u*2),sc0)}
+        const[dx,dy]=rest(L-1),br=1+.025*Math.sin(Math.PI*rvC(q));const u=rvIn((t-(GFN-GFE))/(GFE-6));
+        card(ix(A),x0+dx*sc0,cy+dy*sc0-u*(H*.5+ch),Math.sin(ph*3)*.012+u*.12,sc0*br,B>=0?ix(B):null,B>=0?q:0)}}}});
+FS.find(x=>x[2]==='gxTint')[4]+=' gxFlow';
 /* two switches for every template: the words it can carry, and how photos meet their frames */
 FS.unshift(['brand','words','tplWords','check']);FS.push(['finish','fit','fit','sel','','smart,cover,whole']);
 Object.assign(L.en,{g_words:'Words',f_tplWords:'Show the template’s words',g_fit:'Photo fit',f_fit:'Fit photos',o_fit_smart:'Smart',o_fit_cover:'Fill',o_fit_whole:'Whole photo'});

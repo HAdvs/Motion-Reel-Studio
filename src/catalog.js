@@ -42,6 +42,7 @@ const CATALOG={
  gxFlute:['trans','Fluted Glass','الزجاج المضلّع','A ribbed glass slab slides across and changes the photo.','لوح زجاج مضلّع ينزلق فيبدّل الصورة.'],
  gxCaps:['wall','Glass Capsules','كبسولات زجاجية','Four glass capsules open one after the other.','أربع كبسولات زجاجية تنفتح بالتتابع.'],
  gxStack:['wall','Glass Plates','ألواح زجاجية','Thick frosted plates, one photo in each, lift off in turn.','ألواح زجاج سميكة ترتفع واحدة بعد الأخرى.'],
+ gxFlow:['wall','Glass Flow','انسياب زجاجي','Photo cards land on a pile, then each photo pours into the next while the glass behind takes its colour.','بطاقات صور تتراكم، ثم تنساب كل صورة في التالية ويأخذ الزجاج خلفها لونها.'],
  vgGrid:['paper','Vellum Grid','شبكة الورق الشفاف','Vellum lifts and photos build a square grid.','ينطوي الورق الشفاف وتبني الصور شبكة مربعة.'],
  stack:['paper','Card Stack','كروت متراكبة','Cards land on each other in a quick rhythm.','كروت تنزل فوق بعضها بإيقاع سريع.'],
  mkStack:['paper','Poster Stack','رزمة بوسترات','A folded poster lands on the pile every beat.','بوستر مطوي يستقر فوق الرزمة مع كل نبضة.'],
@@ -91,12 +92,11 @@ const CATALOG={
 
  rfWall:['date','Wall Calendar','تقويم جداري','A clipped calendar flips month after month.','تقويم بمشبك يقلب شهراً بعد شهر.'],
  rfPad:['date','Sliced Year','سنة مقطّعة','A giant year is sliced and fills month by month.','رقم السنة يُقطع ثم يمتلئ شهراً بعد شهر.'],
- caYear:['date','Year in Projects','سنة المشاريع','Six calendar slots filled with project cards.','ست خانات تقويم تمتلئ ببطاقات المشاريع.'],
- rfColor:['date','Colour of the Year','لون السنة','Colour chips count the years, then the new one floods in.','بطاقات ألوان تعدّ السنوات ثم يغمر اللون الجديد.']};
+ caYear:['date','Year in Projects','سنة المشاريع','Six calendar slots filled with project cards.','ست خانات تقويم تمتلئ ببطاقات المشاريع.']};
 /* the moment shown on a card when the template's own preview frame says little */
 const CARDPV={brandbook:.75,rfMono:.75,slik:.75,cover:.62,mkJigsaw:.45,mood:.62,lkPack:.9,lkDigi:.47};
 /* templates merged into a near-identical one: old projects open in it */
-const MERGED={split:'slFlap',pins:'mkPins',mkPile:'mkStack'};
+const MERGED={rfColor:'gxFlow',split:'slFlap',pins:'mkPins',mkPile:'mkStack'};
 {for(const id in CATALOG){const c=CATALOG[id];TN[id]={en:[c[1],c[3]],ar:[c[2],c[4]]}}}
 const catOf=id=>CATALOG[id]?CATALOG[id][0]:'mine';
 const inCat=k=>Object.keys(CATALOG).filter(id=>CATALOG[id][0]===k&&TPL[id]);
