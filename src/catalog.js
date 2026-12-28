@@ -35,7 +35,7 @@ const CATALOG={
  rvEscape:['edit','Getaway','مشاهد السفر','Bands swap one by one with soft edges, then a tilted wall of photos.','أشرطة تتبدّل واحداً بعد الآخر بحواف ناعمة، ثم جدار صور مائل.'],
  rvRecap:['cuts','Recap Grid','شبكة الحصاد','A black frame fills cell by cell, turns into bands, then full scenes with burst cuts.','إطار أسود يمتلئ خانة بعد خانة ثم يصبح أشرطة ثم مشاهد كاملة بانتقالات اندفاعية.'],
  rvStory:['cuts','Story Grid','شبكة الحكاية','Scenes light up here and there on black, then play full frame in steady cuts.','مشاهد تضيء هنا وهناك على السواد ثم تُعرض كاملة بقطع منتظم.'],
- rvIssue:['edit','The Issue','العدد','A magazine in motion: a wall of prints, whip pans, a clean page, a dark board and a final pile.','مجلة تتحرك: جدار مطبوعات وحركات خاطفة وصفحة نظيفة ولوح داكن ثم رزمة ختامية.'],
+ rvIssue:['edit','The Issue','العدد','A magazine in motion, photos only: a wall, whip pans, a three-photo page and a final pile.','مجلة تتحرك بالصور فقط: جدار صور وحركات خاطفة وصفحة من ثلاث صور ورزمة ختامية.'],
  sfFolder:['brand','Glass Folder','المجلد الزجاجي','A glass folder opens and its photos jump out one by one.','مجلد زجاجي ينفتح وتقفز صوره واحدة تلو الأخرى.'],
  gxLens:['trans','Glass Lens','العدسة الزجاجية','A glass lens glides over the photo and opens the next.','عدسة زجاجية تعبر الصورة وتفتح التالية.'],
  gxFlute:['trans','Fluted Glass','الزجاج المضلّع','A ribbed glass slab slides across and changes the photo.','لوح زجاج مضلّع ينزلق فيبدّل الصورة.'],
@@ -75,7 +75,7 @@ const CATALOG={
  kcMint:['edit','Mint Film','فيلم النعناع','Mint film grade with before and after shots.','تلوين سينمائي بالنعناع مع لقطات قبل وبعد.'],
  brandfolio:['edit','Portfolio','ملف الأعمال','A title, then each project with its name and photos.','عنوان ثم كل مشروع باسمه وصوره.'],
 
- brandbook:['brand','Brand Book','دليل الهوية','Construction, app icon, screens, type, colours and card.','بناء الشعار والأيقونة والشاشات والخط والألوان.'],
+ brandbook:['brand','Brand Guide','دليل الهوية','A tidy guide around your logo: construction, versions, colours, type, pattern, icon, cards and bags.','دليل مرتب حول شعارك: بناؤه ونسخه وألوانه وخطوطه ونمطه، ثم الأيقونة والبطاقات والأكياس.'],
  rfMono:['brand','Mono Match Cut','قطع مطابق','A still logo while a black and white world cuts behind.','شعار ثابت والعالم خلفه يتبدّل بالأبيض والأسود.'],
  llLock:['brand','Logo Lock','قفل الشعار','The logo holds while photos, posters and screens change.','الشعار ثابت والصور والبوسترات والشاشات تتبدّل.'],
  rfShield:['brand','Brand Flash','فلاش الهوية','Sixty cuts in seven seconds across the whole identity.','ستون قطعاً في سبع ثوانٍ تغطي الهوية كاملة.'],
@@ -93,7 +93,7 @@ const CATALOG={
  rfPad:['date','Sliced Year','سنة مقطّعة','A giant year is sliced and fills month by month.','رقم السنة يُقطع ثم يمتلئ شهراً بعد شهر.'],
  caYear:['date','Year in Projects','سنة المشاريع','Six calendar slots filled with project cards.','ست خانات تقويم تمتلئ ببطاقات المشاريع.']};
 /* the moment shown on a card when the template's own preview frame says little */
-const CARDPV={brandbook:.75,rfMono:.75,slik:.75,cover:.62,mkJigsaw:.45,mood:.62,lkPack:.9,lkDigi:.47};
+const CARDPV={rfMono:.75,slik:.75,cover:.62,mkJigsaw:.45,mood:.62,lkPack:.9,lkDigi:.47};
 /* templates merged into a near-identical one: old projects open in it */
 const MERGED={iris:'gxLens',rfColor:'gxFlow',split:'slFlap',pins:'mkPins',mkPile:'mkStack'};
 {for(const id in CATALOG){const c=CATALOG[id];TN[id]={en:[c[1],c[3]],ar:[c[2],c[4]]}}}
@@ -107,5 +107,5 @@ Object.assign(L.ar,{tSearch:'ابحث في القوالب',cAll:'الكل',cMine
   medHelp:'اضغط على أي صورة لقصّها وتكبيرها وضبطها. زر ↻ يستبدلها مع بقاء الإطار والنسبة والحركة كما هي.',g_wordmark:'اسم العلامة',g_format:'إعدادات الفيديو',g_mb:'تمويه الحركة',f_batch:'المقاسات',
   g_batch:'عدة مقاسات دفعة واحدة',tedX:'تحريك يمين / يسار',tedY:'تحريك أعلى / أسفل',f_ratioT:'مقاس الإطار'});
 /* frames that hold only words or a logo, per template (measured on every frame); left out while words are off */
-{const SKIP={brandfolio:[[0,59],[74,87],[102,115],[131,143],[159,171],[187,199],[215,227],[243,255],[271,283],[299,311],[327,339]],llLock:[[5,15],[20,22],[39,50],[57,62],[65,74],[78,80],[94,105],[120,124],[135,140],[145,148],[161,176],[185,190],[195,200],[210,215],[219,224],[231,237]],brandbook:[[0,120],[160,273],[275,275],[286,310],[400,449]],lkDigi:[[0,2],[5,12],[17,25],[30,47],[54,59],[68,84],[107,150],[168,239]],lkPack:[[3,17],[19,26],[41,49],[67,91],[112,135],[192,224]],lkFlow:[[6,17],[36,41],[64,77],[109,119],[172,200]],lkSound:[[121,140],[213,221],[268,294]],lkOrb:[[69,71],[198,215],[438,456]],lkChrome:[[0,8],[15,21],[87,93],[103,107],[123,129]],rfMono:[[0,5],[7,9],[27,30],[34,42],[46,56],[65,86],[93,106],[149,154],[165,191]],rfShield:[[21,23],[78,83],[102,104],[153,155]],kcEdit:[[17,17],[32,59],[102,132],[214,225]],kcMint:[[288,296],[363,367]],slik:[[32,37],[112,119],[187,192]],cinema:[[0,41],[264,299]],cut:[[27,28],[33,34],[67,68],[117,118],[125,152]],imStack:[[582,829]],mood:[[32,50],[74,89],[113,125],[151,162],[189,202],[315,356]],lkHoney:[[46,51],[76,81],[112,117]],lkDune:[[46,63],[99,105],[118,123],[166,171],[178,183],[190,213],[238,279]]};
+{const SKIP={brandfolio:[[0,59],[74,87],[102,115],[131,143],[159,171],[187,199],[215,227],[243,255],[271,283],[299,311],[327,339]],llLock:[[5,15],[20,22],[39,50],[57,62],[65,74],[78,80],[94,105],[120,124],[135,140],[145,148],[161,176],[185,190],[195,200],[210,215],[219,224],[231,237]],lkDigi:[[0,2],[5,12],[17,25],[30,47],[54,59],[68,84],[107,150],[168,239]],lkPack:[[3,17],[19,26],[41,49],[67,91],[112,135],[192,224]],lkFlow:[[6,17],[36,41],[64,77],[109,119],[172,200]],lkSound:[[121,140],[213,221],[268,294]],lkOrb:[[69,71],[198,215],[438,456]],lkChrome:[[0,8],[15,21],[87,93],[103,107],[123,129]],rfMono:[[0,5],[7,9],[27,30],[34,42],[46,56],[65,86],[93,106],[149,154],[165,191]],rfShield:[[21,23],[78,83],[102,104],[153,155]],kcEdit:[[17,17],[32,59],[102,132],[214,225]],kcMint:[[288,296],[363,367]],slik:[[32,37],[112,119],[187,192]],cinema:[[0,41],[264,299]],cut:[[27,28],[33,34],[67,68],[117,118],[125,152]],imStack:[[582,829]],mood:[[32,50],[74,89],[113,125],[151,162],[189,202],[315,356]],lkHoney:[[46,51],[76,81],[112,117]],lkDune:[[46,63],[99,105],[118,123],[166,171],[178,183],[190,213],[238,279]]};
 for(const k in SKIP)if(TPL[k])TPL[k].skip=SKIP[k]}
