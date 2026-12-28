@@ -8,6 +8,9 @@ AND = os.path.join(ROOT, 'android', 'app', 'src', 'main')
 shutil.rmtree(RES, ignore_errors=True)
 
 shutil.copytree(os.path.join(ROOT, 'dist'), os.path.join(RES, 'engine'))
+# the same version and build number as the site and the Android app
+v = json.load(open(os.path.join(ROOT, 'dist', 'version.json')))
+open(os.path.join(RES, 'Version.xcconfig'), 'w').write('MARKETING_VERSION = %s\nCURRENT_PROJECT_VERSION = %s\n' % (v['version'], v['minApp']))
 page = open(os.path.join(RES, 'engine', 'index.html'), encoding='utf-8').read()
 page, n = re.subn(r'https://fonts\.googleapis\.com/css2\?[^"]*', '/fonts/fonts.css', page)
 assert n, 'font link not found'

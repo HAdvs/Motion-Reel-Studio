@@ -1,5 +1,8 @@
 import SwiftUI
 
+/// The one version of the site and the apps.
+let appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+
 @main
 struct MotionReelApp: App {
     @StateObject private var app = AppModel()
@@ -69,7 +72,7 @@ struct SettingsView: View {
                     }
                 }
                 SwiftUI.Section(T("عن التطبيق", "About")) {
-                    HStack { Text(T("الإصدار", "Version")); Spacer(); Text(verbatim: "1.0.0").foregroundStyle(.secondary) }
+                    HStack { Text(T("الإصدار", "Version")); Spacer(); Text(verbatim: appVersion).foregroundStyle(.secondary) }
                     HStack { Text(T("القوالب", "Templates")); Spacer(); Text(verbatim: "\(app.count)").foregroundStyle(.secondary) }
                 }
             }

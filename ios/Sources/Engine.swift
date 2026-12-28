@@ -41,7 +41,7 @@ final class Engine: NSObject, ObservableObject, WKScriptMessageHandler, WKUIDele
       var warn=console.warn;console.warn=function(){try{send('log',[Array.prototype.map.call(arguments,function(a){return String(a&&a.message||a)}).join(' ')])}catch(e){}return warn.apply(console,arguments)};
       window.MRSNative={
         platform:function(){return 'ios'},
-        appVersion:function(){return '1.0.0'},
+        appVersion:function(){return '\(appVersion)'},
         lang:function(){return ask('lang')},
         openProject:function(){return ''},
         emit:function(t,j){send('emit',[t,j])},

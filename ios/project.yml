@@ -2,11 +2,11 @@ name: MotionReelStudio
 options:
   bundleIdPrefix: sa.yourmark
   deploymentTarget: { iOS: "17.0" }
+# the version comes from src/version.json, through tools/prepare.py
+configFiles: { Debug: Resources/Version.xcconfig, Release: Resources/Version.xcconfig }
 settings:
   base:
     SWIFT_VERSION: "5.9"
-    MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: "1"
 targets:
   MotionReelStudio:
     type: application
