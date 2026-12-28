@@ -283,7 +283,7 @@ document.addEventListener('click',e=>{if(e.target.id==='lkImgsReset'){S.imgOff={
     if(e.target.closest('[data-lkres]')){if(imgHid(k))imgSetOff(k,false);else{delete SLOT[k];delete SLOT_F[k]}if(typeof blurKeyBump==='function')blurKeyBump();slotUI();refresh();galDraw();return}}
   const mx=e.target.closest&&e.target.closest('[data-mx]');if(mx){const di=ordOf(S.tpl)[+mx.dataset.mx];delete PHO[di];delete SLOT_F['ph:'+di];loadSamples();refresh();galDraw();return}const b=e.target.closest&&e.target.closest('[data-slotx]');if(b){delete SLOT[b.dataset.slotx];delete SLOT_F[b.dataset.slotx];slotUI();refresh()}});
 const TXKEYS=new Set(FS.filter(f=>f[3]==='text'&&f[2]!=='subTx').map(f=>f[2]));
-function setK(k,v){S[k]=v;if(TXKEYS.has(k)&&!S.tplText){S.tplText=true;buildTL();sync()}
+function setK(k,v){S[k]=v;if(TXKEYS.has(k)&&!S.tplWords){S.tplWords=true;buildTL();sync()}
   /* the template's own background field takes over from the colour picked above it */
   if(hasBg(S.tpl)&&(BGP[S.tpl]===k||(BGK[S.tpl]&&BGK[S.tpl][k]&&BGK[S.tpl][k][0]!=='i')))delete S.bgs[S.tpl];
   if(['f1','f2','t1','t2'].includes(k))loadFonts();

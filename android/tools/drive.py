@@ -68,10 +68,6 @@ if tap('tpl_ctCut') or tap('tpl_flash'):
     if tap('pick_flash',wait=4,must=False):shot('picked');pause()
     for k in('media','text','color'):
         if tap('tool_'+k,wait=2):shot('tool_'+k)
-        if k=='text': # templates carry no words until this switch is on
-            w=[c for n,c in nodes() if n.get('content-desc')=='إظهار نصوص القالب']
-            if w:adb('shell','input','tap',str((w[0][0]+w[0][2])//2),str((w[0][1]+w[0][3])//2));time.sleep(2);shot('words_on')
-            else:bad.append('words switch')
         if k=='media':
             if tap(text='مكتبة الصور',wait=2.5):shot('photo_library');back(1.2)
             if tap(text='صورة 2',wait=1.5):shot('photo_menu');tap(text='تحرير',wait=2.5);shot('photo_edit');tap(text='تم',wait=1.5)
