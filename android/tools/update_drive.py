@@ -1,10 +1,10 @@
 """Updates the app from inside the app on an emulator, as a person does: notification, download, permission, install.
 Then lets the next version arrive with nobody touching the phone.
-Usage: update_drive.py <old apk> <new apk> <newest apk> <new code> <out dir>. The builds look for updates at http://10.0.2.2:8099/."""
+Usage: update_drive.py <old apk> <new apk> <newest apk> <new code> <out dir>. The builds look for updates at http://127.0.0.1:8099/."""
 import hashlib,http.server,json,os,re,subprocess,sys,threading,time
 import xml.etree.ElementTree as ET
 OLD,NEW,NEWEST,CODE,OUT=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4]),sys.argv[5];PKG='com.hadvs.motionreelstudio';ACT=PKG+'/sa.yourmark.motionreel.MainActivity';os.makedirs(OUT,exist_ok=True);bad=[]
-DATA=open(NEW,'rb').read();INFO={'code':CODE,'name':'9.9.9','minSdk':26,'size':len(DATA),'sha256':hashlib.sha256(DATA).hexdigest(),'url':'http://10.0.2.2:8099/new.apk'};mode={'cut':False,'ranges':[]}
+DATA=open(NEW,'rb').read();INFO={'code':CODE,'name':'9.9.9','minSdk':26,'size':len(DATA),'sha256':hashlib.sha256(DATA).hexdigest(),'url':'http://127.0.0.1:8099/new.apk'};mode={'cut':False,'ranges':[]}
 class H(http.server.BaseHTTPRequestHandler):
     def log_message(self,*a):pass
     def do_GET(s):
@@ -19,6 +19,7 @@ threading.Thread(target=http.server.ThreadingHTTPServer(('0.0.0.0',8099),H).serv
 def adb(*a,t=120,b=False):
     try:r=subprocess.run(['adb',*a],capture_output=True,timeout=t);return r.stdout if b else r.stdout.decode('utf8','replace')+r.stderr.decode('utf8','replace')
     except subprocess.TimeoutExpired:return b'' if b else 'timeout'
+adb('reverse','tcp:8099','tcp:8099');adb('shell','settings','put','global','captive_portal_mode','0');adb('shell','svc','wifi','disable');time.sleep(3);adb('shell','svc','wifi','enable')
 n=0
 def shot(x):
     global n;n+=1;open(f'{OUT}/{n:02d}_{x}.png','wb').write(adb('exec-out','screencap','-p',b=True))
@@ -85,11 +86,11 @@ t=time.time()
 while time.time()-t<120 and code()!=CODE:time.sleep(2)
 ok('the new version is installed',code()==CODE,code());time.sleep(4);ok('a notification leads back to the app','تم التحديث إلى النسخة' in notes());adb('shell','cmd','statusbar','expand-notifications');time.sleep(2);shot('done_notification');adb('shell','cmd','statusbar','collapse')
 adb('shell','am','start','-W','-n',ACT,'-f','0x24000000','--es','update','open');time.sleep(8);ok('it is the latest now, and settings were kept',bool(seek('لديك أحدث نسخة.',sec=60)));shot('updated')
-# automatic updates wait for Wi-Fi, and the emulator sometimes drops it
-for k in range(8):
-    if re.search(r'type: WIFI.*CONNECTED/CONNECTED|WIFI CONNECTED',adb('shell','dumpsys','connectivity')):break
-    adb('shell','svc','wifi','disable');time.sleep(3);adb('shell','svc','wifi','enable');time.sleep(15)
-print('wifi after',k,'tries')
+# automatic updates wait for Wi-Fi: make it the network in use, even when the emulator's Wi-Fi has no internet
+for k in range(6):
+    if 'Wifi is connected to' in adb('shell','cmd','wifi','status'):break
+    adb('shell','svc','wifi','enable');time.sleep(5);adb('shell','cmd','wifi','connect-network','AndroidWifi','open');time.sleep(8)
+adb('shell','svc','data','disable');time.sleep(5);print('wifi after',k,'tries')
 # from here on nobody touches the phone: a newer build appears on the server
 DATA=open(NEWEST,'rb').read();INFO.update(code=CODE+1,name='9.9.10',size=len(DATA),sha256=hashlib.sha256(DATA).hexdigest())
 adb('shell','am','force-stop',PKG);adb('shell','am','start','-W','-n',ACT);ok('the next version downloads by itself and no window asks',bool(seek('tab_library',sec=60)) and not find('لاحقاً'))
