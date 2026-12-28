@@ -75,7 +75,6 @@ const CATALOG={
  kcMint:['edit','Mint Film','فيلم النعناع','Mint film grade with before and after shots.','تلوين سينمائي بالنعناع مع لقطات قبل وبعد.'],
  brandfolio:['edit','Portfolio','ملف الأعمال','A title, then each project with its name and photos.','عنوان ثم كل مشروع باسمه وصوره.'],
 
- brandbook:['brand','Brand Guide','دليل الهوية','A tidy guide around your logo: construction, versions, colours, type, pattern, icon, cards and bags.','دليل مرتب حول شعارك: بناؤه ونسخه وألوانه وخطوطه ونمطه، ثم الأيقونة والبطاقات والأكياس.'],
  rfMono:['brand','Mono Match Cut','قطع مطابق','A still logo while a black and white world cuts behind.','شعار ثابت والعالم خلفه يتبدّل بالأبيض والأسود.'],
  llLock:['brand','Logo Lock','قفل الشعار','The logo holds while photos, posters and screens change.','الشعار ثابت والصور والبوسترات والشاشات تتبدّل.'],
  rfShield:['brand','Brand Flash','فلاش الهوية','Sixty cuts in seven seconds across the whole identity.','ستون قطعاً في سبع ثوانٍ تغطي الهوية كاملة.'],
@@ -95,7 +94,7 @@ const CATALOG={
 /* the moment shown on a card when the template's own preview frame says little */
 const CARDPV={rfMono:.75,slik:.75,cover:.62,mkJigsaw:.45,mood:.62,lkPack:.9,lkDigi:.47};
 /* templates merged into a near-identical one: old projects open in it */
-const MERGED={iris:'gxLens',rfColor:'gxFlow',split:'slFlap',pins:'mkPins',mkPile:'mkStack'};
+const MERGED={brandbook:'brandfolio',iris:'gxLens',rfColor:'gxFlow',split:'slFlap',pins:'mkPins',mkPile:'mkStack'};
 {for(const id in CATALOG){const c=CATALOG[id];TN[id]={en:[c[1],c[3]],ar:[c[2],c[4]]}}}
 const catOf=id=>CATALOG[id]?CATALOG[id][0]:'mine';
 const inCat=k=>Object.keys(CATALOG).filter(id=>CATALOG[id][0]===k&&TPL[id]);
