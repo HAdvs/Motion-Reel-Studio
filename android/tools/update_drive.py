@@ -85,6 +85,11 @@ t=time.time()
 while time.time()-t<120 and code()!=CODE:time.sleep(2)
 ok('the new version is installed',code()==CODE,code());time.sleep(4);ok('a notification leads back to the app','تم التحديث إلى النسخة' in notes());adb('shell','cmd','statusbar','expand-notifications');time.sleep(2);shot('done_notification');adb('shell','cmd','statusbar','collapse')
 adb('shell','am','start','-W','-n',ACT,'-f','0x24000000','--es','update','open');time.sleep(8);ok('it is the latest now, and settings were kept',bool(seek('لديك أحدث نسخة.',sec=60)));shot('updated')
+# automatic updates wait for Wi-Fi, and the emulator sometimes drops it
+for k in range(8):
+    if re.search(r'type: WIFI.*CONNECTED/CONNECTED|WIFI CONNECTED',adb('shell','dumpsys','connectivity')):break
+    adb('shell','svc','wifi','disable');time.sleep(3);adb('shell','svc','wifi','enable');time.sleep(15)
+print('wifi after',k,'tries')
 # from here on nobody touches the phone: a newer build appears on the server
 DATA=open(NEWEST,'rb').read();INFO.update(code=CODE+1,name='9.9.10',size=len(DATA),sha256=hashlib.sha256(DATA).hexdigest())
 adb('shell','am','force-stop',PKG);adb('shell','am','start','-W','-n',ACT);ok('the next version downloads by itself and no window asks',bool(seek('tab_library',sec=60)) and not find('لاحقاً'))
